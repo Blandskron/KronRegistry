@@ -1,5 +1,11 @@
 import { REGISTRY_METADATA, createRegistryPaths } from '../config/paths.mjs';
 import {
+  validateBlueprintBindings,
+  validateBlueprintFreshness,
+  validateBlueprintPathParity,
+  validateBlueprintTaxonomyAndSlots,
+} from '../domain/blueprint-rules.mjs';
+import {
   validateDependencyGraph,
   validateInterfacesAndFreshness,
   validateManifestPathParity,
@@ -7,9 +13,17 @@ import {
   validateTaxonomySemantics,
   validateVersioningAndDistribution,
 } from '../domain/rules.mjs';
-import { discoverManifestFiles, fileExists, readJson, readText } from '../io/json-store.mjs';
-import { validateJsonSchema } from '../schema/validator.mjs';
 import {
+  discoverBlueprintFiles,
+  discoverManifestFiles,
+  fileExists,
+  readJson,
+  readText,
+} from '../io/json-store.mjs';
+import { validateJsonSchema } from '../schema/validator.mjs';
+import { evaluateBlueprint } from './blueprint-resolver.mjs';
+import {
+  generateBlueprintsProjection,
   generateCapabilitiesProjection,
   generateCategoriesProjection,
   generateCompatibilityProjection,
@@ -41,6 +55,8 @@ export async function validateRegistry(rootDir, options = {}) {
   let discoverySchema;
   let searchIndexSchema;
   let compatibilitySchema;
+  let blueprintSchema;
+  let blueprintsSchema;
 
   try {
     [
@@ -50,6 +66,8 @@ export async function validateRegistry(rootDir, options = {}) {
       discoverySchema,
       searchIndexSchema,
       compatibilitySchema,
+      blueprintSchema,
+      blueprintsSchema,
     ] = await Promise.all([
       readJson(paths.componentSchema),
       readJson(paths.taxonomySchema),
@@ -57,6 +75,8 @@ export async function validateRegistry(rootDir, options = {}) {
       readJson(paths.discoverySchema),
       readJson(paths.searchIndexSchema),
       readJson(paths.compatibilitySchema),
+      readJson(paths.blueprintSchema),
+      readJson(paths.blueprintsSchema),
       readJson(paths.resolutionPlanSchema),
     ]);
   } catch (error) {
@@ -64,7 +84,7 @@ export async function validateRegistry(rootDir, options = {}) {
       ok: false,
       errors: [`Failed to load JSON Schemas: ${error.message}`],
       warnings,
-      stats: { components: 0, capabilities: 0, categories: 0 },
+      stats: { components: 0, blueprints: 0, capabilities: 0, categories: 0 },
     };
   }
 
@@ -77,7 +97,7 @@ export async function validateRegistry(rootDir, options = {}) {
       ok: false,
       errors: [`Failed to load taxonomy: ${error.message}`],
       warnings,
-      stats: { components: 0, capabilities: 0, categories: 0 },
+      stats: { components: 0, blueprints: 0, capabilities: 0, categories: 0 },
     };
   }
 
@@ -132,15 +152,84 @@ export async function validateRegistry(rootDir, options = {}) {
   errors.push(...graphResult.errors);
   warnings.push(...graphResult.warnings);
 
-  // 5. Generated projections schema & byte-parity checks
+  // 5. Discover and validate blueprints (schema + semantic rules + Cycle 3 resolver check)
+  const manifestById = new Map(manifestRecords.map((record) => [record.manifest.id, record]));
+  const blueprintFiles = await discoverBlueprintFiles(paths.blueprintsDir, paths.root);
+  const blueprintRecords = [];
+  const seenBlueprintIds = new Set();
+
+  for (const file of blueprintFiles) {
+    let blueprint;
+    try {
+      blueprint = await readJson(file.absolutePath);
+    } catch (error) {
+      errors.push(`${file.relativePath}: ${error.message}`);
+      continue;
+    }
+
+    const schemaErrors = validateJsonSchema(blueprint, blueprintSchema);
+    for (const err of schemaErrors) {
+      errors.push(`${file.relativePath} ${err}`);
+    }
+
+    if (schemaErrors.length === 0) {
+      if (seenBlueprintIds.has(blueprint.id)) {
+        errors.push(`${file.relativePath}: duplicate blueprint id "${blueprint.id}"`);
+      }
+      seenBlueprintIds.add(blueprint.id);
+
+      const bpRecord = { ...file, blueprint };
+      blueprintRecords.push(bpRecord);
+
+      const bpRuleResults = [
+        validateBlueprintPathParity(blueprint, file.relativePath),
+        validateBlueprintTaxonomyAndSlots(blueprint, file.relativePath, taxonomyIndex),
+        validateBlueprintBindings(blueprint, file.relativePath, manifestById),
+        validateBlueprintFreshness(blueprint, file.relativePath, { referenceDate }),
+      ];
+
+      let bpHadRuleErrors = false;
+      for (const result of bpRuleResults) {
+        if (result.errors.length > 0) bpHadRuleErrors = true;
+        errors.push(...result.errors);
+        warnings.push(...result.warnings);
+      }
+
+      if (!bpHadRuleErrors) {
+        // Verify default required and full (required + optional) bindings resolve conflict-free
+        const requiredEval = evaluateBlueprint(bpRecord, manifestRecords, {
+          includeOptional: false,
+          strictInstallable: true,
+        });
+        for (const conflict of requiredEval.conflicts) {
+          errors.push(
+            `${file.relativePath}: required blueprint resolution conflict [${conflict.code}]: ${conflict.message}`,
+          );
+        }
+
+        const fullEval = evaluateBlueprint(bpRecord, manifestRecords, {
+          includeOptional: true,
+          strictInstallable: true,
+        });
+        for (const conflict of fullEval.conflicts) {
+          errors.push(
+            `${file.relativePath}: full blueprint resolution conflict [${conflict.code}]: ${conflict.message}`,
+          );
+        }
+      }
+    }
+  }
+
+  // 6. Generated projections schema & byte-parity checks
   if (checkParity && errors.length === 0) {
     const expectedIndex = generateIndexProjection(manifestRecords, taxonomy, metadata);
     const expectedCapabilities = generateCapabilitiesProjection(manifestRecords, taxonomy, metadata);
     const expectedCategories = generateCategoriesProjection(manifestRecords, taxonomy, metadata);
     const expectedSearchIndex = generateSearchIndexProjection(manifestRecords, taxonomy, metadata);
     const expectedCompatibility = generateCompatibilityProjection(manifestRecords, metadata);
+    const expectedBlueprints = generateBlueprintsProjection(blueprintRecords, metadata);
     const expectedDiscovery = generateDiscoveryDocument(metadata);
-    const expectedLlmsTxt = generateLlmsTxt(expectedIndex, metadata);
+    const expectedLlmsTxt = generateLlmsTxt(expectedIndex, expectedBlueprints, metadata);
 
     for (const err of validateJsonSchema(expectedIndex, indexSchema)) {
       errors.push(`registry/v1/index.json (generated) ${err}`);
@@ -150,6 +239,9 @@ export async function validateRegistry(rootDir, options = {}) {
     }
     for (const err of validateJsonSchema(expectedCompatibility, compatibilitySchema)) {
       errors.push(`registry/v1/compatibility.json (generated) ${err}`);
+    }
+    for (const err of validateJsonSchema(expectedBlueprints, blueprintsSchema)) {
+      errors.push(`registry/v1/blueprints.json (generated) ${err}`);
     }
     for (const err of validateJsonSchema(expectedDiscovery, discoverySchema)) {
       errors.push(`.well-known/kronregistry.json (generated) ${err}`);
@@ -180,6 +272,11 @@ export async function validateRegistry(rootDir, options = {}) {
         label: 'registry/v1/compatibility.json',
         filePath: paths.compatibilityFile,
         content: `${JSON.stringify(expectedCompatibility, null, 2)}\n`,
+      },
+      {
+        label: 'registry/v1/blueprints.json',
+        filePath: paths.blueprintsFile,
+        content: `${JSON.stringify(expectedBlueprints, null, 2)}\n`,
       },
       {
         label: '.well-known/kronregistry.json',
@@ -213,6 +310,7 @@ export async function validateRegistry(rootDir, options = {}) {
     warnings,
     stats: {
       components: manifestRecords.length,
+      blueprints: blueprintRecords.length,
       categories: taxonomyIndex.categoryIds.size,
       capabilities: taxonomyIndex.capabilityIds.size,
     },

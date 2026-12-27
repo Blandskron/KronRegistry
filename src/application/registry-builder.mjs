@@ -1,5 +1,11 @@
 import { REGISTRY_METADATA, createRegistryPaths } from '../config/paths.mjs';
-import { discoverManifestFiles, readJson, writeJson, writeText } from '../io/json-store.mjs';
+import {
+  discoverBlueprintFiles,
+  discoverManifestFiles,
+  readJson,
+  writeJson,
+  writeText,
+} from '../io/json-store.mjs';
 import { tokenizeText } from './query-engine.mjs';
 
 function buildFacetList(values) {
@@ -340,6 +346,56 @@ export function generateCompatibilityProjection(manifestRecords, metadata = REGI
   };
 }
 
+export function generateBlueprintsProjection(blueprintRecords, metadata = REGISTRY_METADATA) {
+  const sorted = [...(blueprintRecords ?? [])].sort((a, b) =>
+    a.blueprint.id.localeCompare(b.blueprint.id),
+  );
+
+  const blueprints = sorted.map(({ blueprint, relativePath }) => {
+    const requiredCapabilities = [
+      ...new Set(
+        blueprint.slots
+          .filter((slot) => slot.required)
+          .flatMap((slot) => slot.requiredCapabilities),
+      ),
+    ].sort();
+    const defaultComponents = [
+      ...new Set(blueprint.slots.map((slot) => slot.defaultBinding.componentId)),
+    ].sort();
+
+    return {
+      id: blueprint.id,
+      namespace: blueprint.namespace,
+      name: blueprint.name,
+      displayName: blueprint.displayName,
+      summary: blueprint.summary,
+      version: blueprint.version,
+      maturity: blueprint.maturity,
+      architecturePattern: blueprint.architecturePattern,
+      requiredCapabilities,
+      slots: blueprint.slots.map((slot) => ({
+        id: slot.id,
+        required: slot.required,
+        requiredCapabilities: [...slot.requiredCapabilities].sort(),
+        defaultComponentId: slot.defaultBinding.componentId,
+        defaultVersionRange: slot.defaultBinding.versionRange,
+      })),
+      defaultComponents,
+      validationStatus: blueprint.governance.validation.status,
+      verifiedAt: blueprint.governance.validation.verifiedAt,
+      blueprintPath: relativePath,
+      blueprintUrl: `${metadata.baseUrl}${relativePath}`,
+    };
+  });
+
+  return {
+    $schema: '../../schemas/v1/blueprints.schema.json',
+    schemaVersion: metadata.schemaVersion,
+    blueprintCount: blueprints.length,
+    blueprints,
+  };
+}
+
 export function generateDiscoveryDocument(metadata = REGISTRY_METADATA) {
   const base = metadata.baseUrl;
   return {
@@ -359,9 +415,11 @@ export function generateDiscoveryDocument(metadata = REGISTRY_METADATA) {
       categories: `${base}registry/v1/categories.json`,
       searchIndex: `${base}registry/v1/search-index.json`,
       compatibility: `${base}registry/v1/compatibility.json`,
+      blueprints: `${base}registry/v1/blueprints.json`,
       taxonomy: `${base}catalog/v1/taxonomy.json`,
       llmsTxt: `${base}llms.txt`,
       componentManifestTemplate: `${base}catalog/v1/components/{namespace}/{name}/manifest.json`,
+      blueprintTemplate: `${base}catalog/v1/blueprints/{namespace}/{name}/blueprint.json`,
     },
     schemas: {
       component: `${base}schemas/v1/component.schema.json`,
@@ -371,18 +429,21 @@ export function generateDiscoveryDocument(metadata = REGISTRY_METADATA) {
       searchIndex: `${base}schemas/v1/search-index.schema.json`,
       compatibility: `${base}schemas/v1/compatibility.schema.json`,
       resolutionPlan: `${base}schemas/v1/resolution-plan.schema.json`,
+      blueprint: `${base}schemas/v1/blueprint.schema.json`,
+      blueprints: `${base}schemas/v1/blueprints.schema.json`,
     },
   };
 }
 
-export function generateLlmsTxt(indexProjection, metadata = REGISTRY_METADATA) {
+export function generateLlmsTxt(indexProjection, blueprintsProjection, metadata = REGISTRY_METADATA) {
   const base = metadata.baseUrl;
+  const blueprintCount = blueprintsProjection?.blueprintCount ?? 0;
   const lines = [
     `# ${metadata.name}`,
     '',
     `> ${metadata.description}`,
     '',
-    'This file is generated deterministically from canonical component manifests under `catalog/v1/`. Do not edit manually.',
+    'This file is generated deterministically from canonical component manifests and blueprints under `catalog/v1/`. Do not edit manually.',
     '',
     '## Machine Discovery Entry Points',
     '',
@@ -390,6 +451,7 @@ export function generateLlmsTxt(indexProjection, metadata = REGISTRY_METADATA) {
     `- [Compact Catalog Index](${base}registry/v1/index.json): Abbreviated metadata for all registered components (${indexProjection.componentCount} total).`,
     `- [Static Search Index](${base}registry/v1/search-index.json): Normalized search tokens and multi-facet discovery counts.`,
     `- [Compatibility Matrix](${base}registry/v1/compatibility.json): Precomputed dependency, integration, incompatibility, and platform matrix.`,
+    `- [Application Blueprints Index](${base}registry/v1/blueprints.json): Reusable capability-slot application architectures (${blueprintCount} total).`,
     `- [Capabilities Index](${base}registry/v1/capabilities.json): Inverted capability-to-component lookup.`,
     `- [Categories Index](${base}registry/v1/categories.json): Category-grouped catalog view.`,
     `- [Taxonomy](${base}catalog/v1/taxonomy.json): Controlled categories and capability identifiers (v${indexProjection.taxonomyVersion}).`,
@@ -401,6 +463,8 @@ export function generateLlmsTxt(indexProjection, metadata = REGISTRY_METADATA) {
     `- [Search Index Schema v1](${base}schemas/v1/search-index.schema.json)`,
     `- [Compatibility Matrix Schema v1](${base}schemas/v1/compatibility.schema.json)`,
     `- [Resolution Plan Schema v1](${base}schemas/v1/resolution-plan.schema.json)`,
+    `- [Blueprint Schema v1](${base}schemas/v1/blueprint.schema.json)`,
+    `- [Blueprints Index Schema v1](${base}schemas/v1/blueprints.schema.json)`,
     `- [Taxonomy Schema v1](${base}schemas/v1/taxonomy.schema.json)`,
     `- [Discovery Schema v1](${base}schemas/v1/discovery.schema.json)`,
     '',
@@ -416,11 +480,20 @@ export function generateLlmsTxt(indexProjection, metadata = REGISTRY_METADATA) {
     );
   }
 
+  if (blueprintsProjection && blueprintsProjection.blueprints.length > 0) {
+    lines.push('', '## Reusable Application Blueprints', '');
+    for (const bp of blueprintsProjection.blueprints) {
+      lines.push(
+        `- [${bp.displayName} (\`${bp.id}\`)](${bp.blueprintUrl}): ${bp.summary} [${bp.maturity}, v${bp.version}, slots: ${bp.slots.map((s) => s.id).join(', ')}]`,
+      );
+    }
+  }
+
   lines.push(
     '',
     '## Documentation',
     '',
-    `- [Agent Integration Guide](${metadata.repository}/blob/main/docs/AGENT_GUIDE.md): Step-by-step discovery, search, and dependency resolution workflow for AI agents.`,
+    `- [Agent Integration Guide](${metadata.repository}/blob/main/docs/AGENT_GUIDE.md): Step-by-step discovery, search, blueprint evaluation, and dependency resolution workflow for AI agents.`,
     `- [Manifest Specification v1](${metadata.repository}/blob/main/docs/MANIFEST_SPEC.md): Normative manifest contract and validation rules.`,
     `- [Architecture](${metadata.repository}/blob/main/docs/ARCHITECTURE.md): Static JSON + GitHub Pages registry design.`,
     `- [Roadmap](${metadata.repository}/blob/main/ROADMAP.md): Incremental delivery plan (Cycles 1-7).`,
@@ -433,7 +506,10 @@ export function generateLlmsTxt(indexProjection, metadata = REGISTRY_METADATA) {
 export async function loadCanonicalCatalog(rootDir) {
   const paths = createRegistryPaths(rootDir);
   const taxonomy = await readJson(paths.taxonomyFile);
-  const manifestFiles = await discoverManifestFiles(paths.componentsDir, paths.root);
+  const [manifestFiles, blueprintFiles] = await Promise.all([
+    discoverManifestFiles(paths.componentsDir, paths.root),
+    discoverBlueprintFiles(paths.blueprintsDir, paths.root),
+  ]);
 
   const manifestRecords = [];
   for (const file of manifestFiles) {
@@ -444,20 +520,30 @@ export async function loadCanonicalCatalog(rootDir) {
     });
   }
 
-  return { paths, taxonomy, manifestRecords };
+  const blueprintRecords = [];
+  for (const file of blueprintFiles) {
+    const blueprint = await readJson(file.absolutePath);
+    blueprintRecords.push({
+      ...file,
+      blueprint,
+    });
+  }
+
+  return { paths, taxonomy, manifestRecords, blueprintRecords };
 }
 
 export async function buildRegistryProjections(rootDir, options = {}) {
   const { write = true, metadata = REGISTRY_METADATA } = options;
-  const { paths, taxonomy, manifestRecords } = await loadCanonicalCatalog(rootDir);
+  const { paths, taxonomy, manifestRecords, blueprintRecords } = await loadCanonicalCatalog(rootDir);
 
   const index = generateIndexProjection(manifestRecords, taxonomy, metadata);
   const capabilities = generateCapabilitiesProjection(manifestRecords, taxonomy, metadata);
   const categories = generateCategoriesProjection(manifestRecords, taxonomy, metadata);
   const searchIndex = generateSearchIndexProjection(manifestRecords, taxonomy, metadata);
   const compatibility = generateCompatibilityProjection(manifestRecords, metadata);
+  const blueprints = generateBlueprintsProjection(blueprintRecords, metadata);
   const discovery = generateDiscoveryDocument(metadata);
-  const llmsTxt = generateLlmsTxt(index, metadata);
+  const llmsTxt = generateLlmsTxt(index, blueprints, metadata);
 
   if (write) {
     await Promise.all([
@@ -466,6 +552,7 @@ export async function buildRegistryProjections(rootDir, options = {}) {
       writeJson(paths.categoriesFile, categories),
       writeJson(paths.searchIndexFile, searchIndex),
       writeJson(paths.compatibilityFile, compatibility),
+      writeJson(paths.blueprintsFile, blueprints),
       writeJson(paths.wellKnownFile, discovery),
       writeText(paths.llmsTxtFile, llmsTxt),
     ]);
@@ -478,6 +565,7 @@ export async function buildRegistryProjections(rootDir, options = {}) {
     categories,
     searchIndex,
     compatibility,
+    blueprints,
     discovery,
     llmsTxt,
   };

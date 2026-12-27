@@ -81,11 +81,13 @@ When hosted on GitHub Pages (with `.nojekyll` disabling Jekyll filtering of `.we
 | Compact catalog index | `/registry/v1/index.json` | Abbreviated catalog cards for fast filtering |
 | Static search index | `/registry/v1/search-index.json` | Normalized lexical tokens and multi-facet discovery counts |
 | Compatibility matrix | `/registry/v1/compatibility.json` | Precomputed dependency, integration, incompatibility, and platform matrix |
+| Application blueprints index | `/registry/v1/blueprints.json` | Reusable capability-slot reference architectures |
 | Capabilities index | `/registry/v1/capabilities.json` | Inverted index (`capabilityId -> components[]`) |
 | Categories index | `/registry/v1/categories.json` | Category-grouped catalog view |
 | Controlled taxonomy | `/catalog/v1/taxonomy.json` | Canonical category and capability vocabulary |
 | Component manifest | `/catalog/v1/components/{namespace}/{name}/manifest.json` | Full normative component contract |
-| JSON Schemas | `/schemas/v1/{component,taxonomy,index,discovery,search-index,compatibility,resolution-plan}.schema.json` | Draft 2020-12 contract schemas |
+| Application blueprint | `/catalog/v1/blueprints/{namespace}/{name}/blueprint.json` | Full declarative capability-slot architecture blueprint |
+| JSON Schemas | `/schemas/v1/{component,taxonomy,index,discovery,search-index,compatibility,resolution-plan,blueprint,blueprints}.schema.json` | Draft 2020-12 contract schemas |
 
 ---
 
@@ -101,12 +103,14 @@ The validation and build toolchain follows strict layer boundaries with **zero e
 | `src/domain/semver.mjs` | Domain | Strict SemVer 2.0.0 parsing and precedence comparison | None (pure JS) |
 | `src/domain/semver-range.mjs` | Domain | SemVer/PEP 440-compatible range parsing, satisfaction, and `maxSatisfying` | `semver` only |
 | `src/domain/rules.mjs` | Domain | Composable semantic rules (path parity, taxonomy, versioning honesty, range syntax, freshness, cycle detection) | `semver`, `semver-range` |
+| `src/domain/blueprint-rules.mjs` | Domain | Blueprint semantic rules (path parity, slot capabilities, installability/maturity honesty, wiring, freshness) | `semver-range` |
 | `src/application/query-engine.mjs` | Application | Deterministic lexical tokenization, multi-facet filtering, and ranked search over `search-index.json` | `config`, `io` |
 | `src/application/resolver.mjs` | Application | Transitive topological dependency resolution, conflict detection, and platform/service aggregation | `config`, `domain`, `builder` |
+| `src/application/blueprint-resolver.mjs` | Application | Evaluates blueprints and custom/third-party slot overrides against capabilities and Cycle 3 resolver | `config`, `builder`, `resolver` |
 | `src/application/smoke-checker.mjs` | Application | Loopback HTTP static server verifier mirroring GitHub Pages public paths | `node:http`, `node:fs/promises`, `config` |
-| `src/application/registry-builder.mjs` | Application | Deterministic generation of all 7 static projections & `llms.txt` | `config`, `io`, `query-engine` |
-| `src/application/registry-validator.mjs` | Application | Orchestrates schema validation + semantic rules + parity checks | `config`, `io`, `schema`, `domain`, `builder` |
-| `scripts/{build,validate,search,resolve,smoke-site}.mjs` | CLI Entry Points | Thin executable wrappers with human and `--json` outputs | `application` |
+| `src/application/registry-builder.mjs` | Application | Deterministic generation of all 8 static projections & `llms.txt` | `config`, `io`, `query-engine` |
+| `src/application/registry-validator.mjs` | Application | Orchestrates schema validation + semantic rules + blueprint resolver + parity checks | `config`, `io`, `schema`, `domain`, `builder`, `blueprint-resolver` |
+| `scripts/{build,validate,search,resolve,blueprint,smoke-site}.mjs` | CLI Entry Points | Thin executable wrappers with human and `--json` outputs | `application` |
 
 ### SOLID Alignment
 

@@ -6,7 +6,7 @@ import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
 import { validateRegistry } from '../src/application/registry-validator.mjs';
-import { discoverManifestFiles, readJson } from '../src/io/json-store.mjs';
+import { discoverBlueprintFiles, discoverManifestFiles, readJson } from '../src/io/json-store.mjs';
 
 const execFileAsync = promisify(execFile);
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -73,13 +73,19 @@ test('all relative $schema pointers across manifests and projections resolve to 
     path.join(repoRoot, 'catalog', 'v1', 'components'),
     repoRoot,
   );
+  const blueprintFiles = await discoverBlueprintFiles(
+    path.join(repoRoot, 'catalog', 'v1', 'blueprints'),
+    repoRoot,
+  );
   const filesToCheck = [
     path.join(repoRoot, 'catalog', 'v1', 'taxonomy.json'),
     path.join(repoRoot, 'registry', 'v1', 'index.json'),
     path.join(repoRoot, 'registry', 'v1', 'search-index.json'),
     path.join(repoRoot, 'registry', 'v1', 'compatibility.json'),
+    path.join(repoRoot, 'registry', 'v1', 'blueprints.json'),
     path.join(repoRoot, '.well-known', 'kronregistry.json'),
     ...manifestFiles.map((f) => f.absolutePath),
+    ...blueprintFiles.map((f) => f.absolutePath),
   ];
 
   for (const filePath of filesToCheck) {

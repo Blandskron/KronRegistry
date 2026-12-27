@@ -1,0 +1,331 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://blandskron.github.io/KronRegistry/schemas/v1/blueprint.schema.json",
+  "title": "KronRegistry Application Blueprint Schema v1",
+  "description": "Versioned, provider-neutral application architecture blueprint declaring capability-based slots, default verified component bindings, wiring topology, and security prerequisites.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "$schema",
+    "schemaVersion",
+    "id",
+    "namespace",
+    "name",
+    "displayName",
+    "summary",
+    "description",
+    "version",
+    "maturity",
+    "architecturePattern",
+    "tags",
+    "useCases",
+    "slots",
+    "wiring",
+    "securityPrerequisites",
+    "deploymentNotes",
+    "governance"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "minLength": 1
+    },
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "id": {
+      "$ref": "#/$defs/blueprintId"
+    },
+    "namespace": {
+      "$ref": "#/$defs/reverseDnsNamespace"
+    },
+    "name": {
+      "$ref": "#/$defs/slug"
+    },
+    "displayName": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 100
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 220
+    },
+    "description": {
+      "type": "string",
+      "minLength": 20,
+      "maxLength": 2000
+    },
+    "version": {
+      "$ref": "#/$defs/semver"
+    },
+    "maturity": {
+      "enum": ["stable", "beta", "alpha", "experimental"]
+    },
+    "architecturePattern": {
+      "$ref": "#/$defs/slug"
+    },
+    "tags": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 20,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/slug"
+      }
+    },
+    "useCases": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 10,
+        "maxLength": 300
+      }
+    },
+    "slots": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/capabilitySlot"
+      }
+    },
+    "wiring": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/wiringEdge"
+      }
+    },
+    "securityPrerequisites": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 10,
+        "maxLength": 400
+      }
+    },
+    "deploymentNotes": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["targetEnvironments", "quickstartSteps"],
+      "properties": {
+        "targetEnvironments": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/nonEmptyString"
+          }
+        },
+        "estimatedResources": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "quickstartSteps": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 5,
+            "maxLength": 400
+          }
+        }
+      }
+    },
+    "governance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["license", "maintainers", "validation"],
+      "properties": {
+        "license": {
+          "$ref": "#/$defs/spdxLicense"
+        },
+        "maintainers": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name"],
+            "properties": {
+              "name": { "$ref": "#/$defs/nonEmptyString" },
+              "url": { "$ref": "#/$defs/httpsUrl" }
+            }
+          }
+        },
+        "validation": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["status", "verifiedAt", "verifiedBy", "evidence"],
+          "properties": {
+            "status": {
+              "enum": ["verified", "provisional", "unverified", "deprecated"]
+            },
+            "verifiedAt": { "$ref": "#/$defs/isoDate" },
+            "verifiedBy": { "$ref": "#/$defs/nonEmptyString" },
+            "evidence": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["kind", "url", "summary"],
+                "properties": {
+                  "kind": {
+                    "enum": ["repository", "ci", "specification", "registry", "release"]
+                  },
+                  "url": { "$ref": "#/$defs/httpsUrl" },
+                  "summary": {
+                    "type": "string",
+                    "minLength": 10,
+                    "maxLength": 400
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "extensions": {
+      "type": "object",
+      "additionalProperties": false,
+      "patternProperties": {
+        "^[a-z0-9]+(?:-[a-z0-9]+)*(?:\\.[a-z0-9]+(?:-[a-z0-9]+)*)+(?:/[a-z0-9]+(?:-[a-z0-9]+)*)?$": {
+          "type": "object"
+        }
+      }
+    }
+  },
+  "$defs": {
+    "nonEmptyString": {
+      "type": "string",
+      "minLength": 1
+    },
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "reverseDnsNamespace": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*(?:\\.[a-z0-9]+(?:-[a-z0-9]+)*)+$"
+    },
+    "blueprintId": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*(?:\\.[a-z0-9]+(?:-[a-z0-9]+)*)+/[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "componentId": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*(?:\\.[a-z0-9]+(?:-[a-z0-9]+)*)+/[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "capabilityId": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*(?:\\.[a-z0-9]+(?:-[a-z0-9]+)*){1,4}$"
+    },
+    "semver": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(?:-[0-9A-Za-z-]+(?:\\.[0-9A-Za-z-]+)*)?(?:\\+[0-9A-Za-z-]+(?:\\.[0-9A-Za-z-]+)*)?$"
+    },
+    "isoDate": {
+      "type": "string",
+      "format": "date",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+    },
+    "httpsUrl": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https://[^\\s]+$"
+    },
+    "spdxLicense": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9.+-]+(?: (?:OR|AND|WITH) [A-Za-z0-9.+-]+)*$"
+    },
+    "slotBinding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["componentId", "versionRange"],
+      "properties": {
+        "componentId": { "$ref": "#/$defs/componentId" },
+        "versionRange": { "$ref": "#/$defs/nonEmptyString" },
+        "notes": { "type": "string", "maxLength": 300 }
+      }
+    },
+    "capabilitySlot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "title",
+        "description",
+        "required",
+        "requiredCapabilities",
+        "defaultBinding"
+      ],
+      "properties": {
+        "id": { "$ref": "#/$defs/slug" },
+        "title": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "description": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 300
+        },
+        "required": { "type": "boolean" },
+        "requiredCapabilities": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/capabilityId" }
+        },
+        "optionalCapabilities": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/capabilityId" }
+        },
+        "acceptedComponentTypes": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "service",
+              "library",
+              "framework",
+              "cli",
+              "gateway",
+              "runtime",
+              "protocol-adapter",
+              "sdk"
+            ]
+          }
+        },
+        "defaultBinding": {
+          "$ref": "#/$defs/slotBinding"
+        }
+      }
+    },
+    "wiringEdge": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["fromSlot", "toSlot", "protocol", "description", "verified"],
+      "properties": {
+        "fromSlot": { "$ref": "#/$defs/slug" },
+        "toSlot": { "$ref": "#/$defs/slug" },
+        "protocol": { "$ref": "#/$defs/nonEmptyString" },
+        "description": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 400
+        },
+        "verified": { "type": "boolean" }
+      }
+    }
+  }
+}

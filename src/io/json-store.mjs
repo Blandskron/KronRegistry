@@ -36,10 +36,10 @@ export async function writeJson(filePath, value) {
 }
 
 /**
- * Deterministically discovers all manifest.json files under componentsDir.
+ * Deterministically discovers all files matching `fileName` under `baseDir`.
  * Returns objects with absolute path and POSIX path relative to rootDir.
  */
-export async function discoverManifestFiles(componentsDir, rootDir) {
+export async function discoverFilesByName(baseDir, rootDir, fileName) {
   const results = [];
 
   async function walk(currentDir) {
@@ -57,7 +57,7 @@ export async function discoverManifestFiles(componentsDir, rootDir) {
       const fullPath = path.join(currentDir, entry.name);
       if (entry.isDirectory()) {
         await walk(fullPath);
-      } else if (entry.isFile() && entry.name === 'manifest.json') {
+      } else if (entry.isFile() && entry.name === fileName) {
         results.push({
           absolutePath: fullPath,
           relativePath: toPosixPath(path.relative(rootDir, fullPath)),
@@ -66,7 +66,15 @@ export async function discoverManifestFiles(componentsDir, rootDir) {
     }
   }
 
-  await walk(componentsDir);
+  await walk(baseDir);
   results.sort((a, b) => a.relativePath.localeCompare(b.relativePath));
   return results;
+}
+
+export async function discoverManifestFiles(componentsDir, rootDir) {
+  return discoverFilesByName(componentsDir, rootDir, 'manifest.json');
+}
+
+export async function discoverBlueprintFiles(blueprintsDir, rootDir) {
+  return discoverFilesByName(blueprintsDir, rootDir, 'blueprint.json');
 }

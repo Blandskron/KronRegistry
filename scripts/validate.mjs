@@ -30,7 +30,7 @@ async function main() {
     );
   } else {
     console.log(
-      `KronRegistry validation: ${passed ? 'PASS' : 'FAIL'} (${report.stats.components} components, ${report.stats.categories} categories, ${report.stats.capabilities} taxonomy capabilities)`,
+      `KronRegistry validation: ${passed ? 'PASS' : 'FAIL'} (${report.stats.components} components, ${report.stats.blueprints} blueprints, ${report.stats.categories} categories, ${report.stats.capabilities} taxonomy capabilities)`,
     );
     if (report.warnings.length > 0) {
       console.log(`Warnings (${report.warnings.length}):`);

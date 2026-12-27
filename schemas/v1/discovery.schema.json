@@ -49,9 +49,11 @@
         "categories",
         "searchIndex",
         "compatibility",
+        "blueprints",
         "taxonomy",
         "llmsTxt",
-        "componentManifestTemplate"
+        "componentManifestTemplate",
+        "blueprintTemplate"
       ],
       "properties": {
         "index": { "type": "string", "pattern": "^https://[^\\s]+$" },
@@ -59,9 +61,11 @@
         "categories": { "type": "string", "pattern": "^https://[^\\s]+$" },
         "searchIndex": { "type": "string", "pattern": "^https://[^\\s]+$" },
         "compatibility": { "type": "string", "pattern": "^https://[^\\s]+$" },
+        "blueprints": { "type": "string", "pattern": "^https://[^\\s]+$" },
         "taxonomy": { "type": "string", "pattern": "^https://[^\\s]+$" },
         "llmsTxt": { "type": "string", "pattern": "^https://[^\\s]+$" },
-        "componentManifestTemplate": { "type": "string", "minLength": 1 }
+        "componentManifestTemplate": { "type": "string", "minLength": 1 },
+        "blueprintTemplate": { "type": "string", "minLength": 1 }
       }
     },
     "schemas": {
@@ -74,7 +78,9 @@
         "discovery",
         "searchIndex",
         "compatibility",
-        "resolutionPlan"
+        "resolutionPlan",
+        "blueprint",
+        "blueprints"
       ],
       "properties": {
         "component": { "type": "string", "pattern": "^https://[^\\s]+$" },
@@ -83,7 +89,9 @@
         "discovery": { "type": "string", "pattern": "^https://[^\\s]+$" },
         "searchIndex": { "type": "string", "pattern": "^https://[^\\s]+$" },
         "compatibility": { "type": "string", "pattern": "^https://[^\\s]+$" },
-        "resolutionPlan": { "type": "string", "pattern": "^https://[^\\s]+$" }
+        "resolutionPlan": { "type": "string", "pattern": "^https://[^\\s]+$" },
+        "blueprint": { "type": "string", "pattern": "^https://[^\\s]+$" },
+        "blueprints": { "type": "string", "pattern": "^https://[^\\s]+$" }
       }
     }
   }

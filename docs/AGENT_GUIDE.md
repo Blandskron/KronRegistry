@@ -14,6 +14,7 @@ Do **not** scan the repository tree blindly or guess versions from training memo
    - Need multi-facet filtering (license, protocol, runtime, platform, installability) or text search? Read [`/registry/v1/search-index.json`](../registry/v1/search-index.json) or run `npm run search -- --capability <id> --installable --json` in a local clone.
    - Comparing across categories or scanning the full catalog? Read [`/registry/v1/index.json`](../registry/v1/index.json).
    - Checking transitive dependencies, optional integrations, or platform compatibility before composing a stack? Read [`/registry/v1/compatibility.json`](../registry/v1/compatibility.json) or run `npm run resolve -- <id1> <id2> --strict-installable --json`.
+   - Starting from a multi-component reference architecture (e.g., Authenticated RAG or HTTP+MCP service)? Read [`/registry/v1/blueprints.json`](../registry/v1/blueprints.json) or run `npm run blueprint -- <blueprint-id> [--bind slot=componentId] [--include-optional] --json`.
 3. **Apply hard eligibility filters BEFORE recommending a component:**
    - Check `installable === true` before proposing installation.
    - Check `lifecycle`:

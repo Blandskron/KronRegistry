@@ -4,6 +4,18 @@ All notable changes to **KronRegistry** are documented in this file.
 
 This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning](https://semver.org/).
 
+## [0.4.0] - 2026-12-27 (Cycle 4 — Reusable Application Blueprints & KronForge Interoperability)
+
+### Added
+
+- **Blueprint Contracts (`schemas/v1/blueprint.schema.json`, `schemas/v1/blueprints.schema.json`):** Capability-slot application blueprint specification supporting provider-neutral slot overrides, wiring topology, security prerequisites, and verified default bindings.
+- **Verified Initial Blueprints (`catalog/v1/blueprints/cl.blandskron/`):**
+  - `cl.blandskron/authenticated-rag-service` (`beta`, `1.0.0`, slots `identity-provider` + `knowledge-retrieval`, verified `KronRAG` ↔ `KronIAM` wiring).
+  - `cl.blandskron/dual-surface-capability-service` (`stable`, `1.0.0`, required `capability-runtime` slot + optional `identity-provider` and `ui-primitives` slots).
+- **Blueprint Validation, Substitution Engine & CLI (`src/domain/blueprint-rules.mjs`, `src/application/blueprint-resolver.mjs`, `scripts/blueprint.mjs`):** Validates slot capability conformance, maturity/installability honesty, and full Cycle 3 resolution; supports swapping any slot with a conforming third-party component via `--bind slot=componentId`.
+- **Static Projection & Smoke Coverage:** Deterministically generates `registry/v1/blueprints.json`, exposes blueprint URLs in `.well-known/kronregistry.json` and `llms.txt`, and verifies blueprint endpoints in `npm run smoke` (27 static HTTP endpoints).
+- **KronForge Interoperability & ADR:** Added non-normative [docs/KRONFORGE_INTEGRATION.md](docs/KRONFORGE_INTEGRATION.md), [ADR-0007](docs/adr/ADR-0007-capability-slot-blueprints-and-kronforge-boundary.md), `.gitattributes` (LF enforcement), and Cycle 4 test suites (`tests/blueprint-rules.test.mjs`, `tests/blueprint-resolver.test.mjs`).
+
 ## [0.3.0] - 2026-12-27 (Cycle 3 — Dependency & Compatibility Resolution)
 
 ### Added

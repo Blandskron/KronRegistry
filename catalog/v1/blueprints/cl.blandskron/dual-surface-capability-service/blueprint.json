@@ -1,0 +1,144 @@
+{
+  "$schema": "../../../../../schemas/v1/blueprint.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "cl.blandskron/dual-surface-capability-service",
+  "namespace": "cl.blandskron",
+  "name": "dual-surface-capability-service",
+  "displayName": "HTTP + MCP Capability Service",
+  "summary": "Protocol-neutral backend capability service exposing typed business operations simultaneously over HTTP/ASGI and Model Context Protocol (MCP), with optional OIDC identity and UI primitives.",
+  "description": "Provides a clean architectural blueprint for building services consumed by both web applications and AI agents from a single capability definition. The required capability-runtime slot runs standalone on Python >=3.14, while optional slots allow plugging in any OIDC identity provider and framework-agnostic CSS design system without vendor lock-in.",
+  "version": "1.0.0",
+  "maturity": "stable",
+  "architecturePattern": "dual-surface-capability-backend",
+  "tags": [
+    "mcp",
+    "http",
+    "asgi",
+    "openapi",
+    "capabilities",
+    "python",
+    "agentic-ai"
+  ],
+  "useCases": [
+    "Backend APIs that must expose identical validated business operations to web frontends (HTTP/OpenAPI) and AI coding agents (MCP tools).",
+    "Policy-governed tool backends enforcing pre-handler Principal scope checks before side effects."
+  ],
+  "slots": [
+    {
+      "id": "capability-runtime",
+      "title": "Capability Execution Runtime",
+      "description": "Compiles typed business capabilities once and projects them explicitly over HTTP/ASGI and MCP adapters.",
+      "required": true,
+      "requiredCapabilities": [
+        "runtime.capability.kernel",
+        "runtime.adapter.http",
+        "runtime.adapter.mcp"
+      ],
+      "optionalCapabilities": [
+        "runtime.cli.tooling",
+        "observability.telemetry.hooks"
+      ],
+      "acceptedComponentTypes": ["framework", "runtime"],
+      "defaultBinding": {
+        "componentId": "cl.blandskron/agnara",
+        "versionRange": ">=1.0.4,<2.0.0",
+        "notes": "Stable Python >=3.14 kernel (agnara==1.0.4) paired with agnara-http==1.0.4 and agnara-mcp==1.0.4."
+      }
+    },
+    {
+      "id": "identity-provider",
+      "title": "Optional Identity Provider",
+      "description": "Verifies user or service credentials at the host boundary before constructing an authoritative Principal for capability policies.",
+      "required": false,
+      "requiredCapabilities": [
+        "identity.oidc.provider",
+        "identity.oauth2.authorization"
+      ],
+      "acceptedComponentTypes": ["service"],
+      "defaultBinding": {
+        "componentId": "cl.blandskron/kroniam",
+        "versionRange": ">=1.0.0,<2.0.0",
+        "notes": "Optional self-hosted OIDC provider; any standard OIDC provider can replace this slot."
+      }
+    },
+    {
+      "id": "ui-primitives",
+      "title": "Optional Web UI Design System",
+      "description": "Provides framework-agnostic CSS design tokens and accessible HTML/CSS UI primitives for human-facing companion portals.",
+      "required": false,
+      "requiredCapabilities": [
+        "ui.design-tokens",
+        "ui.components.framework-agnostic"
+      ],
+      "acceptedComponentTypes": ["library"],
+      "defaultBinding": {
+        "componentId": "cl.blandskron/krondesignsystem",
+        "versionRange": ">=0.1.0-alpha.1,<1.0.0",
+        "notes": "Optional pre-release alpha design system (@blandskron/design-system@0.1.0-alpha.1); pin exact versions."
+      }
+    }
+  ],
+  "wiring": [
+    {
+      "fromSlot": "capability-runtime",
+      "toSlot": "identity-provider",
+      "protocol": "OpenID Connect 1.0 / JWKS Host Boundary Verification",
+      "description": "The host ASGI or MCP server boundary validates incoming tokens against the identity provider JWKS and constructs an explicit Principal with granted scopes before invoking capabilities.",
+      "verified": false
+    },
+    {
+      "fromSlot": "ui-primitives",
+      "toSlot": "capability-runtime",
+      "protocol": "HTTP/REST + OpenAPI",
+      "description": "Optional browser UI renders scoped HTML/CSS primitives and calls the capability runtime HTTP/ASGI endpoints.",
+      "verified": false
+    }
+  ],
+  "securityPrerequisites": [
+    "Authenticate every caller at a trusted host boundary before constructing a Principal; the capability kernel never verifies raw JWTs or session cookies directly.",
+    "Preserve pre-handler scope policy enforcement and close DIContainer resources cleanly on application shutdown.",
+    "Review component knownLimitations: none of the default bindings have undergone an independent external third-party security audit."
+  ],
+  "deploymentNotes": {
+    "targetEnvironments": ["python>=3.14", "asgi-server", "docker"],
+    "estimatedResources": "Lightweight in-process Python runtime; resource requirements depend on host application workloads and optional services.",
+    "quickstartSteps": [
+      "Install Python >=3.14 and pin agnara==1.0.4, agnara-http==1.0.4, and agnara-mcp==1.0.4.",
+      "Declare protocol-neutral capabilities with explicit scopes, input/output contracts, and DI bindings.",
+      "Mount HTTP/ASGI and MCP adapters in your host composition root and verify denied-before-effects policy tests.",
+      "Optionally add an OIDC identity provider at the host boundary and static CSS primitives for companion web views."
+    ]
+  },
+  "governance": {
+    "license": "Apache-2.0",
+    "maintainers": [
+      {
+        "name": "BLANDSKRON",
+        "url": "https://github.com/Blandskron"
+      }
+    ],
+    "validation": {
+      "status": "verified",
+      "verifiedAt": "2026-12-27",
+      "verifiedBy": "cl.blandskron/kronregistry-maintainers",
+      "evidence": [
+        {
+          "kind": "repository",
+          "url": "https://github.com/Blandskron/agnara",
+          "summary": "Verified Agnara 1.0.4 core kernel, HTTP/ASGI adapter, MCP adapter, and Principal host-boundary security model."
+        },
+        {
+          "kind": "repository",
+          "url": "https://github.com/Blandskron/KronIAM",
+          "summary": "Verified optional KronIAM 1.1.0 OIDC discovery and JWKS contract."
+        },
+        {
+          "kind": "repository",
+          "url": "https://github.com/Blandskron/KronDesignSystem",
+          "summary": "Verified optional KronDesignSystem 0.1.0-alpha.1 framework-agnostic CSS package."
+        }
+      ]
+    }
+  },
+  "extensions": {}
+}

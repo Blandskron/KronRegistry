@@ -6,7 +6,7 @@ KronRegistry provides a standardized, statically hosted catalog that enables dev
 
 - **Organization:** [BLANDSKRON](https://github.com/Blandskron) · [blandskron.cl](https://blandskron.cl)
 - **License:** [Apache-2.0](LICENSE) (trademarks excluded per [NOTICE](NOTICE))
-- **Current Phase:** **Cycles 1–3 Completed** (Architecture & Initial Catalog · Static Publishing & Multi-Facet Search · Dependency & Compatibility Resolution — v0.3.0)
+- **Current Phase:** **Cycles 1–4 Completed** (Catalog & Schemas · Static Search & Pages · Dependency Resolver · Reusable Blueprints & KronForge Interoperability — v0.4.0)
 
 ---
 
@@ -66,6 +66,9 @@ npm run search -- --capability identity.oidc.provider --installable --json
 # Resolve transitive dependencies, version constraints, platforms, and optional integrations
 npm run resolve -- cl.blandskron/kronrag --include-optional --json
 
+# List or evaluate reusable capability-slot application blueprints (supports --bind slot=comp)
+npm run blueprint -- cl.blandskron/authenticated-rag-service --json
+
 # Verify GitHub Pages static surface over local loopback HTTP
 npm run smoke
 
@@ -88,18 +91,20 @@ KronRegistry/
 ├── .well-known/kronregistry.json   # Generated RFC 8615 static discovery document
 ├── catalog/v1/
 │   ├── taxonomy.json               # Canonical categories & functional capability vocabulary
-│   └── components/<ns>/<name>/     # Canonical versioned component manifests
+│   ├── components/<ns>/<name>/     # Canonical versioned component manifests
+│   └── blueprints/<ns>/<name>/     # Canonical capability-slot application blueprints
 ├── registry/v1/                    # Generated deterministic static projections
 │   ├── index.json                  # Compact catalog index
 │   ├── search-index.json           # Normalized search tokens and multi-facet counts
 │   ├── compatibility.json          # Precomputed dependency, integration & platform matrix
+│   ├── blueprints.json             # Reusable application blueprints catalog index
 │   ├── capabilities.json           # Inverted capability index
 │   └── categories.json             # Category-grouped catalog index
-├── schemas/v1/                     # JSON Schema Draft 2020-12 contracts (7 schemas)
-├── src/                            # Modular SOLID validation, query, resolver & smoke engine
-├── scripts/                        # Zero-dependency CLIs (build, validate, search, resolve, smoke)
-├── tests/                          # Unit, SemVer range, query, resolver, smoke & integration tests
-├── docs/                           # Architecture, Manifest Spec, Agent Guide, Research, ADRs (0001-0006)
+├── schemas/v1/                     # JSON Schema Draft 2020-12 contracts (9 schemas)
+├── src/                            # Modular SOLID validation, query, resolver, blueprint & smoke engine
+├── scripts/                        # Zero-dependency CLIs (build, validate, search, resolve, blueprint, smoke)
+├── tests/                          # Unit, SemVer, query, resolver, blueprint, swap, smoke & integration tests
+├── docs/                           # Architecture, Manifest Spec, Agent Guide, KronForge Integration, ADRs (0001-0007)
 ├── llms.txt                        # Generated Agent-First root map
 ├── AGENTS.md                       # Operating rules for coding agents
 ├── CONTRIBUTING.md                 # Contribution guidelines and review gates
@@ -116,8 +121,9 @@ KronRegistry/
 | [Architecture](docs/ARCHITECTURE.md) | Static JSON + GitHub Pages design, SOLID modules, URL contracts, and independence boundaries |
 | [Manifest Specification v1](docs/MANIFEST_SPEC.md) | Normative schema reference, semantic rules, versioning rules, and extension slots |
 | [Agent Guide](docs/AGENT_GUIDE.md) | Recommended workflow and guardrails for Codex, Claude Code, Gemini, and other AI agents |
+| [KronForge Interoperability](docs/KRONFORGE_INTEGRATION.md) | Non-normative HTTP-contract integration guide preserving bidirectional independence |
 | [Registry Contracts Research](docs/research/REGISTRY_CONTRACTS.md) | Comparative analysis of Docker Hub/OCI, npm, PyPI, and MCP Registry contracts |
-| [Architectural Decision Records](docs/adr/README.md) | Recorded technical decisions (ADR-0001 through ADR-0006) |
+| [Architectural Decision Records](docs/adr/README.md) | Recorded technical decisions (ADR-0001 through ADR-0007) |
 | [Roadmap](ROADMAP.md) | Incremental 7-cycle plan with deliverables, tests, acceptance criteria, and DoD |
 | [Contributing](CONTRIBUTING.md) | How to add or update first-party and third-party components |
 | [Security](SECURITY.md) | Vulnerability reporting, trust boundaries, and manifest verification rules |

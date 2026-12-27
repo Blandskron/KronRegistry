@@ -1,0 +1,124 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://blandskron.github.io/KronRegistry/schemas/v1/blueprints.schema.json",
+  "title": "KronRegistry Blueprints Catalog Index Schema v1",
+  "description": "Deterministically generated static catalog index of reusable application blueprints and their capability slots.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "$schema",
+    "schemaVersion",
+    "blueprintCount",
+    "blueprints"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "minLength": 1
+    },
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "blueprintCount": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "blueprints": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/blueprintSummary"
+      }
+    }
+  },
+  "$defs": {
+    "nonEmptyString": {
+      "type": "string",
+      "minLength": 1
+    },
+    "semver": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(?:-[0-9A-Za-z-]+(?:\\.[0-9A-Za-z-]+)*)?(?:\\+[0-9A-Za-z-]+(?:\\.[0-9A-Za-z-]+)*)?$"
+    },
+    "isoDate": {
+      "type": "string",
+      "format": "date",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+    },
+    "blueprintSummary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "namespace",
+        "name",
+        "displayName",
+        "summary",
+        "version",
+        "maturity",
+        "architecturePattern",
+        "requiredCapabilities",
+        "slots",
+        "defaultComponents",
+        "validationStatus",
+        "verifiedAt",
+        "blueprintPath",
+        "blueprintUrl"
+      ],
+      "properties": {
+        "id": { "$ref": "#/$defs/nonEmptyString" },
+        "namespace": { "$ref": "#/$defs/nonEmptyString" },
+        "name": { "$ref": "#/$defs/nonEmptyString" },
+        "displayName": { "$ref": "#/$defs/nonEmptyString" },
+        "summary": { "$ref": "#/$defs/nonEmptyString" },
+        "version": { "$ref": "#/$defs/semver" },
+        "maturity": { "enum": ["stable", "beta", "alpha", "experimental"] },
+        "architecturePattern": { "$ref": "#/$defs/nonEmptyString" },
+        "requiredCapabilities": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/nonEmptyString" }
+        },
+        "slots": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "required", "requiredCapabilities", "defaultComponentId", "defaultVersionRange"],
+            "properties": {
+              "id": { "$ref": "#/$defs/nonEmptyString" },
+              "required": { "type": "boolean" },
+              "requiredCapabilities": {
+                "type": "array",
+                "minItems": 1,
+                "uniqueItems": true,
+                "items": { "$ref": "#/$defs/nonEmptyString" }
+              },
+              "defaultComponentId": { "$ref": "#/$defs/nonEmptyString" },
+              "defaultVersionRange": { "$ref": "#/$defs/nonEmptyString" }
+            }
+          }
+        },
+        "defaultComponents": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/nonEmptyString" }
+        },
+        "validationStatus": {
+          "enum": ["verified", "provisional", "unverified", "deprecated"]
+        },
+        "verifiedAt": { "$ref": "#/$defs/isoDate" },
+        "blueprintPath": {
+          "type": "string",
+          "pattern": "^catalog/v1/blueprints/[a-z0-9.-]+/[a-z0-9-]+/blueprint\\.json$"
+        },
+        "blueprintUrl": {
+          "type": "string",
+          "pattern": "^https://[^\\s]+$"
+        }
+      }
+    }
+  }
+}

@@ -10,3 +10,4 @@ Durable architectural decisions for **KronRegistry** are recorded here with cont
 | [ADR-0004](ADR-0004-provider-neutral-manifest-and-kron-independence.md) | Provider-Neutral Manifest Contract and Independence from Kron and KronForge | Accepted | 2026-12-27 |
 | [ADR-0005](ADR-0005-static-search-index-and-pages-publishing.md) | Static Search Index and GitHub Pages Publishing Surface | Accepted | 2026-12-27 |
 | [ADR-0006](ADR-0006-dependency-and-compatibility-resolution.md) | Deterministic SemVer Range Engine, Topological Resolver, and Compatibility Matrix | Accepted | 2026-12-27 |
+| [ADR-0007](ADR-0007-capability-slot-blueprints-and-kronforge-boundary.md) | Capability-Slot Blueprints and Bidirectional Independence with KronForge | Accepted | 2026-12-27 |

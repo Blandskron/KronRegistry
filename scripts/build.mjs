@@ -11,6 +11,7 @@ async function main() {
   const summary = {
     ok: true,
     components: result.index.componentCount,
+    blueprints: result.blueprints.blueprintCount,
     activeCapabilities: result.capabilities.capabilityCount,
     categories: result.categories.categoryCount,
     outputs: [
@@ -19,6 +20,7 @@ async function main() {
       'registry/v1/categories.json',
       'registry/v1/search-index.json',
       'registry/v1/compatibility.json',
+      'registry/v1/blueprints.json',
       '.well-known/kronregistry.json',
       'llms.txt',
     ],
@@ -28,7 +30,7 @@ async function main() {
     console.log(JSON.stringify(summary, null, 2));
   } else {
     console.log(
-      `Built KronRegistry projections: ${summary.components} components, ${summary.activeCapabilities} active capabilities, ${summary.categories} categories.`,
+      `Built KronRegistry projections: ${summary.components} components, ${summary.blueprints} blueprints, ${summary.activeCapabilities} active capabilities, ${summary.categories} categories.`,
     );
     for (const file of summary.outputs) {
       console.log(`  - ${file}`);

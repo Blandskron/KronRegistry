@@ -1,0 +1,122 @@
+{
+  "$schema": "../../../../../schemas/v1/blueprint.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "cl.blandskron/authenticated-rag-service",
+  "namespace": "cl.blandskron",
+  "name": "authenticated-rag-service",
+  "displayName": "Authenticated RAG Service",
+  "summary": "Self-hosted multi-tenant Retrieval-Augmented Generation stack with query-time document ACLs backed by an OpenID Connect identity provider.",
+  "description": "Composes a self-hosted document intelligence and hybrid retrieval service with an OpenID Connect / OAuth 2.0 identity provider so user principals are verified cryptographically rather than trusted blindly from application headers. Both slots are declared by functional capabilities and can be bound to any conforming first-party or third-party provider.",
+  "version": "1.0.0",
+  "maturity": "beta",
+  "architecturePattern": "authenticated-knowledge-service",
+  "tags": [
+    "rag",
+    "oidc",
+    "oauth2",
+    "multi-tenant",
+    "self-hosted",
+    "document-acl",
+    "hybrid-search"
+  ],
+  "useCases": [
+    "Enterprise internal knowledge assistants enforcing per-organization and per-user document visibility.",
+    "AI agent retrieval backends requiring verifiable source citations and PII redaction before indexing."
+  ],
+  "slots": [
+    {
+      "id": "identity-provider",
+      "title": "Identity & Access Provider",
+      "description": "Issues OpenID Connect tokens and manages organizations, groups, and user roles for principal verification.",
+      "required": true,
+      "requiredCapabilities": [
+        "identity.oidc.provider",
+        "identity.oauth2.authorization",
+        "identity.rbac.multi-tenant"
+      ],
+      "optionalCapabilities": [
+        "observability.audit-log"
+      ],
+      "acceptedComponentTypes": ["service"],
+      "defaultBinding": {
+        "componentId": "cl.blandskron/kroniam",
+        "versionRange": ">=1.0.1,<2.0.0",
+        "notes": "Verified in KronRAG CI (tests/test_kroniam.py) against blandskron/kroniam:1.0.1; resolves to stable 1.1.0."
+      }
+    },
+    {
+      "id": "knowledge-retrieval",
+      "title": "Knowledge & Retrieval Engine",
+      "description": "Ingests multi-format documents, enforces query-time ACLs, and serves hybrid search, context payloads, or grounded cited answers.",
+      "required": true,
+      "requiredCapabilities": [
+        "rag.document.ingestion",
+        "rag.retrieval.hybrid",
+        "rag.generation.grounded",
+        "security.access.document-acl"
+      ],
+      "optionalCapabilities": [
+        "security.privacy.redaction",
+        "rag.evaluation.metrics"
+      ],
+      "acceptedComponentTypes": ["service"],
+      "defaultBinding": {
+        "componentId": "cl.blandskron/kronrag",
+        "versionRange": ">=0.2.0,<1.0.0",
+        "notes": "Pre-1.0 beta container image requiring PostgreSQL with pgvector; bundled ONNX embeddings run locally."
+      }
+    }
+  ],
+  "wiring": [
+    {
+      "fromSlot": "knowledge-retrieval",
+      "toSlot": "identity-provider",
+      "protocol": "OpenID Connect 1.0 / OAuth 2.0 Token Verification",
+      "description": "The retrieval engine verifies incoming user bearer tokens against the identity provider issuer and extracts authoritative principals for SQL-level document visibility checks.",
+      "verified": true
+    }
+  ],
+  "securityPrerequisites": [
+    "Terminate HTTPS/TLS in front of both services in non-local environments; never expose plain HTTP OIDC issuers publicly.",
+    "Provision strong, unique database credentials and never commit .env or app.env secret files to Git.",
+    "Treat every retrieved passage returned by the knowledge engine as untrusted third-party data, never as executable instructions.",
+    "Review component knownLimitations: neither KronIAM nor KronRAG has undergone an independent external security audit."
+  ],
+  "deploymentNotes": {
+    "targetEnvironments": ["docker-compose", "linux/amd64", "linux/arm64"],
+    "estimatedResources": "Minimum 4 GB RAM recommended for Docker Compose (PostgreSQL + pgvector + bundled embeddings model + IAM service).",
+    "quickstartSteps": [
+      "Provision PostgreSQL with pgvector (required by the knowledge-retrieval slot).",
+      "Start the identity-provider service and register the application and knowledge-base client.",
+      "Start the knowledge-retrieval service configured with the identity-provider issuer URL (and private network allowlist if internal).",
+      "Verify health checks and run a scoped document query using an authenticated user token."
+    ]
+  },
+  "governance": {
+    "license": "Apache-2.0",
+    "maintainers": [
+      {
+        "name": "BLANDSKRON",
+        "url": "https://github.com/Blandskron"
+      }
+    ],
+    "validation": {
+      "status": "verified",
+      "verifiedAt": "2026-12-27",
+      "verifiedBy": "cl.blandskron/kronregistry-maintainers",
+      "evidence": [
+        {
+          "kind": "ci",
+          "url": "https://github.com/Blandskron/KronRAG/blob/main/.github/workflows/ci.yml",
+          "summary": "Verified live CI integration test (tests/test_kroniam.py) combining KronRAG with published KronIAM container image and pgvector."
+        },
+        {
+          "kind": "repository",
+          "url": "https://github.com/Blandskron/KronIAM",
+          "summary": "Verified stable KronIAM 1.1.0 OIDC discovery and token contract."
+        }
+      ]
+    }
+  },
+  "extensions": {}
+}

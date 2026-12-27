@@ -4,8 +4,8 @@
 
 ## Scope and Governance
 
-- **Current completed cycles:** Cycle 1 (Architecture, Schemas & Initial Catalog), Cycle 2 (Static Publishing, Search & Discovery), and Cycle 3 (Dependency & Compatibility Resolution).
-- **Cycle gate rule:** Never advance into Cycle 4 or later cycles in [`ROADMAP.md`](ROADMAP.md) without explicit maintainer approval.
+- **Current completed cycles:** Cycle 1 (Architecture, Schemas & Initial Catalog), Cycle 2 (Static Publishing, Search & Discovery), Cycle 3 (Dependency & Compatibility Resolution), and Cycle 4 (Reusable Application Blueprints & KronForge Interoperability).
+- **Cycle gate rule:** Never advance into Cycle 5 or later cycles in [`ROADMAP.md`](ROADMAP.md) without explicit maintainer approval.
 - **Language:** English is the primary language for all code, schemas, manifests, tests, CI workflows, and public documentation.
 - **Independence:** KronRegistry must remain provider-neutral, independent of KronForge, and free of mandatory dependencies on the Kron ecosystem. Third-party namespaces (e.g., `org.example/component`) must always work identically to first-party entries.
 - **Repository boundaries:** Never modify external repositories, never push to remotes, and never publish tags, packages, or releases without explicit authorization.
@@ -31,7 +31,7 @@ Before changing schemas, manifests, or tooling:
 ### 2. Canonical Sources vs. Generated Projections
 
 - **Canonical sources** live under `schemas/v1/` and `catalog/v1/`.
-- **Generated projections** (`registry/v1/index.json`, `registry/v1/capabilities.json`, `registry/v1/categories.json`, `registry/v1/search-index.json`, `registry/v1/compatibility.json`, `.well-known/kronregistry.json`, and `llms.txt`) must **never** be hand-edited. Always edit canonical sources and run `npm run build`.
+- **Generated projections** (`registry/v1/index.json`, `registry/v1/capabilities.json`, `registry/v1/categories.json`, `registry/v1/search-index.json`, `registry/v1/compatibility.json`, `registry/v1/blueprints.json`, `.well-known/kronregistry.json`, and `llms.txt`) must **never** be hand-edited. Always edit canonical sources and run `npm run build`.
 - Generated outputs must remain byte-for-byte deterministic (no wall-clock timestamps or unsorted iteration order).
 
 ### 3. Modularity & Zero-Dependency Quality Gate
@@ -60,6 +60,7 @@ npm run validate -- --strict         # Validate schemas, semantic rules, freshne
 npm run validate:json -- --strict    # Machine-readable validation diagnostics
 npm run search -- --json             # Query static search index with multi-facet filters
 npm run resolve -- <id> --json       # Resolve dependencies, constraints, and compatibility
+npm run blueprint -- --list --json   # List or evaluate capability-slot application blueprints
 npm run smoke                        # Verify static HTTP surface via local loopback server
 npm test                             # Run all unit and integration tests
 npm run quality                      # Run validate (--strict) + test + smoke

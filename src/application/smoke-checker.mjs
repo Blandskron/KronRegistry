@@ -134,6 +134,7 @@ export async function runStaticSmokeCheck(rootDir, options = {}) {
       discovery.endpoints?.categories,
       discovery.endpoints?.searchIndex,
       discovery.endpoints?.compatibility,
+      discovery.endpoints?.blueprints,
       discovery.endpoints?.taxonomy,
       ...Object.values(discovery.schemas ?? {}),
     ];
@@ -192,7 +193,30 @@ export async function runStaticSmokeCheck(rootDir, options = {}) {
       }
     }
 
-    // 5. Verify search-index.json & compatibility.json component count parity
+    // 5. Verify every blueprint referenced in blueprints.json
+    const blueprintsDoc = fetchedByRel.get('registry/v1/blueprints.json');
+    if (blueprintsDoc && Array.isArray(blueprintsDoc.blueprints)) {
+      for (const bp of blueprintsDoc.blueprints) {
+        const rel = bp.blueprintPath;
+        const blueprint = fetchedByRel.has(rel)
+          ? fetchedByRel.get(rel)
+          : await fetchPath(rel, true);
+        fetchedByRel.set(rel, blueprint);
+
+        if (blueprint && blueprint.id !== bp.id) {
+          errors.push(`GET /${rel}: blueprint id "${blueprint.id}" does not match index id "${bp.id}"`);
+        }
+
+        if (blueprint && typeof blueprint.$schema === 'string' && !blueprint.$schema.startsWith('https://')) {
+          const schemaRel = path.posix.normalize(path.posix.join(path.posix.dirname(rel), blueprint.$schema));
+          if (!fetchedByRel.has(schemaRel)) {
+            fetchedByRel.set(schemaRel, await fetchPath(schemaRel, true));
+          }
+        }
+      }
+    }
+
+    // 6. Verify search-index.json & compatibility.json component count parity
     const searchDoc = fetchedByRel.get('registry/v1/search-index.json');
     const compatDoc = fetchedByRel.get('registry/v1/compatibility.json');
     if (indexDoc && searchDoc && indexDoc.componentCount !== searchDoc.documentCount) {

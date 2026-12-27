@@ -1,0 +1,116 @@
+{
+  "$schema": "../../schemas/v1/blueprints.schema.json",
+  "schemaVersion": "1.0.0",
+  "blueprintCount": 2,
+  "blueprints": [
+    {
+      "id": "cl.blandskron/authenticated-rag-service",
+      "namespace": "cl.blandskron",
+      "name": "authenticated-rag-service",
+      "displayName": "Authenticated RAG Service",
+      "summary": "Self-hosted multi-tenant Retrieval-Augmented Generation stack with query-time document ACLs backed by an OpenID Connect identity provider.",
+      "version": "1.0.0",
+      "maturity": "beta",
+      "architecturePattern": "authenticated-knowledge-service",
+      "requiredCapabilities": [
+        "identity.oauth2.authorization",
+        "identity.oidc.provider",
+        "identity.rbac.multi-tenant",
+        "rag.document.ingestion",
+        "rag.generation.grounded",
+        "rag.retrieval.hybrid",
+        "security.access.document-acl"
+      ],
+      "slots": [
+        {
+          "id": "identity-provider",
+          "required": true,
+          "requiredCapabilities": [
+            "identity.oauth2.authorization",
+            "identity.oidc.provider",
+            "identity.rbac.multi-tenant"
+          ],
+          "defaultComponentId": "cl.blandskron/kroniam",
+          "defaultVersionRange": ">=1.0.1,<2.0.0"
+        },
+        {
+          "id": "knowledge-retrieval",
+          "required": true,
+          "requiredCapabilities": [
+            "rag.document.ingestion",
+            "rag.generation.grounded",
+            "rag.retrieval.hybrid",
+            "security.access.document-acl"
+          ],
+          "defaultComponentId": "cl.blandskron/kronrag",
+          "defaultVersionRange": ">=0.2.0,<1.0.0"
+        }
+      ],
+      "defaultComponents": [
+        "cl.blandskron/kroniam",
+        "cl.blandskron/kronrag"
+      ],
+      "validationStatus": "verified",
+      "verifiedAt": "2026-12-27",
+      "blueprintPath": "catalog/v1/blueprints/cl.blandskron/authenticated-rag-service/blueprint.json",
+      "blueprintUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/blueprints/cl.blandskron/authenticated-rag-service/blueprint.json"
+    },
+    {
+      "id": "cl.blandskron/dual-surface-capability-service",
+      "namespace": "cl.blandskron",
+      "name": "dual-surface-capability-service",
+      "displayName": "HTTP + MCP Capability Service",
+      "summary": "Protocol-neutral backend capability service exposing typed business operations simultaneously over HTTP/ASGI and Model Context Protocol (MCP), with optional OIDC identity and UI primitives.",
+      "version": "1.0.0",
+      "maturity": "stable",
+      "architecturePattern": "dual-surface-capability-backend",
+      "requiredCapabilities": [
+        "runtime.adapter.http",
+        "runtime.adapter.mcp",
+        "runtime.capability.kernel"
+      ],
+      "slots": [
+        {
+          "id": "capability-runtime",
+          "required": true,
+          "requiredCapabilities": [
+            "runtime.adapter.http",
+            "runtime.adapter.mcp",
+            "runtime.capability.kernel"
+          ],
+          "defaultComponentId": "cl.blandskron/agnara",
+          "defaultVersionRange": ">=1.0.4,<2.0.0"
+        },
+        {
+          "id": "identity-provider",
+          "required": false,
+          "requiredCapabilities": [
+            "identity.oauth2.authorization",
+            "identity.oidc.provider"
+          ],
+          "defaultComponentId": "cl.blandskron/kroniam",
+          "defaultVersionRange": ">=1.0.0,<2.0.0"
+        },
+        {
+          "id": "ui-primitives",
+          "required": false,
+          "requiredCapabilities": [
+            "ui.components.framework-agnostic",
+            "ui.design-tokens"
+          ],
+          "defaultComponentId": "cl.blandskron/krondesignsystem",
+          "defaultVersionRange": ">=0.1.0-alpha.1,<1.0.0"
+        }
+      ],
+      "defaultComponents": [
+        "cl.blandskron/agnara",
+        "cl.blandskron/krondesignsystem",
+        "cl.blandskron/kroniam"
+      ],
+      "validationStatus": "verified",
+      "verifiedAt": "2026-12-27",
+      "blueprintPath": "catalog/v1/blueprints/cl.blandskron/dual-surface-capability-service/blueprint.json",
+      "blueprintUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/blueprints/cl.blandskron/dual-surface-capability-service/blueprint.json"
+    }
+  ]
+}
