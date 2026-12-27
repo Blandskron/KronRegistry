@@ -1,0 +1,295 @@
+{
+  "$schema": "../../../../../schemas/v1/component.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "cl.blandskron/kronrag",
+  "namespace": "cl.blandskron",
+  "name": "kronrag",
+  "displayName": "KronRAG",
+  "summary": "Self-hosted open-source RAG platform for document ingestion, hybrid vector/BM25 retrieval, and grounded answers with citations.",
+  "description": "KronRAG is a self-hosted, multi-tenant Retrieval-Augmented Generation platform built with FastAPI, PostgreSQL/pgvector, and Docker. It ingests multi-format documents with versioning and deduplication, performs lexical (BM25), semantic (bundled local ONNX or external OpenAI-compatible embeddings), and hybrid search with query-time permission filtering, redacts PII before indexing, and generates grounded responses or ready-to-use context payloads with verifiable citations.",
+  "category": "knowledge-retrieval",
+  "tags": [
+    "rag",
+    "retrieval-augmented-generation",
+    "knowledge-base",
+    "embeddings",
+    "vector-search",
+    "pgvector",
+    "self-hosted",
+    "fastapi"
+  ],
+  "componentType": "service",
+  "lifecycle": "beta",
+  "vendor": {
+    "name": "BLANDSKRON",
+    "url": "https://blandskron.cl",
+    "repository": "https://github.com/Blandskron/KronRAG",
+    "maintainers": [
+      {
+        "name": "Blandskron",
+        "url": "https://github.com/Blandskron"
+      }
+    ]
+  },
+  "capabilities": [
+    {
+      "id": "rag.document.ingestion",
+      "summary": "Sandboxed extraction and versioned, deduplicated ingestion for PDF, Word, Excel, PowerPoint, plain text, Markdown, HTML, CSV, JSON, XML, and single web pages.",
+      "maturity": "beta",
+      "evidence": "https://github.com/Blandskron/KronRAG/blob/main/README.md"
+    },
+    {
+      "id": "rag.document.chunking",
+      "summary": "Structural, recursive, and fixed document chunking preserving page number, section, and exact source position.",
+      "maturity": "beta",
+      "evidence": "https://github.com/Blandskron/KronRAG/blob/main/README.md"
+    },
+    {
+      "id": "rag.retrieval.hybrid",
+      "summary": "BM25 lexical search, semantic vector search (with bundled multilingual-e5-small ONNX model or external OpenAI-compatible embeddings), hybrid fusion, metadata filtering, and optional reranking.",
+      "maturity": "beta",
+      "protocols": ["HTTP/REST", "OpenAI-compatible Embeddings API"],
+      "evidence": "https://github.com/Blandskron/KronRAG/blob/main/docs/integrar.md"
+    },
+    {
+      "id": "rag.generation.grounded",
+      "summary": "Grounded streaming answers (/api/v1/answers) with verified citations and explicit abstention, plus /api/v1/context for external generation models.",
+      "maturity": "beta",
+      "protocols": ["HTTP/REST", "OpenAI-compatible Chat API"],
+      "evidence": "https://github.com/Blandskron/KronRAG/blob/main/docs/openapi.json"
+    },
+    {
+      "id": "rag.evaluation.metrics",
+      "summary": "Built-in evaluation runner measuring Recall, Precision, MRR, nDCG, answer faithfulness, citation accuracy, and coverage.",
+      "maturity": "beta",
+      "evidence": "https://github.com/Blandskron/KronRAG/blob/main/docs/evaluacion.md"
+    },
+    {
+      "id": "security.privacy.redaction",
+      "summary": "Pre-indexing detection, masking, or rejection of sensitive data (emails, RUT, payment cards, IBAN) and configurable document/log retention expiration.",
+      "maturity": "beta",
+      "evidence": "https://github.com/Blandskron/KronRAG/blob/main/docs/seguridad.md"
+    },
+    {
+      "id": "security.access.document-acl",
+      "summary": "Multi-tenant organization isolation and per-document principal filtering enforced inside SQL queries, with optional user token verification via KronIAM.",
+      "maturity": "beta",
+      "evidence": "https://github.com/Blandskron/KronRAG/blob/main/docs/integrar.md"
+    },
+    {
+      "id": "observability.telemetry.hooks",
+      "summary": "Prometheus retrieval metrics and optional OpenTelemetry OTLP trace export.",
+      "maturity": "beta",
+      "protocols": ["OpenTelemetry OTLP", "Prometheus"],
+      "evidence": "https://github.com/Blandskron/KronRAG/blob/main/compose.yaml"
+    }
+  ],
+  "versioning": {
+    "scheme": "semver",
+    "latest": "0.2.0",
+    "latestStable": null,
+    "sourceVersion": "0.2.0",
+    "versions": [
+      {
+        "version": "0.2.0",
+        "channel": "beta",
+        "releasedAt": "2026-12-27",
+        "notes": "Published on Docker Hub (blandskron/kronrag:0.2.0). Adds agent integration kit, bundled multilingual-e5-small embeddings, PII controls, retention policies, answer evaluation, and optional KronIAM token verification."
+      },
+      {
+        "version": "0.1.0",
+        "channel": "beta",
+        "releasedAt": "2026-12-23",
+        "notes": "Initial 0.x release published on Docker Hub (blandskron/kronrag:0.1.0)."
+      }
+    ],
+    "policy": "Pre-1.0 Semantic Versioning (0.x): minor releases may introduce breaking changes documented in CHANGELOG.md. Only the latest published Docker Hub tag receives security fixes."
+  },
+  "requirements": {
+    "runtimes": [
+      {
+        "name": "docker",
+        "required": false,
+        "notes": "Primary deployment via Docker Compose using blandskron/kronrag and pgvector/pgvector."
+      },
+      {
+        "name": "python",
+        "version": ">=3.14,<3.15",
+        "required": false,
+        "notes": "Required only when developing or running from source with uv."
+      }
+    ],
+    "platforms": [
+      "linux/amd64",
+      "linux/arm64"
+    ],
+    "storage": [
+      "postgresql+pgvector",
+      "local-volume",
+      "s3-compatible"
+    ],
+    "resources": {
+      "recommendedMemoryMb": 4096,
+      "notes": "Agent guide recommends 4 GB RAM available for Docker; compose.yaml configures mem_limit: 3g for the KronRAG service."
+    }
+  },
+  "dependencies": {
+    "required": [],
+    "optional": [
+      {
+        "componentId": "cl.blandskron/kroniam",
+        "name": "KronIAM",
+        "registryType": "kronregistry",
+        "versionRange": ">=1.0.1,<2.0.0",
+        "purpose": "Optional user token verification for enforcing per-person document access principals."
+      }
+    ],
+    "runtimeServices": [
+      {
+        "name": "PostgreSQL with pgvector",
+        "required": true,
+        "versionConstraint": "pgvector 0.8.7-pg18 | 1.0.0-pg18 (CI verified)",
+        "purpose": "Primary relational, full-text, and vector index store."
+      },
+      {
+        "name": "S3-compatible Object Storage",
+        "required": false,
+        "purpose": "Optional external blob storage alternative to local container volumes."
+      },
+      {
+        "name": "OpenAI-compatible Model Server",
+        "required": false,
+        "purpose": "Optional external embeddings, reranking, or answer generation provider (e.g., OpenAI, Azure OpenAI, Ollama, vLLM)."
+      }
+    ]
+  },
+  "compatibility": {
+    "standalone": true,
+    "ecosystemIndependent": true,
+    "protocols": [
+      "HTTP/REST",
+      "OpenAI-compatible Model API",
+      "OpenTelemetry OTLP",
+      "Prometheus"
+    ],
+    "standards": [
+      "OpenAPI 3.1.0",
+      "RFC 9457 Problem Details",
+      "OCI Image"
+    ],
+    "integratesWith": [
+      {
+        "componentId": "cl.blandskron/kroniam",
+        "target": "KronIAM",
+        "relationship": "optional-identity-provider",
+        "verified": true,
+        "notes": "Verified in CI (tests/test_kroniam.py) against blandskron/kroniam:1.0.1."
+      }
+    ],
+    "incompatibleWith": []
+  },
+  "distribution": {
+    "primary": "oci",
+    "installable": true,
+    "packages": [
+      {
+        "registryType": "oci",
+        "identifier": "docker.io/blandskron/kronrag",
+        "version": "0.2.0",
+        "registryUrl": "https://hub.docker.com/r/blandskron/kronrag",
+        "tags": ["0.2.0", "0.1.0", "latest"],
+        "platforms": ["linux/amd64", "linux/arm64"],
+        "runtimeHint": "docker",
+        "installCommand": "docker pull blandskron/kronrag:0.2.0",
+        "role": "primary"
+      },
+      {
+        "registryType": "docker-compose",
+        "identifier": "Blandskron/KronRAG/compose.yaml",
+        "version": "0.2.0",
+        "artifactUrl": "https://raw.githubusercontent.com/Blandskron/KronRAG/main/compose.yaml",
+        "runtimeHint": "docker compose",
+        "installCommand": "docker compose up -d --wait",
+        "role": "auxiliary",
+        "notes": "Bundles KronRAG with pgvector/pgvector:0.8.7-pg18 and an optional ollama profile."
+      },
+      {
+        "registryType": "git-source",
+        "identifier": "https://github.com/Blandskron/KronRAG.git",
+        "version": "0.2.0",
+        "registryUrl": "https://github.com/Blandskron/KronRAG",
+        "runtimeHint": "docker compose",
+        "installCommand": "git clone https://github.com/Blandskron/KronRAG.git && cd KronRAG && cp .env.example .env && docker compose up -d --wait",
+        "role": "development-source"
+      }
+    ],
+    "remotes": []
+  },
+  "interfaces": {
+    "documentation": {
+      "homepage": "https://blandskron.github.io/KronRAG/",
+      "readme": "https://github.com/Blandskron/KronRAG/blob/main/README.md",
+      "llmsTxt": "https://raw.githubusercontent.com/Blandskron/KronRAG/main/llms.txt",
+      "agentGuide": "https://raw.githubusercontent.com/Blandskron/KronRAG/main/docs/agente.md",
+      "changelog": "https://github.com/Blandskron/KronRAG/blob/main/CHANGELOG.md",
+      "guides": [
+        {
+          "title": "Application & Agent Integration Guide",
+          "url": "https://raw.githubusercontent.com/Blandskron/KronRAG/main/docs/integrar.md"
+        },
+        {
+          "title": "Architecture",
+          "url": "https://raw.githubusercontent.com/Blandskron/KronRAG/main/docs/arquitectura.md"
+        },
+        {
+          "title": "Operations Guide",
+          "url": "https://raw.githubusercontent.com/Blandskron/KronRAG/main/docs/operacion.md"
+        }
+      ]
+    },
+    "apiContracts": [
+      {
+        "type": "openapi",
+        "specVersion": "3.1.0",
+        "url": "https://raw.githubusercontent.com/Blandskron/KronRAG/main/docs/openapi.json",
+        "description": "HTTP API for knowledge bases, document ingestion, hybrid search (/api/v1/search), context retrieval (/api/v1/context), and grounded answers (/api/v1/answers)."
+      }
+    ],
+    "skills": []
+  },
+  "governance": {
+    "license": "Apache-2.0",
+    "licenseUrl": "https://github.com/Blandskron/KronRAG/blob/main/LICENSE",
+    "noticeUrl": "https://github.com/Blandskron/KronRAG/blob/main/NOTICE",
+    "security": {
+      "policyUrl": "https://github.com/Blandskron/KronRAG/blob/main/SECURITY.md",
+      "advisoriesUrl": "https://github.com/Blandskron/KronRAG/security/advisories/new",
+      "threatModelUrl": "https://github.com/Blandskron/KronRAG/blob/main/docs/seguridad.md",
+      "externalAudit": false,
+      "knownLimitations": [
+        "Pre-1.0 (0.x) release: minor versions may introduce breaking API or schema changes.",
+        "No independent third-party security audit has been performed.",
+        "OCR, external connectors, role-based console administration, MCP server surface, and alternate vector engines are not yet implemented."
+      ]
+    },
+    "validation": {
+      "status": "verified",
+      "level": "official",
+      "verifiedAt": "2026-12-27",
+      "verifiedBy": "cl.blandskron/kronregistry-maintainers",
+      "evidence": [
+        {
+          "kind": "repository",
+          "url": "https://github.com/Blandskron/KronRAG",
+          "summary": "Verified pyproject.toml (0.2.0), compose.yaml, llms.txt, docs/openapi.json (OpenAPI 3.1.0), and CI workflow with pgvector and KronIAM tests."
+        },
+        {
+          "kind": "registry",
+          "url": "https://hub.docker.com/r/blandskron/kronrag",
+          "summary": "Verified published multi-arch Docker Hub tags 0.1.0, 0.2.0, and latest (amd64/arm64)."
+        }
+      ]
+    }
+  },
+  "extensions": {}
+}

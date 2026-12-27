@@ -1,0 +1,206 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://blandskron.github.io/KronRegistry/schemas/v1/search-index.schema.json",
+  "title": "KronRegistry Static Search Index Schema v1",
+  "description": "Deterministically generated static search and facet index enabling zero-server multi-facet discovery across registered components.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "$schema",
+    "schemaVersion",
+    "taxonomyVersion",
+    "documentCount",
+    "facets",
+    "documents"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "minLength": 1
+    },
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "taxonomyVersion": {
+      "$ref": "#/$defs/semver"
+    },
+    "documentCount": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "facets": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "categories",
+        "capabilities",
+        "lifecycles",
+        "licenses",
+        "protocols",
+        "runtimes",
+        "distributionTypes",
+        "platforms"
+      ],
+      "properties": {
+        "categories": { "$ref": "#/$defs/facetList" },
+        "capabilities": { "$ref": "#/$defs/facetList" },
+        "lifecycles": { "$ref": "#/$defs/facetList" },
+        "licenses": { "$ref": "#/$defs/facetList" },
+        "protocols": { "$ref": "#/$defs/facetList" },
+        "runtimes": { "$ref": "#/$defs/facetList" },
+        "distributionTypes": { "$ref": "#/$defs/facetList" },
+        "platforms": { "$ref": "#/$defs/facetList" }
+      }
+    },
+    "documents": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/searchDocument"
+      }
+    }
+  },
+  "$defs": {
+    "semver": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(?:-[0-9A-Za-z-]+(?:\\.[0-9A-Za-z-]+)*)?(?:\\+[0-9A-Za-z-]+(?:\\.[0-9A-Za-z-]+)*)?$"
+    },
+    "nonEmptyString": {
+      "type": "string",
+      "minLength": 1
+    },
+    "facetList": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["value", "count"],
+        "properties": {
+          "value": { "$ref": "#/$defs/nonEmptyString" },
+          "count": { "type": "integer", "minimum": 1 }
+        }
+      }
+    },
+    "searchDocument": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "namespace",
+        "name",
+        "displayName",
+        "summary",
+        "category",
+        "componentType",
+        "lifecycle",
+        "installable",
+        "standalone",
+        "ecosystemIndependent",
+        "latest",
+        "latestStable",
+        "license",
+        "validationStatus",
+        "validationLevel",
+        "capabilities",
+        "protocols",
+        "standards",
+        "runtimes",
+        "platforms",
+        "distributionTypes",
+        "tags",
+        "tokens",
+        "manifestPath",
+        "manifestUrl"
+      ],
+      "properties": {
+        "id": { "$ref": "#/$defs/nonEmptyString" },
+        "namespace": { "$ref": "#/$defs/nonEmptyString" },
+        "name": { "$ref": "#/$defs/nonEmptyString" },
+        "displayName": { "$ref": "#/$defs/nonEmptyString" },
+        "summary": { "$ref": "#/$defs/nonEmptyString" },
+        "category": { "$ref": "#/$defs/nonEmptyString" },
+        "componentType": { "$ref": "#/$defs/nonEmptyString" },
+        "lifecycle": {
+          "enum": [
+            "in-development",
+            "experimental",
+            "alpha",
+            "beta",
+            "stable",
+            "deprecated",
+            "archived"
+          ]
+        },
+        "installable": { "type": "boolean" },
+        "standalone": { "type": "boolean" },
+        "ecosystemIndependent": { "type": "boolean" },
+        "latest": {
+          "oneOf": [{ "$ref": "#/$defs/semver" }, { "type": "null" }]
+        },
+        "latestStable": {
+          "oneOf": [{ "$ref": "#/$defs/semver" }, { "type": "null" }]
+        },
+        "license": { "$ref": "#/$defs/nonEmptyString" },
+        "validationStatus": {
+          "enum": ["verified", "provisional", "unverified", "deprecated"]
+        },
+        "validationLevel": {
+          "enum": ["official", "community", "third-party"]
+        },
+        "capabilities": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/nonEmptyString" }
+        },
+        "protocols": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/nonEmptyString" }
+        },
+        "standards": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/nonEmptyString" }
+        },
+        "runtimes": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/nonEmptyString" }
+        },
+        "platforms": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/nonEmptyString" }
+        },
+        "distributionTypes": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/nonEmptyString" }
+        },
+        "tags": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/nonEmptyString" }
+        },
+        "tokens": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/nonEmptyString" }
+        },
+        "manifestPath": {
+          "type": "string",
+          "pattern": "^catalog/v1/components/[a-z0-9.-]+/[a-z0-9-]+/manifest\\.json$"
+        },
+        "manifestUrl": {
+          "type": "string",
+          "pattern": "^https://[^\\s]+$"
+        }
+      }
+    }
+  }
+}

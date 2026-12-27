@@ -1,0 +1,41 @@
+# KronRegistry
+
+> Open-source, provider-neutral, machine-readable registry of infrastructure components for developers and AI agents.
+
+This file is generated deterministically from canonical component manifests under `catalog/v1/`. Do not edit manually.
+
+## Machine Discovery Entry Points
+
+- [Well-Known Discovery](https://blandskron.github.io/KronRegistry/.well-known/kronregistry.json): Static endpoints and JSON Schema URLs.
+- [Compact Catalog Index](https://blandskron.github.io/KronRegistry/registry/v1/index.json): Abbreviated metadata for all registered components (6 total).
+- [Static Search Index](https://blandskron.github.io/KronRegistry/registry/v1/search-index.json): Normalized search tokens and multi-facet discovery counts.
+- [Compatibility Matrix](https://blandskron.github.io/KronRegistry/registry/v1/compatibility.json): Precomputed dependency, integration, incompatibility, and platform matrix.
+- [Capabilities Index](https://blandskron.github.io/KronRegistry/registry/v1/capabilities.json): Inverted capability-to-component lookup.
+- [Categories Index](https://blandskron.github.io/KronRegistry/registry/v1/categories.json): Category-grouped catalog view.
+- [Taxonomy](https://blandskron.github.io/KronRegistry/catalog/v1/taxonomy.json): Controlled categories and capability identifiers (v1.0.0).
+
+## JSON Schemas (Draft 2020-12)
+
+- [Component Manifest Schema v1](https://blandskron.github.io/KronRegistry/schemas/v1/component.schema.json)
+- [Catalog Index Schema v1](https://blandskron.github.io/KronRegistry/schemas/v1/index.schema.json)
+- [Search Index Schema v1](https://blandskron.github.io/KronRegistry/schemas/v1/search-index.schema.json)
+- [Compatibility Matrix Schema v1](https://blandskron.github.io/KronRegistry/schemas/v1/compatibility.schema.json)
+- [Resolution Plan Schema v1](https://blandskron.github.io/KronRegistry/schemas/v1/resolution-plan.schema.json)
+- [Taxonomy Schema v1](https://blandskron.github.io/KronRegistry/schemas/v1/taxonomy.schema.json)
+- [Discovery Schema v1](https://blandskron.github.io/KronRegistry/schemas/v1/discovery.schema.json)
+
+## Registered Components
+
+- [Agnara (`cl.blandskron/agnara`)](https://blandskron.github.io/KronRegistry/catalog/v1/components/cl.blandskron/agnara/manifest.json): Python 3.14+ transport-neutral backend capability runtime exposing business operations to direct callers, HTTP/ASGI, and MCP. [stable, v1.0.4, installable, Apache-2.0]
+- [KronDesignSystem (`cl.blandskron/krondesignsystem`)](https://blandskron.github.io/KronRegistry/catalog/v1/components/cl.blandskron/krondesignsystem/manifest.json): Framework-agnostic open-source design system delivering semantic CSS tokens, light/dark themes, and accessible HTML/CSS UI primitives. [alpha, v0.1.0-alpha.1, installable, MIT]
+- [KronIAM (`cl.blandskron/kroniam`)](https://blandskron.github.io/KronRegistry/catalog/v1/components/cl.blandskron/kroniam/manifest.json): Self-hosted open-source OpenID Connect and OAuth 2.0 identity and access management platform. [stable, v1.1.0, installable, Apache-2.0]
+- [KronLLM (`cl.blandskron/kronllm`)](https://blandskron.github.io/KronRegistry/catalog/v1/components/cl.blandskron/kronllm/manifest.json): Self-hosted, provider-agnostic LLM gateway (in construction; E0 foundation stage with no installable release yet). [in-development, unreleased, not-installable, Apache-2.0]
+- [KronMCP (`cl.blandskron/kronmcp`)](https://blandskron.github.io/KronRegistry/catalog/v1/components/cl.blandskron/kronmcp/manifest.json): Self-hosted MCP gateway and tool governance platform powered by Agnara (in construction; E1 in progress, no published release yet). [in-development, unreleased, not-installable, Apache-2.0]
+- [KronRAG (`cl.blandskron/kronrag`)](https://blandskron.github.io/KronRegistry/catalog/v1/components/cl.blandskron/kronrag/manifest.json): Self-hosted open-source RAG platform for document ingestion, hybrid vector/BM25 retrieval, and grounded answers with citations. [beta, v0.2.0, installable, Apache-2.0]
+
+## Documentation
+
+- [Agent Integration Guide](https://github.com/Blandskron/KronRegistry/blob/main/docs/AGENT_GUIDE.md): Step-by-step discovery, search, and dependency resolution workflow for AI agents.
+- [Manifest Specification v1](https://github.com/Blandskron/KronRegistry/blob/main/docs/MANIFEST_SPEC.md): Normative manifest contract and validation rules.
+- [Architecture](https://github.com/Blandskron/KronRegistry/blob/main/docs/ARCHITECTURE.md): Static JSON + GitHub Pages registry design.
+- [Roadmap](https://github.com/Blandskron/KronRegistry/blob/main/ROADMAP.md): Incremental delivery plan (Cycles 1-7).

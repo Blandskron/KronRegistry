@@ -1,0 +1,213 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://blandskron.github.io/KronRegistry/schemas/v1/resolution-plan.schema.json",
+  "title": "KronRegistry Dependency and Compatibility Resolution Plan Schema v1",
+  "description": "Machine-readable output contract returned by the KronRegistry dependency and compatibility resolver.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "ok",
+    "requested",
+    "options",
+    "installOrder",
+    "optionalSuggestions",
+    "runtimeRequirements",
+    "runtimeServices",
+    "platformCompatibility",
+    "conflicts",
+    "warnings"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "ok": {
+      "type": "boolean"
+    },
+    "requested": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "constraint"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "constraint": { "type": ["string", "null"] }
+        }
+      }
+    },
+    "options": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["includeOptional", "strictInstallable"],
+      "properties": {
+        "includeOptional": { "type": "boolean" },
+        "strictInstallable": { "type": "boolean" }
+      }
+    },
+    "installOrder": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "displayName",
+          "resolvedVersion",
+          "lifecycle",
+          "installable",
+          "reason",
+          "requiredBy",
+          "satisfiedConstraints",
+          "primaryDistribution",
+          "installCommand",
+          "manifestPath"
+        ],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "displayName": { "type": "string", "minLength": 1 },
+          "resolvedVersion": { "type": ["string", "null"] },
+          "lifecycle": { "type": "string", "minLength": 1 },
+          "installable": { "type": "boolean" },
+          "reason": { "enum": ["requested", "required-dependency", "optional-dependency"] },
+          "requiredBy": {
+            "type": "array",
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "satisfiedConstraints": {
+            "type": "array",
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "primaryDistribution": { "type": "string", "minLength": 1 },
+          "installCommand": { "type": ["string", "null"] },
+          "manifestPath": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "optionalSuggestions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["from", "componentId", "versionRange", "purpose", "verified"],
+        "properties": {
+          "from": { "type": "string", "minLength": 1 },
+          "componentId": { "type": "string", "minLength": 1 },
+          "versionRange": { "type": ["string", "null"] },
+          "purpose": { "type": "string", "minLength": 1 },
+          "verified": { "type": "boolean" }
+        }
+      }
+    },
+    "runtimeRequirements": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "requiredBy", "constraints", "required"],
+        "properties": {
+          "name": { "type": "string", "minLength": 1 },
+          "requiredBy": {
+            "type": "array",
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "constraints": {
+            "type": "array",
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "required": { "type": "boolean" }
+        }
+      }
+    },
+    "runtimeServices": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "required", "usedBy", "constraints", "purposes"],
+        "properties": {
+          "name": { "type": "string", "minLength": 1 },
+          "required": { "type": "boolean" },
+          "usedBy": {
+            "type": "array",
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "constraints": {
+            "type": "array",
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "purposes": {
+            "type": "array",
+            "items": { "type": "string", "minLength": 1 }
+          }
+        }
+      }
+    },
+    "platformCompatibility": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["commonContainerPlatforms", "allPlatforms", "compatible"],
+      "properties": {
+        "commonContainerPlatforms": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "allPlatforms": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "compatible": { "type": "boolean" }
+      }
+    },
+    "conflicts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["code", "message", "components"],
+        "properties": {
+          "code": {
+            "enum": [
+              "UNKNOWN_COMPONENT",
+              "INVALID_VERSION_RANGE",
+              "VERSION_CONFLICT",
+              "EXPLICIT_INCOMPATIBILITY",
+              "DEPENDENCY_CYCLE",
+              "PLATFORM_MISMATCH",
+              "NOT_INSTALLABLE"
+            ]
+          },
+          "message": { "type": "string", "minLength": 1 },
+          "components": {
+            "type": "array",
+            "items": { "type": "string", "minLength": 1 }
+          }
+        }
+      }
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["code", "message", "components"],
+        "properties": {
+          "code": {
+            "enum": [
+              "NOT_INSTALLABLE",
+              "PRERELEASE_COMPONENT",
+              "UNVERIFIED_SECURITY_AUDIT",
+              "EMPTY_REQUEST"
+            ]
+          },
+          "message": { "type": "string", "minLength": 1 },
+          "components": {
+            "type": "array",
+            "items": { "type": "string", "minLength": 1 }
+          }
+        }
+      }
+    }
+  }
+}

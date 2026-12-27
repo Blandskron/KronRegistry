@@ -1,0 +1,220 @@
+{
+  "$schema": "../../schemas/v1/index.schema.json",
+  "schemaVersion": "1.0.0",
+  "registry": {
+    "id": "cl.blandskron/kronregistry",
+    "name": "KronRegistry",
+    "baseUrl": "https://blandskron.github.io/KronRegistry/",
+    "repository": "https://github.com/Blandskron/KronRegistry"
+  },
+  "taxonomyVersion": "1.0.0",
+  "componentCount": 6,
+  "components": [
+    {
+      "id": "cl.blandskron/agnara",
+      "namespace": "cl.blandskron",
+      "name": "agnara",
+      "displayName": "Agnara",
+      "summary": "Python 3.14+ transport-neutral backend capability runtime exposing business operations to direct callers, HTTP/ASGI, and MCP.",
+      "category": "backend-framework",
+      "componentType": "framework",
+      "lifecycle": "stable",
+      "installable": true,
+      "standalone": true,
+      "ecosystemIndependent": true,
+      "latest": "1.0.4",
+      "latestStable": "1.0.4",
+      "capabilities": [
+        "observability.telemetry.hooks",
+        "runtime.adapter.a2a",
+        "runtime.adapter.http",
+        "runtime.adapter.mcp",
+        "runtime.capability.kernel",
+        "runtime.cli.tooling"
+      ],
+      "distributionTypes": [
+        "github-release",
+        "pypi"
+      ],
+      "license": "Apache-2.0",
+      "validationStatus": "verified",
+      "validationLevel": "official",
+      "verifiedAt": "2026-12-27",
+      "manifestPath": "catalog/v1/components/cl.blandskron/agnara/manifest.json",
+      "manifestUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/components/cl.blandskron/agnara/manifest.json",
+      "repository": "https://github.com/Blandskron/agnara",
+      "llmsTxt": "https://raw.githubusercontent.com/Blandskron/agnara/main/llms.txt",
+      "skillsCount": 2
+    },
+    {
+      "id": "cl.blandskron/krondesignsystem",
+      "namespace": "cl.blandskron",
+      "name": "krondesignsystem",
+      "displayName": "KronDesignSystem",
+      "summary": "Framework-agnostic open-source design system delivering semantic CSS tokens, light/dark themes, and accessible HTML/CSS UI primitives.",
+      "category": "design-system",
+      "componentType": "library",
+      "lifecycle": "alpha",
+      "installable": true,
+      "standalone": true,
+      "ecosystemIndependent": true,
+      "latest": "0.1.0-alpha.1",
+      "latestStable": null,
+      "capabilities": [
+        "ui.components.framework-agnostic",
+        "ui.design-tokens",
+        "ui.theming.multi-brand"
+      ],
+      "distributionTypes": [
+        "github-release",
+        "npm"
+      ],
+      "license": "MIT",
+      "validationStatus": "verified",
+      "validationLevel": "official",
+      "verifiedAt": "2026-12-27",
+      "manifestPath": "catalog/v1/components/cl.blandskron/krondesignsystem/manifest.json",
+      "manifestUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/components/cl.blandskron/krondesignsystem/manifest.json",
+      "repository": "https://github.com/Blandskron/KronDesignSystem",
+      "llmsTxt": null,
+      "skillsCount": 12
+    },
+    {
+      "id": "cl.blandskron/kroniam",
+      "namespace": "cl.blandskron",
+      "name": "kroniam",
+      "displayName": "KronIAM",
+      "summary": "Self-hosted open-source OpenID Connect and OAuth 2.0 identity and access management platform.",
+      "category": "identity-access",
+      "componentType": "service",
+      "lifecycle": "stable",
+      "installable": true,
+      "standalone": true,
+      "ecosystemIndependent": true,
+      "latest": "1.1.0",
+      "latestStable": "1.1.0",
+      "capabilities": [
+        "identity.authentication.methods",
+        "identity.oauth2.authorization",
+        "identity.oidc.provider",
+        "identity.rbac.multi-tenant",
+        "observability.audit-log",
+        "operations.backup-restore"
+      ],
+      "distributionTypes": [
+        "docker-compose",
+        "git-source",
+        "oci"
+      ],
+      "license": "Apache-2.0",
+      "validationStatus": "verified",
+      "validationLevel": "official",
+      "verifiedAt": "2026-12-27",
+      "manifestPath": "catalog/v1/components/cl.blandskron/kroniam/manifest.json",
+      "manifestUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/components/cl.blandskron/kroniam/manifest.json",
+      "repository": "https://github.com/Blandskron/KronIAM",
+      "llmsTxt": "https://raw.githubusercontent.com/Blandskron/KronIAM/main/llms.txt",
+      "skillsCount": 0
+    },
+    {
+      "id": "cl.blandskron/kronllm",
+      "namespace": "cl.blandskron",
+      "name": "kronllm",
+      "displayName": "KronLLM",
+      "summary": "Self-hosted, provider-agnostic LLM gateway (in construction; E0 foundation stage with no installable release yet).",
+      "category": "llm-gateway",
+      "componentType": "gateway",
+      "lifecycle": "in-development",
+      "installable": false,
+      "standalone": true,
+      "ecosystemIndependent": true,
+      "latest": null,
+      "latestStable": null,
+      "capabilities": [
+        "llm.protocol.translation"
+      ],
+      "distributionTypes": [
+        "git-source"
+      ],
+      "license": "Apache-2.0",
+      "validationStatus": "provisional",
+      "validationLevel": "official",
+      "verifiedAt": "2026-12-27",
+      "manifestPath": "catalog/v1/components/cl.blandskron/kronllm/manifest.json",
+      "manifestUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/components/cl.blandskron/kronllm/manifest.json",
+      "repository": "https://github.com/Blandskron/KronLLM",
+      "llmsTxt": null,
+      "skillsCount": 0
+    },
+    {
+      "id": "cl.blandskron/kronmcp",
+      "namespace": "cl.blandskron",
+      "name": "kronmcp",
+      "displayName": "KronMCP",
+      "summary": "Self-hosted MCP gateway and tool governance platform powered by Agnara (in construction; E1 in progress, no published release yet).",
+      "category": "mcp-gateway",
+      "componentType": "gateway",
+      "lifecycle": "in-development",
+      "installable": false,
+      "standalone": false,
+      "ecosystemIndependent": false,
+      "latest": null,
+      "latestStable": null,
+      "capabilities": [
+        "mcp.gateway.execution-core",
+        "mcp.upstream.inspection"
+      ],
+      "distributionTypes": [
+        "git-source"
+      ],
+      "license": "Apache-2.0",
+      "validationStatus": "provisional",
+      "validationLevel": "official",
+      "verifiedAt": "2026-12-27",
+      "manifestPath": "catalog/v1/components/cl.blandskron/kronmcp/manifest.json",
+      "manifestUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/components/cl.blandskron/kronmcp/manifest.json",
+      "repository": "https://github.com/Blandskron/KronMCP",
+      "llmsTxt": null,
+      "skillsCount": 0
+    },
+    {
+      "id": "cl.blandskron/kronrag",
+      "namespace": "cl.blandskron",
+      "name": "kronrag",
+      "displayName": "KronRAG",
+      "summary": "Self-hosted open-source RAG platform for document ingestion, hybrid vector/BM25 retrieval, and grounded answers with citations.",
+      "category": "knowledge-retrieval",
+      "componentType": "service",
+      "lifecycle": "beta",
+      "installable": true,
+      "standalone": true,
+      "ecosystemIndependent": true,
+      "latest": "0.2.0",
+      "latestStable": null,
+      "capabilities": [
+        "observability.telemetry.hooks",
+        "rag.document.chunking",
+        "rag.document.ingestion",
+        "rag.evaluation.metrics",
+        "rag.generation.grounded",
+        "rag.retrieval.hybrid",
+        "security.access.document-acl",
+        "security.privacy.redaction"
+      ],
+      "distributionTypes": [
+        "docker-compose",
+        "git-source",
+        "oci"
+      ],
+      "license": "Apache-2.0",
+      "validationStatus": "verified",
+      "validationLevel": "official",
+      "verifiedAt": "2026-12-27",
+      "manifestPath": "catalog/v1/components/cl.blandskron/kronrag/manifest.json",
+      "manifestUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/components/cl.blandskron/kronrag/manifest.json",
+      "repository": "https://github.com/Blandskron/KronRAG",
+      "llmsTxt": "https://raw.githubusercontent.com/Blandskron/KronRAG/main/llms.txt",
+      "skillsCount": 0
+    }
+  ]
+}

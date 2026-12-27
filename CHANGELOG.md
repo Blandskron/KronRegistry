@@ -1,0 +1,45 @@
+# Changelog
+
+All notable changes to **KronRegistry** are documented in this file.
+
+This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning](https://semver.org/).
+
+## [0.3.0] - 2026-12-27 (Cycle 3 — Dependency & Compatibility Resolution)
+
+### Added
+
+- **SemVer Range Engine (`src/domain/semver-range.mjs`):** Zero-dependency parser and evaluator supporting exact matches (`=`, `==`), inequality (`!=`), comparison bounds including partial minor bounds (`>=1.0.4,<1.1`), caret (`^`), tilde (`~`), wildcards (`*`, `1.x`), AND/OR composition, safe prerelease matching, and `maxSatisfying`.
+- **Dependency & Compatibility Resolver (`src/application/resolver.mjs`, `scripts/resolve.mjs`):** Computes deterministic topological install plans, multi-constraint version satisfaction, optional integration suggestions (`--include-optional`), aggregated runtime requirements & services, container platform architecture intersections, and structured conflict/warning diagnostics (`--strict-installable`, `--json`).
+- **Static Compatibility Matrix & Schemas:** Added `registry/v1/compatibility.json`, `schemas/v1/compatibility.schema.json`, and `schemas/v1/resolution-plan.schema.json`, validated automatically in `npm run validate`.
+- **Semantic Rule Enhancement:** `src/domain/rules.mjs` now validates SemVer range syntax on all `componentId` dependencies.
+- **ADR & Tests:** Added [ADR-0006](docs/adr/ADR-0006-dependency-and-compatibility-resolution.md), `tests/semver-range.test.mjs`, and `tests/resolver.test.mjs`.
+
+## [0.2.0] - 2026-12-27 (Cycle 2 — Static Publishing, Search & Discovery)
+
+### Added
+
+- **Static Search Index & Schema:** Deterministically generated `registry/v1/search-index.json` with normalized search tokens and 8 facet buckets, validated by `schemas/v1/search-index.schema.json`.
+- **Multi-Facet Query Engine & CLI (`src/application/query-engine.mjs`, `scripts/search.mjs`):** Zero-dependency filtering by text, category, capability (AND semantics), lifecycle, license, protocol, runtime, distribution type, platform, and installable/standalone flags with deterministic ranking and `--json` output.
+- **Static HTTP Smoke Verification (`src/application/smoke-checker.mjs`, `scripts/smoke-site.mjs`):** Ephemeral loopback HTTP verifier checking `200 OK`, CORS, `Content-Type`, JSON parseability, link integrity across all 22 published static endpoints, and `404` blocking of non-public files.
+- **GitHub Pages Deployment Workflow (`.github/workflows/pages.yml`):** SHA-pinned static staging and Pages publishing gated behind `npm run quality`.
+- **ADR & Tests:** Added [ADR-0005](docs/adr/ADR-0005-static-search-index-and-pages-publishing.md), `tests/query-engine.test.mjs`, and `tests/smoke-site.test.mjs`.
+
+## [0.1.0] - 2026-12-27 (Cycle 1 Foundation)
+
+### Added
+
+- **Static Registry Architecture:** JSON + JSON Schema Draft 2020-12 + GitHub Pages-compatible layout (`.nojekyll`, `.well-known/kronregistry.json`, `schemas/v1/`, `catalog/v1/`, `registry/v1/`, `llms.txt`).
+- **Normative Schemas (`schemas/v1/`):**
+  - `component.schema.json` (v1.0.0) covering identity, category, capabilities, versions, requirements, dependencies, compatibility, distribution, interfaces (docs, API contracts, Agent Skills), governance (license, security, validation), and reverse-DNS `extensions`.
+  - `taxonomy.schema.json`, `index.schema.json`, and `discovery.schema.json`.
+- **Controlled Taxonomy (`catalog/v1/taxonomy.json`):** 10 provider-neutral categories and 25 standardized functional capability identifiers.
+- **Verified Initial Catalog (`catalog/v1/components/cl.blandskron/`):**
+  - `cl.blandskron/kroniam` (`stable`, `1.1.0`, Docker Hub OCI + Compose + OpenAPI 3.1.0)
+  - `cl.blandskron/agnara` (`stable`, `1.0.4`, 7 PyPI distributions + 2 Agent Skills)
+  - `cl.blandskron/kronrag` (`beta`, `0.2.0`, Docker Hub OCI + PostgreSQL/pgvector + OpenAPI 3.1.0)
+  - `cl.blandskron/krondesignsystem` (`alpha`, `0.1.0-alpha.1`, npm + static ZIP + 12 Agent Skills)
+  - `cl.blandskron/kronllm` (`in-development`, unreleased E0 foundation, `installable: false`)
+  - `cl.blandskron/kronmcp` (`in-development`, unreleased E1 core, `installable: false`, required dependency `cl.blandskron/agnara >=1.0.4,<1.1`)
+- **Zero-Dependency Validation & Build Engine (`src/`, `scripts/`):** Pure JSON Schema Draft 2020-12 validator, SemVer 2.0.0 parser/comparator, modular semantic rules (path parity, taxonomy alignment, versioning honesty, freshness thresholds, dependency cycle detection), and deterministic static projection builder.
+- **Automated Tests & CI:** 18 unit and integration tests (`tests/*.test.mjs`) and cross-platform GitHub Actions workflow (`.github/workflows/ci.yml` on Linux, Windows, macOS with SHA-pinned actions).
+- **Public Documentation & Planning:** `README.md`, `AGENTS.md`, `CONTRIBUTING.md`, `SECURITY.md`, 7-cycle `ROADMAP.md`, `docs/ARCHITECTURE.md`, `docs/MANIFEST_SPEC.md`, `docs/AGENT_GUIDE.md`, `docs/research/REGISTRY_CONTRACTS.md`, and ADRs 0001–0004.

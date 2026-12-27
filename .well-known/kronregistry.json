@@ -1,0 +1,31 @@
+{
+  "$schema": "../schemas/v1/discovery.schema.json",
+  "schemaVersion": "1.0.0",
+  "registry": {
+    "id": "cl.blandskron/kronregistry",
+    "name": "KronRegistry",
+    "description": "Open-source, provider-neutral, machine-readable registry of infrastructure components for developers and AI agents.",
+    "baseUrl": "https://blandskron.github.io/KronRegistry/",
+    "repository": "https://github.com/Blandskron/KronRegistry",
+    "maintainer": "BLANDSKRON (https://blandskron.cl)"
+  },
+  "endpoints": {
+    "index": "https://blandskron.github.io/KronRegistry/registry/v1/index.json",
+    "capabilities": "https://blandskron.github.io/KronRegistry/registry/v1/capabilities.json",
+    "categories": "https://blandskron.github.io/KronRegistry/registry/v1/categories.json",
+    "searchIndex": "https://blandskron.github.io/KronRegistry/registry/v1/search-index.json",
+    "compatibility": "https://blandskron.github.io/KronRegistry/registry/v1/compatibility.json",
+    "taxonomy": "https://blandskron.github.io/KronRegistry/catalog/v1/taxonomy.json",
+    "llmsTxt": "https://blandskron.github.io/KronRegistry/llms.txt",
+    "componentManifestTemplate": "https://blandskron.github.io/KronRegistry/catalog/v1/components/{namespace}/{name}/manifest.json"
+  },
+  "schemas": {
+    "component": "https://blandskron.github.io/KronRegistry/schemas/v1/component.schema.json",
+    "index": "https://blandskron.github.io/KronRegistry/schemas/v1/index.schema.json",
+    "taxonomy": "https://blandskron.github.io/KronRegistry/schemas/v1/taxonomy.schema.json",
+    "discovery": "https://blandskron.github.io/KronRegistry/schemas/v1/discovery.schema.json",
+    "searchIndex": "https://blandskron.github.io/KronRegistry/schemas/v1/search-index.schema.json",
+    "compatibility": "https://blandskron.github.io/KronRegistry/schemas/v1/compatibility.schema.json",
+    "resolutionPlan": "https://blandskron.github.io/KronRegistry/schemas/v1/resolution-plan.schema.json"
+  }
+}

@@ -1,0 +1,173 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://blandskron.github.io/KronRegistry/schemas/v1/compatibility.schema.json",
+  "title": "KronRegistry Compatibility Matrix Schema v1",
+  "description": "Deterministically derived static dependency, integration, incompatibility, and runtime compatibility matrix across registered components.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "$schema",
+    "schemaVersion",
+    "componentCount",
+    "components"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "minLength": 1
+    },
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "componentCount": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "components": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/compatibilityNode"
+      }
+    }
+  },
+  "$defs": {
+    "nonEmptyString": {
+      "type": "string",
+      "minLength": 1
+    },
+    "semver": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(?:-[0-9A-Za-z-]+(?:\\.[0-9A-Za-z-]+)*)?(?:\\+[0-9A-Za-z-]+(?:\\.[0-9A-Za-z-]+)*)?$"
+    },
+    "componentEdge": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["componentId", "versionRange", "purpose"],
+      "properties": {
+        "componentId": { "$ref": "#/$defs/nonEmptyString" },
+        "versionRange": { "$ref": "#/$defs/nonEmptyString" },
+        "purpose": { "$ref": "#/$defs/nonEmptyString" }
+      }
+    },
+    "integrationEdge": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["target", "relationship", "verified"],
+      "properties": {
+        "componentId": { "$ref": "#/$defs/nonEmptyString" },
+        "target": { "$ref": "#/$defs/nonEmptyString" },
+        "relationship": { "$ref": "#/$defs/nonEmptyString" },
+        "verified": { "type": "boolean" },
+        "notes": { "type": "string" }
+      }
+    },
+    "incompatibilityEdge": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["target", "reason"],
+      "properties": {
+        "componentId": { "$ref": "#/$defs/nonEmptyString" },
+        "target": { "$ref": "#/$defs/nonEmptyString" },
+        "reason": { "$ref": "#/$defs/nonEmptyString" }
+      }
+    },
+    "compatibilityNode": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "displayName",
+        "lifecycle",
+        "installable",
+        "standalone",
+        "ecosystemIndependent",
+        "latest",
+        "latestStable",
+        "availableVersions",
+        "platforms",
+        "protocols",
+        "requiredComponents",
+        "optionalComponents",
+        "requiredBy",
+        "runtimeServices",
+        "integratesWith",
+        "incompatibleWith"
+      ],
+      "properties": {
+        "id": { "$ref": "#/$defs/nonEmptyString" },
+        "displayName": { "$ref": "#/$defs/nonEmptyString" },
+        "lifecycle": {
+          "enum": [
+            "in-development",
+            "experimental",
+            "alpha",
+            "beta",
+            "stable",
+            "deprecated",
+            "archived"
+          ]
+        },
+        "installable": { "type": "boolean" },
+        "standalone": { "type": "boolean" },
+        "ecosystemIndependent": { "type": "boolean" },
+        "latest": {
+          "oneOf": [{ "$ref": "#/$defs/semver" }, { "type": "null" }]
+        },
+        "latestStable": {
+          "oneOf": [{ "$ref": "#/$defs/semver" }, { "type": "null" }]
+        },
+        "availableVersions": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/semver" }
+        },
+        "platforms": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/nonEmptyString" }
+        },
+        "protocols": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/nonEmptyString" }
+        },
+        "requiredComponents": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/componentEdge" }
+        },
+        "optionalComponents": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/componentEdge" }
+        },
+        "requiredBy": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/nonEmptyString" }
+        },
+        "runtimeServices": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name", "required", "purpose"],
+            "properties": {
+              "name": { "$ref": "#/$defs/nonEmptyString" },
+              "required": { "type": "boolean" },
+              "versionConstraint": { "$ref": "#/$defs/nonEmptyString" },
+              "purpose": { "$ref": "#/$defs/nonEmptyString" }
+            }
+          }
+        },
+        "integratesWith": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/integrationEdge" }
+        },
+        "incompatibleWith": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/incompatibilityEdge" }
+        }
+      }
+    }
+  }
+}

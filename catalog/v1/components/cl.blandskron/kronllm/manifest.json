@@ -1,0 +1,160 @@
+{
+  "$schema": "../../../../../schemas/v1/component.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "cl.blandskron/kronllm",
+  "namespace": "cl.blandskron",
+  "name": "kronllm",
+  "displayName": "KronLLM",
+  "summary": "Self-hosted, provider-agnostic LLM gateway (in construction; E0 foundation stage with no installable release yet).",
+  "description": "KronLLM is designed as a self-hosted, open-source LLM gateway providing a unified API across cloud and local models with permissions, budgets, routing, and observability. As verified in its official repository, KronLLM is currently in stage E0 (foundation): development tooling, architectural boundaries, CI, test container build, and the canonical protocol translation layer exist, but no functional server release has been published yet. The first usable version is planned as 0.1.",
+  "category": "llm-gateway",
+  "tags": [
+    "llm",
+    "llm-gateway",
+    "llmops",
+    "self-hosted",
+    "ai-agents",
+    "in-development"
+  ],
+  "componentType": "gateway",
+  "lifecycle": "in-development",
+  "vendor": {
+    "name": "BLANDSKRON",
+    "url": "https://blandskron.cl",
+    "repository": "https://github.com/Blandskron/KronLLM",
+    "maintainers": [
+      {
+        "name": "Blandskron",
+        "url": "https://github.com/Blandskron"
+      }
+    ]
+  },
+  "capabilities": [
+    {
+      "id": "llm.protocol.translation",
+      "summary": "Canonical LLM request/response data model and wire translation to OpenAI Chat Completions, Anthropic Messages, and Google Gemini formats (unit and contract tested without outbound dispatch; gateway server runtime not yet implemented).",
+      "maturity": "experimental",
+      "protocols": ["OpenAI Chat Completions", "Anthropic Messages", "Google Gemini"],
+      "evidence": "https://github.com/Blandskron/KronLLM/blob/main/CHANGELOG.md"
+    }
+  ],
+  "versioning": {
+    "scheme": "semver",
+    "latest": null,
+    "latestStable": null,
+    "sourceVersion": "0.0.0",
+    "versions": [],
+    "policy": "No public release exists yet (source placeholder 0.0.0). Planned SemVer progression begins at 0.1 for the initial usable gateway and freezes the contract at 1.0."
+  },
+  "requirements": {
+    "runtimes": [
+      {
+        "name": "python",
+        "version": ">=3.14,<3.15",
+        "required": true,
+        "notes": "Development and test runtime managed via uv."
+      },
+      {
+        "name": "docker",
+        "required": false,
+        "notes": "Dockerfile targets python:3.14.11-slim-trixie (amd64/arm64) for local build validation; no production server entrypoint yet."
+      }
+    ],
+    "platforms": [
+      "linux/amd64",
+      "linux/arm64"
+    ],
+    "storage": [],
+    "resources": {
+      "recommendedMemoryMb": null,
+      "notes": "Not yet installable as a runtime service; check ROADMAP.md for stage E1 (0.1)."
+    }
+  },
+  "dependencies": {
+    "required": [],
+    "optional": [],
+    "runtimeServices": []
+  },
+  "compatibility": {
+    "standalone": true,
+    "ecosystemIndependent": true,
+    "protocols": [],
+    "standards": [
+      "OCI Image"
+    ],
+    "integratesWith": [],
+    "incompatibleWith": []
+  },
+  "distribution": {
+    "primary": "git-source",
+    "installable": false,
+    "packages": [
+      {
+        "registryType": "git-source",
+        "identifier": "https://github.com/Blandskron/KronLLM.git",
+        "version": "unreleased",
+        "registryUrl": "https://github.com/Blandskron/KronLLM",
+        "runtimeHint": "uv",
+        "installCommand": "git clone https://github.com/Blandskron/KronLLM.git && cd KronLLM && uv sync && uv run pytest",
+        "role": "development-source",
+        "notes": "Under active construction (stage E0). A 0.0.0 placeholder image exists on Docker Hub, but the repository explicitly states there is nothing installable or ready for use yet."
+      }
+    ],
+    "remotes": []
+  },
+  "interfaces": {
+    "documentation": {
+      "homepage": null,
+      "readme": "https://github.com/Blandskron/KronLLM/blob/main/README.md",
+      "llmsTxt": null,
+      "agentGuide": null,
+      "changelog": "https://github.com/Blandskron/KronLLM/blob/main/CHANGELOG.md",
+      "guides": [
+        {
+          "title": "Architecture Specification",
+          "url": "https://github.com/Blandskron/KronLLM/blob/main/docs/arquitectura.md"
+        },
+        {
+          "title": "Architectural Decisions",
+          "url": "https://github.com/Blandskron/KronLLM/blob/main/docs/decisiones.md"
+        },
+        {
+          "title": "Roadmap",
+          "url": "https://github.com/Blandskron/KronLLM/blob/main/ROADMAP.md"
+        }
+      ]
+    },
+    "apiContracts": [],
+    "skills": []
+  },
+  "governance": {
+    "license": "Apache-2.0",
+    "licenseUrl": "https://github.com/Blandskron/KronLLM/blob/main/LICENSE",
+    "noticeUrl": "https://github.com/Blandskron/KronLLM/blob/main/NOTICE",
+    "security": {
+      "policyUrl": "https://github.com/Blandskron/KronLLM/blob/main/SECURITY.md",
+      "advisoriesUrl": "https://github.com/Blandskron/KronLLM/security/advisories/new",
+      "threatModelUrl": "https://github.com/Blandskron/KronLLM/blob/main/docs/seguridad.md",
+      "externalAudit": false,
+      "knownLimitations": [
+        "Under construction (stage E0): no published version and nothing suitable for installation or production use.",
+        "Canonical protocol translations exist and are tested, but outbound request dispatch, routing, console, and API keys are not yet implemented.",
+        "No external security review has been performed."
+      ]
+    },
+    "validation": {
+      "status": "provisional",
+      "level": "official",
+      "verifiedAt": "2026-12-27",
+      "verifiedBy": "cl.blandskron/kronregistry-maintainers",
+      "evidence": [
+        {
+          "kind": "repository",
+          "url": "https://github.com/Blandskron/KronLLM",
+          "summary": "Verified pyproject.toml (0.0.0), README.md, AGENTS.md, CHANGELOG.md, and ROADMAP.md confirming E0 construction state and no usable release."
+        }
+      ]
+    }
+  },
+  "extensions": {}
+}

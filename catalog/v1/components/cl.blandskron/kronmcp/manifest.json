@@ -1,0 +1,195 @@
+{
+  "$schema": "../../../../../schemas/v1/component.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "cl.blandskron/kronmcp",
+  "namespace": "cl.blandskron",
+  "name": "kronmcp",
+  "displayName": "KronMCP",
+  "summary": "Self-hosted MCP gateway and tool governance platform powered by Agnara (in construction; E1 in progress, no published release yet).",
+  "description": "KronMCP is designed as a self-hosted Model Context Protocol (MCP) gateway and tool management platform powered by Agnara. As verified in its official repository, KronMCP has completed stage E0 (foundation) and is currently building stage E1: a tested execution core (upstream MCP client, Agnara capability engine, stateless MCP gateway, SSRF-protected outbound networking, secret sealing/key rotation, and the kronmcp inspect CLI) exists in source, but there is no console, user management, API key issuance, or published release yet.",
+  "category": "mcp-gateway",
+  "tags": [
+    "mcp",
+    "mcp-gateway",
+    "model-context-protocol",
+    "agnara",
+    "ai-agents",
+    "self-hosted",
+    "in-development"
+  ],
+  "componentType": "gateway",
+  "lifecycle": "in-development",
+  "vendor": {
+    "name": "BLANDSKRON",
+    "url": "https://blandskron.cl",
+    "repository": "https://github.com/Blandskron/KronMCP",
+    "maintainers": [
+      {
+        "name": "Blandskron",
+        "url": "https://github.com/Blandskron"
+      }
+    ]
+  },
+  "capabilities": [
+    {
+      "id": "mcp.upstream.inspection",
+      "summary": "CLI command (kronmcp inspect) discovers remote MCP servers, reports protocol version, and classifies publishable vs rejected tools without executing them.",
+      "maturity": "experimental",
+      "protocols": ["Model Context Protocol (MCP)"],
+      "evidence": "https://github.com/Blandskron/KronMCP/blob/main/README.md"
+    },
+    {
+      "id": "mcp.gateway.execution-core",
+      "summary": "Programmatically tested MCP gateway execution plane wrapping remote MCP tools as Agnara capabilities with validation, permission checks, timeouts, and SSRF-protected outbound networking (console, users, and API keys not yet implemented).",
+      "maturity": "experimental",
+      "protocols": ["Model Context Protocol (MCP)"],
+      "evidence": "https://github.com/Blandskron/KronMCP/blob/main/docs/arquitectura.md"
+    }
+  ],
+  "versioning": {
+    "scheme": "semver",
+    "latest": null,
+    "latestStable": null,
+    "sourceVersion": "0.0.0",
+    "versions": [],
+    "policy": "No public release exists yet (source placeholder 0.0.0; no Docker Hub or PyPI artifacts). Planned SemVer progression begins at 0.1 (E1 MVP) and reaches contract stability at 1.0."
+  },
+  "requirements": {
+    "runtimes": [
+      {
+        "name": "python",
+        "version": ">=3.14,<3.15",
+        "required": true,
+        "notes": "Managed via uv; required to run kronmcp inspect or test suite from source."
+      },
+      {
+        "name": "docker",
+        "required": false,
+        "notes": "Dockerfile exists for local test image builds (amd64/arm64); no image is published yet."
+      }
+    ],
+    "platforms": [
+      "linux/amd64",
+      "linux/arm64"
+    ],
+    "storage": [
+      "sqlite",
+      "postgresql"
+    ],
+    "resources": {
+      "recommendedMemoryMb": null,
+      "notes": "Not yet a deployable product; kronmcp serve starts an empty instance returning 401 until E1 adds keys and control plane."
+    }
+  },
+  "dependencies": {
+    "required": [
+      {
+        "componentId": "cl.blandskron/agnara",
+        "name": "agnara",
+        "registryType": "pypi",
+        "versionRange": ">=1.0.4,<1.1",
+        "purpose": "Core capability execution engine enforcing permissions, validation, and invocation lifecycle."
+      }
+    ],
+    "optional": [],
+    "runtimeServices": [
+      {
+        "name": "PostgreSQL",
+        "required": false,
+        "purpose": "Optional database backend (SQLite supported for local runs)."
+      }
+    ]
+  },
+  "compatibility": {
+    "standalone": false,
+    "ecosystemIndependent": false,
+    "protocols": [
+      "Model Context Protocol (MCP)"
+    ],
+    "standards": [
+      "OCI Image"
+    ],
+    "integratesWith": [
+      {
+        "componentId": "cl.blandskron/agnara",
+        "target": "Agnara",
+        "relationship": "powered-by",
+        "verified": true,
+        "notes": "Verified direct dependency agnara>=1.0.4,<1.1 in pyproject.toml; does not require KronIAM, KronLLM, or KronRAG."
+      }
+    ],
+    "incompatibleWith": []
+  },
+  "distribution": {
+    "primary": "git-source",
+    "installable": false,
+    "packages": [
+      {
+        "registryType": "git-source",
+        "identifier": "https://github.com/Blandskron/KronMCP.git",
+        "version": "unreleased",
+        "registryUrl": "https://github.com/Blandskron/KronMCP",
+        "runtimeHint": "uv",
+        "installCommand": "git clone https://github.com/Blandskron/KronMCP.git && cd KronMCP && uv sync && uv run kronmcp inspect https://example.com/mcp",
+        "role": "development-source",
+        "notes": "No published release or container image exists yet; only source inspection CLI and core tests are available."
+      }
+    ],
+    "remotes": []
+  },
+  "interfaces": {
+    "documentation": {
+      "homepage": null,
+      "readme": "https://github.com/Blandskron/KronMCP/blob/main/README.md",
+      "llmsTxt": null,
+      "agentGuide": null,
+      "changelog": "https://github.com/Blandskron/KronMCP/blob/main/CHANGELOG.md",
+      "guides": [
+        {
+          "title": "Architecture & MCP Compatibility",
+          "url": "https://github.com/Blandskron/KronMCP/blob/main/docs/arquitectura.md"
+        },
+        {
+          "title": "Architectural Decisions",
+          "url": "https://github.com/Blandskron/KronMCP/blob/main/docs/decisiones.md"
+        },
+        {
+          "title": "Roadmap",
+          "url": "https://github.com/Blandskron/KronMCP/blob/main/ROADMAP.md"
+        }
+      ]
+    },
+    "apiContracts": [],
+    "skills": []
+  },
+  "governance": {
+    "license": "Apache-2.0",
+    "licenseUrl": "https://github.com/Blandskron/KronMCP/blob/main/LICENSE",
+    "noticeUrl": "https://github.com/Blandskron/KronMCP/blob/main/NOTICE",
+    "security": {
+      "policyUrl": "https://github.com/Blandskron/KronMCP/blob/main/SECURITY.md",
+      "advisoriesUrl": "https://github.com/Blandskron/KronMCP/security/advisories/new",
+      "threatModelUrl": "https://github.com/Blandskron/KronMCP/blob/main/docs/seguridad.md",
+      "externalAudit": false,
+      "knownLimitations": [
+        "Under construction (stage E1 in progress): no published version, no administrative console, no user accounts, and no issued API keys.",
+        "High-risk operations (delete, execute, payments, sensitive data, irreversible actions) are blocked because human approval workflows are not yet implemented.",
+        "No external security review has been performed."
+      ]
+    },
+    "validation": {
+      "status": "provisional",
+      "level": "official",
+      "verifiedAt": "2026-12-27",
+      "verifiedBy": "cl.blandskron/kronregistry-maintainers",
+      "evidence": [
+        {
+          "kind": "repository",
+          "url": "https://github.com/Blandskron/KronMCP",
+          "summary": "Verified pyproject.toml (0.0.0, dependency agnara>=1.0.4,<1.1), README.md, AGENTS.md, CHANGELOG.md, and docs/arquitectura.md; confirmed no Docker Hub image or GitHub release exists."
+        }
+      ]
+    }
+  },
+  "extensions": {}
+}

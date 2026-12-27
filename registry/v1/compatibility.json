@@ -1,0 +1,245 @@
+{
+  "$schema": "../../schemas/v1/compatibility.schema.json",
+  "schemaVersion": "1.0.0",
+  "componentCount": 6,
+  "components": [
+    {
+      "id": "cl.blandskron/agnara",
+      "displayName": "Agnara",
+      "lifecycle": "stable",
+      "installable": true,
+      "standalone": true,
+      "ecosystemIndependent": true,
+      "latest": "1.0.4",
+      "latestStable": "1.0.4",
+      "availableVersions": [
+        "1.0.4",
+        "1.0.3",
+        "1.0.2",
+        "1.0.0"
+      ],
+      "platforms": [
+        "os-independent (py3-none-any)"
+      ],
+      "protocols": [
+        "Agent-to-Agent (A2A) [provisional]",
+        "HTTP/ASGI",
+        "Model Context Protocol (MCP)",
+        "OpenTelemetry API",
+        "Server-Sent Events (SSE)"
+      ],
+      "requiredComponents": [],
+      "optionalComponents": [],
+      "requiredBy": [
+        "cl.blandskron/kronmcp"
+      ],
+      "runtimeServices": [],
+      "integratesWith": [
+        {
+          "componentId": "cl.blandskron/kronmcp",
+          "target": "KronMCP",
+          "relationship": "runtime-dependency-of",
+          "verified": true,
+          "notes": "KronMCP declares agnara>=1.0.4,<1.1 as its execution engine."
+        }
+      ],
+      "incompatibleWith": []
+    },
+    {
+      "id": "cl.blandskron/krondesignsystem",
+      "displayName": "KronDesignSystem",
+      "lifecycle": "alpha",
+      "installable": true,
+      "standalone": true,
+      "ecosystemIndependent": true,
+      "latest": "0.1.0-alpha.1",
+      "latestStable": null,
+      "availableVersions": [
+        "0.1.0-alpha.1"
+      ],
+      "platforms": [
+        "web-browser"
+      ],
+      "protocols": [],
+      "requiredComponents": [],
+      "optionalComponents": [],
+      "requiredBy": [],
+      "runtimeServices": [],
+      "integratesWith": [],
+      "incompatibleWith": []
+    },
+    {
+      "id": "cl.blandskron/kroniam",
+      "displayName": "KronIAM",
+      "lifecycle": "stable",
+      "installable": true,
+      "standalone": true,
+      "ecosystemIndependent": true,
+      "latest": "1.1.0",
+      "latestStable": "1.1.0",
+      "availableVersions": [
+        "1.1.0",
+        "1.0.1",
+        "1.0.0"
+      ],
+      "platforms": [
+        "linux/amd64",
+        "linux/arm64"
+      ],
+      "protocols": [
+        "HTTP/REST",
+        "OAuth 2.0 (Authorization Code + PKCE S256)",
+        "OpenID Connect 1.0",
+        "RFC 9207"
+      ],
+      "requiredComponents": [],
+      "optionalComponents": [],
+      "requiredBy": [],
+      "runtimeServices": [
+        {
+          "name": "PostgreSQL",
+          "required": false,
+          "versionConstraint": "18 | 19 (CI verified)",
+          "purpose": "Optional production database backend; SQLite is built in for local and small deployments."
+        }
+      ],
+      "integratesWith": [
+        {
+          "componentId": "cl.blandskron/kronrag",
+          "target": "KronRAG",
+          "relationship": "optional-identity-provider",
+          "verified": true,
+          "notes": "Verified in KronRAG CI (tests/test_kroniam.py) against blandskron/kroniam:1.0.1."
+        }
+      ],
+      "incompatibleWith": []
+    },
+    {
+      "id": "cl.blandskron/kronllm",
+      "displayName": "KronLLM",
+      "lifecycle": "in-development",
+      "installable": false,
+      "standalone": true,
+      "ecosystemIndependent": true,
+      "latest": null,
+      "latestStable": null,
+      "availableVersions": [],
+      "platforms": [
+        "linux/amd64",
+        "linux/arm64"
+      ],
+      "protocols": [],
+      "requiredComponents": [],
+      "optionalComponents": [],
+      "requiredBy": [],
+      "runtimeServices": [],
+      "integratesWith": [],
+      "incompatibleWith": []
+    },
+    {
+      "id": "cl.blandskron/kronmcp",
+      "displayName": "KronMCP",
+      "lifecycle": "in-development",
+      "installable": false,
+      "standalone": false,
+      "ecosystemIndependent": false,
+      "latest": null,
+      "latestStable": null,
+      "availableVersions": [],
+      "platforms": [
+        "linux/amd64",
+        "linux/arm64"
+      ],
+      "protocols": [
+        "Model Context Protocol (MCP)"
+      ],
+      "requiredComponents": [
+        {
+          "componentId": "cl.blandskron/agnara",
+          "versionRange": ">=1.0.4,<1.1",
+          "purpose": "Core capability execution engine enforcing permissions, validation, and invocation lifecycle."
+        }
+      ],
+      "optionalComponents": [],
+      "requiredBy": [],
+      "runtimeServices": [
+        {
+          "name": "PostgreSQL",
+          "required": false,
+          "purpose": "Optional database backend (SQLite supported for local runs)."
+        }
+      ],
+      "integratesWith": [
+        {
+          "componentId": "cl.blandskron/agnara",
+          "target": "Agnara",
+          "relationship": "powered-by",
+          "verified": true,
+          "notes": "Verified direct dependency agnara>=1.0.4,<1.1 in pyproject.toml; does not require KronIAM, KronLLM, or KronRAG."
+        }
+      ],
+      "incompatibleWith": []
+    },
+    {
+      "id": "cl.blandskron/kronrag",
+      "displayName": "KronRAG",
+      "lifecycle": "beta",
+      "installable": true,
+      "standalone": true,
+      "ecosystemIndependent": true,
+      "latest": "0.2.0",
+      "latestStable": null,
+      "availableVersions": [
+        "0.2.0",
+        "0.1.0"
+      ],
+      "platforms": [
+        "linux/amd64",
+        "linux/arm64"
+      ],
+      "protocols": [
+        "HTTP/REST",
+        "OpenAI-compatible Model API",
+        "OpenTelemetry OTLP",
+        "Prometheus"
+      ],
+      "requiredComponents": [],
+      "optionalComponents": [
+        {
+          "componentId": "cl.blandskron/kroniam",
+          "versionRange": ">=1.0.1,<2.0.0",
+          "purpose": "Optional user token verification for enforcing per-person document access principals."
+        }
+      ],
+      "requiredBy": [],
+      "runtimeServices": [
+        {
+          "name": "OpenAI-compatible Model Server",
+          "required": false,
+          "purpose": "Optional external embeddings, reranking, or answer generation provider (e.g., OpenAI, Azure OpenAI, Ollama, vLLM)."
+        },
+        {
+          "name": "PostgreSQL with pgvector",
+          "required": true,
+          "versionConstraint": "pgvector 0.8.7-pg18 | 1.0.0-pg18 (CI verified)",
+          "purpose": "Primary relational, full-text, and vector index store."
+        },
+        {
+          "name": "S3-compatible Object Storage",
+          "required": false,
+          "purpose": "Optional external blob storage alternative to local container volumes."
+        }
+      ],
+      "integratesWith": [
+        {
+          "componentId": "cl.blandskron/kroniam",
+          "target": "KronIAM",
+          "relationship": "optional-identity-provider",
+          "verified": true,
+          "notes": "Verified in CI (tests/test_kroniam.py) against blandskron/kroniam:1.0.1."
+        }
+      ],
+      "incompatibleWith": []
+    }
+  ]
+}

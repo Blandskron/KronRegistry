@@ -1,0 +1,286 @@
+{
+  "$schema": "../../../../../schemas/v1/component.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "cl.blandskron/kroniam",
+  "namespace": "cl.blandskron",
+  "name": "kroniam",
+  "displayName": "KronIAM",
+  "summary": "Self-hosted open-source OpenID Connect and OAuth 2.0 identity and access management platform.",
+  "description": "KronIAM is a self-hosted identity and access management service built with Django and distributed as a multi-architecture container image. It centralizes users, organizations, groups, roles, invitations, and application access using OpenID Connect 1.0 and OAuth 2.0 with mandatory PKCE (S256), an administrative console, audit logging, and a documented read-only REST API.",
+  "category": "identity-access",
+  "tags": [
+    "iam",
+    "oidc",
+    "oauth2",
+    "pkce",
+    "authentication",
+    "authorization",
+    "self-hosted",
+    "django"
+  ],
+  "componentType": "service",
+  "lifecycle": "stable",
+  "vendor": {
+    "name": "BLANDSKRON",
+    "url": "https://blandskron.cl",
+    "repository": "https://github.com/Blandskron/KronIAM",
+    "maintainers": [
+      {
+        "name": "Blandskron",
+        "url": "https://github.com/Blandskron"
+      }
+    ]
+  },
+  "capabilities": [
+    {
+      "id": "identity.oidc.provider",
+      "summary": "OpenID Connect 1.0 provider with discovery (/.well-known/openid-configuration), RS256 ID tokens, rotating JWKS, RFC 9207 iss, and prompt=create (since 1.1.0).",
+      "maturity": "stable",
+      "protocols": ["OpenID Connect 1.0", "RFC 9207", "OIDC prompt=create 1.0"],
+      "evidence": "https://github.com/Blandskron/KronIAM/blob/main/docs/guias/contrato.md"
+    },
+    {
+      "id": "identity.oauth2.authorization",
+      "summary": "OAuth 2.0 Authorization Code flow with mandatory PKCE S256, rotating refresh tokens, token introspection, token revocation, and client credentials for API clients.",
+      "maturity": "stable",
+      "protocols": ["OAuth 2.0", "PKCE S256"],
+      "evidence": "https://github.com/Blandskron/KronIAM/blob/main/docs/guias/contrato.md"
+    },
+    {
+      "id": "identity.authentication.methods",
+      "summary": "Supports Argon2 passwords, passkeys (WebAuthn), email sign-in codes, MFA, and optional external sign-in via Google, Microsoft, GitHub, or custom OIDC providers.",
+      "maturity": "stable",
+      "protocols": ["WebAuthn", "TOTP/MFA", "OpenID Connect 1.0"],
+      "evidence": "https://github.com/Blandskron/KronIAM/blob/main/docs/ESTADO.md"
+    },
+    {
+      "id": "identity.rbac.multi-tenant",
+      "summary": "Manages accounts, organizations, groups, roles, applications, invitations, and a self-service account portal with default-deny authorization.",
+      "maturity": "stable",
+      "evidence": "https://github.com/Blandskron/KronIAM/blob/main/docs/ESTADO.md"
+    },
+    {
+      "id": "observability.audit-log",
+      "summary": "Structured JSON logging without secrets or emails and a read-only audit event API with cursor pagination.",
+      "maturity": "stable",
+      "evidence": "https://github.com/Blandskron/KronIAM/blob/main/docs/api/openapi-v1.json"
+    },
+    {
+      "id": "operations.backup-restore",
+      "summary": "Encrypted online backup, verification, and clean restoration for SQLite deployments, plus PostgreSQL production operation guides.",
+      "maturity": "stable",
+      "evidence": "https://github.com/Blandskron/KronIAM/blob/main/docs/ESTADO.md"
+    }
+  ],
+  "versioning": {
+    "scheme": "semver",
+    "latest": "1.1.0",
+    "latestStable": "1.1.0",
+    "sourceVersion": "1.1.0",
+    "versions": [
+      {
+        "version": "1.1.0",
+        "channel": "stable",
+        "releasedAt": "2026-12-24",
+        "sourceTag": "v1.1.0",
+        "releaseUrl": "https://github.com/Blandskron/KronIAM/releases/tag/v1.1.0",
+        "notes": "Adds OIDC prompt=create support and stability maintenance updates."
+      },
+      {
+        "version": "1.0.1",
+        "channel": "stable",
+        "releasedAt": "2026-12-23",
+        "sourceTag": "v1.0.1",
+        "releaseUrl": "https://github.com/Blandskron/KronIAM/releases/tag/v1.0.1"
+      },
+      {
+        "version": "1.0.0",
+        "channel": "stable",
+        "releasedAt": "2026-12-22",
+        "sourceTag": "v1.0.0",
+        "releaseUrl": "https://github.com/Blandskron/KronIAM/releases/tag/v1.0.0",
+        "notes": "Initial stable 1.x contract release."
+      }
+    ],
+    "policy": "Semantic Versioning; since 1.0.0 the application contract is additive within major version 1. Only the latest stable release receives security fixes."
+  },
+  "requirements": {
+    "runtimes": [
+      {
+        "name": "docker",
+        "required": false,
+        "notes": "Recommended deployment runtime via Docker or Docker Compose using blandskron/kroniam."
+      },
+      {
+        "name": "python",
+        "version": ">=3.14,<3.15",
+        "required": false,
+        "notes": "Required only when running directly from source (managed with uv)."
+      }
+    ],
+    "platforms": [
+      "linux/amd64",
+      "linux/arm64"
+    ],
+    "storage": [
+      "sqlite",
+      "postgresql"
+    ],
+    "resources": {
+      "recommendedMemoryMb": null,
+      "notes": "Runs as a single unprivileged container (UID 10001) with read-only root filesystem support."
+    }
+  },
+  "dependencies": {
+    "required": [],
+    "optional": [],
+    "runtimeServices": [
+      {
+        "name": "PostgreSQL",
+        "required": false,
+        "versionConstraint": "18 | 19 (CI verified)",
+        "purpose": "Optional production database backend; SQLite is built in for local and small deployments."
+      }
+    ]
+  },
+  "compatibility": {
+    "standalone": true,
+    "ecosystemIndependent": true,
+    "protocols": [
+      "OpenID Connect 1.0",
+      "OAuth 2.0 (Authorization Code + PKCE S256)",
+      "RFC 9207",
+      "HTTP/REST"
+    ],
+    "standards": [
+      "OpenAPI 3.1.0",
+      "OCI Image"
+    ],
+    "integratesWith": [
+      {
+        "componentId": "cl.blandskron/kronrag",
+        "target": "KronRAG",
+        "relationship": "optional-identity-provider",
+        "verified": true,
+        "notes": "Verified in KronRAG CI (tests/test_kroniam.py) against blandskron/kroniam:1.0.1."
+      }
+    ],
+    "incompatibleWith": []
+  },
+  "distribution": {
+    "primary": "oci",
+    "installable": true,
+    "packages": [
+      {
+        "registryType": "oci",
+        "identifier": "docker.io/blandskron/kroniam",
+        "version": "1.1.0",
+        "registryUrl": "https://hub.docker.com/r/blandskron/kroniam",
+        "tags": ["1.1.0", "1.0.1", "1.0.0", "latest"],
+        "platforms": ["linux/amd64", "linux/arm64"],
+        "runtimeHint": "docker",
+        "installCommand": "docker pull blandskron/kroniam:1.1.0",
+        "role": "primary",
+        "provenance": "Published from GitHub Actions with OIDC provenance attestation and attached SBOM."
+      },
+      {
+        "registryType": "docker-compose",
+        "identifier": "Blandskron/KronIAM/deploy/local/compose.yaml",
+        "version": "1.1.0",
+        "artifactUrl": "https://raw.githubusercontent.com/Blandskron/KronIAM/main/deploy/local/compose.yaml",
+        "runtimeHint": "docker compose",
+        "installCommand": "docker compose up -d",
+        "role": "auxiliary",
+        "notes": "Local integration kit designed for developer and coding-agent onboarding."
+      },
+      {
+        "registryType": "git-source",
+        "identifier": "https://github.com/Blandskron/KronIAM.git",
+        "version": "1.1.0",
+        "registryUrl": "https://github.com/Blandskron/KronIAM",
+        "runtimeHint": "uv",
+        "installCommand": "git clone https://github.com/Blandskron/KronIAM.git && cd KronIAM && uv run --no-dev kroniam local",
+        "role": "development-source"
+      }
+    ],
+    "remotes": []
+  },
+  "interfaces": {
+    "documentation": {
+      "homepage": "https://blandskron.github.io/KronIAM/",
+      "readme": "https://github.com/Blandskron/KronIAM/blob/main/README.md",
+      "llmsTxt": "https://raw.githubusercontent.com/Blandskron/KronIAM/main/llms.txt",
+      "agentGuide": "https://raw.githubusercontent.com/Blandskron/KronIAM/main/docs/guias/agente.md",
+      "changelog": "https://github.com/Blandskron/KronIAM/blob/main/CHANGELOG.md",
+      "guides": [
+        {
+          "title": "Application OIDC/OAuth2 Contract",
+          "url": "https://raw.githubusercontent.com/Blandskron/KronIAM/main/docs/guias/contrato.md"
+        },
+        {
+          "title": "Production Deployment Guide",
+          "url": "https://raw.githubusercontent.com/Blandskron/KronIAM/main/docs/guias/produccion.md"
+        },
+        {
+          "title": "Verified Status Matrix",
+          "url": "https://raw.githubusercontent.com/Blandskron/KronIAM/main/docs/ESTADO.md"
+        }
+      ]
+    },
+    "apiContracts": [
+      {
+        "type": "openapi",
+        "specVersion": "3.1.0",
+        "url": "https://raw.githubusercontent.com/Blandskron/KronIAM/main/docs/api/openapi-v1.json",
+        "description": "Read-only administrative API for users, roles, audit events, and application member directory."
+      },
+      {
+        "type": "oidc-discovery",
+        "specVersion": "1.0",
+        "endpointPath": "/.well-known/openid-configuration",
+        "description": "Dynamic OpenID Connect discovery document served by every KronIAM instance."
+      }
+    ],
+    "skills": []
+  },
+  "governance": {
+    "license": "Apache-2.0",
+    "licenseUrl": "https://github.com/Blandskron/KronIAM/blob/main/LICENSE",
+    "noticeUrl": "https://github.com/Blandskron/KronIAM/blob/main/NOTICE",
+    "security": {
+      "policyUrl": "https://github.com/Blandskron/KronIAM/blob/main/SECURITY.md",
+      "advisoriesUrl": "https://github.com/Blandskron/KronIAM/security/advisories/new",
+      "threatModelUrl": "https://github.com/Blandskron/KronIAM/blob/main/docs/08-seguridad.md",
+      "externalAudit": false,
+      "knownLimitations": [
+        "No independent third-party security audit has been performed.",
+        "Accessibility has been validated with automated tools and keyboard navigation, not with screen readers or external user testing.",
+        "Only the latest stable release receives security fixes."
+      ]
+    },
+    "validation": {
+      "status": "verified",
+      "level": "official",
+      "verifiedAt": "2026-12-27",
+      "verifiedBy": "cl.blandskron/kronregistry-maintainers",
+      "evidence": [
+        {
+          "kind": "repository",
+          "url": "https://github.com/Blandskron/KronIAM",
+          "summary": "Verified pyproject.toml (1.1.0), Apache-2.0 license, docs/ESTADO.md, llms.txt, and OpenAPI 3.1.0 specification."
+        },
+        {
+          "kind": "release",
+          "url": "https://github.com/Blandskron/KronIAM/releases/tag/v1.1.0",
+          "summary": "Verified official GitHub releases v1.0.0, v1.0.1, and v1.1.0."
+        },
+        {
+          "kind": "registry",
+          "url": "https://hub.docker.com/r/blandskron/kroniam",
+          "summary": "Verified published multi-arch Docker Hub tags 1.0.0, 1.0.1, 1.1.0, and latest (amd64/arm64)."
+        }
+      ]
+    }
+  },
+  "extensions": {}
+}

@@ -1,0 +1,16 @@
+# Dependencies (not expected in zero-dependency mode)
+node_modules/
+
+# Logs and local diagnostics
+*.log
+npm-debug.log*
+
+# OS and editor metadata
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Temporary test outputs
+.tmp/
+coverage/

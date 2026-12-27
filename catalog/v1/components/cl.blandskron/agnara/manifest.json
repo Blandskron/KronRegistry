@@ -1,0 +1,374 @@
+{
+  "$schema": "../../../../../schemas/v1/component.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "cl.blandskron/agnara",
+  "namespace": "cl.blandskron",
+  "name": "agnara",
+  "displayName": "Agnara",
+  "summary": "Python 3.14+ transport-neutral backend capability runtime exposing business operations to direct callers, HTTP/ASGI, and MCP.",
+  "description": "Agnara is an open-source Python 3.14+ capability framework that lets applications define business operations once and expose them through explicit transport adapters without coupling business logic to HTTP, MCP, or LLM SDKs. The core kernel uses only the Python standard library and compiles typed reflection schemas, explicit dependency injection graphs, pre-handler scope/policy checks, risk metadata, and invocation lifecycles.",
+  "category": "backend-framework",
+  "tags": [
+    "python",
+    "python314",
+    "backend-framework",
+    "capabilities",
+    "mcp",
+    "openapi",
+    "asgi",
+    "a2a",
+    "agentic-ai"
+  ],
+  "componentType": "framework",
+  "lifecycle": "stable",
+  "vendor": {
+    "name": "BLANDSKRON",
+    "url": "https://blandskron.cl",
+    "repository": "https://github.com/Blandskron/agnara",
+    "maintainers": [
+      {
+        "name": "Agnara Maintainers",
+        "url": "https://github.com/Blandskron/agnara"
+      }
+    ]
+  },
+  "capabilities": [
+    {
+      "id": "runtime.capability.kernel",
+      "summary": "Zero-dependency Python 3.14 standard-library kernel providing compiled capability definitions, explicit DIContainer lifecycle, pre-handler Principal scope policies, risk/confirmation metadata, and structured invocation outcomes.",
+      "maturity": "stable",
+      "evidence": "https://github.com/Blandskron/agnara/blob/main/docs/MATURITY.md"
+    },
+    {
+      "id": "runtime.adapter.http",
+      "summary": "Explicit HTTP/ASGI transport adapter (agnara-http) with OpenAPI document export, SSE streaming, and embedding guides for Django, FastAPI, Litestar, and Starlette.",
+      "maturity": "stable",
+      "protocols": ["HTTP/ASGI", "Server-Sent Events (SSE)", "OpenAPI"],
+      "evidence": "https://github.com/Blandskron/agnara/blob/main/docs/HTTP_COMPOSITION.md"
+    },
+    {
+      "id": "runtime.adapter.mcp",
+      "summary": "Explicit Model Context Protocol tool exposure adapter (agnara-mcp) preserving pre-handler policies and typed schemas.",
+      "maturity": "stable",
+      "protocols": ["Model Context Protocol (MCP)"],
+      "evidence": "https://github.com/Blandskron/agnara/blob/main/docs/MCP_TOOLS.md"
+    },
+    {
+      "id": "runtime.cli.tooling",
+      "summary": "Command-line tooling (agnara-cli) for capability introspection, runtime doctor checks, OpenAPI export, and project scaffolding.",
+      "maturity": "stable",
+      "evidence": "https://github.com/Blandskron/agnara/blob/main/docs/CLI_SPEC.md"
+    },
+    {
+      "id": "observability.telemetry.hooks",
+      "summary": "Optional OpenTelemetry instrumentation adapter (agnara-telemetry) integrating with host-configured telemetry SDKs.",
+      "maturity": "stable",
+      "protocols": ["OpenTelemetry API"],
+      "evidence": "https://github.com/Blandskron/agnara/blob/main/docs/TELEMETRY.md"
+    },
+    {
+      "id": "runtime.adapter.a2a",
+      "summary": "Provisional Agent-to-Agent (A2A) HTTP adapter (agnara-a2a) under ADR 0099; experimental surface without durable task execution.",
+      "maturity": "experimental",
+      "protocols": ["Agent-to-Agent (A2A)"],
+      "evidence": "https://github.com/Blandskron/agnara/blob/main/docs/A2A_SERVICE.md"
+    }
+  ],
+  "versioning": {
+    "scheme": "semver",
+    "latest": "1.0.4",
+    "latestStable": "1.0.4",
+    "sourceVersion": "1.0.4",
+    "versions": [
+      {
+        "version": "1.0.4",
+        "channel": "stable",
+        "releasedAt": "2026-11-10",
+        "sourceTag": "v1.0.4",
+        "releaseUrl": "https://github.com/Blandskron/agnara/releases/tag/v1.0.4",
+        "notes": "Published across all 7 synchronized PyPI distributions; CLI, OpenAPI serialization, and cancellation fixes."
+      },
+      {
+        "version": "1.0.3",
+        "channel": "stable",
+        "releasedAt": "2026-09-25",
+        "sourceTag": "v1.0.3",
+        "releaseUrl": "https://github.com/Blandskron/agnara/releases/tag/v1.0.3"
+      },
+      {
+        "version": "1.0.2",
+        "channel": "stable",
+        "releasedAt": "2026-09-25",
+        "sourceTag": "v1.0.2",
+        "releaseUrl": "https://github.com/Blandskron/agnara/releases/tag/v1.0.2"
+      },
+      {
+        "version": "1.0.0",
+        "channel": "stable",
+        "releasedAt": "2026-09-23",
+        "sourceTag": "v1.0.0",
+        "releaseUrl": "https://github.com/Blandskron/agnara/releases/tag/v1.0.0",
+        "notes": "First stable 1.x release."
+      }
+    ],
+    "policy": "All seven official PyPI distributions share one synchronized Semantic Version. Note: repository README/llms.txt still cite 1.0.3 as baseline while 1.0.4 is published on GitHub Releases and PyPI."
+  },
+  "requirements": {
+    "runtimes": [
+      {
+        "name": "python",
+        "version": ">=3.14",
+        "required": true,
+        "notes": "Core kernel uses only the Python 3.14 standard library with zero third-party runtime dependencies."
+      }
+    ],
+    "platforms": [
+      "os-independent (py3-none-any)"
+    ],
+    "storage": [],
+    "resources": {
+      "recommendedMemoryMb": null,
+      "notes": "In-process Python library/framework; host application owns server runtime, auth verification, and persistence."
+    }
+  },
+  "dependencies": {
+    "required": [],
+    "optional": [
+      {
+        "name": "mcp",
+        "registryType": "pypi",
+        "versionRange": "==2.2.0",
+        "purpose": "Required only when installing the optional agnara-mcp adapter."
+      },
+      {
+        "name": "opentelemetry-api",
+        "registryType": "pypi",
+        "versionRange": ">=1.45.1,<2",
+        "purpose": "Required only when installing the optional agnara-telemetry adapter."
+      },
+      {
+        "name": "a2a-sdk[http-server]",
+        "registryType": "pypi",
+        "versionRange": "==1.3.0",
+        "purpose": "Required only when installing the experimental agnara-a2a adapter."
+      }
+    ],
+    "runtimeServices": []
+  },
+  "compatibility": {
+    "standalone": true,
+    "ecosystemIndependent": true,
+    "protocols": [
+      "HTTP/ASGI",
+      "Server-Sent Events (SSE)",
+      "Model Context Protocol (MCP)",
+      "OpenTelemetry API",
+      "Agent-to-Agent (A2A) [provisional]"
+    ],
+    "standards": [
+      "OpenAPI",
+      "PEP 427/625 Wheels & SDists",
+      "Agent Skills (SKILL.md)"
+    ],
+    "testedHosts": [
+      "Django 6.1.1",
+      "FastAPI 0.141.1",
+      "Litestar 2.24.0",
+      "Starlette 1.6.0",
+      "Uvicorn 0.52.4"
+    ],
+    "integratesWith": [
+      {
+        "componentId": "cl.blandskron/kronmcp",
+        "target": "KronMCP",
+        "relationship": "runtime-dependency-of",
+        "verified": true,
+        "notes": "KronMCP declares agnara>=1.0.4,<1.1 as its execution engine."
+      }
+    ],
+    "incompatibleWith": []
+  },
+  "distribution": {
+    "primary": "pypi",
+    "installable": true,
+    "packages": [
+      {
+        "registryType": "pypi",
+        "identifier": "agnara",
+        "version": "1.0.4",
+        "registryUrl": "https://pypi.org/project/agnara/",
+        "runtimeHint": "pip",
+        "installCommand": "pip install agnara==1.0.4",
+        "role": "primary",
+        "notes": "Core transport-neutral capability kernel (stdlib only)."
+      },
+      {
+        "registryType": "pypi",
+        "identifier": "agnara-http",
+        "version": "1.0.4",
+        "registryUrl": "https://pypi.org/project/agnara-http/",
+        "runtimeHint": "pip",
+        "installCommand": "pip install agnara-http==1.0.4",
+        "role": "adapter",
+        "notes": "HTTP/ASGI, SSE, and OpenAPI adapter."
+      },
+      {
+        "registryType": "pypi",
+        "identifier": "agnara-mcp",
+        "version": "1.0.4",
+        "registryUrl": "https://pypi.org/project/agnara-mcp/",
+        "runtimeHint": "pip",
+        "installCommand": "pip install agnara-mcp==1.0.4",
+        "role": "adapter",
+        "notes": "Model Context Protocol adapter."
+      },
+      {
+        "registryType": "pypi",
+        "identifier": "agnara-cli",
+        "version": "1.0.4",
+        "registryUrl": "https://pypi.org/project/agnara-cli/",
+        "runtimeHint": "pip",
+        "installCommand": "pip install agnara-cli==1.0.4",
+        "role": "adapter",
+        "notes": "CLI inspection, diagnostics, and scaffolding."
+      },
+      {
+        "registryType": "pypi",
+        "identifier": "agnara-telemetry",
+        "version": "1.0.4",
+        "registryUrl": "https://pypi.org/project/agnara-telemetry/",
+        "runtimeHint": "pip",
+        "installCommand": "pip install agnara-telemetry==1.0.4",
+        "role": "adapter",
+        "notes": "OpenTelemetry instrumentation adapter."
+      },
+      {
+        "registryType": "pypi",
+        "identifier": "agnara-a2a",
+        "version": "1.0.4",
+        "registryUrl": "https://pypi.org/project/agnara-a2a/",
+        "runtimeHint": "pip",
+        "installCommand": "pip install agnara-a2a==1.0.4",
+        "role": "adapter",
+        "notes": "Provisional A2A adapter (experimental surface)."
+      },
+      {
+        "registryType": "pypi",
+        "identifier": "agnara-events",
+        "version": "1.0.4",
+        "registryUrl": "https://pypi.org/project/agnara-events/",
+        "runtimeHint": "pip",
+        "installCommand": "pip install agnara-events==1.0.4",
+        "role": "reserved",
+        "notes": "Reserved distribution name; no runtime event-bus API yet."
+      },
+      {
+        "registryType": "github-release",
+        "identifier": "Blandskron/agnara@v1.0.4",
+        "version": "1.0.4",
+        "artifactUrl": "https://github.com/Blandskron/agnara/releases/tag/v1.0.4",
+        "runtimeHint": "pip",
+        "installCommand": "pip install https://github.com/Blandskron/agnara/releases/download/v1.0.4/agnara-1.0.4-py3-none-any.whl",
+        "role": "auxiliary",
+        "notes": "Wheel and sdist release assets for all 7 distributions."
+      }
+    ],
+    "remotes": []
+  },
+  "interfaces": {
+    "documentation": {
+      "homepage": "https://blandskron.github.io/agnara/",
+      "readme": "https://github.com/Blandskron/agnara/blob/main/README.md",
+      "llmsTxt": "https://raw.githubusercontent.com/Blandskron/agnara/main/llms.txt",
+      "agentGuide": "https://raw.githubusercontent.com/Blandskron/agnara/main/docs/AGENT_GUIDE.md",
+      "changelog": "https://github.com/Blandskron/agnara/blob/main/CHANGELOG.md",
+      "guides": [
+        {
+          "title": "Subsystem Maturity Matrix",
+          "url": "https://raw.githubusercontent.com/Blandskron/agnara/main/docs/MATURITY.md"
+        },
+        {
+          "title": "Agent Selection Criteria",
+          "url": "https://raw.githubusercontent.com/Blandskron/agnara/main/docs/AGENT_SELECTION.md"
+        },
+        {
+          "title": "Public API Policy",
+          "url": "https://raw.githubusercontent.com/Blandskron/agnara/main/docs/PUBLIC_API.md"
+        }
+      ]
+    },
+    "apiContracts": [
+      {
+        "type": "public-api-manifest",
+        "specVersion": "1.0.4",
+        "url": "https://raw.githubusercontent.com/Blandskron/agnara/main/docs/public-api.json",
+        "description": "Machine-readable manifest of canonical public Python exports and stability tiers."
+      },
+      {
+        "type": "json-schema",
+        "specVersion": "1",
+        "url": "https://raw.githubusercontent.com/Blandskron/agnara/main/docs/distributions.json",
+        "description": "Reviewed distribution publication set listing all 7 packages, import roots, and third-party dependencies."
+      },
+      {
+        "type": "json-schema",
+        "url": "https://raw.githubusercontent.com/Blandskron/agnara/main/docs/index.json",
+        "description": "Versioned machine-readable documentation topic index for coding agents."
+      }
+    ],
+    "skills": [
+      {
+        "name": "create-agnara-service",
+        "format": "agentskills",
+        "url": "https://raw.githubusercontent.com/Blandskron/agnara/main/.agents/skills/create-agnara-service/SKILL.md",
+        "description": "Guide for creating a new Python service powered by Agnara capabilities and adapters."
+      },
+      {
+        "name": "extend-agnara-capability",
+        "format": "agentskills",
+        "url": "https://raw.githubusercontent.com/Blandskron/agnara/main/.agents/skills/extend-agnara-capability/SKILL.md",
+        "description": "Guide for extending an existing Agnara application with new capabilities, policies, and contracts."
+      }
+    ]
+  },
+  "governance": {
+    "license": "Apache-2.0",
+    "licenseUrl": "https://github.com/Blandskron/agnara/blob/main/LICENSE",
+    "noticeUrl": null,
+    "security": {
+      "policyUrl": "https://github.com/Blandskron/agnara/blob/main/SECURITY.md",
+      "advisoriesUrl": "https://github.com/Blandskron/agnara/security/advisories/new",
+      "threatModelUrl": "https://github.com/Blandskron/agnara/blob/main/docs/THREAT_MODEL.md",
+      "externalAudit": false,
+      "knownLimitations": [
+        "Agnara authenticates no principals; the embedding host or composition root must verify credentials and pass a Principal.",
+        "Does not provide a durable task runtime, durable idempotency store, telemetry exporter, or event bus (agnara-events is reserved).",
+        "docs/THREAT_MODEL.md is review evidence, not a third-party production-security certification."
+      ]
+    },
+    "validation": {
+      "status": "verified",
+      "level": "official",
+      "verifiedAt": "2026-12-27",
+      "verifiedBy": "cl.blandskron/kronregistry-maintainers",
+      "evidence": [
+        {
+          "kind": "repository",
+          "url": "https://github.com/Blandskron/agnara",
+          "summary": "Verified docs/distributions.json, docs/MATURITY.md, docs/public-api.json, llms.txt, and .agents/skills/."
+        },
+        {
+          "kind": "release",
+          "url": "https://github.com/Blandskron/agnara/releases/tag/v1.0.4",
+          "summary": "Verified GitHub release v1.0.4 with wheel and sdist assets for all 7 distributions."
+        },
+        {
+          "kind": "registry",
+          "url": "https://pypi.org/project/agnara/",
+          "summary": "Verified PyPI version 1.0.4 across agnara, agnara-http, agnara-mcp, agnara-cli, agnara-telemetry, agnara-a2a, and agnara-events."
+        }
+      ]
+    }
+  },
+  "extensions": {}
+}

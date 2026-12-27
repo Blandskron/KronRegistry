@@ -1,0 +1,33 @@
+# Security Policy
+
+## Reporting a Vulnerability
+
+**Do not open a public GitHub issue for security vulnerabilities.**
+
+Report suspected vulnerabilities privately through [GitHub Private Vulnerability Reporting](https://github.com/Blandskron/KronRegistry/security/advisories/new). Include:
+
+- Affected file, schema, manifest, or script path.
+- Reproduction steps and impact assessment.
+- No live credentials, tokens, or private user data.
+
+KronRegistry is maintained as an open-source project without a guaranteed SLA; maintainers will triage reports and publish advisories once fixes are verified.
+
+---
+
+## Security Boundaries and Threat Model
+
+KronRegistry is a **declarative metadata registry**, not a package host or execution engine. Consumers (humans and AI agents) must enforce the following trust boundaries:
+
+1. **Metadata is data, not execution authority:** Reading a manifest, `llms.txt`, or `registry/v1/index.json` never authorizes automatic package installation, script execution, or credential transmission. Agents and developers must inspect `installCommand`, `lifecycle`, `installable`, and `governance.security.knownLimitations` before installing any component.
+2. **External audit honesty:** A KronRegistry `validation.status: "verified"` means the manifest metadata was verified against the component's official repository and upstream package registries on `verifiedAt`. It is **not** a third-party security audit or production certification of the underlying software. Check `governance.security.externalAudit` independently.
+3. **Supply-chain hygiene in KronRegistry itself:**
+   - Zero third-party runtime npm dependencies in validation and build scripts (`src/`, `scripts/`).
+   - No remote code execution or external network fetching during `npm run build`, `npm run validate`, or `npm test`.
+   - All GitHub Actions workflows pin third-party actions by full commit SHA and request minimal `permissions: contents: read`.
+   - External manifest URLs are restricted to `https://`.
+4. **Freshness enforcement:** Manifests carry `governance.validation.verifiedAt`. Validation emits a warning after 90 days and fails after 180 days without re-verification so stale security or version claims cannot silently linger.
+
+## Known Limitations (Cycle 1)
+
+- No independent third-party security audit of KronRegistry schemas or tooling has been performed.
+- Upstream artifact digests (`sha256` / `sha512`) and automated cryptographic namespace ownership verification are planned for Cycle 6; in Cycle 1, verification relies on direct repository/registry inspection recorded in `governance.validation.evidence`.

@@ -1,0 +1,959 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://blandskron.github.io/KronRegistry/schemas/v1/component.schema.json",
+  "title": "KronRegistry Component Manifest Schema v1",
+  "description": "Versioned, provider-neutral manifest contract describing an infrastructure software component for developers and AI agents.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "$schema",
+    "schemaVersion",
+    "id",
+    "namespace",
+    "name",
+    "displayName",
+    "summary",
+    "description",
+    "category",
+    "tags",
+    "componentType",
+    "lifecycle",
+    "vendor",
+    "capabilities",
+    "versioning",
+    "requirements",
+    "dependencies",
+    "compatibility",
+    "distribution",
+    "interfaces",
+    "governance"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "minLength": 1
+    },
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "id": {
+      "$ref": "#/$defs/componentId"
+    },
+    "namespace": {
+      "$ref": "#/$defs/reverseDnsNamespace"
+    },
+    "name": {
+      "$ref": "#/$defs/slug"
+    },
+    "displayName": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 80
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 200
+    },
+    "description": {
+      "type": "string",
+      "minLength": 20,
+      "maxLength": 2000
+    },
+    "category": {
+      "$ref": "#/$defs/slug"
+    },
+    "tags": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 20,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/slug"
+      }
+    },
+    "componentType": {
+      "enum": [
+        "service",
+        "library",
+        "framework",
+        "cli",
+        "gateway",
+        "runtime",
+        "protocol-adapter",
+        "sdk"
+      ]
+    },
+    "lifecycle": {
+      "enum": [
+        "in-development",
+        "experimental",
+        "alpha",
+        "beta",
+        "stable",
+        "deprecated",
+        "archived"
+      ]
+    },
+    "vendor": {
+      "$ref": "#/$defs/vendor"
+    },
+    "capabilities": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/capabilityClaim"
+      }
+    },
+    "versioning": {
+      "$ref": "#/$defs/versioning"
+    },
+    "requirements": {
+      "$ref": "#/$defs/requirements"
+    },
+    "dependencies": {
+      "$ref": "#/$defs/dependencies"
+    },
+    "compatibility": {
+      "$ref": "#/$defs/compatibility"
+    },
+    "distribution": {
+      "$ref": "#/$defs/distribution"
+    },
+    "interfaces": {
+      "$ref": "#/$defs/interfaces"
+    },
+    "governance": {
+      "$ref": "#/$defs/governance"
+    },
+    "extensions": {
+      "type": "object",
+      "additionalProperties": false,
+      "patternProperties": {
+        "^[a-z0-9]+(?:-[a-z0-9]+)*(?:\\.[a-z0-9]+(?:-[a-z0-9]+)*)+(?:/[a-z0-9]+(?:-[a-z0-9]+)*)?$": {
+          "type": "object"
+        }
+      }
+    }
+  },
+  "$defs": {
+    "nonEmptyString": {
+      "type": "string",
+      "minLength": 1
+    },
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "reverseDnsNamespace": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*(?:\\.[a-z0-9]+(?:-[a-z0-9]+)*)+$"
+    },
+    "componentId": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*(?:\\.[a-z0-9]+(?:-[a-z0-9]+)*)+/[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "capabilityId": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*(?:\\.[a-z0-9]+(?:-[a-z0-9]+)*){1,4}$"
+    },
+    "semver": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(?:-[0-9A-Za-z-]+(?:\\.[0-9A-Za-z-]+)*)?(?:\\+[0-9A-Za-z-]+(?:\\.[0-9A-Za-z-]+)*)?$"
+    },
+    "isoDate": {
+      "type": "string",
+      "format": "date",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+    },
+    "httpsUrl": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https://[^\\s]+$"
+    },
+    "spdxLicense": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9.+-]+(?: (?:OR|AND|WITH) [A-Za-z0-9.+-]+)*$"
+    },
+    "vendor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "repository",
+        "maintainers"
+      ],
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "url": {
+          "type": ["string", "null"],
+          "pattern": "^https://[^\\s]+$"
+        },
+        "repository": {
+          "$ref": "#/$defs/httpsUrl"
+        },
+        "maintainers": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name"],
+            "properties": {
+              "name": {
+                "$ref": "#/$defs/nonEmptyString"
+              },
+              "url": {
+                "$ref": "#/$defs/httpsUrl"
+              }
+            }
+          }
+        }
+      }
+    },
+    "capabilityClaim": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "summary",
+        "maturity"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/capabilityId"
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 400
+        },
+        "maturity": {
+          "enum": [
+            "experimental",
+            "alpha",
+            "beta",
+            "stable",
+            "deprecated"
+          ]
+        },
+        "protocols": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/nonEmptyString"
+          }
+        },
+        "evidence": {
+          "$ref": "#/$defs/httpsUrl"
+        }
+      }
+    },
+    "versionEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "version",
+        "channel",
+        "releasedAt"
+      ],
+      "properties": {
+        "version": {
+          "$ref": "#/$defs/semver"
+        },
+        "channel": {
+          "enum": [
+            "stable",
+            "beta",
+            "alpha",
+            "rc",
+            "experimental"
+          ]
+        },
+        "releasedAt": {
+          "$ref": "#/$defs/isoDate"
+        },
+        "sourceTag": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "releaseUrl": {
+          "$ref": "#/$defs/httpsUrl"
+        },
+        "yanked": {
+          "type": "boolean"
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 500
+        }
+      }
+    },
+    "versioning": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "scheme",
+        "latest",
+        "latestStable",
+        "versions"
+      ],
+      "properties": {
+        "scheme": {
+          "enum": ["semver", "calver"]
+        },
+        "latest": {
+          "oneOf": [
+            { "$ref": "#/$defs/semver" },
+            { "type": "null" }
+          ]
+        },
+        "latestStable": {
+          "oneOf": [
+            { "$ref": "#/$defs/semver" },
+            { "type": "null" }
+          ]
+        },
+        "sourceVersion": {
+          "$ref": "#/$defs/semver"
+        },
+        "versions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/versionEntry"
+          }
+        },
+        "policy": {
+          "type": "string",
+          "maxLength": 400
+        }
+      }
+    },
+    "runtimeRequirement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "required"
+      ],
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "version": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "required": {
+          "type": "boolean"
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 300
+        }
+      }
+    },
+    "requirements": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "runtimes",
+        "platforms"
+      ],
+      "properties": {
+        "runtimes": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/runtimeRequirement"
+          }
+        },
+        "platforms": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/nonEmptyString"
+          }
+        },
+        "storage": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/nonEmptyString"
+          }
+        },
+        "resources": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "recommendedMemoryMb": {
+              "type": ["integer", "null"],
+              "minimum": 1
+            },
+            "notes": {
+              "type": "string",
+              "maxLength": 300
+            }
+          }
+        }
+      }
+    },
+    "componentDependency": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "versionRange",
+        "purpose"
+      ],
+      "properties": {
+        "componentId": {
+          "$ref": "#/$defs/componentId"
+        },
+        "name": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "registryType": {
+          "enum": ["oci", "npm", "pypi", "kronregistry", "system", "other"]
+        },
+        "versionRange": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "purpose": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 300
+        }
+      }
+    },
+    "runtimeServiceDependency": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "required",
+        "purpose"
+      ],
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "required": {
+          "type": "boolean"
+        },
+        "versionConstraint": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "purpose": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 300
+        }
+      }
+    },
+    "dependencies": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "required",
+        "optional",
+        "runtimeServices"
+      ],
+      "properties": {
+        "required": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/componentDependency"
+          }
+        },
+        "optional": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/componentDependency"
+          }
+        },
+        "runtimeServices": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/runtimeServiceDependency"
+          }
+        }
+      }
+    },
+    "integrationRecord": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "target",
+        "relationship",
+        "verified"
+      ],
+      "properties": {
+        "componentId": {
+          "$ref": "#/$defs/componentId"
+        },
+        "target": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "relationship": {
+          "$ref": "#/$defs/slug"
+        },
+        "verified": {
+          "type": "boolean"
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 300
+        }
+      }
+    },
+    "compatibility": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "standalone",
+        "ecosystemIndependent",
+        "protocols",
+        "standards",
+        "integratesWith",
+        "incompatibleWith"
+      ],
+      "properties": {
+        "standalone": {
+          "type": "boolean"
+        },
+        "ecosystemIndependent": {
+          "type": "boolean"
+        },
+        "protocols": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/nonEmptyString"
+          }
+        },
+        "standards": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/nonEmptyString"
+          }
+        },
+        "testedHosts": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/nonEmptyString"
+          }
+        },
+        "integratesWith": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/integrationRecord"
+          }
+        },
+        "incompatibleWith": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["target", "reason"],
+            "properties": {
+              "componentId": {
+                "$ref": "#/$defs/componentId"
+              },
+              "target": {
+                "$ref": "#/$defs/nonEmptyString"
+              },
+              "reason": {
+                "type": "string",
+                "minLength": 5,
+                "maxLength": 300
+              }
+            }
+          }
+        }
+      }
+    },
+    "distributionPackage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "registryType",
+        "identifier",
+        "installCommand"
+      ],
+      "properties": {
+        "registryType": {
+          "enum": [
+            "oci",
+            "npm",
+            "pypi",
+            "github-release",
+            "docker-compose",
+            "git-source",
+            "mcpb"
+          ]
+        },
+        "identifier": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "version": {
+          "oneOf": [
+            { "$ref": "#/$defs/semver" },
+            { "const": "unreleased" }
+          ]
+        },
+        "registryUrl": {
+          "$ref": "#/$defs/httpsUrl"
+        },
+        "artifactUrl": {
+          "$ref": "#/$defs/httpsUrl"
+        },
+        "tags": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/nonEmptyString"
+          }
+        },
+        "platforms": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/nonEmptyString"
+          }
+        },
+        "runtimeHint": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "installCommand": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "role": {
+          "enum": ["primary", "adapter", "auxiliary", "reserved", "development-source"]
+        },
+        "digest": {
+          "type": "string",
+          "pattern": "^sha(256|512):[a-f0-9]+$"
+        },
+        "provenance": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 300
+        }
+      }
+    },
+    "remoteEndpoint": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "transport",
+        "url"
+      ],
+      "properties": {
+        "transport": {
+          "enum": ["http", "streamable-http", "sse", "grpc"]
+        },
+        "url": {
+          "$ref": "#/$defs/httpsUrl"
+        },
+        "authentication": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 300
+        }
+      }
+    },
+    "distribution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "primary",
+        "installable",
+        "packages",
+        "remotes"
+      ],
+      "properties": {
+        "primary": {
+          "enum": [
+            "oci",
+            "npm",
+            "pypi",
+            "github-release",
+            "docker-compose",
+            "git-source",
+            "remote"
+          ]
+        },
+        "installable": {
+          "type": "boolean"
+        },
+        "packages": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/distributionPackage"
+          }
+        },
+        "remotes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/remoteEndpoint"
+          }
+        }
+      }
+    },
+    "apiContract": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "description"
+      ],
+      "properties": {
+        "type": {
+          "enum": [
+            "openapi",
+            "oidc-discovery",
+            "mcp",
+            "a2a",
+            "json-schema",
+            "public-api-manifest",
+            "css-tokens",
+            "typescript-types"
+          ]
+        },
+        "specVersion": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "url": {
+          "$ref": "#/$defs/httpsUrl"
+        },
+        "endpointPath": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 300
+        }
+      }
+    },
+    "skillReference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "format",
+        "url",
+        "description"
+      ],
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/slug"
+        },
+        "format": {
+          "enum": ["agentskills", "markdown-guide"]
+        },
+        "url": {
+          "$ref": "#/$defs/httpsUrl"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 300
+        }
+      }
+    },
+    "interfaces": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "documentation",
+        "apiContracts",
+        "skills"
+      ],
+      "properties": {
+        "documentation": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "readme"
+          ],
+          "properties": {
+            "homepage": {
+              "type": ["string", "null"],
+              "pattern": "^https://[^\\s]+$"
+            },
+            "readme": {
+              "$ref": "#/$defs/httpsUrl"
+            },
+            "llmsTxt": {
+              "type": ["string", "null"],
+              "pattern": "^https://[^\\s]+$"
+            },
+            "agentGuide": {
+              "type": ["string", "null"],
+              "pattern": "^https://[^\\s]+$"
+            },
+            "changelog": {
+              "type": ["string", "null"],
+              "pattern": "^https://[^\\s]+$"
+            },
+            "guides": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["title", "url"],
+                "properties": {
+                  "title": {
+                    "$ref": "#/$defs/nonEmptyString"
+                  },
+                  "url": {
+                    "$ref": "#/$defs/httpsUrl"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "apiContracts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/apiContract"
+          }
+        },
+        "skills": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/skillReference"
+          }
+        }
+      }
+    },
+    "evidenceRecord": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "url",
+        "summary"
+      ],
+      "properties": {
+        "kind": {
+          "enum": ["repository", "registry", "release", "ci", "specification", "audit"]
+        },
+        "url": {
+          "$ref": "#/$defs/httpsUrl"
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 400
+        }
+      }
+    },
+    "governance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "license",
+        "licenseUrl",
+        "security",
+        "validation"
+      ],
+      "properties": {
+        "license": {
+          "$ref": "#/$defs/spdxLicense"
+        },
+        "licenseUrl": {
+          "$ref": "#/$defs/httpsUrl"
+        },
+        "noticeUrl": {
+          "type": ["string", "null"],
+          "pattern": "^https://[^\\s]+$"
+        },
+        "security": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "policyUrl",
+            "externalAudit",
+            "knownLimitations"
+          ],
+          "properties": {
+            "policyUrl": {
+              "$ref": "#/$defs/httpsUrl"
+            },
+            "advisoriesUrl": {
+              "type": ["string", "null"],
+              "pattern": "^https://[^\\s]+$"
+            },
+            "threatModelUrl": {
+              "type": ["string", "null"],
+              "pattern": "^https://[^\\s]+$"
+            },
+            "externalAudit": {
+              "type": "boolean"
+            },
+            "knownLimitations": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/nonEmptyString"
+              }
+            }
+          }
+        },
+        "validation": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "status",
+            "level",
+            "verifiedAt",
+            "verifiedBy",
+            "evidence"
+          ],
+          "properties": {
+            "status": {
+              "enum": [
+                "verified",
+                "provisional",
+                "unverified",
+                "deprecated"
+              ]
+            },
+            "level": {
+              "enum": [
+                "official",
+                "community",
+                "third-party"
+              ]
+            },
+            "verifiedAt": {
+              "$ref": "#/$defs/isoDate"
+            },
+            "verifiedBy": {
+              "$ref": "#/$defs/nonEmptyString"
+            },
+            "evidence": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "$ref": "#/$defs/evidenceRecord"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

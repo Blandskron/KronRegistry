@@ -1,0 +1,301 @@
+{
+  "$schema": "../../../../../schemas/v1/component.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "cl.blandskron/krondesignsystem",
+  "namespace": "cl.blandskron",
+  "name": "krondesignsystem",
+  "displayName": "KronDesignSystem",
+  "summary": "Framework-agnostic open-source design system delivering semantic CSS tokens, light/dark themes, and accessible HTML/CSS UI primitives.",
+  "description": "KronDesignSystem (KDS) is an open-source, framework-agnostic design system built with scoped HTML and CSS (.kron root), semantic design tokens (--kron-*), light/dark themes, three density levels (compact, default, comfortable), and ten experimental brand sheets. The 0.1.0-alpha.1 release includes 16 component specifications, 13 page templates, an offline static bundle, TypeScript token types, and 12 Agent Skills.",
+  "category": "design-system",
+  "tags": [
+    "design-system",
+    "design-tokens",
+    "css",
+    "accessibility",
+    "framework-agnostic",
+    "theming",
+    "ui-primitives",
+    "agents-first"
+  ],
+  "componentType": "library",
+  "lifecycle": "alpha",
+  "vendor": {
+    "name": "BLANDSKRON",
+    "url": "https://blandskron.cl",
+    "repository": "https://github.com/Blandskron/KronDesignSystem",
+    "maintainers": [
+      {
+        "name": "Blandskron",
+        "url": "https://github.com/Blandskron"
+      }
+    ]
+  },
+  "capabilities": [
+    {
+      "id": "ui.design-tokens",
+      "summary": "Semantic CSS custom property tokens (--kron-*), typography scales, status colors, and three control density modes (compact 36px, default 44px, comfortable 52px).",
+      "maturity": "alpha",
+      "evidence": "https://github.com/Blandskron/KronDesignSystem/blob/main/docs/DESIGN_TOKENS.md"
+    },
+    {
+      "id": "ui.theming.multi-brand",
+      "summary": "Scoped .kron root supporting light/dark themes (data-theme), density modes (data-density), and 10 experimental brand stylesheets (data-brand).",
+      "maturity": "alpha",
+      "evidence": "https://github.com/Blandskron/KronDesignSystem/blob/main/README.md"
+    },
+    {
+      "id": "ui.components.framework-agnostic",
+      "summary": "16 HTML/CSS UI component primitives and 13 templates with optional progressive-enhancement interactions.js; verified in static HTML, Django, React, Vue, and Angular button fixtures.",
+      "maturity": "alpha",
+      "evidence": "https://github.com/Blandskron/KronDesignSystem/blob/main/docs/COMPONENT_CATALOG.md"
+    }
+  ],
+  "versioning": {
+    "scheme": "semver",
+    "latest": "0.1.0-alpha.1",
+    "latestStable": null,
+    "sourceVersion": "0.1.0-alpha.1",
+    "versions": [
+      {
+        "version": "0.1.0-alpha.1",
+        "channel": "alpha",
+        "releasedAt": "2026-12-12",
+        "sourceTag": "v0.1.0-alpha.1",
+        "releaseUrl": "https://github.com/Blandskron/KronDesignSystem/releases/tag/v0.1.0-alpha.1",
+        "notes": "First experimental alpha: scoped CSS core, 10 experimental brand identities, 16 component specs, 13 templates, static offline catalog, and 12 Agent Skills."
+      }
+    ],
+    "policy": "Pre-release alpha (0.1.0-alpha.1): pin exact versions when evaluating; public CSS classes and token contracts may change before 1.0."
+  },
+  "requirements": {
+    "runtimes": [
+      {
+        "name": "browser",
+        "required": true,
+        "notes": "Standard web browser supporting CSS custom properties; offline ZIP bundle works with zero Node.js runtime."
+      },
+      {
+        "name": "node",
+        "version": ">=24",
+        "required": false,
+        "notes": "Required only for npm installation/bundling or running repository tests and build scripts."
+      }
+    ],
+    "platforms": [
+      "web-browser"
+    ],
+    "storage": [],
+    "resources": {
+      "recommendedMemoryMb": null,
+      "notes": "Static CSS/JS/font asset library with zero runtime npm dependencies."
+    }
+  },
+  "dependencies": {
+    "required": [],
+    "optional": [],
+    "runtimeServices": []
+  },
+  "compatibility": {
+    "standalone": true,
+    "ecosystemIndependent": true,
+    "protocols": [],
+    "standards": [
+      "HTML5",
+      "CSS Custom Properties",
+      "Agent Skills (SKILL.md)"
+    ],
+    "testedHosts": [
+      "Static HTML",
+      "Django 6.1.4",
+      "React 19",
+      "Vue 3",
+      "Angular 22"
+    ],
+    "integratesWith": [],
+    "incompatibleWith": []
+  },
+  "distribution": {
+    "primary": "npm",
+    "installable": true,
+    "packages": [
+      {
+        "registryType": "npm",
+        "identifier": "@blandskron/design-system",
+        "version": "0.1.0-alpha.1",
+        "registryUrl": "https://www.npmjs.com/package/@blandskron/design-system",
+        "tags": ["alpha", "latest"],
+        "runtimeHint": "npm",
+        "installCommand": "npm install --save-exact @blandskron/design-system@0.1.0-alpha.1",
+        "role": "primary",
+        "notes": "Exports dist/kron.css, dist/core.css, brand stylesheets, dist/tokens.js, and dist/tokens.d.ts."
+      },
+      {
+        "registryType": "github-release",
+        "identifier": "kds-static-0.1.0-alpha.1.zip",
+        "version": "0.1.0-alpha.1",
+        "artifactUrl": "https://github.com/Blandskron/KronDesignSystem/releases/download/v0.1.0-alpha.1/kds-static-0.1.0-alpha.1.zip",
+        "runtimeHint": "static-html",
+        "installCommand": "curl -LO https://github.com/Blandskron/KronDesignSystem/releases/download/v0.1.0-alpha.1/kds-static-0.1.0-alpha.1.zip",
+        "role": "auxiliary",
+        "provenance": "SHA256SUMS.txt published alongside release archive at v0.1.0-alpha.1."
+      }
+    ],
+    "remotes": []
+  },
+  "interfaces": {
+    "documentation": {
+      "homepage": "https://blandskron.github.io/KronDesignSystem/",
+      "readme": "https://github.com/Blandskron/KronDesignSystem/blob/main/README.md",
+      "llmsTxt": null,
+      "agentGuide": "https://raw.githubusercontent.com/Blandskron/KronDesignSystem/main/AGENTS.md",
+      "changelog": "https://github.com/Blandskron/KronDesignSystem/blob/main/CHANGELOG.md",
+      "guides": [
+        {
+          "title": "Component Catalog Contracts",
+          "url": "https://raw.githubusercontent.com/Blandskron/KronDesignSystem/main/docs/COMPONENT_CATALOG.md"
+        },
+        {
+          "title": "Design Tokens Reference",
+          "url": "https://raw.githubusercontent.com/Blandskron/KronDesignSystem/main/docs/DESIGN_TOKENS.md"
+        },
+        {
+          "title": "Integration Guide",
+          "url": "https://raw.githubusercontent.com/Blandskron/KronDesignSystem/main/docs/INTEGRATION.md"
+        },
+        {
+          "title": "Validation Evidence & Scope",
+          "url": "https://raw.githubusercontent.com/Blandskron/KronDesignSystem/main/docs/VALIDATION.md"
+        }
+      ]
+    },
+    "apiContracts": [
+      {
+        "type": "css-tokens",
+        "specVersion": "0.1.0-alpha.1",
+        "url": "https://raw.githubusercontent.com/Blandskron/KronDesignSystem/main/docs/DESIGN_TOKENS.md",
+        "description": "Semantic --kron-* CSS token contracts, .kron root scoping, and data-* theming attributes."
+      },
+      {
+        "type": "typescript-types",
+        "specVersion": "0.1.0-alpha.1",
+        "endpointPath": "@blandskron/design-system/dist/tokens.d.ts",
+        "description": "TypeScript declarations exported by the npm package for token consumption."
+      }
+    ],
+    "skills": [
+      {
+        "name": "kron-design-system",
+        "format": "agentskills",
+        "url": "https://raw.githubusercontent.com/Blandskron/KronDesignSystem/main/.agents/skills/kron-design-system/SKILL.md",
+        "description": "Primary skill for designing interfaces with KronDesignSystem."
+      },
+      {
+        "name": "kron-branding",
+        "format": "agentskills",
+        "url": "https://raw.githubusercontent.com/Blandskron/KronDesignSystem/main/.agents/skills/kron-branding/SKILL.md",
+        "description": "Skill for registering or applying Kron brand identities."
+      },
+      {
+        "name": "design-tokens",
+        "format": "agentskills",
+        "url": "https://raw.githubusercontent.com/Blandskron/KronDesignSystem/main/.agents/skills/design-tokens/SKILL.md",
+        "description": "Skill for modifying token scales and semantic aliases."
+      },
+      {
+        "name": "atomic-design",
+        "format": "agentskills",
+        "url": "https://raw.githubusercontent.com/Blandskron/KronDesignSystem/main/.agents/skills/atomic-design/SKILL.md",
+        "description": "Skill for structuring atomic UI components."
+      },
+      {
+        "name": "accessibility-wcag",
+        "format": "agentskills",
+        "url": "https://raw.githubusercontent.com/Blandskron/KronDesignSystem/main/.agents/skills/accessibility-wcag/SKILL.md",
+        "description": "Skill for reviewing WCAG accessibility requirements."
+      },
+      {
+        "name": "frontend-integration",
+        "format": "agentskills",
+        "url": "https://raw.githubusercontent.com/Blandskron/KronDesignSystem/main/.agents/skills/frontend-integration/SKILL.md",
+        "description": "Skill for integrating KDS into consumer web applications."
+      },
+      {
+        "name": "responsive-design",
+        "format": "agentskills",
+        "url": "https://raw.githubusercontent.com/Blandskron/KronDesignSystem/main/.agents/skills/responsive-design/SKILL.md",
+        "description": "Skill for validating responsive layout and 320px reflow."
+      },
+      {
+        "name": "interaction-design",
+        "format": "agentskills",
+        "url": "https://raw.githubusercontent.com/Blandskron/KronDesignSystem/main/.agents/skills/interaction-design/SKILL.md",
+        "description": "Skill for defining interactive UI states."
+      },
+      {
+        "name": "motion-design",
+        "format": "agentskills",
+        "url": "https://raw.githubusercontent.com/Blandskron/KronDesignSystem/main/.agents/skills/motion-design/SKILL.md",
+        "description": "Skill for motion and reduced-motion design patterns."
+      },
+      {
+        "name": "visual-quality-assurance",
+        "format": "agentskills",
+        "url": "https://raw.githubusercontent.com/Blandskron/KronDesignSystem/main/.agents/skills/visual-quality-assurance/SKILL.md",
+        "description": "Skill for visual regression quality assurance."
+      },
+      {
+        "name": "design-system-governance",
+        "format": "agentskills",
+        "url": "https://raw.githubusercontent.com/Blandskron/KronDesignSystem/main/.agents/skills/design-system-governance/SKILL.md",
+        "description": "Skill for reviewing public design system contract changes."
+      },
+      {
+        "name": "ui-ux-pro-max",
+        "format": "agentskills",
+        "url": "https://raw.githubusercontent.com/Blandskron/KronDesignSystem/main/.agents/skills/ui-ux-pro-max/SKILL.md",
+        "description": "Skill for evaluating visual hierarchy and usability."
+      }
+    ]
+  },
+  "governance": {
+    "license": "MIT",
+    "licenseUrl": "https://github.com/Blandskron/KronDesignSystem/blob/main/LICENSE",
+    "noticeUrl": "https://github.com/Blandskron/KronDesignSystem/blob/main/THIRD_PARTY_NOTICES.md",
+    "security": {
+      "policyUrl": "https://github.com/Blandskron/KronDesignSystem/blob/main/SECURITY.md",
+      "advisoriesUrl": "https://github.com/Blandskron/KronDesignSystem/security/advisories/new",
+      "threatModelUrl": null,
+      "externalAudit": false,
+      "knownLimitations": [
+        "Experimental alpha release (0.1.0-alpha.1): public tokens and component markup may change.",
+        "WebViews, native platforms, screen-reader testing, zoom testing, and manual accessibility audits remain pending.",
+        "Token source format is not yet full W3C DTCG compliant."
+      ]
+    },
+    "validation": {
+      "status": "verified",
+      "level": "official",
+      "verifiedAt": "2026-12-27",
+      "verifiedBy": "cl.blandskron/kronregistry-maintainers",
+      "evidence": [
+        {
+          "kind": "repository",
+          "url": "https://github.com/Blandskron/KronDesignSystem",
+          "summary": "Verified package.json (0.1.0-alpha.1), MIT license, docs/VALIDATION.md, docs/COMPONENT_CATALOG.md, and 12 skills under .agents/skills/."
+        },
+        {
+          "kind": "release",
+          "url": "https://github.com/Blandskron/KronDesignSystem/releases/tag/v0.1.0-alpha.1",
+          "summary": "Verified GitHub pre-release v0.1.0-alpha.1 with kds-static-0.1.0-alpha.1.zip, npm tarball, and SHA256SUMS.txt."
+        },
+        {
+          "kind": "registry",
+          "url": "https://www.npmjs.com/package/@blandskron/design-system",
+          "summary": "Verified npm registry publication @blandskron/design-system@0.1.0-alpha.1 (dist-tags alpha and latest)."
+        }
+      ]
+    }
+  },
+  "extensions": {}
+}

@@ -1,0 +1,441 @@
+{
+  "schemaVersion": "1.0.0",
+  "taxonomyVersion": "1.0.0",
+  "capabilityCount": 25,
+  "capabilities": [
+    {
+      "id": "identity.authentication.methods",
+      "domain": "identity-access",
+      "title": "Multi-Method User Authentication",
+      "description": "Supports password, passkey/WebAuthn, email verification codes, MFA, and federated external sign-in.",
+      "components": [
+        {
+          "id": "cl.blandskron/kroniam",
+          "displayName": "KronIAM",
+          "maturity": "stable",
+          "lifecycle": "stable",
+          "installable": true,
+          "manifestPath": "catalog/v1/components/cl.blandskron/kroniam/manifest.json",
+          "manifestUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/components/cl.blandskron/kroniam/manifest.json"
+        }
+      ]
+    },
+    {
+      "id": "identity.oauth2.authorization",
+      "domain": "identity-access",
+      "title": "OAuth 2.0 Authorization Server",
+      "description": "Provides OAuth 2.0 authorization code with PKCE, token rotation, introspection, revocation, and client credentials.",
+      "components": [
+        {
+          "id": "cl.blandskron/kroniam",
+          "displayName": "KronIAM",
+          "maturity": "stable",
+          "lifecycle": "stable",
+          "installable": true,
+          "manifestPath": "catalog/v1/components/cl.blandskron/kroniam/manifest.json",
+          "manifestUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/components/cl.blandskron/kroniam/manifest.json"
+        }
+      ]
+    },
+    {
+      "id": "identity.oidc.provider",
+      "domain": "identity-access",
+      "title": "OpenID Connect Provider",
+      "description": "Issues standards-compliant OpenID Connect ID tokens with discovery metadata and JWKS key rotation.",
+      "components": [
+        {
+          "id": "cl.blandskron/kroniam",
+          "displayName": "KronIAM",
+          "maturity": "stable",
+          "lifecycle": "stable",
+          "installable": true,
+          "manifestPath": "catalog/v1/components/cl.blandskron/kroniam/manifest.json",
+          "manifestUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/components/cl.blandskron/kroniam/manifest.json"
+        }
+      ]
+    },
+    {
+      "id": "identity.rbac.multi-tenant",
+      "domain": "identity-access",
+      "title": "Multi-Tenant Organizations & RBAC",
+      "description": "Manages users, organizations, groups, roles, invitations, and per-application access assignments.",
+      "components": [
+        {
+          "id": "cl.blandskron/kroniam",
+          "displayName": "KronIAM",
+          "maturity": "stable",
+          "lifecycle": "stable",
+          "installable": true,
+          "manifestPath": "catalog/v1/components/cl.blandskron/kroniam/manifest.json",
+          "manifestUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/components/cl.blandskron/kroniam/manifest.json"
+        }
+      ]
+    },
+    {
+      "id": "llm.protocol.translation",
+      "domain": "llm-gateway",
+      "title": "Canonical LLM Protocol Translation",
+      "description": "Translates between a canonical language model schema and vendor wire formats (e.g., OpenAI, Anthropic, Gemini).",
+      "components": [
+        {
+          "id": "cl.blandskron/kronllm",
+          "displayName": "KronLLM",
+          "maturity": "experimental",
+          "lifecycle": "in-development",
+          "installable": false,
+          "manifestPath": "catalog/v1/components/cl.blandskron/kronllm/manifest.json",
+          "manifestUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/components/cl.blandskron/kronllm/manifest.json"
+        }
+      ]
+    },
+    {
+      "id": "mcp.gateway.execution-core",
+      "domain": "mcp-gateway",
+      "title": "Stateless MCP Gateway Execution Core",
+      "description": "Mediates remote MCP tool calls with validation, timeouts, policy checks, and SSRF-protected outbound networking.",
+      "components": [
+        {
+          "id": "cl.blandskron/kronmcp",
+          "displayName": "KronMCP",
+          "maturity": "experimental",
+          "lifecycle": "in-development",
+          "installable": false,
+          "manifestPath": "catalog/v1/components/cl.blandskron/kronmcp/manifest.json",
+          "manifestUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/components/cl.blandskron/kronmcp/manifest.json"
+        }
+      ]
+    },
+    {
+      "id": "mcp.upstream.inspection",
+      "domain": "mcp-gateway",
+      "title": "Remote MCP Server Inspection",
+      "description": "Inspects remote Model Context Protocol servers to report protocol versions and tool schemas without execution.",
+      "components": [
+        {
+          "id": "cl.blandskron/kronmcp",
+          "displayName": "KronMCP",
+          "maturity": "experimental",
+          "lifecycle": "in-development",
+          "installable": false,
+          "manifestPath": "catalog/v1/components/cl.blandskron/kronmcp/manifest.json",
+          "manifestUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/components/cl.blandskron/kronmcp/manifest.json"
+        }
+      ]
+    },
+    {
+      "id": "observability.audit-log",
+      "domain": "observability",
+      "title": "Structured Security Audit Logging",
+      "description": "Records immutable security and administrative events with redaction of sensitive credentials.",
+      "components": [
+        {
+          "id": "cl.blandskron/kroniam",
+          "displayName": "KronIAM",
+          "maturity": "stable",
+          "lifecycle": "stable",
+          "installable": true,
+          "manifestPath": "catalog/v1/components/cl.blandskron/kroniam/manifest.json",
+          "manifestUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/components/cl.blandskron/kroniam/manifest.json"
+        }
+      ]
+    },
+    {
+      "id": "observability.telemetry.hooks",
+      "domain": "observability",
+      "title": "OpenTelemetry & Metrics Instrumentation",
+      "description": "Exposes structured telemetry hooks compatible with OpenTelemetry or Prometheus.",
+      "components": [
+        {
+          "id": "cl.blandskron/agnara",
+          "displayName": "Agnara",
+          "maturity": "stable",
+          "lifecycle": "stable",
+          "installable": true,
+          "manifestPath": "catalog/v1/components/cl.blandskron/agnara/manifest.json",
+          "manifestUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/components/cl.blandskron/agnara/manifest.json"
+        },
+        {
+          "id": "cl.blandskron/kronrag",
+          "displayName": "KronRAG",
+          "maturity": "beta",
+          "lifecycle": "beta",
+          "installable": true,
+          "manifestPath": "catalog/v1/components/cl.blandskron/kronrag/manifest.json",
+          "manifestUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/components/cl.blandskron/kronrag/manifest.json"
+        }
+      ]
+    },
+    {
+      "id": "operations.backup-restore",
+      "domain": "data-storage",
+      "title": "Encrypted Backup & Recovery",
+      "description": "Supports encrypted online backups, verification, and clean-state restoration.",
+      "components": [
+        {
+          "id": "cl.blandskron/kroniam",
+          "displayName": "KronIAM",
+          "maturity": "stable",
+          "lifecycle": "stable",
+          "installable": true,
+          "manifestPath": "catalog/v1/components/cl.blandskron/kroniam/manifest.json",
+          "manifestUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/components/cl.blandskron/kroniam/manifest.json"
+        }
+      ]
+    },
+    {
+      "id": "rag.document.chunking",
+      "domain": "knowledge-retrieval",
+      "title": "Position-Preserving Chunking",
+      "description": "Splits documents into chunks while preserving page, section, and exact source offsets.",
+      "components": [
+        {
+          "id": "cl.blandskron/kronrag",
+          "displayName": "KronRAG",
+          "maturity": "beta",
+          "lifecycle": "beta",
+          "installable": true,
+          "manifestPath": "catalog/v1/components/cl.blandskron/kronrag/manifest.json",
+          "manifestUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/components/cl.blandskron/kronrag/manifest.json"
+        }
+      ]
+    },
+    {
+      "id": "rag.document.ingestion",
+      "domain": "knowledge-retrieval",
+      "title": "Multi-Format Document Ingestion",
+      "description": "Extracts, versions, and deduplicates documents from structured and unstructured formats.",
+      "components": [
+        {
+          "id": "cl.blandskron/kronrag",
+          "displayName": "KronRAG",
+          "maturity": "beta",
+          "lifecycle": "beta",
+          "installable": true,
+          "manifestPath": "catalog/v1/components/cl.blandskron/kronrag/manifest.json",
+          "manifestUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/components/cl.blandskron/kronrag/manifest.json"
+        }
+      ]
+    },
+    {
+      "id": "rag.evaluation.metrics",
+      "domain": "knowledge-retrieval",
+      "title": "Retrieval & Answer Evaluation",
+      "description": "Measures retrieval accuracy (Recall, Precision, MRR, nDCG) and grounded answer fidelity.",
+      "components": [
+        {
+          "id": "cl.blandskron/kronrag",
+          "displayName": "KronRAG",
+          "maturity": "beta",
+          "lifecycle": "beta",
+          "installable": true,
+          "manifestPath": "catalog/v1/components/cl.blandskron/kronrag/manifest.json",
+          "manifestUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/components/cl.blandskron/kronrag/manifest.json"
+        }
+      ]
+    },
+    {
+      "id": "rag.generation.grounded",
+      "domain": "knowledge-retrieval",
+      "title": "Grounded Generation with Citations",
+      "description": "Produces context payloads or streamed answers anchored to verifiable source citations.",
+      "components": [
+        {
+          "id": "cl.blandskron/kronrag",
+          "displayName": "KronRAG",
+          "maturity": "beta",
+          "lifecycle": "beta",
+          "installable": true,
+          "manifestPath": "catalog/v1/components/cl.blandskron/kronrag/manifest.json",
+          "manifestUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/components/cl.blandskron/kronrag/manifest.json"
+        }
+      ]
+    },
+    {
+      "id": "rag.retrieval.hybrid",
+      "domain": "knowledge-retrieval",
+      "title": "Hybrid Semantic & Lexical Retrieval",
+      "description": "Combines lexical (BM25) and vector embedding search with metadata filtering and optional reranking.",
+      "components": [
+        {
+          "id": "cl.blandskron/kronrag",
+          "displayName": "KronRAG",
+          "maturity": "beta",
+          "lifecycle": "beta",
+          "installable": true,
+          "manifestPath": "catalog/v1/components/cl.blandskron/kronrag/manifest.json",
+          "manifestUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/components/cl.blandskron/kronrag/manifest.json"
+        }
+      ]
+    },
+    {
+      "id": "runtime.adapter.a2a",
+      "domain": "backend-framework",
+      "title": "Provisional A2A Transport Adapter",
+      "description": "Projects capabilities over an experimental Agent-to-Agent (A2A) HTTP surface.",
+      "components": [
+        {
+          "id": "cl.blandskron/agnara",
+          "displayName": "Agnara",
+          "maturity": "experimental",
+          "lifecycle": "stable",
+          "installable": true,
+          "manifestPath": "catalog/v1/components/cl.blandskron/agnara/manifest.json",
+          "manifestUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/components/cl.blandskron/agnara/manifest.json"
+        }
+      ]
+    },
+    {
+      "id": "runtime.adapter.http",
+      "domain": "backend-framework",
+      "title": "Explicit HTTP/ASGI Transport Adapter",
+      "description": "Projects capabilities to HTTP/ASGI routes, SSE streams, and OpenAPI specifications.",
+      "components": [
+        {
+          "id": "cl.blandskron/agnara",
+          "displayName": "Agnara",
+          "maturity": "stable",
+          "lifecycle": "stable",
+          "installable": true,
+          "manifestPath": "catalog/v1/components/cl.blandskron/agnara/manifest.json",
+          "manifestUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/components/cl.blandskron/agnara/manifest.json"
+        }
+      ]
+    },
+    {
+      "id": "runtime.adapter.mcp",
+      "domain": "backend-framework",
+      "title": "Explicit MCP Transport Adapter",
+      "description": "Projects capabilities as Model Context Protocol tools with schema and policy enforcement.",
+      "components": [
+        {
+          "id": "cl.blandskron/agnara",
+          "displayName": "Agnara",
+          "maturity": "stable",
+          "lifecycle": "stable",
+          "installable": true,
+          "manifestPath": "catalog/v1/components/cl.blandskron/agnara/manifest.json",
+          "manifestUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/components/cl.blandskron/agnara/manifest.json"
+        }
+      ]
+    },
+    {
+      "id": "runtime.capability.kernel",
+      "domain": "backend-framework",
+      "title": "Transport-Neutral Capability Kernel",
+      "description": "Defines typed business capabilities once with dependency injection, pre-handler policies, risk metadata, and lifecycle control.",
+      "components": [
+        {
+          "id": "cl.blandskron/agnara",
+          "displayName": "Agnara",
+          "maturity": "stable",
+          "lifecycle": "stable",
+          "installable": true,
+          "manifestPath": "catalog/v1/components/cl.blandskron/agnara/manifest.json",
+          "manifestUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/components/cl.blandskron/agnara/manifest.json"
+        }
+      ]
+    },
+    {
+      "id": "runtime.cli.tooling",
+      "domain": "developer-tools",
+      "title": "Capability CLI & Introspection",
+      "description": "Provides command-line inspection, runtime diagnostics, schema export, and project scaffolding.",
+      "components": [
+        {
+          "id": "cl.blandskron/agnara",
+          "displayName": "Agnara",
+          "maturity": "stable",
+          "lifecycle": "stable",
+          "installable": true,
+          "manifestPath": "catalog/v1/components/cl.blandskron/agnara/manifest.json",
+          "manifestUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/components/cl.blandskron/agnara/manifest.json"
+        }
+      ]
+    },
+    {
+      "id": "security.access.document-acl",
+      "domain": "security",
+      "title": "Query-Time Document Access Control",
+      "description": "Enforces tenant and principal visibility filters inside storage queries before returning fragments.",
+      "components": [
+        {
+          "id": "cl.blandskron/kronrag",
+          "displayName": "KronRAG",
+          "maturity": "beta",
+          "lifecycle": "beta",
+          "installable": true,
+          "manifestPath": "catalog/v1/components/cl.blandskron/kronrag/manifest.json",
+          "manifestUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/components/cl.blandskron/kronrag/manifest.json"
+        }
+      ]
+    },
+    {
+      "id": "security.privacy.redaction",
+      "domain": "security",
+      "title": "PII Detection, Redaction & Retention",
+      "description": "Detects, masks, or rejects sensitive personal data before indexing and enforces expiration policies.",
+      "components": [
+        {
+          "id": "cl.blandskron/kronrag",
+          "displayName": "KronRAG",
+          "maturity": "beta",
+          "lifecycle": "beta",
+          "installable": true,
+          "manifestPath": "catalog/v1/components/cl.blandskron/kronrag/manifest.json",
+          "manifestUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/components/cl.blandskron/kronrag/manifest.json"
+        }
+      ]
+    },
+    {
+      "id": "ui.components.framework-agnostic",
+      "domain": "design-system",
+      "title": "Framework-Agnostic Accessible UI Primitives",
+      "description": "Provides accessible HTML/CSS component primitives and page templates usable with or without JS frameworks.",
+      "components": [
+        {
+          "id": "cl.blandskron/krondesignsystem",
+          "displayName": "KronDesignSystem",
+          "maturity": "alpha",
+          "lifecycle": "alpha",
+          "installable": true,
+          "manifestPath": "catalog/v1/components/cl.blandskron/krondesignsystem/manifest.json",
+          "manifestUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/components/cl.blandskron/krondesignsystem/manifest.json"
+        }
+      ]
+    },
+    {
+      "id": "ui.design-tokens",
+      "domain": "design-system",
+      "title": "Semantic Design Tokens & Density Scales",
+      "description": "Distributes framework-agnostic CSS custom properties and responsive density controls.",
+      "components": [
+        {
+          "id": "cl.blandskron/krondesignsystem",
+          "displayName": "KronDesignSystem",
+          "maturity": "alpha",
+          "lifecycle": "alpha",
+          "installable": true,
+          "manifestPath": "catalog/v1/components/cl.blandskron/krondesignsystem/manifest.json",
+          "manifestUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/components/cl.blandskron/krondesignsystem/manifest.json"
+        }
+      ]
+    },
+    {
+      "id": "ui.theming.multi-brand",
+      "domain": "design-system",
+      "title": "Scoped Light/Dark & Multi-Brand Theming",
+      "description": "Supports scoped light/dark color modes and switchable brand identities via HTML data attributes.",
+      "components": [
+        {
+          "id": "cl.blandskron/krondesignsystem",
+          "displayName": "KronDesignSystem",
+          "maturity": "alpha",
+          "lifecycle": "alpha",
+          "installable": true,
+          "manifestPath": "catalog/v1/components/cl.blandskron/krondesignsystem/manifest.json",
+          "manifestUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/components/cl.blandskron/krondesignsystem/manifest.json"
+        }
+      ]
+    }
+  ]
+}

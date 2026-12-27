@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://blandskron.github.io/KronRegistry/schemas/v1/discovery.schema.json",
+  "title": "KronRegistry Well-Known Discovery Schema v1",
+  "description": "Static RFC 8615 discovery document published at /.well-known/kronregistry.json enabling zero-configuration client and AI agent onboarding.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "$schema",
+    "schemaVersion",
+    "registry",
+    "endpoints",
+    "schemas"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "minLength": 1
+    },
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "registry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "description",
+        "baseUrl",
+        "repository",
+        "maintainer"
+      ],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "name": { "type": "string", "minLength": 1 },
+        "description": { "type": "string", "minLength": 10 },
+        "baseUrl": { "type": "string", "pattern": "^https://[^\\s]+/$" },
+        "repository": { "type": "string", "pattern": "^https://[^\\s]+$" },
+        "maintainer": { "type": "string", "minLength": 1 }
+      }
+    },
+    "endpoints": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "index",
+        "capabilities",
+        "categories",
+        "searchIndex",
+        "compatibility",
+        "taxonomy",
+        "llmsTxt",
+        "componentManifestTemplate"
+      ],
+      "properties": {
+        "index": { "type": "string", "pattern": "^https://[^\\s]+$" },
+        "capabilities": { "type": "string", "pattern": "^https://[^\\s]+$" },
+        "categories": { "type": "string", "pattern": "^https://[^\\s]+$" },
+        "searchIndex": { "type": "string", "pattern": "^https://[^\\s]+$" },
+        "compatibility": { "type": "string", "pattern": "^https://[^\\s]+$" },
+        "taxonomy": { "type": "string", "pattern": "^https://[^\\s]+$" },
+        "llmsTxt": { "type": "string", "pattern": "^https://[^\\s]+$" },
+        "componentManifestTemplate": { "type": "string", "minLength": 1 }
+      }
+    },
+    "schemas": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "component",
+        "index",
+        "taxonomy",
+        "discovery",
+        "searchIndex",
+        "compatibility",
+        "resolutionPlan"
+      ],
+      "properties": {
+        "component": { "type": "string", "pattern": "^https://[^\\s]+$" },
+        "index": { "type": "string", "pattern": "^https://[^\\s]+$" },
+        "taxonomy": { "type": "string", "pattern": "^https://[^\\s]+$" },
+        "discovery": { "type": "string", "pattern": "^https://[^\\s]+$" },
+        "searchIndex": { "type": "string", "pattern": "^https://[^\\s]+$" },
+        "compatibility": { "type": "string", "pattern": "^https://[^\\s]+$" },
+        "resolutionPlan": { "type": "string", "pattern": "^https://[^\\s]+$" }
+      }
+    }
+  }
+}
