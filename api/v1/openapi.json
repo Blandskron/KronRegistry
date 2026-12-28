@@ -1,0 +1,279 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "KronRegistry Read-Only HTTP API",
+    "version": "0.7.0",
+    "description": "Stateless, read-only HTTP API exposing KronRegistry component discovery, multi-facet search, transitive dependency resolution, capability-slot blueprint evaluation, and compatibility matrices while preserving 100% parity with static JSON contracts.",
+    "license": {
+      "name": "Apache-2.0",
+      "url": "https://www.apache.org/licenses/LICENSE-2.0"
+    }
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:8787",
+      "description": "Local stateless KronRegistry API server (npm run api)"
+    }
+  ],
+  "paths": {
+    "/api/v1/health": {
+      "get": {
+        "operationId": "getHealth",
+        "summary": "Service liveness and loaded catalog counts",
+        "responses": {
+          "200": {
+            "description": "Healthy stateless API status",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["status", "schemaVersion", "components", "blueprints"],
+                  "properties": {
+                    "status": { "const": "ok" },
+                    "schemaVersion": { "type": "string" },
+                    "apiVersion": { "type": "string" },
+                    "components": { "type": "integer" },
+                    "blueprints": { "type": "integer" }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/openapi.json": {
+      "get": {
+        "operationId": "getOpenApiSpec",
+        "summary": "Retrieve this OpenAPI 3.1.0 specification",
+        "responses": {
+          "200": {
+            "description": "OpenAPI 3.1.0 document",
+            "content": {
+              "application/json": {
+                "schema": { "type": "object" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/discovery": {
+      "get": {
+        "operationId": "getDiscovery",
+        "summary": "Retrieve the RFC 8615 static discovery document",
+        "responses": {
+          "200": {
+            "description": "KronRegistry discovery document",
+            "content": {
+              "application/json": {
+                "schema": { "type": "object" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/components": {
+      "get": {
+        "operationId": "searchComponents",
+        "summary": "Search and filter registered components using multi-facet query parameters",
+        "parameters": [
+          { "name": "q", "in": "query", "schema": { "type": "string" }, "description": "Free-text search terms" },
+          { "name": "category", "in": "query", "schema": { "type": "string" }, "description": "Category slug (comma-separated)" },
+          { "name": "capability", "in": "query", "schema": { "type": "string" }, "description": "Required capability IDs (comma-separated, AND semantics)" },
+          { "name": "lifecycle", "in": "query", "schema": { "type": "string" }, "description": "Lifecycle filter (stable, beta, alpha, in-development)" },
+          { "name": "license", "in": "query", "schema": { "type": "string" }, "description": "SPDX license filter" },
+          { "name": "protocol", "in": "query", "schema": { "type": "string" }, "description": "Protocol filter" },
+          { "name": "runtime", "in": "query", "schema": { "type": "string" }, "description": "Runtime filter" },
+          { "name": "distribution", "in": "query", "schema": { "type": "string" }, "description": "Distribution type filter" },
+          { "name": "platform", "in": "query", "schema": { "type": "string" }, "description": "Platform filter" },
+          { "name": "installable", "in": "query", "schema": { "type": "boolean" }, "description": "Require installable true or false" },
+          { "name": "standalone", "in": "query", "schema": { "type": "boolean" }, "description": "Filter by standalone capability" },
+          { "name": "ecosystemIndependent", "in": "query", "schema": { "type": "boolean" }, "description": "Filter by ecosystem independence" },
+          { "name": "limit", "in": "query", "schema": { "type": "integer", "minimum": 1, "maximum": 100 }, "description": "Maximum results to return" }
+        ],
+        "responses": {
+          "200": {
+            "description": "Deterministic search results",
+            "content": {
+              "application/json": {
+                "schema": { "type": "object" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/components/{namespace}/{name}": {
+      "get": {
+        "operationId": "getComponentManifest",
+        "summary": "Retrieve the full canonical manifest for a single component",
+        "parameters": [
+          { "name": "namespace", "in": "path", "required": true, "schema": { "type": "string" } },
+          { "name": "name", "in": "path", "required": true, "schema": { "type": "string" } }
+        ],
+        "responses": {
+          "200": {
+            "description": "Canonical component manifest conforming to component.schema.json",
+            "content": {
+              "application/json": {
+                "schema": { "type": "object" }
+              }
+            }
+          },
+          "404": {
+            "description": "Component not found",
+            "content": {
+              "application/problem+json": {
+                "schema": { "$ref": "#/components/schemas/ProblemDetails" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/capabilities": {
+      "get": {
+        "operationId": "listCapabilities",
+        "summary": "List active capability identifiers and registered providers",
+        "parameters": [
+          { "name": "domain", "in": "query", "schema": { "type": "string" }, "description": "Optional category domain filter" }
+        ],
+        "responses": {
+          "200": {
+            "description": "Capabilities index",
+            "content": {
+              "application/json": {
+                "schema": { "type": "object" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/categories": {
+      "get": {
+        "operationId": "listCategories",
+        "summary": "List registered component categories",
+        "responses": {
+          "200": {
+            "description": "Categories index",
+            "content": {
+              "application/json": {
+                "schema": { "type": "object" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/compatibility": {
+      "get": {
+        "operationId": "getCompatibilityMatrix",
+        "summary": "Retrieve the precomputed component compatibility matrix",
+        "responses": {
+          "200": {
+            "description": "Compatibility matrix conforming to compatibility.schema.json",
+            "content": {
+              "application/json": {
+                "schema": { "type": "object" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/resolve": {
+      "get": {
+        "operationId": "resolveComponentStack",
+        "summary": "Resolve transitive dependencies, SemVer constraints, platforms, and conflicts for requested components",
+        "parameters": [
+          { "name": "components", "in": "query", "required": true, "schema": { "type": "string" }, "description": "Comma-separated component IDs with optional @<semver-range>" },
+          { "name": "includeOptional", "in": "query", "schema": { "type": "boolean" }, "description": "Expand optional component dependencies" },
+          { "name": "strictInstallable", "in": "query", "schema": { "type": "boolean" }, "description": "Treat non-installable components as conflicts" }
+        ],
+        "responses": {
+          "200": {
+            "description": "Resolution plan conforming to resolution-plan.schema.json",
+            "content": {
+              "application/json": {
+                "schema": { "type": "object" }
+              }
+            }
+          },
+          "400": {
+            "description": "Missing or invalid components query parameter",
+            "content": {
+              "application/problem+json": {
+                "schema": { "$ref": "#/components/schemas/ProblemDetails" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/blueprints": {
+      "get": {
+        "operationId": "listBlueprints",
+        "summary": "List all reusable capability-slot application blueprints",
+        "responses": {
+          "200": {
+            "description": "Blueprints index conforming to blueprints.schema.json",
+            "content": {
+              "application/json": {
+                "schema": { "type": "object" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/blueprints/{namespace}/{name}": {
+      "get": {
+        "operationId": "getOrEvaluateBlueprint",
+        "summary": "Retrieve a canonical blueprint or evaluate it with optional slot overrides",
+        "parameters": [
+          { "name": "namespace", "in": "path", "required": true, "schema": { "type": "string" } },
+          { "name": "name", "in": "path", "required": true, "schema": { "type": "string" } },
+          { "name": "evaluate", "in": "query", "schema": { "type": "boolean" }, "description": "When true, evaluates slot bindings and resolves dependencies" },
+          { "name": "includeOptional", "in": "query", "schema": { "type": "boolean" }, "description": "Include optional slots during evaluation" },
+          { "name": "bind", "in": "query", "schema": { "type": "string" }, "description": "Comma-separated slotId=componentId[@range] overrides" }
+        ],
+        "responses": {
+          "200": {
+            "description": "Canonical blueprint or live slot evaluation report",
+            "content": {
+              "application/json": {
+                "schema": { "type": "object" }
+              }
+            }
+          },
+          "404": {
+            "description": "Blueprint not found",
+            "content": {
+              "application/problem+json": {
+                "schema": { "$ref": "#/components/schemas/ProblemDetails" }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "ProblemDetails": {
+        "type": "object",
+        "required": ["type", "title", "status", "detail"],
+        "properties": {
+          "type": { "type": "string" },
+          "title": { "type": "string" },
+          "status": { "type": "integer" },
+          "detail": { "type": "string" },
+          "code": { "type": "string" }
+        }
+      }
+    }
+  }
+}

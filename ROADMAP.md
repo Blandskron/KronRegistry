@@ -2,7 +2,7 @@
 
 KronRegistry evolves through seven incremental cycles. Each cycle delivers a verifiable, standalone capability increment and acts as an explicit approval gate before advancing.
 
-> **Governance Rule:** **Cycles 1 through 6** are completed and verified. Cycle 7 is **adoption-gated** and must not begin without measured external adoption and explicit maintainer approval.
+> **Governance Rule:** **Cycles 1 through 7** are completed and verified (`v0.7.0`). Cycle 7 was scoped under zero-always-on-cost static-first constraints per [`docs/ADOPTION_GATE_ASSESSMENT.md`](docs/ADOPTION_GATE_ASSESSMENT.md) and [`ADR-0010`](docs/adr/ADR-0010-cycle-7-adoption-gate-static-portal-and-readonly-api.md); dynamic databases remain deferred until real adoption thresholds are crossed.
 
 ```mermaid
 flowchart LR
@@ -24,7 +24,7 @@ flowchart LR
 | [Cycle 4](#cycle-4-reusable-application-blueprints-and-kronforge-integration) | Reusable application blueprints and KronForge integration | **Completed** |
 | [Cycle 5](#cycle-5-mcp-server-and-skills-for-external-agents) | MCP server and skills for external agents | **Completed** |
 | [Cycle 6](#cycle-6-third-party-registries-contributions-and-component-verification) | Third-party registries, contributions, and component verification | **Completed** |
-| [Cycle 7](#cycle-7-api-web-portal-and-advanced-services-adoption-gated) | API, web portal, and advanced services (adoption-gated) | Planned (adoption-gated) |
+| [Cycle 7](#cycle-7-api-web-portal-and-advanced-services-adoption-gated) | API, web portal, and advanced services (adoption-gated) | **Completed** (static-first v0.7.0) |
 
 ---
 
@@ -279,7 +279,7 @@ flowchart LR
 
 ## Cycle 7: API, Web Portal, and Advanced Services (Adoption-Gated)
 
-**Status:** Planned (adoption-gated — do not initiate without measured external adoption)
+**Status:** Completed (v0.7.0 — static-first zero-cost scope per [Adoption Gate Assessment](docs/ADOPTION_GATE_ASSESSMENT.md) and [ADR-0010](docs/adr/ADR-0010-cycle-7-adoption-gate-static-portal-and-readonly-api.md))
 
 ### Objectives
 

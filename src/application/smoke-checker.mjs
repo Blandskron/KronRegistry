@@ -3,11 +3,14 @@ import http from 'node:http';
 import path from 'node:path';
 import { REGISTRY_METADATA } from '../config/paths.mjs';
 
-const STATIC_PUBLIC_PREFIXES = ['.well-known/', 'schemas/', 'catalog/', 'registry/'];
-const STATIC_PUBLIC_FILES = new Set(['llms.txt', '.nojekyll']);
+const STATIC_PUBLIC_PREFIXES = ['.well-known/', 'schemas/', 'catalog/', 'registry/', 'portal/', 'api/'];
+const STATIC_PUBLIC_FILES = new Set(['index.html', 'llms.txt', '.nojekyll']);
 
 const CONTENT_TYPES = Object.freeze({
   '.json': 'application/json; charset=utf-8',
+  '.html': 'text/html; charset=utf-8',
+  '.css': 'text/css; charset=utf-8',
+  '.js': 'text/javascript; charset=utf-8',
   '.txt': 'text/plain; charset=utf-8',
   '.md': 'text/markdown; charset=utf-8',
 });
@@ -84,7 +87,7 @@ export async function runStaticSmokeCheck(rootDir, options = {}) {
   const errors = [];
   const checkedPaths = [];
 
-  async function fetchPath(relPath, expectJson = true) {
+  async function fetchPath(relPath, expectType = 'json') {
     const targetUrl = `${origin}/${relPath}`;
     const response = await fetch(targetUrl);
     checkedPaths.push({ path: `/${relPath}`, status: response.status });
@@ -102,7 +105,7 @@ export async function runStaticSmokeCheck(rootDir, options = {}) {
     const contentType = response.headers.get('content-type') ?? '';
     const body = await response.text();
 
-    if (expectJson) {
+    if (expectType === 'json') {
       if (!contentType.includes('application/json')) {
         errors.push(`GET /${relPath}: expected application/json Content-Type, got "${contentType}"`);
       }
@@ -114,7 +117,13 @@ export async function runStaticSmokeCheck(rootDir, options = {}) {
       }
     }
 
-    if (!contentType.includes('text/plain')) {
+    if (expectType === 'html' && !contentType.includes('text/html')) {
+      errors.push(`GET /${relPath}: expected text/html Content-Type, got "${contentType}"`);
+    } else if (expectType === 'css' && !contentType.includes('text/css')) {
+      errors.push(`GET /${relPath}: expected text/css Content-Type, got "${contentType}"`);
+    } else if (expectType === 'js' && !contentType.includes('text/javascript')) {
+      errors.push(`GET /${relPath}: expected text/javascript Content-Type, got "${contentType}"`);
+    } else if (expectType === 'text' && !contentType.includes('text/plain')) {
       errors.push(`GET /${relPath}: expected text/plain Content-Type, got "${contentType}"`);
     }
     return body;
@@ -122,13 +131,14 @@ export async function runStaticSmokeCheck(rootDir, options = {}) {
 
   try {
     // 1. Verify .well-known/kronregistry.json
-    const discovery = await fetchPath('.well-known/kronregistry.json', true);
+    const discovery = await fetchPath('.well-known/kronregistry.json', 'json');
     if (!discovery) {
       return { ok: false, checked: checkedPaths.length, checkedPaths, errors };
     }
 
     // 2. Verify all declared discovery endpoints & schema URLs
     const jsonEndpoints = [
+      discovery.endpoints?.openApi,
       discovery.endpoints?.index,
       discovery.endpoints?.capabilities,
       discovery.endpoints?.categories,
@@ -148,22 +158,27 @@ export async function runStaticSmokeCheck(rootDir, options = {}) {
         continue;
       }
       if (!fetchedByRel.has(rel)) {
-        fetchedByRel.set(rel, await fetchPath(rel, true));
+        fetchedByRel.set(rel, await fetchPath(rel, 'json'));
       }
     }
+
+    // 2b. Verify static Web Portal assets
+    await fetchPath('index.html', 'html');
+    await fetchPath('portal/styles.css', 'css');
+    await fetchPath('portal/app.js', 'js');
 
     // 3. Verify llms.txt and every local registry URL it publishes
     const llmsRel = mapCanonicalUrlToRelative(discovery.endpoints?.llmsTxt ?? '', baseUrl);
     if (!llmsRel) {
       errors.push('Discovery endpoints.llmsTxt missing or invalid');
     } else {
-      const llmsBody = await fetchPath(llmsRel, false);
+      const llmsBody = await fetchPath(llmsRel, 'text');
       if (typeof llmsBody === 'string') {
         const matches = [...llmsBody.matchAll(/\]\((https:\/\/[^)\s]+)\)/g)];
         for (const match of matches) {
           const rel = mapCanonicalUrlToRelative(match[1], baseUrl);
           if (rel && !fetchedByRel.has(rel)) {
-            fetchedByRel.set(rel, await fetchPath(rel, rel.endsWith('.json')));
+            fetchedByRel.set(rel, await fetchPath(rel, rel.endsWith('.json') ? 'json' : 'text'));
           }
         }
       }
@@ -176,7 +191,7 @@ export async function runStaticSmokeCheck(rootDir, options = {}) {
         const rel = component.manifestPath;
         const manifest = fetchedByRel.has(rel)
           ? fetchedByRel.get(rel)
-          : await fetchPath(rel, true);
+          : await fetchPath(rel, 'json');
         fetchedByRel.set(rel, manifest);
 
         if (manifest && manifest.id !== component.id) {
@@ -187,7 +202,7 @@ export async function runStaticSmokeCheck(rootDir, options = {}) {
         if (manifest && typeof manifest.$schema === 'string' && !manifest.$schema.startsWith('https://')) {
           const schemaRel = path.posix.normalize(path.posix.join(path.posix.dirname(rel), manifest.$schema));
           if (!fetchedByRel.has(schemaRel)) {
-            fetchedByRel.set(schemaRel, await fetchPath(schemaRel, true));
+            fetchedByRel.set(schemaRel, await fetchPath(schemaRel, 'json'));
           }
         }
       }
@@ -200,7 +215,7 @@ export async function runStaticSmokeCheck(rootDir, options = {}) {
         const rel = bp.blueprintPath;
         const blueprint = fetchedByRel.has(rel)
           ? fetchedByRel.get(rel)
-          : await fetchPath(rel, true);
+          : await fetchPath(rel, 'json');
         fetchedByRel.set(rel, blueprint);
 
         if (blueprint && blueprint.id !== bp.id) {
@@ -210,7 +225,7 @@ export async function runStaticSmokeCheck(rootDir, options = {}) {
         if (blueprint && typeof blueprint.$schema === 'string' && !blueprint.$schema.startsWith('https://')) {
           const schemaRel = path.posix.normalize(path.posix.join(path.posix.dirname(rel), blueprint.$schema));
           if (!fetchedByRel.has(schemaRel)) {
-            fetchedByRel.set(schemaRel, await fetchPath(schemaRel, true));
+            fetchedByRel.set(schemaRel, await fetchPath(schemaRel, 'json'));
           }
         }
       }

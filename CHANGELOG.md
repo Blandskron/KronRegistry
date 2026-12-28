@@ -4,6 +4,16 @@ All notable changes to **KronRegistry** are documented in this file.
 
 This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning](https://semver.org/).
 
+## [0.7.0] - 2026-12-27 (Cycle 7 — Static-First Web Portal, Read-Only OpenAPI 3.1.0 API & Upstream Release Monitor)
+
+### Added
+
+- **Adoption Gate Assessment & ADR:** Recorded baseline adoption metrics and zero-always-on-cost scoping in [docs/ADOPTION_GATE_ASSESSMENT.md](docs/ADOPTION_GATE_ASSESSMENT.md) and [ADR-0010](docs/adr/ADR-0010-cycle-7-adoption-gate-static-portal-and-readonly-api.md).
+- **Accessible Static-First Web Catalog Explorer (`index.html`, `portal/styles.css`, `portal/app.js`):** Zero-dependency, zero-CDN, zero-`innerHTML` browser explorer supporting light/dark mode, keyboard ARIA tabs, `<dialog>` manifest/blueprint inspector, multi-facet filtering, compatibility matrix, and `<noscript>` static fallback; staged automatically in `.github/workflows/pages.yml` and verified in `npm run smoke`.
+- **Stateless Read-Only HTTP API & OpenAPI 3.1.0 (`api/v1/openapi.json`, `src/api/http-server.mjs`, `scripts/api-server.mjs`):** Exposes `/api/v1/{health,openapi.json,discovery,components,capabilities,categories,compatibility,resolve,blueprints}` with SHA-256 `ETag`/`304 Not Modified`, `Cache-Control`, strict CSP security headers, RFC 9457 Problem Details errors, `405` write blocking, and 100% static JSON fallback parity.
+- **Human-Reviewed Upstream Release Monitor (`src/application/release-monitor.mjs`, `scripts/check-upstream.mjs`, `.github/workflows/upstream-monitor.yml`):** Probes upstream Docker Hub/OCI, PyPI, npm, and GitHub Releases in read-only advisory mode (`autoMergeAllowed: false`) for human maintainer review.
+- **Operations Runbook & Tests:** Added [docs/OPERATIONS.md](docs/OPERATIONS.md), `tests/http-api.test.mjs`, `tests/portal-accessibility.test.mjs`, and `tests/release-monitor.test.mjs`.
+
 ## [0.6.0] - 2026-12-27 (Cycle 6 — Third-Party Federation, Governance & Automated Verification)
 
 ### Added

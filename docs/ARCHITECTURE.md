@@ -76,6 +76,8 @@ When hosted on GitHub Pages (with `.nojekyll` disabling Jekyll filtering of `.we
 
 | Surface | Path | Purpose |
 |---|---|---|
+| Web Catalog Explorer | `/index.html`, `/portal/{styles.css,app.js}` | Accessible static-first browser explorer (zero external CDN, zero `innerHTML`) |
+| OpenAPI 3.1.0 Contract | `/api/v1/openapi.json` | Machine contract for optional stateless read-only HTTP API |
 | Discovery document | `/.well-known/kronregistry.json` | RFC 8615 static entry point exposing endpoints & schemas |
 | Agent root map | `/llms.txt` | Human & LLM-readable summary linking all endpoints and components |
 | Compact catalog index | `/registry/v1/index.json` | Abbreviated catalog cards for fast filtering |
@@ -111,11 +113,13 @@ The validation and build toolchain follows strict layer boundaries with **zero e
 | `src/application/blueprint-resolver.mjs` | Application | Evaluates blueprints and custom/third-party slot overrides against capabilities and Cycle 3 resolver | `config`, `builder`, `resolver` |
 | `src/application/federation.mjs` | Application | Fault-isolated multi-registry static federation loader with namespace fencing and priority resolution | `config`, `io`, `schema`, `domain` |
 | `src/application/freshness-auditor.mjs` | Application | Verification freshness age classification and optional live HTTPS reachability auditor | `builder` |
-| `src/application/smoke-checker.mjs` | Application | Loopback HTTP static server verifier mirroring GitHub Pages public paths | `node:http`, `node:fs/promises`, `config` |
+| `src/application/release-monitor.mjs` | Application | Advisory read-only upstream release drift detector (Docker Hub/OCI, PyPI, npm, GitHub Releases) | `semver`, `builder` |
+| `src/application/smoke-checker.mjs` | Application | Loopback HTTP static server verifier mirroring GitHub Pages public paths (portal, OpenAPI, JSON) | `node:http`, `node:fs/promises`, `config` |
 | `src/application/registry-builder.mjs` | Application | Deterministic generation of all 8 static projections & `llms.txt` | `config`, `io`, `query-engine` |
-| `src/application/registry-validator.mjs` | Application | Orchestrates schema validation + semantic rules + blueprint resolver + skill conformance + parity checks | `config`, `io`, `schema`, `domain`, `builder`, `blueprint-resolver` |
+| `src/application/registry-validator.mjs` | Application | Orchestrates schema validation + semantic rules + blueprint resolver + skill conformance + OpenAPI + parity checks | `config`, `io`, `schema`, `domain`, `builder`, `blueprint-resolver` |
+| `src/api/http-server.mjs` | HTTP API Interface | Stateless read-only OpenAPI 3.1.0 HTTP server (`ETag`/`304`, CSP, RFC 9457, static fallback) | `node:http`, `node:crypto`, `config`, `io`, `application` |
 | `src/mcp/{data-source,tools,server}.mjs` | MCP Interface | Zero-dependency read-only JSON-RPC 2.0 `stdio` MCP server (local & SSRF-safe remote static sources) | `config`, `io`, `schema`, `application` |
-| `scripts/{build,validate,search,resolve,blueprint,mcp-server,federate,freshness-report,verify-submission,smoke-site}.mjs` | CLI Entry Points | Thin executable wrappers with human, Markdown, and `--json` outputs | `application`, `mcp` |
+| `scripts/{build,validate,search,resolve,blueprint,mcp-server,api-server,federate,freshness-report,check-upstream,verify-submission,smoke-site}.mjs` | CLI Entry Points | Thin executable wrappers with human, Markdown, and `--json` outputs | `application`, `api`, `mcp` |
 
 ### SOLID Alignment
 

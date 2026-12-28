@@ -1,0 +1,164 @@
+import { compareSemver, isValidSemver } from '../domain/semver.mjs';
+import { loadCanonicalCatalog } from './registry-builder.mjs';
+
+function pickHighestSemver(candidates) {
+  const valid = [...new Set(candidates.filter((v) => isValidSemver(v)))];
+  if (valid.length === 0) return null;
+  valid.sort((a, b) => compareSemver(b, a));
+  return valid[0];
+}
+
+function parseGitHubRepoSlug(repoUrl) {
+  try {
+    const parsed = new URL(repoUrl);
+    if (parsed.hostname.toLowerCase() !== 'github.com') return null;
+    const parts = parsed.pathname.split('/').filter(Boolean);
+    if (parts.length < 2) return null;
+    return `${parts[0]}/${parts[1].replace(/\.git$/, '')}`;
+  } catch {
+    return null;
+  }
+}
+
+async function fetchJson(url, fetchImpl, headers = {}) {
+  const response = await fetchImpl(url, {
+    method: 'GET',
+    headers: {
+      Accept: 'application/json',
+      'User-Agent': 'KronRegistry-ReleaseMonitor/0.7.0',
+      ...headers,
+    },
+  });
+  if (!response.ok) {
+    throw new Error(`HTTP ${response.status} from ${url}`);
+  }
+  return response.json();
+}
+
+export async function probePrimaryUpstream(manifest, options = {}) {
+  const fetchImpl = options.fetch ?? globalThis.fetch;
+  const primaryType = manifest.distribution.primary;
+  const primaryPkg =
+    manifest.distribution.packages.find((p) => p.registryType === primaryType && p.role === 'primary') ??
+    manifest.distribution.packages.find((p) => p.registryType === primaryType) ??
+    manifest.distribution.packages[0];
+
+  if (primaryType === 'oci' && primaryPkg?.identifier?.startsWith('docker.io/')) {
+    const repoPath = primaryPkg.identifier.slice('docker.io/'.length);
+    const url = `https://hub.docker.com/v2/repositories/${repoPath}/tags?page_size=25`;
+    const data = await fetchJson(url, fetchImpl);
+    const tags = (data.results ?? []).map((item) => item.name);
+    return { source: 'docker-hub', url, upstreamLatest: pickHighestSemver(tags) };
+  }
+
+  if (primaryType === 'pypi' && primaryPkg?.identifier) {
+    const url = `https://pypi.org/pypi/${encodeURIComponent(primaryPkg.identifier)}/json`;
+    const data = await fetchJson(url, fetchImpl);
+    const version = data.info?.version ?? null;
+    return {
+      source: 'pypi',
+      url,
+      upstreamLatest: version && isValidSemver(version) ? version : pickHighestSemver(Object.keys(data.releases ?? {})),
+    };
+  }
+
+  if (primaryType === 'npm' && primaryPkg?.identifier) {
+    const url = `https://registry.npmjs.org/${primaryPkg.identifier}`;
+    const data = await fetchJson(url, fetchImpl, { Accept: 'application/vnd.npm.install-v1+json' });
+    const latestTag = data['dist-tags']?.latest ?? null;
+    return {
+      source: 'npm',
+      url,
+      upstreamLatest:
+        latestTag && isValidSemver(latestTag)
+          ? latestTag
+          : pickHighestSemver(Object.keys(data.versions ?? {})),
+    };
+  }
+
+  // Fallback for git-source or github-release: inspect GitHub Releases
+  const slug = parseGitHubRepoSlug(manifest.vendor.repository);
+  if (slug) {
+    const url = `https://api.github.com/repos/${slug}/releases?per_page=10`;
+    const releases = await fetchJson(url, fetchImpl);
+    const versions = (Array.isArray(releases) ? releases : [])
+      .filter((rel) => !rel.draft)
+      .map((rel) => String(rel.tag_name ?? '').replace(/^v/, ''));
+    return { source: 'github-releases', url, upstreamLatest: pickHighestSemver(versions) };
+  }
+
+  return { source: 'unsupported', url: manifest.vendor.repository, upstreamLatest: null };
+}
+
+/**
+ * Checks all registered components against upstream package registries / GitHub Releases.
+ * Strictly advisory and read-only (`autoMergeAllowed: false`).
+ */
+export async function checkUpstreamReleases(rootDir, options = {}) {
+  const { manifestRecords } = await loadCanonicalCatalog(rootDir);
+  const items = [];
+
+  for (const { manifest } of manifestRecords) {
+    const recordedLatest = manifest.versioning.latest;
+    try {
+      const probe = await probePrimaryUpstream(manifest, options);
+      let status = 'up-to-date';
+      let actionRequired = false;
+
+      if (recordedLatest === null && probe.upstreamLatest === null) {
+        status = 'unreleased';
+      } else if (recordedLatest === null && probe.upstreamLatest !== null) {
+        status = 'first-release-detected';
+        actionRequired = true;
+      } else if (recordedLatest !== null && probe.upstreamLatest === null) {
+        status = 'upstream-not-found';
+      } else if (compareSemver(probe.upstreamLatest, recordedLatest) > 0) {
+        status = 'update-available';
+        actionRequired = true;
+      }
+
+      items.push({
+        id: manifest.id,
+        displayName: manifest.displayName,
+        lifecycle: manifest.lifecycle,
+        recordedLatest,
+        upstreamLatest: probe.upstreamLatest,
+        source: probe.source,
+        sourceUrl: probe.url,
+        status,
+        actionRequired,
+        error: null,
+      });
+    } catch (error) {
+      items.push({
+        id: manifest.id,
+        displayName: manifest.displayName,
+        lifecycle: manifest.lifecycle,
+        recordedLatest,
+        upstreamLatest: null,
+        source: manifest.distribution.primary,
+        sourceUrl: manifest.vendor.repository,
+        status: 'check-failed',
+        actionRequired: false,
+        error: error.message,
+      });
+    }
+  }
+
+  items.sort((a, b) => a.id.localeCompare(b.id));
+
+  return {
+    schemaVersion: '1.0.0',
+    autoMergeAllowed: false,
+    reviewPolicy:
+      'Advisory report only. Any version bump requires verifying upstream changelogs, breaking changes, and security limitations before opening a human-reviewed PR.',
+    summary: {
+      total: items.length,
+      upToDate: items.filter((i) => i.status === 'up-to-date').length,
+      unreleased: items.filter((i) => i.status === 'unreleased').length,
+      updatesAvailable: items.filter((i) => i.actionRequired).length,
+      failed: items.filter((i) => i.status === 'check-failed').length,
+    },
+    items,
+  };
+}

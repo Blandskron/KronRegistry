@@ -6,7 +6,7 @@ KronRegistry provides a standardized, statically hosted catalog that enables dev
 
 - **Organization:** [BLANDSKRON](https://github.com/Blandskron) · [blandskron.cl](https://blandskron.cl)
 - **License:** [Apache-2.0](LICENSE) (trademarks excluded per [NOTICE](NOTICE))
-- **Current Phase:** **Cycles 1–6 Completed** (Catalog & Schemas · Static Search & Pages · Dependency Resolver · Reusable Blueprints · Read-Only MCP Server & Skills · Third-Party Federation & Verification — v0.6.0)
+- **Current Phase:** **All 7 Cycles Completed (`v0.7.0`)** — Static Catalog & Schemas · Search & GitHub Pages · Dependency Resolver · Reusable Blueprints · Read-Only MCP Server & Skills · Federation & Verification · Accessible Web Portal, OpenAPI 3.1.0 Read-Only API & Advisory Release Monitor
 
 ---
 
@@ -72,11 +72,17 @@ npm run blueprint -- cl.blandskron/authenticated-rag-service --json
 # Start read-only Model Context Protocol (MCP) server over stdio
 npm run mcp
 
+# Start stateless read-only HTTP API (OpenAPI 3.1.0) & Web Catalog Explorer locally
+npm run api
+
 # Verify a component manifest submission (namespace ownership, SPDX allowlist, digests)
 npm run verify:submission -- catalog/v1/components/cl.blandskron/kroniam/manifest.json --json
 
 # Audit verification freshness across all components and blueprints
 npm run freshness -- --markdown
+
+# Check upstream OCI/PyPI/npm/GitHub releases (advisory, human-reviewed only)
+npm run upstream -- --markdown
 
 # Load and isolate a federated multi-registry configuration
 npm run federate -- <federation-config.json> --json
@@ -99,8 +105,11 @@ npm run quality
 KronRegistry/
 ├── .github/workflows/
 │   ├── ci.yml                      # Cross-platform CI quality gate (Linux, Windows, macOS)
-│   ├── pages.yml                   # Static GitHub Pages publishing workflow (SHA-pinned)
-│   └── freshness-audit.yml         # Scheduled weekly freshness & optional URL audit workflow
+│   ├── pages.yml                   # Static GitHub Pages publishing workflow (portal + static JSON)
+│   ├── freshness-audit.yml         # Scheduled weekly freshness & optional URL audit workflow
+│   └── upstream-monitor.yml        # Scheduled weekly advisory upstream release monitor
+├── index.html & portal/            # Accessible static-first Web Catalog Explorer (zero CDN, zero innerHTML)
+├── api/v1/openapi.json             # OpenAPI 3.1.0 specification for stateless read-only HTTP API
 ├── .well-known/kronregistry.json   # Generated RFC 8615 static discovery document
 ├── catalog/v1/
 │   ├── taxonomy.json               # Canonical categories & functional capability vocabulary
@@ -139,10 +148,12 @@ KronRegistry/
 | [MCP Server & Skills Guide](docs/MCP_SERVER.md) | Read-only MCP server setup, tool contracts, cross-client configs, and OWASP security checklist |
 | [Federation Specification](docs/FEDERATION.md) | Multi-registry static federation, namespace fencing, and fault quarantine |
 | [Governance & Trust Tiers](docs/GOVERNANCE.md) | Trust tiers (`official`, `community`, `third-party`), namespace ownership, SPDX allowlist, and deprecation |
+| [Operations Runbook](docs/OPERATIONS.md) | Hosting cost envelope, read-only HTTP API caching/security headers, and release triage |
+| [Cycle 7 Adoption Gate Assessment](docs/ADOPTION_GATE_ASSESSMENT.md) | Measured baseline metrics and zero-cost architectural scope for Cycle 7 |
 | [Third-Party Trial Evidence](docs/THIRD_PARTY_TRIAL.md) | Reproducible end-to-end third-party submission and federation trial results |
 | [KronForge Interoperability](docs/KRONFORGE_INTEGRATION.md) | Non-normative HTTP-contract integration guide preserving bidirectional independence |
 | [Registry Contracts Research](docs/research/REGISTRY_CONTRACTS.md) | Comparative analysis of Docker Hub/OCI, npm, PyPI, and MCP Registry contracts |
-| [Architectural Decision Records](docs/adr/README.md) | Recorded technical decisions (ADR-0001 through ADR-0009) |
+| [Architectural Decision Records](docs/adr/README.md) | Recorded technical decisions (ADR-0001 through ADR-0010) |
 | [Roadmap](ROADMAP.md) | Incremental 7-cycle plan with deliverables, tests, acceptance criteria, and DoD |
 | [Contributing](CONTRIBUTING.md) | How to add or update first-party and third-party components |
 | [Security](SECURITY.md) | Vulnerability reporting, trust boundaries, and manifest verification rules |

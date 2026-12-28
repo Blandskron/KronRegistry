@@ -7,6 +7,9 @@ on:
       - main
     paths:
       - ".nojekyll"
+      - "index.html"
+      - "portal/**"
+      - "api/**"
       - ".well-known/**"
       - "catalog/**"
       - "registry/**"
@@ -46,7 +49,10 @@ jobs:
         run: |
           mkdir -p _site
           cp .nojekyll _site/.nojekyll
+          cp index.html _site/index.html
           cp llms.txt _site/llms.txt
+          cp -R portal _site/portal
+          cp -R api _site/api
           cp -R .well-known _site/.well-known
           cp -R schemas _site/schemas
           cp -R catalog _site/catalog

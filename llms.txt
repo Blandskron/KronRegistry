@@ -7,6 +7,8 @@ This file is generated deterministically from canonical component manifests and 
 ## Machine Discovery Entry Points
 
 - [Well-Known Discovery](https://blandskron.github.io/KronRegistry/.well-known/kronregistry.json): Static endpoints and JSON Schema URLs.
+- [Web Catalog Explorer](https://blandskron.github.io/KronRegistry/): Accessible static-first browser explorer.
+- [Read-Only HTTP API OpenAPI 3.1.0](https://blandskron.github.io/KronRegistry/api/v1/openapi.json): Stateless REST API contract.
 - [Compact Catalog Index](https://blandskron.github.io/KronRegistry/registry/v1/index.json): Abbreviated metadata for all registered components (6 total).
 - [Static Search Index](https://blandskron.github.io/KronRegistry/registry/v1/search-index.json): Normalized search tokens and multi-facet discovery counts.
 - [Compatibility Matrix](https://blandskron.github.io/KronRegistry/registry/v1/compatibility.json): Precomputed dependency, integration, incompatibility, and platform matrix.

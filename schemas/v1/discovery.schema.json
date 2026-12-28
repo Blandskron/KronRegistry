@@ -44,6 +44,8 @@
       "type": "object",
       "additionalProperties": false,
       "required": [
+        "portal",
+        "openApi",
         "index",
         "capabilities",
         "categories",
@@ -56,6 +58,8 @@
         "blueprintTemplate"
       ],
       "properties": {
+        "portal": { "type": "string", "pattern": "^https://[^\\s]+/$" },
+        "openApi": { "type": "string", "pattern": "^https://[^\\s]+$" },
         "index": { "type": "string", "pattern": "^https://[^\\s]+$" },
         "capabilities": { "type": "string", "pattern": "^https://[^\\s]+$" },
         "categories": { "type": "string", "pattern": "^https://[^\\s]+$" },

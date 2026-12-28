@@ -410,6 +410,8 @@ export function generateDiscoveryDocument(metadata = REGISTRY_METADATA) {
       maintainer: metadata.maintainer,
     },
     endpoints: {
+      portal: base,
+      openApi: `${base}api/v1/openapi.json`,
       index: `${base}registry/v1/index.json`,
       capabilities: `${base}registry/v1/capabilities.json`,
       categories: `${base}registry/v1/categories.json`,
@@ -449,6 +451,8 @@ export function generateLlmsTxt(indexProjection, blueprintsProjection, metadata 
     '## Machine Discovery Entry Points',
     '',
     `- [Well-Known Discovery](${base}.well-known/kronregistry.json): Static endpoints and JSON Schema URLs.`,
+    `- [Web Catalog Explorer](${base}): Accessible static-first browser explorer.`,
+    `- [Read-Only HTTP API OpenAPI 3.1.0](${base}api/v1/openapi.json): Stateless REST API contract.`,
     `- [Compact Catalog Index](${base}registry/v1/index.json): Abbreviated metadata for all registered components (${indexProjection.componentCount} total).`,
     `- [Static Search Index](${base}registry/v1/search-index.json): Normalized search tokens and multi-facet discovery counts.`,
     `- [Compatibility Matrix](${base}registry/v1/compatibility.json): Precomputed dependency, integration, incompatibility, and platform matrix.`,

@@ -234,6 +234,18 @@ export async function validateRegistry(rootDir, options = {}) {
     warnings.push(...skillRes.warnings);
   }
 
+  // 6b. Validate OpenAPI 3.1.0 specification when present
+  if (await fileExists(paths.openApiFile)) {
+    try {
+      const openApi = await readJson(paths.openApiFile);
+      if (openApi.openapi !== '3.1.0' || !openApi.paths || typeof openApi.paths !== 'object') {
+        errors.push('api/v1/openapi.json: must declare openapi "3.1.0" and a paths object');
+      }
+    } catch (error) {
+      errors.push(`api/v1/openapi.json: ${error.message}`);
+    }
+  }
+
   // 7. Generated projections schema & byte-parity checks
   if (checkParity && errors.length === 0) {
     const expectedIndex = generateIndexProjection(manifestRecords, taxonomy, metadata);

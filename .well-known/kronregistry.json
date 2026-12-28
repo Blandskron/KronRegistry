@@ -10,6 +10,8 @@
     "maintainer": "BLANDSKRON (https://blandskron.cl)"
   },
   "endpoints": {
+    "portal": "https://blandskron.github.io/KronRegistry/",
+    "openApi": "https://blandskron.github.io/KronRegistry/api/v1/openapi.json",
     "index": "https://blandskron.github.io/KronRegistry/registry/v1/index.json",
     "capabilities": "https://blandskron.github.io/KronRegistry/registry/v1/capabilities.json",
     "categories": "https://blandskron.github.io/KronRegistry/registry/v1/categories.json",

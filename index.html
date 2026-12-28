@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KronRegistry — Open Infrastructure Component Registry</title>
+  <meta name="description" content="Open-source, provider-neutral, machine-readable registry of infrastructure components and capability-slot blueprints for developers and AI agents.">
+  <link rel="stylesheet" href="./portal/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-group">
+        <span class="brand-badge" aria-hidden="true">KR</span>
+        <div>
+          <p class="eyebrow">Open Standards · Provider-Neutral · Agent-First</p>
+          <h1>KronRegistry</h1>
+        </div>
+      </div>
+      <nav class="header-actions" aria-label="Primary actions">
+        <a class="btn btn-secondary" href="./llms.txt">llms.txt</a>
+        <a class="btn btn-secondary" href="./.well-known/kronregistry.json">.well-known</a>
+        <a class="btn btn-secondary" href="./api/v1/openapi.json">OpenAPI 3.1</a>
+        <button type="button" id="theme-toggle" class="btn btn-ghost" aria-pressed="false">Dark mode</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="container">
+    <section class="hero" aria-labelledby="hero-heading">
+      <h2 id="hero-heading">Discover verified infrastructure components and reusable blueprints</h2>
+      <p class="hero-copy">
+        A static-first, JSON Schema-validated catalog built for software engineers and AI coding agents
+        (Codex, Claude Code, Gemini). Every version, capability, dependency, and security limitation is
+        verified directly against primary upstream sources.
+      </p>
+      <dl class="stats-grid" aria-label="Registry summary statistics">
+        <div class="stat-card">
+          <dt>Components</dt>
+          <dd id="stat-components">—</dd>
+        </div>
+        <div class="stat-card">
+          <dt>Installable Now</dt>
+          <dd id="stat-installable">—</dd>
+        </div>
+        <div class="stat-card">
+          <dt>Blueprints</dt>
+          <dd id="stat-blueprints">—</dd>
+        </div>
+        <div class="stat-card">
+          <dt>Active Capabilities</dt>
+          <dd id="stat-capabilities">—</dd>
+        </div>
+      </dl>
+    </section>
+
+    <div class="tablist" role="tablist" aria-label="Registry views">
+      <button type="button" role="tab" id="tab-components" aria-selected="true" aria-controls="panel-components" class="tab-btn">
+        Components
+      </button>
+      <button type="button" role="tab" id="tab-blueprints" aria-selected="false" aria-controls="panel-blueprints" class="tab-btn" tabindex="-1">
+        Blueprints
+      </button>
+      <button type="button" role="tab" id="tab-compatibility" aria-selected="false" aria-controls="panel-compatibility" class="tab-btn" tabindex="-1">
+        Compatibility Matrix
+      </button>
+      <button type="button" role="tab" id="tab-endpoints" aria-selected="false" aria-controls="panel-endpoints" class="tab-btn" tabindex="-1">
+        Machine Endpoints
+      </button>
+    </div>
+
+    <section id="panel-components" role="tabpanel" aria-labelledby="tab-components" class="panel">
+      <form id="filter-form" class="filters-bar" aria-label="Filter components">
+        <div class="field field-grow">
+          <label for="filter-q">Search</label>
+          <input id="filter-q" name="q" type="search" placeholder="Search by name, capability, protocol, or tag…">
+        </div>
+        <div class="field">
+          <label for="filter-category">Category</label>
+          <select id="filter-category" name="category">
+            <option value="">All categories</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="filter-lifecycle">Lifecycle</label>
+          <select id="filter-lifecycle" name="lifecycle">
+            <option value="">All lifecycles</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="filter-license">License</label>
+          <select id="filter-license" name="license">
+            <option value="">All licenses</option>
+          </select>
+        </div>
+        <div class="field field-checkbox">
+          <input id="filter-installable" name="installable" type="checkbox">
+          <label for="filter-installable">Installable only</label>
+        </div>
+        <div class="field field-actions">
+          <button type="reset" class="btn btn-secondary">Reset</button>
+        </div>
+      </form>
+
+      <p id="results-status" class="status-line" role="status" aria-live="polite">Loading catalog…</p>
+      <div id="components-grid" class="cards-grid"></div>
+    </section>
+
+    <section id="panel-blueprints" role="tabpanel" aria-labelledby="tab-blueprints" class="panel" hidden>
+      <p class="section-intro">
+        Reusable application architectures defined by functional capability slots. Any conforming first-party or
+        third-party component can satisfy a slot without vendor lock-in.
+      </p>
+      <div id="blueprints-grid" class="cards-grid"></div>
+    </section>
+
+    <section id="panel-compatibility" role="tabpanel" aria-labelledby="tab-compatibility" class="panel" hidden>
+      <p class="section-intro">
+        Precomputed component dependencies, verified integrations, supported platforms, and required runtime services.
+      </p>
+      <div class="table-wrap">
+        <table class="data-table">
+          <caption>Component Compatibility and Dependency Matrix</caption>
+          <thead>
+            <tr>
+              <th scope="col">Component</th>
+              <th scope="col">Lifecycle</th>
+              <th scope="col">Platforms</th>
+              <th scope="col">Required Components</th>
+              <th scope="col">Optional / Integrations</th>
+              <th scope="col">Runtime Services</th>
+            </tr>
+          </thead>
+          <tbody id="compatibility-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="panel-endpoints" role="tabpanel" aria-labelledby="tab-endpoints" class="panel" hidden>
+      <p class="section-intro">
+        All registry metadata is available over static HTTP JSON with zero server requirement, alongside an optional
+        read-only OpenAPI 3.1.0 server and stdio MCP server.
+      </p>
+      <div id="endpoints-list" class="endpoints-grid"></div>
+    </section>
+
+    <noscript>
+      <section class="noscript-banner" aria-label="Static machine endpoints without JavaScript">
+        <h2>Static Fallback (No JavaScript Required)</h2>
+        <p>JavaScript is disabled. You can browse all KronRegistry data directly via static machine endpoints:</p>
+        <ul>
+          <li><a href="./.well-known/kronregistry.json">/.well-known/kronregistry.json</a></li>
+          <li><a href="./llms.txt">/llms.txt</a></li>
+          <li><a href="./registry/v1/index.json">/registry/v1/index.json</a></li>
+          <li><a href="./registry/v1/search-index.json">/registry/v1/search-index.json</a></li>
+          <li><a href="./registry/v1/compatibility.json">/registry/v1/compatibility.json</a></li>
+          <li><a href="./registry/v1/blueprints.json">/registry/v1/blueprints.json</a></li>
+          <li><a href="./api/v1/openapi.json">/api/v1/openapi.json</a></li>
+        </ul>
+      </section>
+    </noscript>
+  </main>
+
+  <dialog id="detail-dialog" class="detail-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-header">
+      <div>
+        <p id="dialog-id" class="mono muted"></p>
+        <h2 id="dialog-title">Details</h2>
+      </div>
+      <button type="button" id="dialog-close" class="btn btn-secondary" aria-label="Close detail dialog">Close</button>
+    </div>
+    <div id="dialog-body" class="dialog-body"></div>
+  </dialog>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>KronRegistry · Open Source (Apache-2.0) · Provider-Neutral Infrastructure Catalog by BLANDSKRON</p>
+      <p class="muted">Metadata is declarative and read-only. Always verify component security limitations before production deployment.</p>
+    </div>
+  </footer>
+
+  <script type="module" src="./portal/app.js"></script>
+</body>
+</html>

@@ -27,6 +27,9 @@ test('static HTTP smoke check fails cleanly when a required static endpoint is m
     await fs.cp(path.join(repoRoot, 'schemas'), path.join(tmpDir, 'schemas'), { recursive: true });
     await fs.cp(path.join(repoRoot, 'catalog'), path.join(tmpDir, 'catalog'), { recursive: true });
     await fs.cp(path.join(repoRoot, 'registry'), path.join(tmpDir, 'registry'), { recursive: true });
+    await fs.cp(path.join(repoRoot, 'portal'), path.join(tmpDir, 'portal'), { recursive: true });
+    await fs.cp(path.join(repoRoot, 'api'), path.join(tmpDir, 'api'), { recursive: true });
+    await fs.cp(path.join(repoRoot, 'index.html'), path.join(tmpDir, 'index.html'));
     await fs.cp(path.join(repoRoot, 'llms.txt'), path.join(tmpDir, 'llms.txt'));
 
     // Remove one published endpoint to verify failure detection

@@ -41,6 +41,9 @@ export function createRegistryPaths(rootDir) {
     llmsTxtFile: path.join(root, 'llms.txt'),
     skillsDir: path.join(root, 'skills'),
     mcpServerManifest: path.join(root, 'server.json'),
+    openApiFile: path.join(root, 'api', 'v1', 'openapi.json'),
+    portalIndexFile: path.join(root, 'index.html'),
+    portalDir: path.join(root, 'portal'),
   });
 }
 
