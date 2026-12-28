@@ -46,7 +46,7 @@ Defaults to reading local static projections from the repository root.
 
   const server = createMcpServer({
     dataSource,
-    serverInfo: { name: 'kronregistry-mcp', version: '1.0.0' },
+    serverInfo: { name: 'kronregistry-mcp', version: '1.1.0' },
   });
 
   attachStdioTransport(server, process.stdin, process.stdout);

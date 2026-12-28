@@ -13,6 +13,7 @@ COPY --chown=node:node package.json server.json .nojekyll llms.txt index.html LI
 COPY --chown=node:node .well-known ./.well-known
 COPY --chown=node:node api ./api
 COPY --chown=node:node catalog ./catalog
+COPY --chown=node:node examples ./examples
 COPY --chown=node:node portal ./portal
 COPY --chown=node:node registry ./registry
 COPY --chown=node:node schemas ./schemas

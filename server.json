@@ -3,7 +3,7 @@
   "name": "io.github.Blandskron/kronregistry",
   "title": "KronRegistry MCP Server",
   "description": "Read-only MCP server for discovering and resolving open-source infrastructure in KronRegistry.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "websiteUrl": "https://blandskron.github.io/KronRegistry/",
   "repository": {
     "url": "https://github.com/Blandskron/KronRegistry",
@@ -12,7 +12,7 @@
   "packages": [
     {
       "registryType": "oci",
-      "identifier": "ghcr.io/blandskron/kronregistry:1.0.0",
+      "identifier": "ghcr.io/blandskron/kronregistry:1.1.0",
       "transport": {
         "type": "stdio"
       }

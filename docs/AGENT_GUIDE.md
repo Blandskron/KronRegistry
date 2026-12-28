@@ -69,19 +69,19 @@ Every tool declares `annotations: { readOnlyHint: true, destructiveHint: false, 
 }
 ```
 
-### Container Distribution (GHCR) & Official MCP Registry
+### Container Distribution (GHCR / Docker Hub), Official MCP Registry & npm
 
-KronRegistry publishes a multi-arch (`linux/amd64`, `linux/arm64`) non-root OCI image via [`.github/workflows/publish-mcp.yml`](../.github/workflows/publish-mcp.yml) and registers `io.github.Blandskron/kronregistry` in the official Model Context Protocol Registry using GitHub OIDC:
+KronRegistry publishes a multi-arch (`linux/amd64`, `linux/arm64`) non-root OCI image via [`.github/workflows/publish-mcp.yml`](../.github/workflows/publish-mcp.yml), registers `io.github.Blandskron/kronregistry` in the official Model Context Protocol Registry using GitHub OIDC, creates the corresponding GitHub Release, and automates `@blandskron/kronregistry` publication to npm (supporting both `NPM_TOKEN` and npm Trusted Publishing OIDC with `--provenance`):
 
 ```bash
 # Run read-only MCP stdio server via container
-docker run -i --rm ghcr.io/blandskron/kronregistry:1.0.0
+docker run -i --rm ghcr.io/blandskron/kronregistry:1.1.0
 
 # Optional: run stateless OpenAPI 3.1.0 read-only HTTP API via the same image
-docker run --rm -p 8787:8787 --entrypoint node ghcr.io/blandskron/kronregistry:1.0.0 scripts/api-server.mjs --host 0.0.0.0
+docker run --rm -p 8787:8787 --entrypoint node ghcr.io/blandskron/kronregistry:1.1.0 scripts/api-server.mjs --host 0.0.0.0
 ```
 
-`package.json` (`@blandskron/kronregistry`, `"bin": { "kronregistry-mcp": "scripts/mcp-server.mjs" }`, `"mcpName": "io.github.Blandskron/kronregistry"`) is also ready for npm publication once maintainer npm credentials are configured (`npm login && npm publish --access public`, or by adding `NPM_TOKEN` to repository secrets).
+`package.json` (`@blandskron/kronregistry`, `"bin": { "kronregistry-mcp": "scripts/mcp-server.mjs" }`, `"mcpName": "io.github.Blandskron/kronregistry"`) publishes automatically on every `v*` tag (or manual dispatch) once either an `NPM_TOKEN` repository secret or npm Trusted Publishing (OIDC) is configured for `@blandskron/kronregistry`. Optional Docker Hub mirroring (`blandskron/kronregistry`) also activates automatically when `DOCKERHUB_TOKEN` is configured.
 
 ---
 

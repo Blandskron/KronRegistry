@@ -4,9 +4,9 @@ Single unified roadmap for **KronRegistry** — an open-source, provider-neutral
 
 ---
 
-## Completed Baseline (`v1.0.0`, Live)
+## Completed Baseline (`v1.1.0`, Live)
 
-All foundational architecture cycles and the initial multi-provider catalog launch are **completed, verified, and live** on GitHub Pages at [blandskron.github.io/KronRegistry](https://blandskron.github.io/KronRegistry/).
+All foundational architecture cycles and the multi-provider 10/10 installable catalog are **completed, verified, and live** on GitHub Pages at [blandskron.github.io/KronRegistry](https://blandskron.github.io/KronRegistry/).
 
 | Milestone | Delivered Capabilities |
 |---|---|
@@ -14,9 +14,10 @@ All foundational architecture cycles and the initial multi-provider catalog laun
 | **Static Discovery & Resolution** | Multi-facet static search (`search-index.json`, `npm run search`), SemVer range engine, topological dependency/compatibility resolver (`compatibility.json`, `npm run resolve`), and GitHub Pages publishing with static HTTP smoke verification (`npm run smoke`). |
 | **Multi-Provider Blueprints & Agent Surfaces** | `4` verified capability-slot application blueprints (`authenticated-rag-service`, `dual-surface-capability-service`, `local-ai-rag-stack`, `authenticated-web-application`), zero-dependency read-only `stdio` MCP server (`@blandskron/kronregistry` `kronregistry-mcp`, local & remote HTTPS mirror), official-schema-validated `server.json`, and 3 OWASP-checked portable Agent Skills (`skills/*/SKILL.md`). |
 | **Governance & Federation** | Multi-registry static federation (`federation.schema.json`, `npm run federate`) with priority collision handling, `allowedNamespaces` fencing, subpath-safe SSRF isolation, fault quarantine, namespace ownership rules, OSI SPDX allowlist, digest checks (`npm run verify:submission`), and weekly freshness audits. |
-| **Portal, Read-Only API & Release Monitor** | Accessible zero-CDN static Web Catalog Explorer (`index.html`, `portal/`), optional stateless read-only OpenAPI 3.1.0 HTTP API (`api/v1/openapi.json`, `npm run api`) with `ETag`/`304` and strict CSP, and weekly advisory upstream release monitor (`npm run upstream`, `autoMergeAllowed: false`). |
+| **Portal, Read-Only API & Release Monitor** | Accessible zero-CDN static Web Catalog Explorer (`index.html`, `portal/`), optional stateless read-only OpenAPI 3.1.0 HTTP API (`api/v1/openapi.json`, `npm run api`) with `ETag`/`304` and strict CSP, and weekly advisory upstream release monitor (`npm run upstream`, `autoMergeAllowed: false`, scoped optional `GITHUB_TOKEN`). |
+| **Full 10/10 Installable Expansion (`v1.1.0`)** | Expanded taxonomy to `v1.4.0` (`38` capabilities), synced `cl.blandskron/kronrag` to `0.3.0`, onboarded 12 verified CNCF/Linux Foundation/OSS components (`Prometheus`, `OPA`, `OpenBao`, `Cosign`, `Milvus`, `OpenTelemetry Collector`, `Trivy`, `OpenTofu`, `Agentgateway`, `vLLM`, `Jaeger`, `NATS`) achieving `10/10` installable category coverage and full slot substitutability, added 4 blueprints (`8` total) and runnable `examples/federation.example.json`, and automated multi-channel publishing (`GHCR`, `MCP Registry`, `GitHub Releases`, optional `Docker Hub`, and `npm` via `NPM_TOKEN` or OIDC Trusted Publishing). |
 
-**`v1.0.0` Production Baseline (`2026-12-27`):** `10` components (`8` installable, `2` in-development), `4` verified blueprints, `29` active capabilities, `3` Agent Skills, `59/59` automated tests, `38/38` static HTTP smoke endpoints, `4/4` GitHub Actions workflows green, `$0/month` static hosting cost.
+**`v1.1.0` Production Baseline (`2026-12-28`):** `22` components across `17` namespaces (`20` installable covering all `10/10` categories, `2` in-development), `8` verified multi-provider blueprints, `38` active capabilities, `3` Agent Skills, `61/61` automated tests, `54/54` static HTTP smoke endpoints, `30/30` fresh entries (`0` broken URLs), `$0/month` static hosting cost.
 
 ---
 
@@ -32,7 +33,7 @@ Future work prioritizes real catalog utility while keeping static JSON endpoints
 
 ### Track B — Upstream Package & MCP Registry Distribution
 
-- Publish `@blandskron/kronregistry` to npm (`npm login && npm publish --access public`, or add `NPM_TOKEN` secret for `.github/workflows/publish-mcp.yml`) when maintainer npm credentials are configured (`io.github.Blandskron/kronregistry` OCI server is published via GitHub Actions OIDC).
+- Multi-channel automated release pipeline (`.github/workflows/publish-mcp.yml`) publishes automatically on every `v*` tag to **GHCR**, **Official MCP Registry (OIDC)**, **GitHub Releases**, optional **Docker Hub** (`DOCKERHUB_TOKEN`), and **npm** (`@blandskron/kronregistry` with `--provenance` via `NPM_TOKEN` or npm Trusted Publishing OIDC once configured on npmjs.com). Note: KronRegistry is a zero-dependency Node.js >= 24 project with no Python/PyPI artifact.
 
 ### Track C — Adoption-Gated Infrastructure Scaling (Deferred)
 

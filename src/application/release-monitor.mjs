@@ -65,7 +65,7 @@ async function fetchJson(url, fetchImpl, headers = {}) {
     method: 'GET',
     headers: {
       Accept: 'application/json',
-      'User-Agent': 'KronRegistry-ReleaseMonitor/1.0.0',
+      'User-Agent': 'KronRegistry-ReleaseMonitor/1.1.0',
       ...headers,
     },
   });

@@ -1,6 +1,6 @@
 {
   "name": "@blandskron/kronregistry",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "mcpName": "io.github.Blandskron/kronregistry",
   "type": "module",
   "description": "Open-source, provider-neutral, machine-readable infrastructure component registry and read-only MCP server for developers and AI agents.",
@@ -25,6 +25,7 @@
     ".well-known/",
     "api/",
     "catalog/",
+    "examples/",
     "index.html",
     "llms.txt",
     "portal/",

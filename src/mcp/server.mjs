@@ -24,7 +24,7 @@ function jsonRpcError(id, code, message, data) {
 export function createMcpServer({ dataSource, serverInfo }) {
   const info = {
     name: serverInfo?.name ?? 'kronregistry-mcp',
-    version: serverInfo?.version ?? '1.0.0',
+    version: serverInfo?.version ?? '1.1.0',
   };
   const tools = createMcpToolDefinitions(dataSource);
   const toolsByName = new Map(tools.map((tool) => [tool.name, tool]));

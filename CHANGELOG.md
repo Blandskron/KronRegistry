@@ -4,10 +4,11 @@ All notable changes to **KronRegistry** are documented in this file.
 
 This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [1.1.0] - 2026-12-28 (10/10 Installable Coverage, 22 Components, 8 Blueprints & Automated Multi-Channel Publishing)
 
 ### Added
 
+- **Automated Multi-Channel Release Pipeline (`.github/workflows/publish-mcp.yml`):** Tag-version parity gate, multi-arch GHCR OCI push, optional Docker Hub mirror (`DOCKERHUB_TOKEN`), Cosign-verified Official MCP Registry OIDC publishing, idempotent npm publishing (`--provenance --access public` supporting both `NPM_TOKEN` and npm Trusted Publishing OIDC), and automated GitHub Release creation on `v*` tags.
 - **Wave 3 Full 10/10 Installable Coverage & Interchangeable Blueprints (`taxonomyVersion: 1.4.0`, 38 capabilities, 22 components across 17 namespaces, 8 blueprints):**
   - `dev.agentgateway/agentgateway` (`stable`, `1.8.1`, `Apache-2.0`, GitHub Releases with verified SHA-256 digest) — first installable component in `mcp-gateway`, achieving 10/10 installable category coverage.
   - `ai.vllm/vllm` (`beta`, `0.36.0`, `Apache-2.0`, `docker.io/vllm/vllm-openai:v0.36.0` with SHA-256 digest) — drop-in `local-inference` substitute for `com.ollama/ollama`.
