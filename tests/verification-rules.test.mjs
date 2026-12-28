@@ -136,14 +136,14 @@ test('auditCatalogFreshness and CLIs report accurate freshness and verify real s
     referenceDate: new Date('2026-12-27T00:00:00Z'),
   });
   assert.equal(freshReport.ok, true);
-  assert.equal(freshReport.summary.total, 12); // 10 components + 2 blueprints
-  assert.equal(freshReport.summary.fresh, 12);
+  assert.equal(freshReport.summary.total, 14); // 10 components + 4 blueprints
+  assert.equal(freshReport.summary.fresh, 14);
 
   const staleReport = await auditCatalogFreshness(repoRoot, {
     referenceDate: new Date('2027-07-15T00:00:00Z'),
   });
   assert.equal(staleReport.ok, false);
-  assert.equal(staleReport.summary.expired, 12);
+  assert.equal(staleReport.summary.expired, 14);
 
   const { stdout: freshCli } = await execFileAsync(
     process.execPath,

@@ -1,9 +1,9 @@
 {
-  "name": "kronregistry",
-  "version": "0.7.0",
-  "private": true,
+  "name": "@blandskron/kronregistry",
+  "version": "1.0.0",
+  "mcpName": "io.github.blandskron/kronregistry",
   "type": "module",
-  "description": "Open-source, provider-neutral, machine-readable infrastructure component registry for developers and AI agents.",
+  "description": "Open-source, provider-neutral, machine-readable infrastructure component registry and read-only MCP server for developers and AI agents.",
   "license": "Apache-2.0",
   "author": {
     "name": "BLANDSKRON",
@@ -16,6 +16,30 @@
   },
   "bugs": {
     "url": "https://github.com/Blandskron/KronRegistry/issues"
+  },
+  "bin": {
+    "kronregistry-mcp": "scripts/mcp-server.mjs"
+  },
+  "files": [
+    ".nojekyll",
+    ".well-known/",
+    "api/",
+    "catalog/",
+    "index.html",
+    "llms.txt",
+    "portal/",
+    "registry/",
+    "schemas/",
+    "scripts/",
+    "server.json",
+    "skills/",
+    "src/",
+    "LICENSE",
+    "NOTICE",
+    "README.md"
+  ],
+  "publishConfig": {
+    "access": "public"
   },
   "keywords": [
     "registry",

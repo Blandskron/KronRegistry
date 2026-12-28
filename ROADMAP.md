@@ -4,38 +4,35 @@ Single unified roadmap for **KronRegistry** — an open-source, provider-neutral
 
 ---
 
-## Stage 1 — Foundation (`v0.7.0`, Closed)
+## Completed Baseline (`v1.0.0`, Live)
 
-All seven foundational cycles are **completed, verified, and live** on GitHub Pages at [blandskron.github.io/KronRegistry](https://blandskron.github.io/KronRegistry/).
+All foundational architecture cycles and the initial multi-provider catalog launch are **completed, verified, and live** on GitHub Pages at [blandskron.github.io/KronRegistry](https://blandskron.github.io/KronRegistry/).
 
 | Milestone | Delivered Capabilities |
 |---|---|
-| **Catalog, Schemas & Projections** | 10 JSON Schema Draft 2020-12 contracts (`schemas/v1/`), controlled taxonomy (`10` categories, `25` capabilities), 6 verified BLANDSKRON manifests (`KronIAM`, `Agnara`, `KronRAG`, `KronDesignSystem`, plus unreleased `KronLLM` and `KronMCP`), deterministic static projections (`registry/v1/*`, `.well-known/kronregistry.json`, `llms.txt`), zero-dependency Node.js 24 engine. |
+| **Catalog, Schemas & Projections** | 10 JSON Schema Draft 2020-12 contracts (`schemas/v1/`), controlled taxonomy (`v1.1.0`: `10` categories, `29` capabilities), `10` verified manifests across `5` namespaces (`6` official `cl.blandskron/*` + `4` community third-party: `org.keycloak/keycloak`, `tech.qdrant/qdrant`, `io.valkey/valkey`, `com.ollama/ollama`), deterministic static projections (`registry/v1/*`, `.well-known/kronregistry.json`, `llms.txt`), zero-dependency Node.js 24 engine. |
 | **Static Discovery & Resolution** | Multi-facet static search (`search-index.json`, `npm run search`), SemVer range engine, topological dependency/compatibility resolver (`compatibility.json`, `npm run resolve`), and GitHub Pages publishing with static HTTP smoke verification (`npm run smoke`). |
-| **Blueprints & Agent Surfaces** | Capability-slot application blueprints (`authenticated-rag-service`, `dual-surface-capability-service`, `npm run blueprint`), zero-dependency read-only `stdio` MCP server (`npm run mcp`, local and remote HTTPS mirror), `server.json`, and 3 OWASP-checked portable Agent Skills (`skills/*/SKILL.md`). |
+| **Multi-Provider Blueprints & Agent Surfaces** | `4` verified capability-slot application blueprints (`authenticated-rag-service`, `dual-surface-capability-service`, `local-ai-rag-stack`, `authenticated-web-application`), zero-dependency read-only `stdio` MCP server (`@blandskron/kronregistry` `kronregistry-mcp`, local & remote HTTPS mirror), official-schema-validated `server.json`, and 3 OWASP-checked portable Agent Skills (`skills/*/SKILL.md`). |
 | **Governance & Federation** | Multi-registry static federation (`federation.schema.json`, `npm run federate`) with priority collision handling, `allowedNamespaces` fencing, subpath-safe SSRF isolation, fault quarantine, namespace ownership rules, OSI SPDX allowlist, digest checks (`npm run verify:submission`), and weekly freshness audits. |
 | **Portal, Read-Only API & Release Monitor** | Accessible zero-CDN static Web Catalog Explorer (`index.html`, `portal/`), optional stateless read-only OpenAPI 3.1.0 HTTP API (`api/v1/openapi.json`, `npm run api`) with `ETag`/`304` and strict CSP, and weekly advisory upstream release monitor (`npm run upstream`, `autoMergeAllowed: false`). |
 
-**Closed Stage 1 Baseline (`2026-12-27`):** `6` components (`4` installable, `2` in-development), `2` verified blueprints, `3` Agent Skills, `58/58` automated tests, `32/32` static HTTP smoke endpoints, `4/4` GitHub Actions workflows green, `$0/month` static hosting cost.
+**`v1.0.0` Production Baseline (`2026-12-27`):** `10` components (`8` installable, `2` in-development), `4` verified blueprints, `29` active capabilities, `3` Agent Skills, `59/59` automated tests, `38/38` static HTTP smoke endpoints, `4/4` GitHub Actions workflows green, `$0/month` static hosting cost.
 
 ---
 
-## Stage 2 — Ecosystem Growth & Adoption (Active Backlog)
+## Ongoing Maintenance & Future Evolution
 
 Future work prioritizes real catalog utility while keeping static JSON endpoints (`/.well-known/kronregistry.json`, `llms.txt`, `registry/v1/*`, `catalog/v1/*`) 100% functional as a zero-server fallback.
 
-### Track A — Catalog Completeness & Maintenance
+### Track A — Catalog Maintenance & Expansion
 
 - Promote `cl.blandskron/kronllm` and `cl.blandskron/kronmcp` from `in-development` to installable entries once their upstream repositories publish real tagged releases and packages (surfaced automatically by `.github/workflows/upstream-monitor.yml`, always human-reviewed).
 - Maintain verification freshness across all manifests and blueprints within the 90-day target window via `.github/workflows/freshness-audit.yml`.
-- Expand reusable capability-slot blueprints as new installable components join the catalog.
+- Continue onboarding external open-source component manifests (`io.github.<owner>/*` and domain reverse-DNS namespaces), federated third-party static registries, and new blueprints per [docs/GOVERNANCE.md](docs/GOVERNANCE.md).
 
-### Track B — Community Adoption & Official Distribution
+### Track B — Upstream Package & MCP Registry Distribution
 
-- **Done (first third-party wave on `develop`):** Onboarded four verified third-party open-source infrastructure components (`org.keycloak/keycloak`, `tech.qdrant/qdrant`, `io.valkey/valkey`, `com.ollama/ollama`) across four external reverse-DNS namespaces, enabling live cross-provider slot substitution (e.g., swapping `cl.blandskron/kroniam` for `org.keycloak/keycloak` in `authenticated-rag-service`).
-- Cut the first stable tagged release (`v1.0.0`) after maintainer review and merge to `main`.
-- Register KronRegistry's read-only MCP server (`server.json`) in the upstream official MCP Registry once maintainer release authorization is granted.
-- Continue onboarding external open-source component manifests (`io.github.<owner>/*` and domain reverse-DNS namespaces) and federated third-party static registries per [docs/GOVERNANCE.md](docs/GOVERNANCE.md).
+- Publish `@blandskron/kronregistry` to npm (`npm login && npm publish --access public`) when maintainer npm credentials are configured, then optionally publish `server.json` (`io.github.blandskron/kronregistry`) via `mcp-publisher` to the official MCP Registry.
 
 ### Track C — Adoption-Gated Infrastructure Scaling (Deferred)
 

@@ -7,7 +7,7 @@ KronRegistry provides a standardized, statically hosted catalog that enables dev
 - **Organization:** [BLANDSKRON](https://github.com/Blandskron) · [blandskron.cl](https://blandskron.cl)
 - **Live Static Registry & Web Explorer:** [blandskron.github.io/KronRegistry](https://blandskron.github.io/KronRegistry/) · [`.well-known/kronregistry.json`](https://blandskron.github.io/KronRegistry/.well-known/kronregistry.json) · [`llms.txt`](https://blandskron.github.io/KronRegistry/llms.txt)
 - **License:** [Apache-2.0](LICENSE) (trademarks excluded per [NOTICE](NOTICE))
-- **Current Phase:** **Stage 1 Foundation Closed (`v0.7.0`)** — Static Catalog & Schemas · Search & Live GitHub Pages · Dependency Resolver · Reusable Blueprints · Read-Only MCP Server & Skills · Federation & Governance · Accessible Web Portal, OpenAPI 3.1.0 Read-Only API & Advisory Release Monitor
+- **Current Release:** **`v1.0.0` (Stable)** — 10 Verified Components (`5` namespaces) · 4 Multi-Provider Blueprints · 29 Capabilities · Live GitHub Pages Explorer · Read-Only MCP Server & Skills · Federation & Governance · OpenAPI 3.1.0 Read-Only API & Advisory Release Monitor
 
 ---
 

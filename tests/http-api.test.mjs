@@ -28,7 +28,7 @@ test('read-only HTTP API conforms to OpenAPI 3.1.0, caching (ETag/304), security
     const health = await healthRes.json();
     assert.equal(health.status, 'ok');
     assert.equal(health.components, 10);
-    assert.equal(health.blueprints, 2);
+    assert.equal(health.blueprints, 4);
 
     const openApiRes = await fetch(`${origin}/api/v1/openapi.json`);
     assert.equal(openApiRes.status, 200);

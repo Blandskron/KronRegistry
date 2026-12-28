@@ -111,7 +111,7 @@ test('MCP server enforces protocol lifecycle, read-only annotations, and all 5 t
     method: 'tools/call',
     params: { name: 'list_blueprints', arguments: {} },
   });
-  assert.equal(bpListRes.result.structuredContent.blueprintCount, 2);
+  assert.equal(bpListRes.result.structuredContent.blueprintCount, 4);
 
   const bpEvalRes = await server.handleMessage({
     jsonrpc: '2.0',
@@ -226,7 +226,12 @@ test('remote MCP data source serves static HTTP mirror safely and rejects non-HT
 
 test('MCP Registry server.json manifest conforms to expected metadata contract', async () => {
   const serverJson = await readJson(path.join(repoRoot, 'server.json'));
+  const pkg = await readJson(path.join(repoRoot, 'package.json'));
   assert.equal(serverJson.name, 'io.github.blandskron/kronregistry');
+  assert.equal(serverJson.version, pkg.version);
+  assert.ok(serverJson.description.length <= 100, 'MCP Registry schema caps description at 100 chars');
+  assert.equal(pkg.mcpName, serverJson.name);
+  assert.equal(pkg.bin['kronregistry-mcp'], 'scripts/mcp-server.mjs');
   assert.equal(serverJson.packages[0].transport.type, 'stdio');
   assert.equal(serverJson._meta['cl.blandskron/kronregistry'].readOnly, true);
 });

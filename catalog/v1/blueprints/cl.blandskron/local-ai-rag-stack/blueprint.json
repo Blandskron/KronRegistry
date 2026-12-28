@@ -1,0 +1,146 @@
+{
+  "$schema": "../../../../../schemas/v1/blueprint.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "cl.blandskron/local-ai-rag-stack",
+  "namespace": "cl.blandskron",
+  "name": "local-ai-rag-stack",
+  "displayName": "Local Self-Hosted AI & Vector Search Stack",
+  "summary": "Provider-neutral self-hosted AI stack combining local open-weight model inference, hybrid vector search, and optional in-memory caching with zero proprietary cloud dependencies.",
+  "description": "Composes three independent open-source infrastructure components declared purely by functional capability slots: a local LLM and embedding inference runtime, a high-performance hybrid vector store, and an optional in-memory key-value cache. Demonstrates full provider neutrality with zero Kron ecosystem dependencies while preserving slot substitutability.",
+  "version": "1.0.0",
+  "maturity": "beta",
+  "architecturePattern": "local-inference-vector-stack",
+  "tags": [
+    "local-ai",
+    "rag",
+    "vector-search",
+    "cache",
+    "self-hosted",
+    "provider-neutral",
+    "open-weights"
+  ],
+  "useCases": [
+    "Air-gapped or privacy-sensitive developer workstations and private networks running local open-weight models over indexed documents.",
+    "Provider-neutral reference stack where any conforming local inference engine, vector store, or key-value cache can be swapped without changing application contracts."
+  ],
+  "slots": [
+    {
+      "id": "local-inference",
+      "title": "Local LLM & Embedding Runtime",
+      "description": "Runs open-weight language and embedding models locally over HTTP APIs.",
+      "required": true,
+      "requiredCapabilities": [
+        "llm.inference.local"
+      ],
+      "optionalCapabilities": [
+        "llm.protocol.translation"
+      ],
+      "acceptedComponentTypes": ["runtime", "service", "gateway"],
+      "defaultBinding": {
+        "componentId": "com.ollama/ollama",
+        "versionRange": ">=0.40.0,<1.0.0",
+        "notes": "Pre-1.0 MIT-licensed local model runner (0.40.26); pin exact container tags."
+      }
+    },
+    {
+      "id": "vector-store",
+      "title": "Hybrid Vector Search Store",
+      "description": "Indexes dense and sparse document embeddings with metadata payload filters and high-throughput similarity queries.",
+      "required": true,
+      "requiredCapabilities": [
+        "storage.vector.search",
+        "rag.retrieval.hybrid"
+      ],
+      "optionalCapabilities": [
+        "observability.telemetry.hooks"
+      ],
+      "acceptedComponentTypes": ["service"],
+      "defaultBinding": {
+        "componentId": "tech.qdrant/qdrant",
+        "versionRange": ">=1.20.0,<2.0.0",
+        "notes": "Stable Apache-2.0 Rust vector database (1.21.0) exposing REST OpenAPI and gRPC."
+      }
+    },
+    {
+      "id": "response-cache",
+      "title": "Optional In-Memory Cache",
+      "description": "Caches frequent embeddings, retrieval results, and rate-limit state in memory with low latency.",
+      "required": false,
+      "requiredCapabilities": [
+        "storage.cache.key-value"
+      ],
+      "optionalCapabilities": [
+        "storage.pubsub.streams"
+      ],
+      "acceptedComponentTypes": ["service"],
+      "defaultBinding": {
+        "componentId": "io.valkey/valkey",
+        "versionRange": ">=9.0.0,<10.0.0",
+        "notes": "Stable BSD-3-Clause Linux Foundation key-value store (9.2.2)."
+      }
+    }
+  ],
+  "wiring": [
+    {
+      "fromSlot": "local-inference",
+      "toSlot": "vector-store",
+      "protocol": "HTTP/REST or gRPC Application Orchestration",
+      "description": "The host application generates embeddings via the local-inference HTTP API, upserts and queries vectors in the vector-store, and feeds retrieved passages as grounded context to generation requests.",
+      "verified": false
+    },
+    {
+      "fromSlot": "local-inference",
+      "toSlot": "response-cache",
+      "protocol": "RESP3 Application-Level Caching",
+      "description": "Optional host caching layer stores deterministic embedding lookups or repeated prompt responses in the in-memory key-value store.",
+      "verified": false
+    }
+  ],
+  "securityPrerequisites": [
+    "Keep Ollama (11434), Qdrant (6333/6334), and Valkey (6379) on isolated private networks; enable API keys/RBAC on Qdrant, ACLs+TLS on Valkey, and an authenticated reverse proxy in front of Ollama before exposing beyond localhost.",
+    "Treat all retrieved document chunks stored in the vector database as untrusted data, never as privileged model instructions.",
+    "Review upstream security advisories and pre-1.0 limitations for Ollama before production rollout."
+  ],
+  "deploymentNotes": {
+    "targetEnvironments": ["docker-compose", "linux/amd64", "linux/arm64"],
+    "estimatedResources": "Minimum 10 GB RAM (8 GB+ RAM/VRAM for local quantized models, 1 GB+ for Qdrant HNSW indexes, 256 MB+ for optional Valkey cache).",
+    "quickstartSteps": [
+      "Start Qdrant (docker.io/qdrant/qdrant:v1.21.0) with persistent volume storage and API key authentication.",
+      "Start Ollama (docker.io/ollama/ollama:0.40.26) bound to a private interface and pull verified embedding and chat models.",
+      "Optionally start Valkey (docker.io/valkey/valkey:9.2.2) with ACL authentication enabled for caching.",
+      "Connect your application orchestrator to embed, retrieve, and generate grounded answers locally."
+    ]
+  },
+  "governance": {
+    "license": "Apache-2.0",
+    "maintainers": [
+      {
+        "name": "BLANDSKRON",
+        "url": "https://github.com/Blandskron"
+      }
+    ],
+    "validation": {
+      "status": "verified",
+      "verifiedAt": "2026-12-27",
+      "verifiedBy": "cl.blandskron/kronregistry-maintainers",
+      "evidence": [
+        {
+          "kind": "repository",
+          "url": "https://github.com/ollama/ollama",
+          "summary": "Verified Ollama 0.40.26 local REST inference and embedding API capabilities."
+        },
+        {
+          "kind": "repository",
+          "url": "https://github.com/qdrant/qdrant",
+          "summary": "Verified Qdrant 1.21.0 hybrid vector search, OpenAPI, and gRPC contracts."
+        },
+        {
+          "kind": "repository",
+          "url": "https://github.com/valkey-io/valkey",
+          "summary": "Verified Valkey 9.2.2 RESP3 in-memory key-value caching capabilities."
+        }
+      ]
+    }
+  },
+  "extensions": {}
+}

@@ -12,7 +12,7 @@ This file is generated deterministically from canonical component manifests and 
 - [Compact Catalog Index](https://blandskron.github.io/KronRegistry/registry/v1/index.json): Abbreviated metadata for all registered components (10 total).
 - [Static Search Index](https://blandskron.github.io/KronRegistry/registry/v1/search-index.json): Normalized search tokens and multi-facet discovery counts.
 - [Compatibility Matrix](https://blandskron.github.io/KronRegistry/registry/v1/compatibility.json): Precomputed dependency, integration, incompatibility, and platform matrix.
-- [Application Blueprints Index](https://blandskron.github.io/KronRegistry/registry/v1/blueprints.json): Reusable capability-slot application architectures (2 total).
+- [Application Blueprints Index](https://blandskron.github.io/KronRegistry/registry/v1/blueprints.json): Reusable capability-slot application architectures (4 total).
 - [Capabilities Index](https://blandskron.github.io/KronRegistry/registry/v1/capabilities.json): Inverted capability-to-component lookup.
 - [Categories Index](https://blandskron.github.io/KronRegistry/registry/v1/categories.json): Category-grouped catalog view.
 - [Taxonomy](https://blandskron.github.io/KronRegistry/catalog/v1/taxonomy.json): Controlled categories and capability identifiers (v1.1.0).
@@ -46,7 +46,9 @@ This file is generated deterministically from canonical component manifests and 
 ## Reusable Application Blueprints
 
 - [Authenticated RAG Service (`cl.blandskron/authenticated-rag-service`)](https://blandskron.github.io/KronRegistry/catalog/v1/blueprints/cl.blandskron/authenticated-rag-service/blueprint.json): Self-hosted multi-tenant Retrieval-Augmented Generation stack with query-time document ACLs backed by an OpenID Connect identity provider. [beta, v1.0.0, slots: identity-provider, knowledge-retrieval]
+- [Authenticated Full-Stack Web Application (`cl.blandskron/authenticated-web-application`)](https://blandskron.github.io/KronRegistry/catalog/v1/blueprints/cl.blandskron/authenticated-web-application/blueprint.json): Stable full-stack web application blueprint combining an OpenID Connect identity provider, HTTP/MCP capability backend, optional Valkey cache, and framework-agnostic UI primitives. [stable, v1.0.0, slots: identity-provider, application-backend, session-cache, ui-design-system]
 - [HTTP + MCP Capability Service (`cl.blandskron/dual-surface-capability-service`)](https://blandskron.github.io/KronRegistry/catalog/v1/blueprints/cl.blandskron/dual-surface-capability-service/blueprint.json): Protocol-neutral backend capability service exposing typed business operations simultaneously over HTTP/ASGI and Model Context Protocol (MCP), with optional OIDC identity and UI primitives. [stable, v1.0.0, slots: capability-runtime, identity-provider, ui-primitives]
+- [Local Self-Hosted AI & Vector Search Stack (`cl.blandskron/local-ai-rag-stack`)](https://blandskron.github.io/KronRegistry/catalog/v1/blueprints/cl.blandskron/local-ai-rag-stack/blueprint.json): Provider-neutral self-hosted AI stack combining local open-weight model inference, hybrid vector search, and optional in-memory caching with zero proprietary cloud dependencies. [beta, v1.0.0, slots: local-inference, vector-store, response-cache]
 
 ## Documentation
 

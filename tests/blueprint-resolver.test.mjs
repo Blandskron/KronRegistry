@@ -148,6 +148,36 @@ test('swapping KronIAM for real catalog third-party org.keycloak/keycloak in aut
     'linux/amd64',
     'linux/arm64',
   ]);
+
+  // Also verify third-party local-ai-rag-stack (all slots including optional Valkey)
+  const localAi = await resolveRegistryBlueprint(repoRoot, 'cl.blandskron/local-ai-rag-stack', {
+    includeOptional: true,
+    strictInstallable: true,
+  });
+  assert.equal(localAi.ok, true, JSON.stringify(localAi.conflicts));
+  assert.deepEqual(
+    localAi.resolution.installOrder.map((i) => i.id).sort(),
+    ['com.ollama/ollama', 'io.valkey/valkey', 'tech.qdrant/qdrant'],
+  );
+
+  // Verify authenticated-web-application swapping KronIAM -> Keycloak + optional Valkey & KDS
+  const webApp = await resolveRegistryBlueprint(repoRoot, 'cl.blandskron/authenticated-web-application', {
+    includeOptional: true,
+    strictInstallable: true,
+    slotOverrides: {
+      'identity-provider': 'org.keycloak/keycloak',
+    },
+  });
+  assert.equal(webApp.ok, true, JSON.stringify(webApp.conflicts));
+  assert.deepEqual(
+    webApp.resolution.installOrder.map((i) => i.id).sort(),
+    [
+      'cl.blandskron/agnara',
+      'cl.blandskron/krondesignsystem',
+      'io.valkey/valkey',
+      'org.keycloak/keycloak',
+    ],
+  );
 });
 
 test('rejects non-conforming slot substitution and unknown slot names', async () => {
@@ -193,7 +223,7 @@ test('blueprint CLI lists blueprints, evaluates JSON output, and exits non-zero 
     { cwd: repoRoot },
   );
   const listDoc = JSON.parse(listOut);
-  assert.equal(listDoc.blueprintCount, 2);
+  assert.equal(listDoc.blueprintCount, 4);
 
   const { stdout: evalOut } = await execFileAsync(
     process.execPath,

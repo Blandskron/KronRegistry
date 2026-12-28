@@ -1,0 +1,178 @@
+{
+  "$schema": "../../../../../schemas/v1/blueprint.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "cl.blandskron/authenticated-web-application",
+  "namespace": "cl.blandskron",
+  "name": "authenticated-web-application",
+  "displayName": "Authenticated Full-Stack Web Application",
+  "summary": "Stable full-stack web application blueprint combining an OpenID Connect identity provider, HTTP/MCP capability backend, optional Valkey cache, and framework-agnostic UI primitives.",
+  "description": "Composes a production-oriented web application stack from interchangeable capability slots: a stable OIDC/OAuth 2.0 identity provider (defaulting to KronIAM and directly substitutable with Keycloak), a stable transport-neutral backend framework, an optional in-memory key-value session/rate-limit cache, and an optional framework-agnostic CSS design system.",
+  "version": "1.0.0",
+  "maturity": "stable",
+  "architecturePattern": "authenticated-web-application",
+  "tags": [
+    "web-app",
+    "full-stack",
+    "oidc",
+    "oauth2",
+    "http",
+    "cache",
+    "design-system",
+    "multi-provider"
+  ],
+  "useCases": [
+    "Multi-tenant SaaS or internal enterprise web portals requiring standards-based OIDC login, policy-checked HTTP/MCP APIs, and accessible UI styling.",
+    "Teams wanting the freedom to start with lightweight KronIAM or swap seamlessly to Keycloak without refactoring backend capability logic."
+  ],
+  "slots": [
+    {
+      "id": "identity-provider",
+      "title": "Identity & Access Provider",
+      "description": "Authenticates users and issues OpenID Connect / OAuth 2.0 tokens with multi-tenant roles.",
+      "required": true,
+      "requiredCapabilities": [
+        "identity.oidc.provider",
+        "identity.oauth2.authorization",
+        "identity.rbac.multi-tenant"
+      ],
+      "optionalCapabilities": [
+        "observability.audit-log"
+      ],
+      "acceptedComponentTypes": ["service"],
+      "defaultBinding": {
+        "componentId": "cl.blandskron/kroniam",
+        "versionRange": ">=1.1.0,<2.0.0",
+        "notes": "Stable self-hosted OIDC provider (1.1.0); directly swappable with org.keycloak/keycloak (26.8.4) via --bind identity-provider=org.keycloak/keycloak."
+      }
+    },
+    {
+      "id": "application-backend",
+      "title": "Application Capability Backend",
+      "description": "Implements typed domain operations projected over HTTP/ASGI routes and optional MCP tools.",
+      "required": true,
+      "requiredCapabilities": [
+        "runtime.capability.kernel",
+        "runtime.adapter.http"
+      ],
+      "optionalCapabilities": [
+        "runtime.adapter.mcp",
+        "observability.telemetry.hooks"
+      ],
+      "acceptedComponentTypes": ["framework", "runtime"],
+      "defaultBinding": {
+        "componentId": "cl.blandskron/agnara",
+        "versionRange": ">=1.0.4,<2.0.0",
+        "notes": "Stable Python >=3.14 capability runtime (agnara==1.0.4 + agnara-http==1.0.4)."
+      }
+    },
+    {
+      "id": "session-cache",
+      "title": "Optional Session & Rate-Limit Cache",
+      "description": "Stores short-lived session state, JWKS caches, and API rate-limit counters in memory.",
+      "required": false,
+      "requiredCapabilities": [
+        "storage.cache.key-value"
+      ],
+      "acceptedComponentTypes": ["service"],
+      "defaultBinding": {
+        "componentId": "io.valkey/valkey",
+        "versionRange": ">=9.0.0,<10.0.0",
+        "notes": "Stable BSD-3-Clause in-memory key-value store (9.2.2)."
+      }
+    },
+    {
+      "id": "ui-design-system",
+      "title": "Optional Web UI Design System",
+      "description": "Supplies semantic CSS design tokens, light/dark themes, and accessible HTML/CSS UI primitives.",
+      "required": false,
+      "requiredCapabilities": [
+        "ui.design-tokens",
+        "ui.components.framework-agnostic"
+      ],
+      "optionalCapabilities": [
+        "ui.theming.multi-brand"
+      ],
+      "acceptedComponentTypes": ["library"],
+      "defaultBinding": {
+        "componentId": "cl.blandskron/krondesignsystem",
+        "versionRange": ">=0.1.0-alpha.1,<1.0.0",
+        "notes": "Optional pre-release alpha design system (0.1.0-alpha.1); pin exact versions."
+      }
+    }
+  ],
+  "wiring": [
+    {
+      "fromSlot": "application-backend",
+      "toSlot": "identity-provider",
+      "protocol": "OpenID Connect 1.0 / JWKS Host Boundary",
+      "description": "The ASGI host validates bearer tokens or session claims against the identity provider JWKS endpoint and constructs a Principal before invoking backend capabilities.",
+      "verified": false
+    },
+    {
+      "fromSlot": "application-backend",
+      "toSlot": "session-cache",
+      "protocol": "RESP3 Private Network Cache",
+      "description": "Optional backend cache stores rate-limit counters and short-lived session lookups with explicit TTLs.",
+      "verified": false
+    },
+    {
+      "fromSlot": "ui-design-system",
+      "toSlot": "application-backend",
+      "protocol": "HTTP/REST + OpenAPI",
+      "description": "Optional browser frontend consumes scoped CSS tokens/primitives and calls the backend HTTP endpoints.",
+      "verified": false
+    }
+  ],
+  "securityPrerequisites": [
+    "Enforce HTTPS/TLS end-to-end in non-local deployments and configure strict CSP, CSRF, and secure cookie flags on web boundaries.",
+    "Authenticate every caller at the ASGI host boundary before constructing a Principal for capability policy checks.",
+    "Restrict optional Valkey access to private networks with ACL authentication and TLS enabled.",
+    "Review knownLimitations across all bound components: no independent third-party security audit is recorded in KronRegistry."
+  ],
+  "deploymentNotes": {
+    "targetEnvironments": ["docker-compose", "python>=3.14", "linux/amd64", "linux/arm64"],
+    "estimatedResources": "Minimum 1 GB RAM for KronIAM + Agnara (2 GB+ if swapping identity-provider to Keycloak and adding Valkey).",
+    "quickstartSteps": [
+      "Deploy the identity-provider slot (cl.blandskron/kroniam:1.1.0 or org.keycloak/keycloak:26.8.4) and register the web client.",
+      "Install Python >=3.14 with agnara==1.0.4 and agnara-http==1.0.4 and wire OIDC token verification at the host boundary.",
+      "Optionally attach Valkey (docker.io/valkey/valkey:9.2.2) for session/rate-limit caching and @blandskron/design-system@0.1.0-alpha.1 for UI styling."
+    ]
+  },
+  "governance": {
+    "license": "Apache-2.0",
+    "maintainers": [
+      {
+        "name": "BLANDSKRON",
+        "url": "https://github.com/Blandskron"
+      }
+    ],
+    "validation": {
+      "status": "verified",
+      "verifiedAt": "2026-12-27",
+      "verifiedBy": "cl.blandskron/kronregistry-maintainers",
+      "evidence": [
+        {
+          "kind": "repository",
+          "url": "https://github.com/Blandskron/KronIAM",
+          "summary": "Verified stable KronIAM 1.1.0 OIDC provider and RBAC capabilities."
+        },
+        {
+          "kind": "repository",
+          "url": "https://github.com/keycloak/keycloak",
+          "summary": "Verified stable Keycloak 26.8.4 as drop-in third-party alternative for the identity-provider slot."
+        },
+        {
+          "kind": "repository",
+          "url": "https://github.com/Blandskron/agnara",
+          "summary": "Verified stable Agnara 1.0.4 capability runtime and HTTP/ASGI adapter."
+        },
+        {
+          "kind": "repository",
+          "url": "https://github.com/valkey-io/valkey",
+          "summary": "Verified stable Valkey 9.2.2 optional in-memory cache."
+        }
+      ]
+    }
+  },
+  "extensions": {}
+}

@@ -69,6 +69,17 @@ Every tool declares `annotations: { readOnlyHint: true, destructiveHint: false, 
 }
 ```
 
+### Publishing & Upstream MCP Registry Alignment
+
+`package.json` (`@blandskron/kronregistry`, `"bin": { "kronregistry-mcp": "scripts/mcp-server.mjs" }`, `"mcpName": "io.github.blandskron/kronregistry"`) and [`server.json`](../server.json) conform to `https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json`. To publish to npm and submit to the official MCP Registry once authenticated as maintainer:
+
+```bash
+npm pack --dry-run
+npm login && npm publish --access public
+# After npm publication, switch server.json packages[0] to registryType "npm" (@blandskron/kronregistry) and run:
+mcp-publisher login github && mcp-publisher publish
+```
+
 ---
 
 ## 3. Portable Agent Skills

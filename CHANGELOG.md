@@ -4,15 +4,19 @@ All notable changes to **KronRegistry** are documented in this file.
 
 This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning](https://semver.org/).
 
-## [Unreleased] — Stage 2 Multi-Provider Catalog Expansion & Stage 1 Closure
+## [1.0.0] - 2026-12-27 (First Stable Release — Multi-Provider Catalog, Blueprints & MCP Packaging)
 
 ### Added
 
-- **Verified Third-Party Open-Source Components (Stage 2 Track B):** Onboarded four live-verified community infrastructure components under independent reverse-DNS namespaces, expanding the catalog to 10 components (`8` installable) and `29` taxonomy capabilities (`taxonomyVersion: 1.1.0`):
-  - `org.keycloak/keycloak` (`stable`, `26.8.4`, `Apache-2.0`, `quay.io/keycloak/keycloak:26.8.4` with verified SHA-256 manifest-list digest) — verified drop-in substitute for the `identity-provider` capability slot in `cl.blandskron/authenticated-rag-service`.
+- **Verified Third-Party Open-Source Components:** Onboarded four live-verified community infrastructure components under independent reverse-DNS namespaces, expanding the catalog to 10 components (`8` installable across `5` namespaces) and `29` taxonomy capabilities (`taxonomyVersion: 1.1.0`):
+  - `org.keycloak/keycloak` (`stable`, `26.8.4`, `Apache-2.0`, `quay.io/keycloak/keycloak:26.8.4` with verified SHA-256 manifest-list digest) — verified drop-in substitute for the `identity-provider` capability slot.
   - `tech.qdrant/qdrant` (`stable`, `1.21.0`, `Apache-2.0`, `docker.io/qdrant/qdrant:v1.21.0`, OpenAPI + gRPC).
   - `io.valkey/valkey` (`stable`, `9.2.2`, `BSD-3-Clause`, `docker.io/valkey/valkey:9.2.2`).
   - `com.ollama/ollama` (`beta`, `0.40.26`, `MIT`, `docker.io/ollama/ollama:0.40.26`).
+- **Multi-Provider Application Blueprints (4 total):**
+  - `cl.blandskron/local-ai-rag-stack` (`beta`, `1.0.0`, 100% third-party defaults: `com.ollama/ollama` + `tech.qdrant/qdrant` + optional `io.valkey/valkey`).
+  - `cl.blandskron/authenticated-web-application` (`stable`, `1.0.0`, `cl.blandskron/kroniam` swappable with `org.keycloak/keycloak` + `cl.blandskron/agnara` + optional `io.valkey/valkey` & `cl.blandskron/krondesignsystem`).
+- **MCP Server CLI Packaging & Official Schema Conformance:** Updated `package.json` (`@blandskron/kronregistry@1.0.0`, `mcpName`, `bin.kronregistry-mcp`, `files` allowlist) and validated `server.json` (`1.0.0`, description <= 100 chars) directly against `https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json`.
 - **Release Monitor Multi-Tag Normalization (`src/application/release-monitor.mjs`):** Supports `v`-prefixed Docker Hub tags, fetches up to 100 tags per page, and falls back cleanly to GitHub Releases when page 1 only contains OS/GPU variant tags.
 
 ### Fixed
@@ -23,7 +27,7 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) an
 
 ### Changed
 
-- **Documentation consolidation & unified roadmap:** Consolidated fragmented cycle docs into four core guides ([ARCHITECTURE.md](docs/ARCHITECTURE.md), [MANIFEST_SPEC.md](docs/MANIFEST_SPEC.md), [AGENT_GUIDE.md](docs/AGENT_GUIDE.md), [GOVERNANCE.md](docs/GOVERNANCE.md)), removed redundant/resolved working notes, and replaced the 7-cycle checklist with a single unified [ROADMAP.md](ROADMAP.md) closing Stage 1.
+- **Documentation consolidation & unified roadmap:** Consolidated fragmented cycle docs into four core guides ([ARCHITECTURE.md](docs/ARCHITECTURE.md), [MANIFEST_SPEC.md](docs/MANIFEST_SPEC.md), [AGENT_GUIDE.md](docs/AGENT_GUIDE.md), [GOVERNANCE.md](docs/GOVERNANCE.md)), removed redundant/resolved working notes, replaced `ROADMAP.md` with a single unified roadmap, and aligned OpenAPI (`api/v1/openapi.json`), MCP server, and release monitor versions to `1.0.0`.
 
 ## [0.7.0] - 2026-12-27 (Cycle 7 — Static-First Web Portal, Read-Only OpenAPI 3.1.0 API & Upstream Release Monitor)
 

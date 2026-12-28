@@ -1,7 +1,7 @@
 {
   "$schema": "../../schemas/v1/blueprints.schema.json",
   "schemaVersion": "1.0.0",
-  "blueprintCount": 2,
+  "blueprintCount": 4,
   "blueprints": [
     {
       "id": "cl.blandskron/authenticated-rag-service",
@@ -54,6 +54,75 @@
       "verifiedAt": "2026-12-27",
       "blueprintPath": "catalog/v1/blueprints/cl.blandskron/authenticated-rag-service/blueprint.json",
       "blueprintUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/blueprints/cl.blandskron/authenticated-rag-service/blueprint.json"
+    },
+    {
+      "id": "cl.blandskron/authenticated-web-application",
+      "namespace": "cl.blandskron",
+      "name": "authenticated-web-application",
+      "displayName": "Authenticated Full-Stack Web Application",
+      "summary": "Stable full-stack web application blueprint combining an OpenID Connect identity provider, HTTP/MCP capability backend, optional Valkey cache, and framework-agnostic UI primitives.",
+      "version": "1.0.0",
+      "maturity": "stable",
+      "architecturePattern": "authenticated-web-application",
+      "requiredCapabilities": [
+        "identity.oauth2.authorization",
+        "identity.oidc.provider",
+        "identity.rbac.multi-tenant",
+        "runtime.adapter.http",
+        "runtime.capability.kernel"
+      ],
+      "slots": [
+        {
+          "id": "identity-provider",
+          "required": true,
+          "requiredCapabilities": [
+            "identity.oauth2.authorization",
+            "identity.oidc.provider",
+            "identity.rbac.multi-tenant"
+          ],
+          "defaultComponentId": "cl.blandskron/kroniam",
+          "defaultVersionRange": ">=1.1.0,<2.0.0"
+        },
+        {
+          "id": "application-backend",
+          "required": true,
+          "requiredCapabilities": [
+            "runtime.adapter.http",
+            "runtime.capability.kernel"
+          ],
+          "defaultComponentId": "cl.blandskron/agnara",
+          "defaultVersionRange": ">=1.0.4,<2.0.0"
+        },
+        {
+          "id": "session-cache",
+          "required": false,
+          "requiredCapabilities": [
+            "storage.cache.key-value"
+          ],
+          "defaultComponentId": "io.valkey/valkey",
+          "defaultVersionRange": ">=9.0.0,<10.0.0"
+        },
+        {
+          "id": "ui-design-system",
+          "required": false,
+          "requiredCapabilities": [
+            "ui.components.framework-agnostic",
+            "ui.design-tokens"
+          ],
+          "defaultComponentId": "cl.blandskron/krondesignsystem",
+          "defaultVersionRange": ">=0.1.0-alpha.1,<1.0.0"
+        }
+      ],
+      "defaultComponents": [
+        "cl.blandskron/agnara",
+        "cl.blandskron/krondesignsystem",
+        "cl.blandskron/kroniam",
+        "io.valkey/valkey"
+      ],
+      "validationStatus": "verified",
+      "verifiedAt": "2026-12-27",
+      "blueprintPath": "catalog/v1/blueprints/cl.blandskron/authenticated-web-application/blueprint.json",
+      "blueprintUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/blueprints/cl.blandskron/authenticated-web-application/blueprint.json"
     },
     {
       "id": "cl.blandskron/dual-surface-capability-service",
@@ -111,6 +180,60 @@
       "verifiedAt": "2026-12-27",
       "blueprintPath": "catalog/v1/blueprints/cl.blandskron/dual-surface-capability-service/blueprint.json",
       "blueprintUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/blueprints/cl.blandskron/dual-surface-capability-service/blueprint.json"
+    },
+    {
+      "id": "cl.blandskron/local-ai-rag-stack",
+      "namespace": "cl.blandskron",
+      "name": "local-ai-rag-stack",
+      "displayName": "Local Self-Hosted AI & Vector Search Stack",
+      "summary": "Provider-neutral self-hosted AI stack combining local open-weight model inference, hybrid vector search, and optional in-memory caching with zero proprietary cloud dependencies.",
+      "version": "1.0.0",
+      "maturity": "beta",
+      "architecturePattern": "local-inference-vector-stack",
+      "requiredCapabilities": [
+        "llm.inference.local",
+        "rag.retrieval.hybrid",
+        "storage.vector.search"
+      ],
+      "slots": [
+        {
+          "id": "local-inference",
+          "required": true,
+          "requiredCapabilities": [
+            "llm.inference.local"
+          ],
+          "defaultComponentId": "com.ollama/ollama",
+          "defaultVersionRange": ">=0.40.0,<1.0.0"
+        },
+        {
+          "id": "vector-store",
+          "required": true,
+          "requiredCapabilities": [
+            "rag.retrieval.hybrid",
+            "storage.vector.search"
+          ],
+          "defaultComponentId": "tech.qdrant/qdrant",
+          "defaultVersionRange": ">=1.20.0,<2.0.0"
+        },
+        {
+          "id": "response-cache",
+          "required": false,
+          "requiredCapabilities": [
+            "storage.cache.key-value"
+          ],
+          "defaultComponentId": "io.valkey/valkey",
+          "defaultVersionRange": ">=9.0.0,<10.0.0"
+        }
+      ],
+      "defaultComponents": [
+        "com.ollama/ollama",
+        "io.valkey/valkey",
+        "tech.qdrant/qdrant"
+      ],
+      "validationStatus": "verified",
+      "verifiedAt": "2026-12-27",
+      "blueprintPath": "catalog/v1/blueprints/cl.blandskron/local-ai-rag-stack/blueprint.json",
+      "blueprintUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/blueprints/cl.blandskron/local-ai-rag-stack/blueprint.json"
     }
   ]
 }
