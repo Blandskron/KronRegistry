@@ -46,7 +46,7 @@ Use this skill when a developer asks to find, compare, or choose an infrastructu
 If MCP tools are unavailable, inspect the static JSON files directly:
 
 1. Read `.well-known/kronregistry.json` or `llms.txt`.
-2. Query `registry/v1/capabilities.json` or `registry/v1/search-index.json` (or run `npm run search -- --capability <id> --installable --json` in a local checkout).
+2. Query `registry/v1/capabilities.json` or `registry/v1/search-index.json` (or run `npx -y @blandskron/kronregistry search --capability <id> --installable --json`, or `npm run search -- ...` in a local checkout).
 3. Read `catalog/v1/components/<namespace>/<name>/manifest.json` for shortlisted components.
 
 ## Output Checklist

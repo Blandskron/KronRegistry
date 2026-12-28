@@ -499,10 +499,12 @@ export function generateLlmsTxt(indexProjection, blueprintsProjection, metadata 
     '',
     '## Documentation',
     '',
-    `- [Agent Integration Guide](${metadata.repository}/blob/main/docs/AGENT_GUIDE.md): Step-by-step discovery, search, blueprint evaluation, and dependency resolution workflow for AI agents.`,
+    `- [Agent Integration Guide](${metadata.repository}/blob/main/docs/AGENT_GUIDE.md): Step-by-step discovery, search, MCP server, SDK/CLI, blueprint evaluation, and dependency resolution workflow for AI agents.`,
     `- [Manifest Specification v1](${metadata.repository}/blob/main/docs/MANIFEST_SPEC.md): Normative manifest contract and validation rules.`,
-    `- [Architecture](${metadata.repository}/blob/main/docs/ARCHITECTURE.md): Static JSON + GitHub Pages registry design.`,
-    `- [Roadmap](${metadata.repository}/blob/main/ROADMAP.md): Incremental delivery plan (Cycles 1-7).`,
+    `- [Architecture](${metadata.repository}/blob/main/docs/ARCHITECTURE.md): Static JSON + GitHub Pages registry design and zero-dependency SOLID modules.`,
+    `- [Governance, Federation & Operations](${metadata.repository}/blob/main/docs/GOVERNANCE.md): Trust tiers, namespace ownership, OSI SPDX allowlist, static federation, and operational posture.`,
+    `- [Architectural Decisions (ADRs)](${metadata.repository}/blob/main/docs/DECISIONS.md): Consolidated ADR ledger (ADR-0001 through ADR-0011).`,
+    `- [Roadmap](${metadata.repository}/blob/main/ROADMAP.md): Completed v1.2.0 Stage 1 baseline, ongoing maintenance tracks, and adoption-gated scaling thresholds.`,
     '',
   );
 

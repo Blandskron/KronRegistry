@@ -1,6 +1,6 @@
 # AI Agent Consumption, MCP Server & Interoperability Guide
 
-This guide defines how AI coding agents (**Codex, Claude Code, Gemini, Cursor**, and custom orchestrators) discover, evaluate, and integrate **KronRegistry** components safely—over static HTTP JSON, the read-only MCP server, or portable Agent Skills.
+This guide defines how AI coding agents (**Codex, Claude Code, Gemini, Cursor**, and custom orchestrators) discover, evaluate, and integrate **KronRegistry** components safely—over static HTTP JSON, the zero-install `npx` CLI / Node.js ESM SDK, the read-only MCP server, or portable Agent Skills.
 
 ---
 
@@ -11,10 +11,10 @@ Do **not** scan the repository tree blindly or guess versions from training memo
 1. **Discover entry points:** Read [`/.well-known/kronregistry.json`](../.well-known/kronregistry.json) (machine JSON) or [`/llms.txt`](../llms.txt) (concise Markdown map), or connect via the read-only MCP server (Section 2).
 2. **Filter candidates cheaply:**
    - Need a specific functional capability (e.g., `identity.oidc.provider`, `rag.retrieval.hybrid`, `ui.design-tokens`)? Read [`/registry/v1/capabilities.json`](../registry/v1/capabilities.json) or call MCP tool `list_capabilities`.
-   - Need multi-facet filtering (license, protocol, runtime, platform, installability) or text search? Read [`/registry/v1/search-index.json`](../registry/v1/search-index.json), call MCP tool `search_components`, query the optional read-only HTTP API (`GET /api/v1/components`, [`api/v1/openapi.json`](../api/v1/openapi.json)), or run `npm run search -- --capability <id> --installable --json`.
+   - Need multi-facet filtering (license, protocol, runtime, platform, installability) or text search? Read [`/registry/v1/search-index.json`](../registry/v1/search-index.json), call MCP tool `search_components`, query the optional read-only HTTP API (`GET /api/v1/components`, [`api/v1/openapi.json`](../api/v1/openapi.json)), run `npx -y @blandskron/kronregistry search --capability <id> --installable --json`, or call `searchCatalog(...)` from `@blandskron/kronregistry`.
    - Comparing across categories or scanning the full catalog? Read [`/registry/v1/index.json`](../registry/v1/index.json) or open [`index.html`](../index.html).
-   - Checking transitive dependencies, optional integrations, or platform compatibility? Read [`/registry/v1/compatibility.json`](../registry/v1/compatibility.json), call MCP tool `resolve_stack`, query `GET /api/v1/resolve?components=...`, or run `npm run resolve -- <id1> <id2> --strict-installable --json`.
-   - Starting from a multi-component reference architecture? Read [`/registry/v1/blueprints.json`](../registry/v1/blueprints.json), call MCP tool `list_blueprints`, or run `npm run blueprint -- <blueprint-id> [--bind slot=componentId] [--include-optional] --json`.
+   - Checking transitive dependencies, optional integrations, or platform compatibility? Read [`/registry/v1/compatibility.json`](../registry/v1/compatibility.json), call MCP tool `resolve_stack`, query `GET /api/v1/resolve?components=...`, run `npx -y @blandskron/kronregistry resolve <id1> <id2> --strict-installable --json`, or call `resolveStack(...)` from `@blandskron/kronregistry`.
+   - Starting from a multi-component reference architecture? Read [`/registry/v1/blueprints.json`](../registry/v1/blueprints.json), call MCP tool `list_blueprints`, run `npx -y @blandskron/kronregistry blueprint <blueprint-id> [--bind slot=componentId] [--include-optional] --json`, or call `resolveBlueprint(...)` from `@blandskron/kronregistry`.
    - Aggregating first-party and third-party static catalogs? Follow the federation spec in [`docs/GOVERNANCE.md`](GOVERNANCE.md#3-multi-registry-static-federation) (`npm run federate -- <federation.json> --json`).
 3. **Apply hard eligibility filters BEFORE recommending a component:**
    - Check `installable === true` before proposing installation.
@@ -52,7 +52,22 @@ Every tool declares `annotations: { readOnlyHint: true, destructiveHint: false, 
 | `resolve_stack` | Transitive dependency, SemVer range, platform & conflict resolution | `components[]`, `includeOptional`, `strictInstallable` |
 | `list_blueprints` | List blueprints or evaluate one with optional slot substitution | `blueprintId`, `includeOptional`, `strictInstallable`, `slotOverrides` |
 
-### Client Configuration Example (Claude Code / Cursor / Generic MCP)
+### Client Configuration Examples (Claude Code / Cursor / Generic MCP)
+
+**Zero-install via `npx` (recommended):**
+
+```json
+{
+  "mcpServers": {
+    "kronregistry": {
+      "command": "npx",
+      "args": ["-y", "-p", "@blandskron/kronregistry", "kronregistry-mcp"]
+    }
+  }
+}
+```
+
+**Local checkout targeting live static HTTPS mirror:**
 
 ```json
 {
@@ -71,7 +86,7 @@ Every tool declares `annotations: { readOnlyHint: true, destructiveHint: false, 
 
 ### Container Distribution (GHCR / Docker Hub), Official MCP Registry & npm
 
-KronRegistry publishes a multi-arch (`linux/amd64`, `linux/arm64`) non-root OCI image via [`.github/workflows/publish-mcp.yml`](../.github/workflows/publish-mcp.yml), registers `io.github.Blandskron/kronregistry` in the official Model Context Protocol Registry using GitHub OIDC, creates the corresponding GitHub Release, and automates `@blandskron/kronregistry` publication to npm (supporting both `NPM_TOKEN` and npm Trusted Publishing OIDC with `--provenance`):
+KronRegistry publishes a multi-arch (`linux/amd64`, `linux/arm64`) non-root OCI image via [`.github/workflows/publish-mcp.yml`](../.github/workflows/publish-mcp.yml), publishes [`@blandskron/kronregistry`](https://www.npmjs.com/package/@blandskron/kronregistry) to npm via **GitHub Actions OIDC Trusted Publishing** with Sigstore provenance (`--provenance --access public`, zero static `NPM_TOKEN` needed), registers `io.github.Blandskron/kronregistry` in the Official Model Context Protocol Registry using GitHub OIDC (with Cosign binary verification), and creates the corresponding GitHub Release:
 
 ```bash
 # Run read-only MCP stdio server via container
@@ -81,7 +96,7 @@ docker run -i --rm ghcr.io/blandskron/kronregistry:1.2.0
 docker run --rm -p 8787:8787 --entrypoint node ghcr.io/blandskron/kronregistry:1.2.0 scripts/api-server.mjs --host 0.0.0.0
 ```
 
-`package.json` (`@blandskron/kronregistry`, `"bin": { "kronregistry", "kronregistry-mcp", "kronregistry-api" }`, `"mcpName": "io.github.Blandskron/kronregistry"`, full ESM SDK + TypeScript declarations) publishes automatically on every `v*` tag (or manual dispatch) via npm Trusted Publishing (OIDC) or `NPM_TOKEN` with `--provenance --access public`. Optional Docker Hub mirroring (`blandskron/kronregistry`) also activates automatically when `DOCKERHUB_TOKEN` is configured.
+Node.js >= 24 and TypeScript applications can also consume the catalog directly via the zero-dependency ESM SDK (`import { searchCatalog, resolveBlueprint, getComponent } from '@blandskron/kronregistry'`, bundled with `types/index.d.ts` and subpaths `./mcp` and `./api`; see [ADR-0011](DECISIONS.md#adr-0011)). Optional Docker Hub mirroring (`blandskron/kronregistry`) activates automatically when `DOCKERHUB_TOKEN` is configured.
 
 ---
 
@@ -112,7 +127,7 @@ Three portable [Agent Skills](https://agentskills.io) under `skills/` are valida
 
 ## 5. External Orchestrator Interoperability (Non-Normative)
 
-External engineering orchestrators—such as [KronForge](https://github.com/Blandskron/KronForge) packs, playbooks, or custom CI agents—consume KronRegistry strictly over **read-only static HTTPS JSON URLs** without build-time, runtime, or schema coupling in either direction ([ADR-0004](adr/ADR-0004-provider-neutral-manifest-and-kron-independence.md), [ADR-0007](adr/ADR-0007-capability-slot-blueprints-and-kronforge-boundary.md)):
+External engineering orchestrators—such as [KronForge](https://github.com/Blandskron/KronForge) packs, playbooks, or custom CI agents—consume KronRegistry strictly over **read-only static HTTPS JSON URLs** without build-time, runtime, or schema coupling in either direction ([ADR-0004](DECISIONS.md#adr-0004), [ADR-0007](DECISIONS.md#adr-0007)):
 
 1. Fetch `https://blandskron.github.io/KronRegistry/.well-known/kronregistry.json` to discover canonical endpoints.
 2. Fetch `/registry/v1/blueprints.json` and evaluate slot `requiredCapabilities[]` against `/registry/v1/capabilities.json` or `/registry/v1/search-index.json` so any conforming first-party or third-party component can satisfy a slot.

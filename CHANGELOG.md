@@ -4,6 +4,16 @@ All notable changes to **KronRegistry** are documented in this file.
 
 This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Changed
+
+- **Stage 1 Documentation Consolidation:** Merged all 11 individual files under `docs/adr/` into a single canonical ledger ([`docs/DECISIONS.md`](docs/DECISIONS.md), ADR-0001 through ADR-0011), aligned `ROADMAP.md`, `AGENTS.md`, `CONTRIBUTING.md`, `SECURITY.md`, `docs/*.md`, `skills/*/SKILL.md`, and generated `llms.txt` to the live `v1.2.0` multi-channel release (including npm OIDC Trusted Publishing with Sigstore provenance), leaving exactly one canonical Markdown document per purpose.
+
+### Fixed
+
+- **npm README ingestion (`package.json`, `tests/sdk-and-cli.test.mjs`):** Removed literal `"readme": "README.md"` from `package.json` (which caused npm's packument metadata to store the 9-character string `"README.md"` instead of reading `README.md` from disk) and added a regression test ensuring `pkg.readme === undefined`.
+
 ## [1.2.0] - 2026-12-28 (Zero-Dependency ESM SDK, TypeScript Types, Unified CLI & npmjs.com Polish)
 
 ### Added
@@ -75,7 +85,7 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) an
 
 ### Added
 
-- **Adoption Gate & ADR:** Recorded baseline adoption metrics and zero-always-on-cost scoping in [ADR-0010](docs/adr/ADR-0010-cycle-7-adoption-gate-static-portal-and-readonly-api.md) and [ROADMAP.md](ROADMAP.md).
+- **Adoption Gate & ADR:** Recorded baseline adoption metrics and zero-always-on-cost scoping in [ADR-0010](docs/DECISIONS.md#adr-0010) and [ROADMAP.md](ROADMAP.md).
 - **Accessible Static-First Web Catalog Explorer (`index.html`, `portal/styles.css`, `portal/app.js`):** Zero-dependency, zero-CDN, zero-`innerHTML` browser explorer supporting light/dark mode, keyboard ARIA tabs, `<dialog>` manifest/blueprint inspector, multi-facet filtering, compatibility matrix, and `<noscript>` static fallback; staged automatically in `.github/workflows/pages.yml` and verified in `npm run smoke`.
 - **Stateless Read-Only HTTP API & OpenAPI 3.1.0 (`api/v1/openapi.json`, `src/api/http-server.mjs`, `scripts/api-server.mjs`):** Exposes `/api/v1/{health,openapi.json,discovery,components,capabilities,categories,compatibility,resolve,blueprints}` with SHA-256 `ETag`/`304 Not Modified`, `Cache-Control`, strict CSP security headers, RFC 9457 Problem Details errors, `405` write blocking, and 100% static JSON fallback parity.
 - **Human-Reviewed Upstream Release Monitor (`src/application/release-monitor.mjs`, `scripts/check-upstream.mjs`, `.github/workflows/upstream-monitor.yml`):** Probes upstream Docker Hub/OCI, PyPI, npm, and GitHub Releases in read-only advisory mode (`autoMergeAllowed: false`) for human maintainer review.
@@ -88,7 +98,7 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) an
 - **Federation Contract & Fault-Isolated Loader (`schemas/v1/federation.schema.json`, `src/application/federation.mjs`, `scripts/federate.mjs`):** Aggregates independent KronRegistry-compatible static catalogs discovered via `/.well-known/kronregistry.json` with ascending priority collision resolution, strict `allowedNamespaces` fencing, full remote schema validation, SSRF origin guards, and fault quarantine.
 - **Namespace Ownership, SPDX Allowlist & Provenance Verification (`src/domain/verification-rules.mjs`, `scripts/verify-submission.mjs`):** Enforces reserved official namespaces (`cl.blandskron`), GitHub owner parity (`io.github.<owner>`), domain reverse-DNS host matching, OSI-approved SPDX license allowlists, and exact SHA-256/SHA-512 digest lengths inside `npm run validate -- --strict`.
 - **Freshness Auditor & Scheduled Workflow (`src/application/freshness-auditor.mjs`, `scripts/freshness-report.mjs`, `.github/workflows/freshness-audit.yml`):** Weekly scheduled freshness audit publishing Markdown step summaries with optional `--check-urls` upstream reachability checks.
-- **Governance & ADR Docs:** Added [docs/GOVERNANCE.md](docs/GOVERNANCE.md), [ADR-0009](docs/adr/ADR-0009-federation-and-namespace-verification.md), `tests/verification-rules.test.mjs`, and `tests/federation.test.mjs`.
+- **Governance & ADR Docs:** Added [docs/GOVERNANCE.md](docs/GOVERNANCE.md), [ADR-0009](docs/DECISIONS.md#adr-0009), `tests/verification-rules.test.mjs`, and `tests/federation.test.mjs`.
 
 ## [0.5.0] - 2026-12-27 (Cycle 5 — Read-Only MCP Server & Portable Agent Skills)
 
@@ -97,7 +107,7 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) an
 - **Read-Only MCP Server (`src/mcp/`, `scripts/mcp-server.mjs`):** Zero-dependency JSON-RPC 2.0 `stdio` MCP server exposing five read-only, idempotent tools (`search_components`, `get_component`, `list_capabilities`, `resolve_stack`, `list_blueprints`) backed by either offline local projections (`--root`) or SSRF-safe remote static HTTPS mirrors (`--remote`).
 - **MCP Registry Manifest (`server.json`):** Standard `server.json` descriptor aligned with `https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json`.
 - **Portable Agent Skills (`skills/*/SKILL.md`):** Shipped `discover-components`, `evaluate-stack`, and `author-manifest` conforming to the open Agent Skills format, validated automatically in `npm run validate -- --strict` via `src/domain/skill-validator.mjs` (front matter, 500-line limit, least-privilege `allowed-tools`, and OWASP remote-script execution prevention).
-- **Documentation, ADR & Tests:** Documented MCP setup and security controls in [docs/AGENT_GUIDE.md](docs/AGENT_GUIDE.md), [ADR-0008](docs/adr/ADR-0008-readonly-mcp-server-and-agent-skills.md), `tests/skills-conformance.test.mjs`, and `tests/mcp-server.test.mjs`.
+- **Documentation, ADR & Tests:** Documented MCP setup and security controls in [docs/AGENT_GUIDE.md](docs/AGENT_GUIDE.md), [ADR-0008](docs/DECISIONS.md#adr-0008), `tests/skills-conformance.test.mjs`, and `tests/mcp-server.test.mjs`.
 
 ## [0.4.0] - 2026-12-27 (Cycle 4 — Reusable Application Blueprints & KronForge Interoperability)
 
@@ -106,7 +116,7 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) an
 - **Blueprint Contracts (`schemas/v1/blueprint.schema.json`, `schemas/v1/blueprints.schema.json`):** Capability-slot application blueprint specification supporting provider-neutral slot overrides, wiring topology, security prerequisites, and verified default bindings.
 - **Verified Initial Blueprints (`catalog/v1/blueprints/cl.blandskron/`):** `cl.blandskron/authenticated-rag-service` (`beta`, `1.0.0`) and `cl.blandskron/dual-surface-capability-service` (`stable`, `1.0.0`).
 - **Blueprint Validation, Substitution Engine & CLI (`src/domain/blueprint-rules.mjs`, `src/application/blueprint-resolver.mjs`, `scripts/blueprint.mjs`):** Validates slot capability conformance, maturity/installability honesty, and full dependency resolution; supports third-party substitution via `--bind slot=componentId`.
-- **Static Projection, Interoperability & ADR:** Deterministically generates `registry/v1/blueprints.json`, documents read-only KronForge interoperability in [docs/AGENT_GUIDE.md](docs/AGENT_GUIDE.md#5-external-orchestrator-interoperability-non-normative), adds [ADR-0007](docs/adr/ADR-0007-capability-slot-blueprints-and-kronforge-boundary.md), `.gitattributes` (LF), `tests/blueprint-rules.test.mjs`, and `tests/blueprint-resolver.test.mjs`.
+- **Static Projection, Interoperability & ADR:** Deterministically generates `registry/v1/blueprints.json`, documents read-only KronForge interoperability in [docs/AGENT_GUIDE.md](docs/AGENT_GUIDE.md#5-external-orchestrator-interoperability-non-normative), adds [ADR-0007](docs/DECISIONS.md#adr-0007), `.gitattributes` (LF), `tests/blueprint-rules.test.mjs`, and `tests/blueprint-resolver.test.mjs`.
 
 ## [0.3.0] - 2026-12-27 (Cycle 3 — Dependency & Compatibility Resolution)
 
@@ -114,7 +124,7 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) an
 
 - **SemVer Range Engine (`src/domain/semver-range.mjs`):** Zero-dependency parser and evaluator supporting exact matches, inequality, comparator bounds (`>=1.0.4,<1.1`), caret, tilde, wildcards, AND/OR composition, safe prerelease matching, and `maxSatisfying`.
 - **Dependency & Compatibility Resolver (`src/application/resolver.mjs`, `scripts/resolve.mjs`):** Computes deterministic topological install plans, optional integration suggestions, aggregated runtime requirements & services, platform intersections, and structured conflict diagnostics.
-- **Static Compatibility Matrix, Schemas & ADR:** Added `registry/v1/compatibility.json`, `schemas/v1/compatibility.schema.json`, `schemas/v1/resolution-plan.schema.json`, [ADR-0006](docs/adr/ADR-0006-dependency-and-compatibility-resolution.md), `tests/semver-range.test.mjs`, and `tests/resolver.test.mjs`.
+- **Static Compatibility Matrix, Schemas & ADR:** Added `registry/v1/compatibility.json`, `schemas/v1/compatibility.schema.json`, `schemas/v1/resolution-plan.schema.json`, [ADR-0006](docs/DECISIONS.md#adr-0006), `tests/semver-range.test.mjs`, and `tests/resolver.test.mjs`.
 
 ## [0.2.0] - 2026-12-27 (Cycle 2 — Static Publishing, Search & Discovery)
 
@@ -122,7 +132,7 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) an
 
 - **Static Search Index & Query Engine (`registry/v1/search-index.json`, `src/application/query-engine.mjs`, `scripts/search.mjs`):** Normalized tokens, 8 facet buckets, deterministic multi-facet filtering, and `--json` CLI.
 - **Static HTTP Smoke Verification & Pages Workflow (`src/application/smoke-checker.mjs`, `.github/workflows/pages.yml`):** Loopback HTTP verifier and SHA-pinned GitHub Pages workflow gated behind `npm run quality`.
-- **ADR & Tests:** Added [ADR-0005](docs/adr/ADR-0005-static-search-index-and-pages-publishing.md), `tests/query-engine.test.mjs`, and `tests/smoke-site.test.mjs`.
+- **ADR & Tests:** Added [ADR-0005](docs/DECISIONS.md#adr-0005), `tests/query-engine.test.mjs`, and `tests/smoke-site.test.mjs`.
 
 ## [0.1.0] - 2026-12-27 (Cycle 1 — Architecture, Schemas & Initial Catalog)
 
@@ -130,4 +140,4 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) an
 
 - **Static Registry Architecture:** JSON + JSON Schema Draft 2020-12 + GitHub Pages layout (`.nojekyll`, `.well-known/kronregistry.json`, `schemas/v1/`, `catalog/v1/`, `registry/v1/`, `llms.txt`).
 - **Controlled Taxonomy & Verified Initial Catalog:** 10 categories, 25 capabilities, and 6 verified BLANDSKRON manifests (`kroniam`, `agnara`, `kronrag`, `krondesignsystem`, `kronllm`, `kronmcp`).
-- **Zero-Dependency Validation & Build Engine (`src/`, `scripts/`, `tests/`):** Pure JSON Schema Draft 2020-12 validator, SemVer 2.0.0 comparator, semantic rules, deterministic builder, cross-platform CI (`.github/workflows/ci.yml`), and ADRs 0001–0004.
+- **Zero-Dependency Validation & Build Engine (`src/`, `scripts/`, `tests/`):** Pure JSON Schema Draft 2020-12 validator, SemVer 2.0.0 comparator, semantic rules, deterministic builder, cross-platform CI (`.github/workflows/ci.yml`), and [ADRs 0001–0004](docs/DECISIONS.md#adr-0001).

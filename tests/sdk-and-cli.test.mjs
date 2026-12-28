@@ -65,6 +65,11 @@ test('package.json entry points, bins, exports, and TypeScript declarations all 
   assert.equal(pkg.main, './src/index.mjs');
   assert.equal(pkg.types, './types/index.d.ts');
   assert.equal(pkg.sideEffects, false);
+  assert.equal(
+    pkg.readme,
+    undefined,
+    'package.json must not set a literal readme string so npm ingests README.md automatically',
+  );
 
   const pathsToCheck = [
     pkg.main,

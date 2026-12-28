@@ -36,7 +36,6 @@ Use this skill when adding or updating a canonical component manifest under `cat
 5. Ensure all external links use `https://`, license uses a valid SPDX expression, and `governance.security.externalAudit` accurately reflects whether an independent third-party audit exists.
 6. Regenerate projections and execute the full local quality gate:
    - `npm run build`
-   - `npm run validate -- --strict`
-   - `npm test`
-   - `npm run smoke`
+   - `npm run verify:submission -- <manifest-path> --json`
+   - `npm run quality` (runs `validate --strict`, `npm test`, and `npm run smoke`)
 7. Confirm zero errors, zero warnings, and zero unintended diffs outside the target manifest and generated projections.
