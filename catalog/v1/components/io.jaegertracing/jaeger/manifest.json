@@ -1,0 +1,194 @@
+{
+  "$schema": "../../../../../schemas/v1/component.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "io.jaegertracing/jaeger",
+  "namespace": "io.jaegertracing",
+  "name": "jaeger",
+  "displayName": "Jaeger",
+  "summary": "CNCF graduated open-source distributed tracing backend built on OpenTelemetry OTLP for storing, querying, and visualizing service traces.",
+  "description": "Jaeger v2 is a CNCF graduated open-source distributed tracing platform built natively on the OpenTelemetry Collector architecture. It ingests distributed traces over OTLP (gRPC/HTTP), stores spans across memory, Badger, Elasticsearch/OpenSearch, or Cassandra backends, computes service dependency graphs, and serves a trace query API and web UI.",
+  "category": "observability",
+  "tags": [
+    "observability",
+    "distributed-tracing",
+    "tracing",
+    "opentelemetry",
+    "otlp",
+    "cncf",
+    "self-hosted"
+  ],
+  "componentType": "service",
+  "lifecycle": "stable",
+  "vendor": {
+    "name": "Jaeger (CNCF)",
+    "url": "https://www.jaegertracing.io",
+    "repository": "https://github.com/jaegertracing/jaeger",
+    "maintainers": [
+      {
+        "name": "Jaeger Maintainers",
+        "url": "https://github.com/jaegertracing"
+      }
+    ]
+  },
+  "capabilities": [
+    {
+      "id": "observability.tracing.distributed",
+      "summary": "Ingests OpenTelemetry OTLP distributed trace spans, stores and queries end-to-end service traces, and renders latency/dependency visualizations.",
+      "maturity": "stable",
+      "protocols": ["OpenTelemetry OTLP", "gRPC", "HTTP/1.1"],
+      "evidence": "https://www.jaegertracing.io/docs/latest/"
+    },
+    {
+      "id": "observability.telemetry.hooks",
+      "summary": "Exposes Prometheus-compatible self-monitoring metrics and interoperates natively with OpenTelemetry Collector pipelines.",
+      "maturity": "stable",
+      "protocols": ["Prometheus", "OpenTelemetry OTLP"],
+      "evidence": "https://www.jaegertracing.io/docs/latest/"
+    }
+  ],
+  "versioning": {
+    "scheme": "semver",
+    "latest": "2.23.0",
+    "latestStable": "2.23.0",
+    "versions": [
+      {
+        "version": "2.23.0",
+        "channel": "stable",
+        "releasedAt": "2026-11-05",
+        "sourceTag": "v2.23.0",
+        "releaseUrl": "https://github.com/jaegertracing/jaeger/releases/tag/v2.23.0",
+        "notes": "Verified latest stable Jaeger v2 release published on GitHub Releases and Docker Hub (jaegertracing/jaeger:2.23.0)."
+      },
+      {
+        "version": "2.22.0",
+        "channel": "stable",
+        "releasedAt": "2026-10-06",
+        "sourceTag": "v2.22.0",
+        "releaseUrl": "https://github.com/jaegertracing/jaeger/releases/tag/v2.22.0",
+        "notes": "Previous verified stable Jaeger v2 minor release."
+      }
+    ],
+    "policy": "Semantic Versioning across the Jaeger v2 OpenTelemetry-native release line; pin exact container tags or SHA-256 digests."
+  },
+  "requirements": {
+    "runtimes": [
+      {
+        "name": "docker",
+        "required": false,
+        "notes": "Official multi-arch OCI container image on Docker Hub; static binaries are also distributed on GitHub Releases."
+      }
+    ],
+    "platforms": [
+      "linux/amd64",
+      "linux/arm64",
+      "linux/ppc64le",
+      "linux/s390x"
+    ],
+    "storage": [
+      "in-memory",
+      "local-disk"
+    ],
+    "resources": {
+      "recommendedMemoryMb": 512,
+      "notes": "Default all-in-one memory storage is suited for development; configure persistent Badger or external trace storage for production."
+    }
+  },
+  "dependencies": {
+    "required": [],
+    "optional": [],
+    "runtimeServices": []
+  },
+  "compatibility": {
+    "standalone": true,
+    "ecosystemIndependent": true,
+    "protocols": [
+      "OpenTelemetry OTLP",
+      "gRPC",
+      "HTTP/1.1",
+      "Prometheus"
+    ],
+    "standards": [
+      "OpenTelemetry OTLP 1.x",
+      "W3C Trace Context",
+      "OCI Image"
+    ],
+    "integratesWith": [],
+    "incompatibleWith": []
+  },
+  "distribution": {
+    "primary": "oci",
+    "installable": true,
+    "packages": [
+      {
+        "registryType": "oci",
+        "identifier": "docker.io/jaegertracing/jaeger",
+        "version": "2.23.0",
+        "registryUrl": "https://hub.docker.com/r/jaegertracing/jaeger",
+        "tags": ["2.23.0", "2.22.0", "latest"],
+        "platforms": ["linux/amd64", "linux/arm64", "linux/ppc64le", "linux/s390x"],
+        "runtimeHint": "docker",
+        "installCommand": "docker pull docker.io/jaegertracing/jaeger:2.23.0",
+        "role": "primary",
+        "digest": "sha256:3823829974ccfc2485d2e48b165579091f32295022ae80ca49704e2f4834116e",
+        "notes": "Official Jaeger v2 multi-arch image serving UI/Query (16686) and OTLP gRPC/HTTP (4317/4318)."
+      }
+    ],
+    "remotes": []
+  },
+  "interfaces": {
+    "documentation": {
+      "homepage": "https://www.jaegertracing.io",
+      "readme": "https://github.com/jaegertracing/jaeger/blob/main/README.md",
+      "llmsTxt": null,
+      "agentGuide": null,
+      "changelog": "https://github.com/jaegertracing/jaeger/releases",
+      "guides": [
+        {
+          "title": "Jaeger Official Documentation",
+          "url": "https://www.jaegertracing.io/docs/latest/"
+        }
+      ]
+    },
+    "apiContracts": [],
+    "skills": []
+  },
+  "governance": {
+    "license": "Apache-2.0",
+    "licenseUrl": "https://github.com/jaegertracing/jaeger/blob/main/LICENSE",
+    "noticeUrl": null,
+    "security": {
+      "policyUrl": "https://github.com/jaegertracing/jaeger/blob/main/SECURITY.md",
+      "advisoriesUrl": "https://github.com/jaegertracing/jaeger/security/advisories",
+      "threatModelUrl": null,
+      "externalAudit": false,
+      "knownLimitations": [
+        "Jaeger Query UI (16686) and OTLP ingest ports do not enforce authentication by default; protect behind an authenticated TLS proxy and private network boundary.",
+        "KronRegistry has not independently verified a third-party security audit report for release 2.23.0; review upstream Jaeger security advisories before deployment."
+      ]
+    },
+    "validation": {
+      "status": "verified",
+      "level": "community",
+      "verifiedAt": "2026-12-28",
+      "verifiedBy": "cl.blandskron/kronregistry-maintainers",
+      "evidence": [
+        {
+          "kind": "repository",
+          "url": "https://github.com/jaegertracing/jaeger",
+          "summary": "Verified Apache-2.0 license, SECURITY.md, and official CNCF Jaeger v2 repository."
+        },
+        {
+          "kind": "release",
+          "url": "https://github.com/jaegertracing/jaeger/releases/tag/v2.23.0",
+          "summary": "Verified stable release v2.23.0 published 2026-11-05 on GitHub Releases."
+        },
+        {
+          "kind": "registry",
+          "url": "https://hub.docker.com/r/jaegertracing/jaeger",
+          "summary": "Verified Docker Hub multi-arch OCI tag jaegertracing/jaeger:2.23.0 with SHA-256 manifest-list digest."
+        }
+      ]
+    }
+  },
+  "extensions": {}
+}

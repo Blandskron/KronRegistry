@@ -56,11 +56,14 @@ test('querySearchIndex filters by multiple facets with deterministic ranking', a
   assert.deepEqual(
     ociInstallable.matches.map((m) => m.id).sort(),
     [
+      'ai.vllm/vllm',
       'cl.blandskron/kroniam',
       'cl.blandskron/kronrag',
       'com.ollama/ollama',
       'io.github.aquasecurity/trivy',
+      'io.jaegertracing/jaeger',
       'io.milvus/milvus',
+      'io.nats/nats-server',
       'io.opentelemetry/opentelemetry-collector',
       'io.prometheus/prometheus',
       'io.valkey/valkey',

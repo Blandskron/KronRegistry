@@ -160,20 +160,22 @@ test('swapping KronIAM for real catalog third-party org.keycloak/keycloak in aut
     ['com.ollama/ollama', 'io.valkey/valkey', 'tech.qdrant/qdrant'],
   );
 
-  // Swap Qdrant -> Milvus in local-ai-rag-stack vector-store slot
-  const localAiMilvus = await resolveRegistryBlueprint(repoRoot, 'cl.blandskron/local-ai-rag-stack', {
+  // Swap all 3 slots in local-ai-rag-stack: Ollama -> vLLM, Qdrant -> Milvus, Valkey -> NATS
+  const localAiFullSwap = await resolveRegistryBlueprint(repoRoot, 'cl.blandskron/local-ai-rag-stack', {
     includeOptional: true,
     strictInstallable: true,
     slotOverrides: {
+      'local-inference': 'ai.vllm/vllm@>=0.35.0',
       'vector-store': 'io.milvus/milvus@>=3.0.0',
+      'response-cache': 'io.nats/nats-server@>=2.14.0',
     },
   });
-  assert.equal(localAiMilvus.ok, true, JSON.stringify(localAiMilvus.conflicts));
+  assert.equal(localAiFullSwap.ok, true, JSON.stringify(localAiFullSwap.conflicts));
   assert.deepEqual(
-    localAiMilvus.resolution.installOrder.map((i) => i.id).sort(),
-    ['com.ollama/ollama', 'io.milvus/milvus', 'io.valkey/valkey'],
+    localAiFullSwap.resolution.installOrder.map((i) => i.id).sort(),
+    ['ai.vllm/vllm', 'io.milvus/milvus', 'io.nats/nats-server'],
   );
-  assert.deepEqual(localAiMilvus.resolution.platformCompatibility.commonContainerPlatforms, [
+  assert.deepEqual(localAiFullSwap.resolution.platformCompatibility.commonContainerPlatforms, [
     'linux/amd64',
     'linux/arm64',
   ]);
@@ -249,6 +251,49 @@ test('swapping KronIAM for real catalog third-party org.keycloak/keycloak in aut
     'linux/amd64',
     'linux/arm64',
   ]);
+
+  // Verify open-observability-stack (100% CNCF telemetry pipeline)
+  const obsStack = await resolveRegistryBlueprint(
+    repoRoot,
+    'cl.blandskron/open-observability-stack',
+    { includeOptional: true, strictInstallable: true },
+  );
+  assert.equal(obsStack.ok, true, JSON.stringify(obsStack.conflicts));
+  assert.deepEqual(
+    obsStack.resolution.installOrder.map((i) => i.id).sort(),
+    [
+      'io.jaegertracing/jaeger',
+      'io.opentelemetry/opentelemetry-collector',
+      'io.prometheus/prometheus',
+    ],
+  );
+
+  // Verify governed-mcp-agent-gateway swapping KronIAM -> Keycloak
+  const mcpGateway = await resolveRegistryBlueprint(
+    repoRoot,
+    'cl.blandskron/governed-mcp-agent-gateway',
+    {
+      includeOptional: true,
+      strictInstallable: true,
+      slotOverrides: {
+        'identity-provider': 'org.keycloak/keycloak',
+      },
+    },
+  );
+  assert.equal(mcpGateway.ok, true, JSON.stringify(mcpGateway.conflicts));
+  assert.deepEqual(
+    mcpGateway.resolution.installOrder.map((i) => i.id).sort(),
+    [
+      'dev.agentgateway/agentgateway',
+      'io.prometheus/prometheus',
+      'org.keycloak/keycloak',
+      'org.openpolicyagent/opa',
+    ],
+  );
+  assert.deepEqual(mcpGateway.resolution.platformCompatibility.commonContainerPlatforms, [
+    'linux/amd64',
+    'linux/arm64',
+  ]);
 });
 
 test('rejects non-conforming slot substitution and unknown slot names', async () => {
@@ -294,7 +339,7 @@ test('blueprint CLI lists blueprints, evaluates JSON output, and exits non-zero 
     { cwd: repoRoot },
   );
   const listDoc = JSON.parse(listOut);
-  assert.equal(listDoc.blueprintCount, 6);
+  assert.equal(listDoc.blueprintCount, 8);
 
   const { stdout: evalOut } = await execFileAsync(
     process.execPath,

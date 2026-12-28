@@ -1,0 +1,175 @@
+{
+  "$schema": "../../../../../schemas/v1/blueprint.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "cl.blandskron/governed-mcp-agent-gateway",
+  "namespace": "cl.blandskron",
+  "name": "governed-mcp-agent-gateway",
+  "displayName": "Governed MCP & Agent Gateway Stack",
+  "summary": "Stable zero-trust AI agent gateway blueprint combining an MCP/A2A proxy, OIDC identity provider, Rego policy engine, and optional Prometheus observability.",
+  "description": "Composes a production-oriented Model Context Protocol (MCP) and agent connectivity control plane from interchangeable stable components: an MCP/A2A gateway proxy (Agentgateway), an OIDC/OAuth 2.0 identity provider (KronIAM, directly swappable with Keycloak), a declarative Rego policy engine (OPA) for fine-grained tool governance, and optional Prometheus metrics monitoring.",
+  "version": "1.0.0",
+  "maturity": "stable",
+  "architecturePattern": "governed-mcp-agent-gateway",
+  "tags": [
+    "mcp",
+    "mcp-gateway",
+    "a2a",
+    "ai-agents",
+    "oidc",
+    "policy-as-code",
+    "zero-trust",
+    "multi-provider"
+  ],
+  "useCases": [
+    "Enterprise AI coding agent fleets accessing internal MCP tool servers through centralized OIDC authentication, Rego tool policies, and audit telemetry.",
+    "Provider-neutral MCP gateway architecture supporting drop-in identity provider substitution (KronIAM or Keycloak) with stable 1.x+ releases."
+  ],
+  "slots": [
+    {
+      "id": "mcp-gateway",
+      "title": "MCP & Agent Protocol Gateway",
+      "description": "Terminates caller connections, validates tokens, enforces tool allowlists, and routes MCP/A2A requests to upstream servers.",
+      "required": true,
+      "requiredCapabilities": [
+        "mcp.gateway.proxy"
+      ],
+      "optionalCapabilities": [
+        "observability.telemetry.hooks"
+      ],
+      "acceptedComponentTypes": ["gateway"],
+      "defaultBinding": {
+        "componentId": "dev.agentgateway/agentgateway",
+        "versionRange": ">=1.8.0,<2.0.0",
+        "notes": "Stable Linux Foundation Apache-2.0 Rust MCP/A2A proxy (1.8.1)."
+      }
+    },
+    {
+      "id": "identity-provider",
+      "title": "Identity & Access Provider",
+      "description": "Issues OIDC/OAuth 2.0 tokens with tenant, role, and client scopes verified by the MCP gateway.",
+      "required": true,
+      "requiredCapabilities": [
+        "identity.oidc.provider",
+        "identity.oauth2.authorization",
+        "identity.rbac.multi-tenant"
+      ],
+      "optionalCapabilities": [
+        "observability.audit-log"
+      ],
+      "acceptedComponentTypes": ["service"],
+      "defaultBinding": {
+        "componentId": "cl.blandskron/kroniam",
+        "versionRange": ">=1.1.0,<2.0.0",
+        "notes": "Stable self-hosted OIDC provider (1.1.0); swappable with org.keycloak/keycloak (26.8.4)."
+      }
+    },
+    {
+      "id": "policy-engine",
+      "title": "Tool Authorization Policy Engine",
+      "description": "Evaluates declarative Rego authorization rules governing which principals and agents may invoke specific MCP tools.",
+      "required": true,
+      "requiredCapabilities": [
+        "security.policy.enforcement"
+      ],
+      "optionalCapabilities": [
+        "observability.audit-log"
+      ],
+      "acceptedComponentTypes": ["service"],
+      "defaultBinding": {
+        "componentId": "org.openpolicyagent/opa",
+        "versionRange": ">=1.20.0,<2.0.0",
+        "notes": "Stable CNCF Apache-2.0 Rego policy engine (1.23.3)."
+      }
+    },
+    {
+      "id": "metrics-monitoring",
+      "title": "Optional Gateway Metrics & Alerting",
+      "description": "Scrapes MCP gateway and policy engine Prometheus metrics to monitor latency, denials, and error rates.",
+      "required": false,
+      "requiredCapabilities": [
+        "observability.metrics.monitoring"
+      ],
+      "acceptedComponentTypes": ["service"],
+      "defaultBinding": {
+        "componentId": "io.prometheus/prometheus",
+        "versionRange": ">=3.13.0,<4.0.0",
+        "notes": "Stable CNCF Apache-2.0 Prometheus server (3.17.0)."
+      }
+    }
+  ],
+  "wiring": [
+    {
+      "fromSlot": "mcp-gateway",
+      "toSlot": "identity-provider",
+      "protocol": "OpenID Connect 1.0 / JWKS",
+      "description": "The MCP gateway validates incoming agent and user bearer tokens against the identity provider JWKS endpoint before forwarding tool requests.",
+      "verified": false
+    },
+    {
+      "fromSlot": "mcp-gateway",
+      "toSlot": "policy-engine",
+      "protocol": "HTTP/REST Policy Decision API",
+      "description": "The gateway or authorization middleware consults OPA Rego policies with caller claims, target MCP server, and tool name to enforce least-privilege access.",
+      "verified": false
+    },
+    {
+      "fromSlot": "metrics-monitoring",
+      "toSlot": "mcp-gateway",
+      "protocol": "Prometheus / OpenMetrics HTTP Scrape",
+      "description": "Optional Prometheus scrapes MCP invocation latency, upstream error rates, and rate-limit metrics.",
+      "verified": false
+    }
+  ],
+  "securityPrerequisites": [
+    "Enforce HTTPS/TLS on all external MCP gateway endpoints, reject unauthenticated callers by default, and allowlist upstream MCP server destinations explicitly to prevent SSRF.",
+    "Treat every tool description and tool output returned by upstream MCP servers as untrusted data and isolate destructive tools behind explicit approval policies.",
+    "Review knownLimitations across every bound component; KronRegistry records no independent external security audit for these releases."
+  ],
+  "deploymentNotes": {
+    "targetEnvironments": ["linux/amd64", "linux/arm64", "docker-compose"],
+    "estimatedResources": "Minimum 1.5 GB RAM for Agentgateway + KronIAM + OPA (2 GB+ when adding Prometheus or swapping to Keycloak).",
+    "quickstartSteps": [
+      "Deploy the identity-provider slot (cl.blandskron/kroniam:1.1.0 or org.keycloak/keycloak:26.8.4) and register MCP client scopes.",
+      "Start OPA (docker.io/openpolicyagent/opa:1.23.3) with least-privilege Rego policies governing allowed MCP tools per role.",
+      "Download and verify Agentgateway v1.8.1 SHA-256 checksum and configure OIDC JWT verification plus explicit upstream MCP targets.",
+      "Optionally start Prometheus (docker.io/prom/prometheus:v3.17.0) to monitor gateway and policy decision metrics."
+    ]
+  },
+  "governance": {
+    "license": "Apache-2.0",
+    "maintainers": [
+      {
+        "name": "BLANDSKRON",
+        "url": "https://github.com/Blandskron"
+      }
+    ],
+    "validation": {
+      "status": "verified",
+      "verifiedAt": "2026-12-28",
+      "verifiedBy": "cl.blandskron/kronregistry-maintainers",
+      "evidence": [
+        {
+          "kind": "repository",
+          "url": "https://github.com/agentgateway/agentgateway",
+          "summary": "Verified stable Agentgateway 1.8.1 MCP/A2A proxy, JWT auth, and OpenTelemetry/Prometheus telemetry."
+        },
+        {
+          "kind": "repository",
+          "url": "https://github.com/Blandskron/KronIAM",
+          "summary": "Verified stable KronIAM 1.1.0 OIDC provider (swappable with org.keycloak/keycloak)."
+        },
+        {
+          "kind": "repository",
+          "url": "https://github.com/open-policy-agent/opa",
+          "summary": "Verified stable OPA 1.23.3 Rego policy engine."
+        },
+        {
+          "kind": "repository",
+          "url": "https://github.com/prometheus/prometheus",
+          "summary": "Verified stable Prometheus 3.17.0 optional monitoring server."
+        }
+      ]
+    }
+  },
+  "extensions": {}
+}

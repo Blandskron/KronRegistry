@@ -79,14 +79,26 @@ test('checkUpstreamReleases detects updates, up-to-date entries, first releases,
     if (url.includes('api.github.com/repos/opentofu/opentofu/releases')) {
       return jsonResponse([{ tag_name: 'v1.13.13', draft: false }]);
     }
+    if (url.includes('api.github.com/repos/agentgateway/agentgateway/releases')) {
+      return jsonResponse([{ tag_name: 'v1.8.1', draft: false }]);
+    }
+    if (url.includes('hub.docker.com/v2/repositories/vllm/vllm-openai')) {
+      return jsonResponse({ results: [{ name: 'latest' }, { name: 'v0.36.0' }] });
+    }
+    if (url.includes('hub.docker.com/v2/repositories/jaegertracing/jaeger')) {
+      return jsonResponse({ results: [{ name: 'latest' }, { name: '2.23.0' }] });
+    }
+    if (url.includes('hub.docker.com/v2/repositories/library/nats')) {
+      return jsonResponse({ results: [{ name: 'latest' }, { name: '2.15.4' }] });
+    }
     return jsonResponse({}, 404);
   };
 
   const report = await checkUpstreamReleases(repoRoot, { fetch: mockFetch });
   assert.equal(report.autoMergeAllowed, false);
-  assert.equal(report.summary.total, 18);
+  assert.equal(report.summary.total, 22);
   assert.equal(report.summary.updatesAvailable, 2); // KronIAM 1.2.0 + KronDesignSystem 0.1.0-alpha.2
-  assert.equal(report.summary.upToDate, 14);
+  assert.equal(report.summary.upToDate, 18);
   assert.equal(report.summary.unreleased, 1); // KronLLM []
   assert.equal(report.summary.failed, 1); // KronMCP 403 isolated cleanly
 
@@ -108,6 +120,10 @@ test('checkUpstreamReleases detects updates, up-to-date entries, first releases,
   assert.equal(byId.get('io.opentelemetry/opentelemetry-collector').status, 'up-to-date');
   assert.equal(byId.get('io.github.aquasecurity/trivy').status, 'up-to-date');
   assert.equal(byId.get('org.opentofu/opentofu').status, 'up-to-date');
+  assert.equal(byId.get('dev.agentgateway/agentgateway').status, 'up-to-date');
+  assert.equal(byId.get('ai.vllm/vllm').status, 'up-to-date');
+  assert.equal(byId.get('io.jaegertracing/jaeger').status, 'up-to-date');
+  assert.equal(byId.get('io.nats/nats-server').status, 'up-to-date');
   assert.equal(byId.get('cl.blandskron/kronllm').status, 'unreleased');
   assert.equal(byId.get('cl.blandskron/kronmcp').status, 'check-failed');
 });
@@ -184,6 +200,18 @@ test('checkUpstreamReleases scopes optional GITHUB_TOKEN strictly to api.github.
         { tag_name: 'v1.14.0-rc1', draft: false, prerelease: true },
         { tag_name: 'v1.13.13', draft: false, prerelease: false },
       ]);
+    }
+    if (url.includes('api.github.com/repos/agentgateway/agentgateway/releases')) {
+      return jsonResponse([{ tag_name: 'v1.8.1', draft: false, prerelease: false }]);
+    }
+    if (url.includes('hub.docker.com/v2/repositories/vllm/vllm-openai')) {
+      return jsonResponse({ results: [{ name: 'v0.36.0' }] });
+    }
+    if (url.includes('hub.docker.com/v2/repositories/jaegertracing/jaeger')) {
+      return jsonResponse({ results: [{ name: '2.23.0' }] });
+    }
+    if (url.includes('hub.docker.com/v2/repositories/library/nats')) {
+      return jsonResponse({ results: [{ name: '2.15.4' }] });
     }
     return jsonResponse({}, 404);
   };

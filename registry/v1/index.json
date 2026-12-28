@@ -7,9 +7,41 @@
     "baseUrl": "https://blandskron.github.io/KronRegistry/",
     "repository": "https://github.com/Blandskron/KronRegistry"
   },
-  "taxonomyVersion": "1.3.0",
-  "componentCount": 18,
+  "taxonomyVersion": "1.4.0",
+  "componentCount": 22,
   "components": [
+    {
+      "id": "ai.vllm/vllm",
+      "namespace": "ai.vllm",
+      "name": "vllm",
+      "displayName": "vLLM",
+      "summary": "High-throughput open-source LLM and embedding inference serving engine exposing an OpenAI-compatible HTTP API with PagedAttention.",
+      "category": "llm-gateway",
+      "componentType": "runtime",
+      "lifecycle": "beta",
+      "installable": true,
+      "standalone": true,
+      "ecosystemIndependent": true,
+      "latest": "0.36.0",
+      "latestStable": null,
+      "capabilities": [
+        "llm.inference.local",
+        "llm.protocol.translation",
+        "observability.telemetry.hooks"
+      ],
+      "distributionTypes": [
+        "oci"
+      ],
+      "license": "Apache-2.0",
+      "validationStatus": "verified",
+      "validationLevel": "community",
+      "verifiedAt": "2026-12-28",
+      "manifestPath": "catalog/v1/components/ai.vllm/vllm/manifest.json",
+      "manifestUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/components/ai.vllm/vllm/manifest.json",
+      "repository": "https://github.com/vllm-project/vllm",
+      "llmsTxt": null,
+      "skillsCount": 0
+    },
     {
       "id": "cl.blandskron/agnara",
       "namespace": "cl.blandskron",
@@ -248,6 +280,37 @@
       "skillsCount": 0
     },
     {
+      "id": "dev.agentgateway/agentgateway",
+      "namespace": "dev.agentgateway",
+      "name": "agentgateway",
+      "displayName": "Agentgateway",
+      "summary": "Linux Foundation open-source data plane proxy for Model Context Protocol (MCP), Agent-to-Agent (A2A), and LLM traffic with security and observability.",
+      "category": "mcp-gateway",
+      "componentType": "gateway",
+      "lifecycle": "stable",
+      "installable": true,
+      "standalone": true,
+      "ecosystemIndependent": true,
+      "latest": "1.8.1",
+      "latestStable": "1.8.1",
+      "capabilities": [
+        "mcp.gateway.proxy",
+        "observability.telemetry.hooks"
+      ],
+      "distributionTypes": [
+        "github-release"
+      ],
+      "license": "Apache-2.0",
+      "validationStatus": "verified",
+      "validationLevel": "community",
+      "verifiedAt": "2026-12-28",
+      "manifestPath": "catalog/v1/components/dev.agentgateway/agentgateway/manifest.json",
+      "manifestUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/components/dev.agentgateway/agentgateway/manifest.json",
+      "repository": "https://github.com/agentgateway/agentgateway",
+      "llmsTxt": null,
+      "skillsCount": 0
+    },
+    {
       "id": "io.github.aquasecurity/trivy",
       "namespace": "io.github.aquasecurity",
       "name": "trivy",
@@ -308,6 +371,37 @@
       "skillsCount": 0
     },
     {
+      "id": "io.jaegertracing/jaeger",
+      "namespace": "io.jaegertracing",
+      "name": "jaeger",
+      "displayName": "Jaeger",
+      "summary": "CNCF graduated open-source distributed tracing backend built on OpenTelemetry OTLP for storing, querying, and visualizing service traces.",
+      "category": "observability",
+      "componentType": "service",
+      "lifecycle": "stable",
+      "installable": true,
+      "standalone": true,
+      "ecosystemIndependent": true,
+      "latest": "2.23.0",
+      "latestStable": "2.23.0",
+      "capabilities": [
+        "observability.telemetry.hooks",
+        "observability.tracing.distributed"
+      ],
+      "distributionTypes": [
+        "oci"
+      ],
+      "license": "Apache-2.0",
+      "validationStatus": "verified",
+      "validationLevel": "community",
+      "verifiedAt": "2026-12-28",
+      "manifestPath": "catalog/v1/components/io.jaegertracing/jaeger/manifest.json",
+      "manifestUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/components/io.jaegertracing/jaeger/manifest.json",
+      "repository": "https://github.com/jaegertracing/jaeger",
+      "llmsTxt": null,
+      "skillsCount": 0
+    },
+    {
       "id": "io.milvus/milvus",
       "namespace": "io.milvus",
       "name": "milvus",
@@ -336,6 +430,37 @@
       "manifestPath": "catalog/v1/components/io.milvus/milvus/manifest.json",
       "manifestUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/components/io.milvus/milvus/manifest.json",
       "repository": "https://github.com/milvus-io/milvus",
+      "llmsTxt": null,
+      "skillsCount": 0
+    },
+    {
+      "id": "io.nats/nats-server",
+      "namespace": "io.nats",
+      "name": "nats-server",
+      "displayName": "NATS Server",
+      "summary": "CNCF incubating high-performance cloud-native messaging, JetStream event streaming, and distributed key-value store server.",
+      "category": "data-storage",
+      "componentType": "service",
+      "lifecycle": "stable",
+      "installable": true,
+      "standalone": true,
+      "ecosystemIndependent": true,
+      "latest": "2.15.4",
+      "latestStable": "2.15.4",
+      "capabilities": [
+        "storage.cache.key-value",
+        "storage.pubsub.streams"
+      ],
+      "distributionTypes": [
+        "oci"
+      ],
+      "license": "Apache-2.0",
+      "validationStatus": "verified",
+      "validationLevel": "community",
+      "verifiedAt": "2026-12-28",
+      "manifestPath": "catalog/v1/components/io.nats/nats-server/manifest.json",
+      "manifestUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/components/io.nats/nats-server/manifest.json",
+      "repository": "https://github.com/nats-io/nats-server",
       "llmsTxt": null,
       "skillsCount": 0
     },

@@ -1,0 +1,205 @@
+{
+  "$schema": "../../../../../schemas/v1/component.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "ai.vllm/vllm",
+  "namespace": "ai.vllm",
+  "name": "vllm",
+  "displayName": "vLLM",
+  "summary": "High-throughput open-source LLM and embedding inference serving engine exposing an OpenAI-compatible HTTP API with PagedAttention.",
+  "description": "vLLM is an Apache-2.0 open-source high-throughput, memory-efficient inference and serving engine for open-weight large language and embedding models. Using PagedAttention and continuous batching, it serves chat, completions, tool calling, structured outputs, and embeddings over an OpenAI-compatible HTTP API with Prometheus telemetry metrics.",
+  "category": "llm-gateway",
+  "tags": [
+    "llm",
+    "local-inference",
+    "serving",
+    "embeddings",
+    "openai-compatible",
+    "gpu",
+    "self-hosted",
+    "paged-attention"
+  ],
+  "componentType": "runtime",
+  "lifecycle": "beta",
+  "vendor": {
+    "name": "vLLM Project",
+    "url": "https://vllm.ai",
+    "repository": "https://github.com/vllm-project/vllm",
+    "maintainers": [
+      {
+        "name": "vLLM Community",
+        "url": "https://github.com/vllm-project"
+      }
+    ]
+  },
+  "capabilities": [
+    {
+      "id": "llm.inference.local",
+      "summary": "Serves open-weight language, multimodal, and embedding models with continuous batching and PagedAttention on self-hosted GPU/CPU infrastructure.",
+      "maturity": "beta",
+      "protocols": ["HTTP/1.1", "JSON", "Server-Sent Events (SSE)"],
+      "evidence": "https://docs.vllm.ai/en/latest/"
+    },
+    {
+      "id": "llm.protocol.translation",
+      "summary": "Exposes an OpenAI-compatible HTTP server supporting /v1/chat/completions, /v1/completions, /v1/embeddings, tool calling, and structured outputs.",
+      "maturity": "beta",
+      "protocols": ["HTTP/1.1", "OpenAI-compatible REST"],
+      "evidence": "https://docs.vllm.ai/en/latest/"
+    },
+    {
+      "id": "observability.telemetry.hooks",
+      "summary": "Exposes Prometheus-compatible /metrics endpoint reporting token throughput, KV-cache utilization, and request latency histograms.",
+      "maturity": "beta",
+      "protocols": ["Prometheus"],
+      "evidence": "https://docs.vllm.ai/en/latest/"
+    }
+  ],
+  "versioning": {
+    "scheme": "semver",
+    "latest": "0.36.0",
+    "latestStable": null,
+    "versions": [
+      {
+        "version": "0.36.0",
+        "channel": "beta",
+        "releasedAt": "2026-12-25",
+        "sourceTag": "v0.36.0",
+        "releaseUrl": "https://github.com/vllm-project/vllm/releases/tag/v0.36.0",
+        "notes": "Verified pre-1.0 release v0.36.0 published on GitHub Releases and Docker Hub (vllm/vllm-openai:v0.36.0)."
+      },
+      {
+        "version": "0.35.0",
+        "channel": "beta",
+        "releasedAt": "2026-12-08",
+        "sourceTag": "v0.35.0",
+        "releaseUrl": "https://github.com/vllm-project/vllm/releases/tag/v0.35.0",
+        "notes": "Previous verified pre-1.0 release in the 0.x series."
+      }
+    ],
+    "policy": "Pre-1.0 Semantic Versioning (0.x); pin exact container tags or SHA-256 digests alongside matching GPU drivers."
+  },
+  "requirements": {
+    "runtimes": [
+      {
+        "name": "docker",
+        "required": false,
+        "notes": "Official multi-arch vllm/vllm-openai OCI image with CUDA GPU runtime; also installable via Python/PyPI."
+      }
+    ],
+    "platforms": [
+      "linux/amd64",
+      "linux/arm64"
+    ],
+    "storage": [
+      "local-ssd"
+    ],
+    "resources": {
+      "recommendedMemoryMb": 16384,
+      "notes": "Production serving typically requires NVIDIA/AMD GPU VRAM and 16 GB+ host RAM sized to model parameter count and context length."
+    }
+  },
+  "dependencies": {
+    "required": [],
+    "optional": [],
+    "runtimeServices": []
+  },
+  "compatibility": {
+    "standalone": true,
+    "ecosystemIndependent": true,
+    "protocols": [
+      "HTTP/1.1",
+      "Server-Sent Events (SSE)",
+      "OpenAI-compatible REST",
+      "Prometheus"
+    ],
+    "standards": [
+      "OpenAPI 3.1",
+      "OCI Image"
+    ],
+    "integratesWith": [],
+    "incompatibleWith": []
+  },
+  "distribution": {
+    "primary": "oci",
+    "installable": true,
+    "packages": [
+      {
+        "registryType": "oci",
+        "identifier": "docker.io/vllm/vllm-openai",
+        "version": "0.36.0",
+        "registryUrl": "https://hub.docker.com/r/vllm/vllm-openai",
+        "tags": ["v0.36.0", "v0.35.0", "latest"],
+        "platforms": ["linux/amd64", "linux/arm64"],
+        "runtimeHint": "docker",
+        "installCommand": "docker pull docker.io/vllm/vllm-openai:v0.36.0",
+        "role": "primary",
+        "digest": "sha256:690e6f539ad5745f0637f6eb0aff180733778e80c3a15fbed66952b131456aa2",
+        "notes": "Official vLLM OpenAI-compatible serving image exposing port 8000."
+      }
+    ],
+    "remotes": []
+  },
+  "interfaces": {
+    "documentation": {
+      "homepage": "https://vllm.ai",
+      "readme": "https://github.com/vllm-project/vllm/blob/main/README.md",
+      "llmsTxt": null,
+      "agentGuide": null,
+      "changelog": "https://github.com/vllm-project/vllm/releases",
+      "guides": [
+        {
+          "title": "vLLM Official Documentation",
+          "url": "https://docs.vllm.ai/en/latest/"
+        }
+      ]
+    },
+    "apiContracts": [
+      {
+        "type": "openapi",
+        "specVersion": "3.1",
+        "endpointPath": "/openapi.json",
+        "description": "FastAPI-served OpenAI-compatible HTTP OpenAPI specification exposed by running vLLM server instances."
+      }
+    ],
+    "skills": []
+  },
+  "governance": {
+    "license": "Apache-2.0",
+    "licenseUrl": "https://github.com/vllm-project/vllm/blob/main/LICENSE",
+    "noticeUrl": null,
+    "security": {
+      "policyUrl": "https://github.com/vllm-project/vllm/blob/main/SECURITY.md",
+      "advisoriesUrl": "https://github.com/vllm-project/vllm/security/advisories",
+      "threatModelUrl": null,
+      "externalAudit": false,
+      "knownLimitations": [
+        "Pre-1.0 software (0.x): CLI flags, engine internals, and supported GPU backends evolve rapidly between minor releases.",
+        "Configure --api-key, TLS termination, and private network isolation before exposing port 8000; avoid --trust-remote-code with untrusted model weights. KronRegistry has not independently verified a third-party security audit for 0.36.0."
+      ]
+    },
+    "validation": {
+      "status": "verified",
+      "level": "community",
+      "verifiedAt": "2026-12-28",
+      "verifiedBy": "cl.blandskron/kronregistry-maintainers",
+      "evidence": [
+        {
+          "kind": "repository",
+          "url": "https://github.com/vllm-project/vllm",
+          "summary": "Verified Apache-2.0 license, SECURITY.md, and official vLLM repository."
+        },
+        {
+          "kind": "release",
+          "url": "https://github.com/vllm-project/vllm/releases/tag/v0.36.0",
+          "summary": "Verified release v0.36.0 published 2026-12-25 on GitHub Releases."
+        },
+        {
+          "kind": "registry",
+          "url": "https://hub.docker.com/r/vllm/vllm-openai",
+          "summary": "Verified Docker Hub multi-arch OCI tag vllm/vllm-openai:v0.36.0 (linux/amd64, linux/arm64) with SHA-256 digest."
+        }
+      ]
+    }
+  },
+  "extensions": {}
+}

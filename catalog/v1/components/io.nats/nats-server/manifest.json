@@ -1,0 +1,204 @@
+{
+  "$schema": "../../../../../schemas/v1/component.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "io.nats/nats-server",
+  "namespace": "io.nats",
+  "name": "nats-server",
+  "displayName": "NATS Server",
+  "summary": "CNCF incubating high-performance cloud-native messaging, JetStream event streaming, and distributed key-value store server.",
+  "description": "NATS Server is a CNCF incubating open-source messaging and persistence server written in Go. It provides subject-based publish/subscribe, request/reply, queue groups, and JetStream for durable ordered event streams, distributed key-value buckets, object storage, multi-tenant account isolation, TLS/NKey/JWT authentication, and clustering.",
+  "category": "data-storage",
+  "tags": [
+    "messaging",
+    "pubsub",
+    "streams",
+    "jetstream",
+    "key-value",
+    "event-driven",
+    "cncf",
+    "self-hosted"
+  ],
+  "componentType": "service",
+  "lifecycle": "stable",
+  "vendor": {
+    "name": "NATS (CNCF)",
+    "url": "https://nats.io",
+    "repository": "https://github.com/nats-io/nats-server",
+    "maintainers": [
+      {
+        "name": "NATS Maintainers",
+        "url": "https://github.com/nats-io"
+      }
+    ]
+  },
+  "capabilities": [
+    {
+      "id": "storage.pubsub.streams",
+      "summary": "High-throughput subject-based pub/sub, request/reply, and JetStream durable replicated event streams with consumer acknowledgments.",
+      "maturity": "stable",
+      "protocols": ["NATS", "WebSocket", "MQTT", "TLS"],
+      "evidence": "https://docs.nats.io/"
+    },
+    {
+      "id": "storage.cache.key-value",
+      "summary": "JetStream distributed key-value buckets supporting low-latency lookups, TTL expiration, watch notifications, and Raft replication.",
+      "maturity": "stable",
+      "protocols": ["NATS", "TLS"],
+      "evidence": "https://docs.nats.io/"
+    }
+  ],
+  "versioning": {
+    "scheme": "semver",
+    "latest": "2.15.4",
+    "latestStable": "2.15.4",
+    "versions": [
+      {
+        "version": "2.15.4",
+        "channel": "stable",
+        "releasedAt": "2026-12-15",
+        "sourceTag": "v2.15.4",
+        "releaseUrl": "https://github.com/nats-io/nats-server/releases/tag/v2.15.4",
+        "notes": "Verified latest stable 2.15 release published on GitHub Releases and Docker Hub (library/nats:2.15.4)."
+      },
+      {
+        "version": "2.14.11",
+        "channel": "stable",
+        "releasedAt": "2026-12-15",
+        "sourceTag": "v2.14.11",
+        "releaseUrl": "https://github.com/nats-io/nats-server/releases/tag/v2.14.11",
+        "notes": "Verified maintenance patch release in the 2.14 series."
+      }
+    ],
+    "policy": "Semantic Versioning across the NATS 2.x stable server line; pin exact container tags or SHA-256 digests."
+  },
+  "requirements": {
+    "runtimes": [
+      {
+        "name": "docker",
+        "required": false,
+        "notes": "Official Docker Hub multi-arch container image (nats); single static Go binary also published on GitHub Releases."
+      }
+    ],
+    "platforms": [
+      "linux/amd64",
+      "linux/arm64",
+      "linux/arm",
+      "linux/ppc64le",
+      "linux/s390x",
+      "windows/amd64"
+    ],
+    "storage": [
+      "in-memory",
+      "local-disk"
+    ],
+    "resources": {
+      "recommendedMemoryMb": 128,
+      "notes": "Minimal baseline footprint; allocate memory and disk storage according to JetStream retention limits and replication factor."
+    }
+  },
+  "dependencies": {
+    "required": [],
+    "optional": [],
+    "runtimeServices": []
+  },
+  "compatibility": {
+    "standalone": true,
+    "ecosystemIndependent": true,
+    "protocols": [
+      "NATS",
+      "WebSocket",
+      "MQTT",
+      "TLS"
+    ],
+    "standards": [
+      "NATS Protocol",
+      "MQTT 3.1.1",
+      "OCI Image"
+    ],
+    "integratesWith": [],
+    "incompatibleWith": []
+  },
+  "distribution": {
+    "primary": "oci",
+    "installable": true,
+    "packages": [
+      {
+        "registryType": "oci",
+        "identifier": "docker.io/library/nats",
+        "version": "2.15.4",
+        "registryUrl": "https://hub.docker.com/_/nats",
+        "tags": ["2.15.4", "2.14.11", "latest"],
+        "platforms": [
+          "linux/amd64",
+          "linux/arm64",
+          "linux/arm",
+          "linux/ppc64le",
+          "linux/s390x",
+          "windows/amd64"
+        ],
+        "runtimeHint": "docker",
+        "installCommand": "docker pull docker.io/library/nats:2.15.4",
+        "role": "primary",
+        "digest": "sha256:a12897667ebef56d372cf2d3cc18bdea3491c1af362e641e28668f71e83fe23d",
+        "notes": "Official NATS Server multi-arch image serving client protocol (4222), cluster routing (6222), and HTTP monitoring (8222)."
+      }
+    ],
+    "remotes": []
+  },
+  "interfaces": {
+    "documentation": {
+      "homepage": "https://nats.io",
+      "readme": "https://github.com/nats-io/nats-server/blob/main/README.md",
+      "llmsTxt": null,
+      "agentGuide": null,
+      "changelog": "https://github.com/nats-io/nats-server/releases",
+      "guides": [
+        {
+          "title": "NATS Official Documentation",
+          "url": "https://docs.nats.io/"
+        }
+      ]
+    },
+    "apiContracts": [],
+    "skills": []
+  },
+  "governance": {
+    "license": "Apache-2.0",
+    "licenseUrl": "https://github.com/nats-io/nats-server/blob/main/LICENSE",
+    "noticeUrl": null,
+    "security": {
+      "policyUrl": "https://github.com/nats-io/nats-server/blob/main/SECURITY.md",
+      "advisoriesUrl": "https://github.com/nats-io/nats-server/security/advisories",
+      "threatModelUrl": null,
+      "externalAudit": false,
+      "knownLimitations": [
+        "Enable TLS, decentralized JWT/NKey or token authentication, and account isolation before exposing port 4222 beyond localhost or private networks.",
+        "KronRegistry has not independently verified a third-party security audit report for release 2.15.4; review upstream NATS security advisories before deployment."
+      ]
+    },
+    "validation": {
+      "status": "verified",
+      "level": "community",
+      "verifiedAt": "2026-12-28",
+      "verifiedBy": "cl.blandskron/kronregistry-maintainers",
+      "evidence": [
+        {
+          "kind": "repository",
+          "url": "https://github.com/nats-io/nats-server",
+          "summary": "Verified Apache-2.0 license, SECURITY.md, and official CNCF NATS Server repository."
+        },
+        {
+          "kind": "release",
+          "url": "https://github.com/nats-io/nats-server/releases/tag/v2.15.4",
+          "summary": "Verified stable release v2.15.4 published 2026-12-15 on GitHub Releases."
+        },
+        {
+          "kind": "registry",
+          "url": "https://hub.docker.com/_/nats",
+          "summary": "Verified Docker Hub multi-arch OCI tag library/nats:2.15.4 with SHA-256 manifest-list digest."
+        }
+      ]
+    }
+  },
+  "extensions": {}
+}

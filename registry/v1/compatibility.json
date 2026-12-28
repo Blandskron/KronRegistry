@@ -1,8 +1,38 @@
 {
   "$schema": "../../schemas/v1/compatibility.schema.json",
   "schemaVersion": "1.0.0",
-  "componentCount": 18,
+  "componentCount": 22,
   "components": [
+    {
+      "id": "ai.vllm/vllm",
+      "displayName": "vLLM",
+      "lifecycle": "beta",
+      "installable": true,
+      "standalone": true,
+      "ecosystemIndependent": true,
+      "latest": "0.36.0",
+      "latestStable": null,
+      "availableVersions": [
+        "0.36.0",
+        "0.35.0"
+      ],
+      "platforms": [
+        "linux/amd64",
+        "linux/arm64"
+      ],
+      "protocols": [
+        "HTTP/1.1",
+        "OpenAI-compatible REST",
+        "Prometheus",
+        "Server-Sent Events (SSE)"
+      ],
+      "requiredComponents": [],
+      "optionalComponents": [],
+      "requiredBy": [],
+      "runtimeServices": [],
+      "integratesWith": [],
+      "incompatibleWith": []
+    },
     {
       "id": "cl.blandskron/agnara",
       "displayName": "Agnara",
@@ -272,6 +302,40 @@
       "incompatibleWith": []
     },
     {
+      "id": "dev.agentgateway/agentgateway",
+      "displayName": "Agentgateway",
+      "lifecycle": "stable",
+      "installable": true,
+      "standalone": true,
+      "ecosystemIndependent": true,
+      "latest": "1.8.1",
+      "latestStable": "1.8.1",
+      "availableVersions": [
+        "1.8.1",
+        "1.8.0"
+      ],
+      "platforms": [
+        "darwin/arm64",
+        "linux/amd64",
+        "linux/arm64",
+        "windows/amd64"
+      ],
+      "protocols": [
+        "A2A",
+        "HTTP/1.1",
+        "HTTP/2",
+        "Model Context Protocol (MCP)",
+        "OpenTelemetry OTLP",
+        "Prometheus"
+      ],
+      "requiredComponents": [],
+      "optionalComponents": [],
+      "requiredBy": [],
+      "runtimeServices": [],
+      "integratesWith": [],
+      "incompatibleWith": []
+    },
+    {
       "id": "io.github.aquasecurity/trivy",
       "displayName": "Trivy",
       "lifecycle": "beta",
@@ -335,6 +399,38 @@
       "incompatibleWith": []
     },
     {
+      "id": "io.jaegertracing/jaeger",
+      "displayName": "Jaeger",
+      "lifecycle": "stable",
+      "installable": true,
+      "standalone": true,
+      "ecosystemIndependent": true,
+      "latest": "2.23.0",
+      "latestStable": "2.23.0",
+      "availableVersions": [
+        "2.23.0",
+        "2.22.0"
+      ],
+      "platforms": [
+        "linux/amd64",
+        "linux/arm64",
+        "linux/ppc64le",
+        "linux/s390x"
+      ],
+      "protocols": [
+        "HTTP/1.1",
+        "OpenTelemetry OTLP",
+        "Prometheus",
+        "gRPC"
+      ],
+      "requiredComponents": [],
+      "optionalComponents": [],
+      "requiredBy": [],
+      "runtimeServices": [],
+      "integratesWith": [],
+      "incompatibleWith": []
+    },
+    {
       "id": "io.milvus/milvus",
       "displayName": "Milvus",
       "lifecycle": "stable",
@@ -372,6 +468,40 @@
           "purpose": "Persistent segment storage for distributed deployments (local filesystem supported in standalone mode)."
         }
       ],
+      "integratesWith": [],
+      "incompatibleWith": []
+    },
+    {
+      "id": "io.nats/nats-server",
+      "displayName": "NATS Server",
+      "lifecycle": "stable",
+      "installable": true,
+      "standalone": true,
+      "ecosystemIndependent": true,
+      "latest": "2.15.4",
+      "latestStable": "2.15.4",
+      "availableVersions": [
+        "2.15.4",
+        "2.14.11"
+      ],
+      "platforms": [
+        "linux/amd64",
+        "linux/arm",
+        "linux/arm64",
+        "linux/ppc64le",
+        "linux/s390x",
+        "windows/amd64"
+      ],
+      "protocols": [
+        "MQTT",
+        "NATS",
+        "TLS",
+        "WebSocket"
+      ],
+      "requiredComponents": [],
+      "optionalComponents": [],
+      "requiredBy": [],
+      "runtimeServices": [],
       "integratesWith": [],
       "incompatibleWith": []
     },

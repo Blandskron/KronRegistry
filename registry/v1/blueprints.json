@@ -1,7 +1,7 @@
 {
   "$schema": "../../schemas/v1/blueprints.schema.json",
   "schemaVersion": "1.0.0",
-  "blueprintCount": 6,
+  "blueprintCount": 8,
   "blueprints": [
     {
       "id": "cl.blandskron/authenticated-rag-service",
@@ -182,6 +182,73 @@
       "blueprintUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/blueprints/cl.blandskron/dual-surface-capability-service/blueprint.json"
     },
     {
+      "id": "cl.blandskron/governed-mcp-agent-gateway",
+      "namespace": "cl.blandskron",
+      "name": "governed-mcp-agent-gateway",
+      "displayName": "Governed MCP & Agent Gateway Stack",
+      "summary": "Stable zero-trust AI agent gateway blueprint combining an MCP/A2A proxy, OIDC identity provider, Rego policy engine, and optional Prometheus observability.",
+      "version": "1.0.0",
+      "maturity": "stable",
+      "architecturePattern": "governed-mcp-agent-gateway",
+      "requiredCapabilities": [
+        "identity.oauth2.authorization",
+        "identity.oidc.provider",
+        "identity.rbac.multi-tenant",
+        "mcp.gateway.proxy",
+        "security.policy.enforcement"
+      ],
+      "slots": [
+        {
+          "id": "mcp-gateway",
+          "required": true,
+          "requiredCapabilities": [
+            "mcp.gateway.proxy"
+          ],
+          "defaultComponentId": "dev.agentgateway/agentgateway",
+          "defaultVersionRange": ">=1.8.0,<2.0.0"
+        },
+        {
+          "id": "identity-provider",
+          "required": true,
+          "requiredCapabilities": [
+            "identity.oauth2.authorization",
+            "identity.oidc.provider",
+            "identity.rbac.multi-tenant"
+          ],
+          "defaultComponentId": "cl.blandskron/kroniam",
+          "defaultVersionRange": ">=1.1.0,<2.0.0"
+        },
+        {
+          "id": "policy-engine",
+          "required": true,
+          "requiredCapabilities": [
+            "security.policy.enforcement"
+          ],
+          "defaultComponentId": "org.openpolicyagent/opa",
+          "defaultVersionRange": ">=1.20.0,<2.0.0"
+        },
+        {
+          "id": "metrics-monitoring",
+          "required": false,
+          "requiredCapabilities": [
+            "observability.metrics.monitoring"
+          ],
+          "defaultComponentId": "io.prometheus/prometheus",
+          "defaultVersionRange": ">=3.13.0,<4.0.0"
+        }
+      ],
+      "defaultComponents": [
+        "cl.blandskron/kroniam",
+        "dev.agentgateway/agentgateway",
+        "io.prometheus/prometheus",
+        "org.openpolicyagent/opa"
+      ],
+      "validationStatus": "verified",
+      "verifiedAt": "2026-12-28",
+      "blueprintPath": "catalog/v1/blueprints/cl.blandskron/governed-mcp-agent-gateway/blueprint.json",
+      "blueprintUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/blueprints/cl.blandskron/governed-mcp-agent-gateway/blueprint.json"
+    },
+    {
       "id": "cl.blandskron/governed-observable-service",
       "namespace": "cl.blandskron",
       "name": "governed-observable-service",
@@ -314,6 +381,59 @@
       "verifiedAt": "2026-12-27",
       "blueprintPath": "catalog/v1/blueprints/cl.blandskron/local-ai-rag-stack/blueprint.json",
       "blueprintUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/blueprints/cl.blandskron/local-ai-rag-stack/blueprint.json"
+    },
+    {
+      "id": "cl.blandskron/open-observability-stack",
+      "namespace": "cl.blandskron",
+      "name": "open-observability-stack",
+      "displayName": "OpenTelemetry, Prometheus & Jaeger Observability Stack",
+      "summary": "100% CNCF vendor-neutral observability blueprint unifying OpenTelemetry Collector ingestion, Prometheus metrics monitoring, and Jaeger v2 distributed tracing.",
+      "version": "1.0.0",
+      "maturity": "beta",
+      "architecturePattern": "open-observability-stack",
+      "requiredCapabilities": [
+        "observability.metrics.monitoring",
+        "observability.telemetry.pipeline",
+        "observability.tracing.distributed"
+      ],
+      "slots": [
+        {
+          "id": "telemetry-pipeline",
+          "required": true,
+          "requiredCapabilities": [
+            "observability.telemetry.pipeline"
+          ],
+          "defaultComponentId": "io.opentelemetry/opentelemetry-collector",
+          "defaultVersionRange": ">=0.166.0,<1.0.0"
+        },
+        {
+          "id": "metrics-store",
+          "required": true,
+          "requiredCapabilities": [
+            "observability.metrics.monitoring"
+          ],
+          "defaultComponentId": "io.prometheus/prometheus",
+          "defaultVersionRange": ">=3.13.0,<4.0.0"
+        },
+        {
+          "id": "trace-backend",
+          "required": true,
+          "requiredCapabilities": [
+            "observability.tracing.distributed"
+          ],
+          "defaultComponentId": "io.jaegertracing/jaeger",
+          "defaultVersionRange": ">=2.20.0,<3.0.0"
+        }
+      ],
+      "defaultComponents": [
+        "io.jaegertracing/jaeger",
+        "io.opentelemetry/opentelemetry-collector",
+        "io.prometheus/prometheus"
+      ],
+      "validationStatus": "verified",
+      "verifiedAt": "2026-12-28",
+      "blueprintPath": "catalog/v1/blueprints/cl.blandskron/open-observability-stack/blueprint.json",
+      "blueprintUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/blueprints/cl.blandskron/open-observability-stack/blueprint.json"
     },
     {
       "id": "cl.blandskron/supply-chain-hardened-delivery",

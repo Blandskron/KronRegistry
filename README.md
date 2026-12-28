@@ -7,7 +7,7 @@ KronRegistry provides a standardized, statically hosted catalog that enables dev
 - **Organization:** [BLANDSKRON](https://github.com/Blandskron) · [blandskron.cl](https://blandskron.cl)
 - **Live Static Registry & Web Explorer:** [blandskron.github.io/KronRegistry](https://blandskron.github.io/KronRegistry/) · [`.well-known/kronregistry.json`](https://blandskron.github.io/KronRegistry/.well-known/kronregistry.json) · [`llms.txt`](https://blandskron.github.io/KronRegistry/llms.txt)
 - **License:** [Apache-2.0](LICENSE) (trademarks excluded per [NOTICE](NOTICE))
-- **Current Release:** **`v1.0.0` (Stable)** — 18 Verified Components (`13` namespaces, all `10` categories populated) · 6 Multi-Provider Blueprints · 36 Capabilities · Live GitHub Pages Explorer · Read-Only MCP Server & Skills · Federation & Governance · OpenAPI 3.1.0 Read-Only API & Advisory Release Monitor
+- **Current Release:** **`v1.0.0` (Stable)** — 22 Verified Components (`17` namespaces, `20` installable across all `10` categories) · 8 Multi-Provider Blueprints · 38 Capabilities · Live GitHub Pages Explorer · Read-Only MCP Server & Skills · Federation & Governance · OpenAPI 3.1.0 Read-Only API & Advisory Release Monitor
 
 ---
 
@@ -21,7 +21,7 @@ KronRegistry provides a standardized, statically hosted catalog that enables dev
 
 ---
 
-## Registered Catalog (18 Verified Components)
+## Registered Catalog (22 Verified Components)
 
 All registered entries were verified directly against their official GitHub repositories and upstream package registries (Docker Hub, Quay.io, PyPI, npm, GitHub Releases) (latest verification `2026-12-28`).
 
@@ -34,9 +34,13 @@ All registered entries were verified directly against their official GitHub repo
 | **Qdrant** | [`tech.qdrant/qdrant`](catalog/v1/components/tech.qdrant/qdrant/manifest.json) | `community` | `data-storage` | `stable` | `1.21.0` | Yes | OCI (`docker.io/qdrant/qdrant`) | Apache-2.0 | `verified` |
 | **Milvus** | [`io.milvus/milvus`](catalog/v1/components/io.milvus/milvus/manifest.json) | `community` | `data-storage` | `stable` | `3.0.8` | Yes | OCI (`docker.io/milvusdb/milvus`) | Apache-2.0 | `verified` |
 | **Valkey** | [`io.valkey/valkey`](catalog/v1/components/io.valkey/valkey/manifest.json) | `community` | `data-storage` | `stable` | `9.2.2` | Yes | OCI (`docker.io/valkey/valkey`) | BSD-3-Clause | `verified` |
+| **NATS Server** | [`io.nats/nats-server`](catalog/v1/components/io.nats/nats-server/manifest.json) | `community` | `data-storage` | `stable` | `2.15.4` | Yes | OCI (`docker.io/library/nats`) | Apache-2.0 | `verified` |
 | **Ollama** | [`com.ollama/ollama`](catalog/v1/components/com.ollama/ollama/manifest.json) | `community` | `llm-gateway` | `beta` | `0.40.26` | Yes | OCI (`docker.io/ollama/ollama`) | MIT | `verified` |
+| **vLLM** | [`ai.vllm/vllm`](catalog/v1/components/ai.vllm/vllm/manifest.json) | `community` | `llm-gateway` | `beta` | `0.36.0` | Yes | OCI (`docker.io/vllm/vllm-openai`) | Apache-2.0 | `verified` |
+| **Agentgateway** | [`dev.agentgateway/agentgateway`](catalog/v1/components/dev.agentgateway/agentgateway/manifest.json) | `community` | `mcp-gateway` | `stable` | `1.8.1` | Yes | GitHub Releases (`agentgateway/agentgateway`) | Apache-2.0 | `verified` |
 | **Prometheus** | [`io.prometheus/prometheus`](catalog/v1/components/io.prometheus/prometheus/manifest.json) | `community` | `observability` | `stable` | `3.17.0` | Yes | OCI (`docker.io/prom/prometheus`) | Apache-2.0 | `verified` |
 | **OpenTelemetry Collector** | [`io.opentelemetry/opentelemetry-collector`](catalog/v1/components/io.opentelemetry/opentelemetry-collector/manifest.json) | `community` | `observability` | `beta` | `0.167.0` | Yes | OCI (`docker.io/otel/opentelemetry-collector-contrib`) | Apache-2.0 | `verified` |
+| **Jaeger** | [`io.jaegertracing/jaeger`](catalog/v1/components/io.jaegertracing/jaeger/manifest.json) | `community` | `observability` | `stable` | `2.23.0` | Yes | OCI (`docker.io/jaegertracing/jaeger`) | Apache-2.0 | `verified` |
 | **Open Policy Agent (OPA)** | [`org.openpolicyagent/opa`](catalog/v1/components/org.openpolicyagent/opa/manifest.json) | `community` | `security` | `stable` | `1.23.3` | Yes | OCI (`docker.io/openpolicyagent/opa`) | Apache-2.0 | `verified` |
 | **OpenBao** | [`org.openbao/openbao`](catalog/v1/components/org.openbao/openbao/manifest.json) | `community` | `security` | `stable` | `2.7.4` | Yes | OCI (`docker.io/openbao/openbao`) | MPL-2.0 | `verified` |
 | **Trivy** | [`io.github.aquasecurity/trivy`](catalog/v1/components/io.github.aquasecurity/trivy/manifest.json) | `community` | `security` | `beta` | `0.77.0` | Yes | OCI (`docker.io/aquasec/trivy`) | Apache-2.0 | `verified` |

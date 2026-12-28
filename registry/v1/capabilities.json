@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
-  "taxonomyVersion": "1.3.0",
-  "capabilityCount": 36,
+  "taxonomyVersion": "1.4.0",
+  "capabilityCount": 38,
   "capabilities": [
     {
       "id": "devtools.iac.provisioning",
@@ -131,6 +131,15 @@
       "description": "Runs open-weight language and embedding models locally and serves inference requests over HTTP APIs.",
       "components": [
         {
+          "id": "ai.vllm/vllm",
+          "displayName": "vLLM",
+          "maturity": "beta",
+          "lifecycle": "beta",
+          "installable": true,
+          "manifestPath": "catalog/v1/components/ai.vllm/vllm/manifest.json",
+          "manifestUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/components/ai.vllm/vllm/manifest.json"
+        },
+        {
           "id": "com.ollama/ollama",
           "displayName": "Ollama",
           "maturity": "beta",
@@ -147,6 +156,15 @@
       "title": "Canonical LLM Protocol Translation",
       "description": "Translates between a canonical language model schema and vendor wire formats (e.g., OpenAI, Anthropic, Gemini).",
       "components": [
+        {
+          "id": "ai.vllm/vllm",
+          "displayName": "vLLM",
+          "maturity": "beta",
+          "lifecycle": "beta",
+          "installable": true,
+          "manifestPath": "catalog/v1/components/ai.vllm/vllm/manifest.json",
+          "manifestUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/components/ai.vllm/vllm/manifest.json"
+        },
         {
           "id": "cl.blandskron/kronllm",
           "displayName": "KronLLM",
@@ -181,6 +199,23 @@
           "installable": false,
           "manifestPath": "catalog/v1/components/cl.blandskron/kronmcp/manifest.json",
           "manifestUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/components/cl.blandskron/kronmcp/manifest.json"
+        }
+      ]
+    },
+    {
+      "id": "mcp.gateway.proxy",
+      "domain": "mcp-gateway",
+      "title": "MCP & Agent Protocol Gateway Proxy",
+      "description": "Routes, authenticates, authorizes, and observes Model Context Protocol (MCP) and agent-to-agent traffic across upstream tools and models.",
+      "components": [
+        {
+          "id": "dev.agentgateway/agentgateway",
+          "displayName": "Agentgateway",
+          "maturity": "stable",
+          "lifecycle": "stable",
+          "installable": true,
+          "manifestPath": "catalog/v1/components/dev.agentgateway/agentgateway/manifest.json",
+          "manifestUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/components/dev.agentgateway/agentgateway/manifest.json"
         }
       ]
     },
@@ -269,6 +304,15 @@
       "description": "Exposes structured telemetry hooks compatible with OpenTelemetry or Prometheus.",
       "components": [
         {
+          "id": "ai.vllm/vllm",
+          "displayName": "vLLM",
+          "maturity": "beta",
+          "lifecycle": "beta",
+          "installable": true,
+          "manifestPath": "catalog/v1/components/ai.vllm/vllm/manifest.json",
+          "manifestUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/components/ai.vllm/vllm/manifest.json"
+        },
+        {
           "id": "cl.blandskron/agnara",
           "displayName": "Agnara",
           "maturity": "stable",
@@ -285,6 +329,24 @@
           "installable": true,
           "manifestPath": "catalog/v1/components/cl.blandskron/kronrag/manifest.json",
           "manifestUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/components/cl.blandskron/kronrag/manifest.json"
+        },
+        {
+          "id": "dev.agentgateway/agentgateway",
+          "displayName": "Agentgateway",
+          "maturity": "stable",
+          "lifecycle": "stable",
+          "installable": true,
+          "manifestPath": "catalog/v1/components/dev.agentgateway/agentgateway/manifest.json",
+          "manifestUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/components/dev.agentgateway/agentgateway/manifest.json"
+        },
+        {
+          "id": "io.jaegertracing/jaeger",
+          "displayName": "Jaeger",
+          "maturity": "stable",
+          "lifecycle": "stable",
+          "installable": true,
+          "manifestPath": "catalog/v1/components/io.jaegertracing/jaeger/manifest.json",
+          "manifestUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/components/io.jaegertracing/jaeger/manifest.json"
         },
         {
           "id": "io.milvus/milvus",
@@ -356,6 +418,23 @@
           "installable": true,
           "manifestPath": "catalog/v1/components/io.opentelemetry/opentelemetry-collector/manifest.json",
           "manifestUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/components/io.opentelemetry/opentelemetry-collector/manifest.json"
+        }
+      ]
+    },
+    {
+      "id": "observability.tracing.distributed",
+      "domain": "observability",
+      "title": "Distributed Tracing Storage & Querying",
+      "description": "Ingests, indexes, stores, and visualizes distributed trace spans (e.g., OpenTelemetry OTLP) across microservices.",
+      "components": [
+        {
+          "id": "io.jaegertracing/jaeger",
+          "displayName": "Jaeger",
+          "maturity": "stable",
+          "lifecycle": "stable",
+          "installable": true,
+          "manifestPath": "catalog/v1/components/io.jaegertracing/jaeger/manifest.json",
+          "manifestUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/components/io.jaegertracing/jaeger/manifest.json"
         }
       ]
     },
@@ -673,6 +752,15 @@
       "description": "Provides low-latency in-memory key-value data structures, caching, optional persistence, replication, and clustering.",
       "components": [
         {
+          "id": "io.nats/nats-server",
+          "displayName": "NATS Server",
+          "maturity": "stable",
+          "lifecycle": "stable",
+          "installable": true,
+          "manifestPath": "catalog/v1/components/io.nats/nats-server/manifest.json",
+          "manifestUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/components/io.nats/nats-server/manifest.json"
+        },
+        {
           "id": "io.valkey/valkey",
           "displayName": "Valkey",
           "maturity": "stable",
@@ -689,6 +777,15 @@
       "title": "In-Memory Pub/Sub & Event Streams",
       "description": "Supports publish/subscribe messaging channels and append-only ordered event streams.",
       "components": [
+        {
+          "id": "io.nats/nats-server",
+          "displayName": "NATS Server",
+          "maturity": "stable",
+          "lifecycle": "stable",
+          "installable": true,
+          "manifestPath": "catalog/v1/components/io.nats/nats-server/manifest.json",
+          "manifestUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/components/io.nats/nats-server/manifest.json"
+        },
         {
           "id": "io.valkey/valkey",
           "displayName": "Valkey",

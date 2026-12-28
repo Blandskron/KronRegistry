@@ -1,7 +1,7 @@
 {
   "$schema": "../../schemas/v1/taxonomy.schema.json",
   "schemaVersion": "1.0.0",
-  "taxonomyVersion": "1.3.0",
+  "taxonomyVersion": "1.4.0",
   "updatedAt": "2026-12-28",
   "categories": [
     {
@@ -135,6 +135,12 @@
       "description": "Mediates remote MCP tool calls with validation, timeouts, policy checks, and SSRF-protected outbound networking."
     },
     {
+      "id": "mcp.gateway.proxy",
+      "domain": "mcp-gateway",
+      "title": "MCP & Agent Protocol Gateway Proxy",
+      "description": "Routes, authenticates, authorizes, and observes Model Context Protocol (MCP) and agent-to-agent traffic across upstream tools and models."
+    },
+    {
       "id": "runtime.capability.kernel",
       "domain": "backend-framework",
       "title": "Transport-Neutral Capability Kernel",
@@ -211,6 +217,12 @@
       "domain": "observability",
       "title": "Vendor-Neutral Telemetry Collection & Routing Pipeline",
       "description": "Receives, transforms, filters, and exports OpenTelemetry traces, metrics, and logs across heterogeneous backends."
+    },
+    {
+      "id": "observability.tracing.distributed",
+      "domain": "observability",
+      "title": "Distributed Tracing Storage & Querying",
+      "description": "Ingests, indexes, stores, and visualizes distributed trace spans (e.g., OpenTelemetry OTLP) across microservices."
     },
     {
       "id": "security.privacy.redaction",

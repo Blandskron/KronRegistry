@@ -1,0 +1,137 @@
+{
+  "$schema": "../../../../../schemas/v1/blueprint.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "cl.blandskron/open-observability-stack",
+  "namespace": "cl.blandskron",
+  "name": "open-observability-stack",
+  "displayName": "OpenTelemetry, Prometheus & Jaeger Observability Stack",
+  "summary": "100% CNCF vendor-neutral observability blueprint unifying OpenTelemetry Collector ingestion, Prometheus metrics monitoring, and Jaeger v2 distributed tracing.",
+  "description": "Composes three CNCF open-source infrastructure components declared purely by functional capability slots: an OpenTelemetry Collector pipeline receiving OTLP traces and metrics, a Prometheus server storing dimensional metrics and evaluating PromQL/alerting rules, and a Jaeger v2 tracing backend indexing and visualizing distributed traces.",
+  "version": "1.0.0",
+  "maturity": "beta",
+  "architecturePattern": "open-observability-stack",
+  "tags": [
+    "observability",
+    "opentelemetry",
+    "otlp",
+    "prometheus",
+    "jaeger",
+    "tracing",
+    "metrics",
+    "cncf"
+  ],
+  "useCases": [
+    "Self-hosted vendor-neutral telemetry backbone for microservices, RAG services, and AI agent gateways emitting OpenTelemetry OTLP and Prometheus metrics.",
+    "Standardized metrics and distributed tracing pipeline with zero proprietary SaaS observability lock-in."
+  ],
+  "slots": [
+    {
+      "id": "telemetry-pipeline",
+      "title": "Telemetry Ingestion & Routing Pipeline",
+      "description": "Receives, batches, redacts, and routes OTLP traces, metrics, and logs to downstream observability backends.",
+      "required": true,
+      "requiredCapabilities": [
+        "observability.telemetry.pipeline"
+      ],
+      "acceptedComponentTypes": ["service"],
+      "defaultBinding": {
+        "componentId": "io.opentelemetry/opentelemetry-collector",
+        "versionRange": ">=0.166.0,<1.0.0",
+        "notes": "Pre-1.0 CNCF OpenTelemetry Collector Contrib distribution (0.167.0)."
+      }
+    },
+    {
+      "id": "metrics-store",
+      "title": "Time-Series Metrics & Alerting Engine",
+      "description": "Scrapes or receives OpenMetrics/OTLP metrics, stores time-series data, and evaluates PromQL queries and alerts.",
+      "required": true,
+      "requiredCapabilities": [
+        "observability.metrics.monitoring"
+      ],
+      "acceptedComponentTypes": ["service"],
+      "defaultBinding": {
+        "componentId": "io.prometheus/prometheus",
+        "versionRange": ">=3.13.0,<4.0.0",
+        "notes": "Stable CNCF Graduated Apache-2.0 Prometheus server (3.17.0)."
+      }
+    },
+    {
+      "id": "trace-backend",
+      "title": "Distributed Tracing Backend",
+      "description": "Ingests OTLP spans, stores trace graphs, and serves trace search and dependency visualizations.",
+      "required": true,
+      "requiredCapabilities": [
+        "observability.tracing.distributed"
+      ],
+      "acceptedComponentTypes": ["service"],
+      "defaultBinding": {
+        "componentId": "io.jaegertracing/jaeger",
+        "versionRange": ">=2.20.0,<3.0.0",
+        "notes": "Stable CNCF Graduated Apache-2.0 Jaeger v2 server (2.23.0)."
+      }
+    }
+  ],
+  "wiring": [
+    {
+      "fromSlot": "telemetry-pipeline",
+      "toSlot": "trace-backend",
+      "protocol": "OpenTelemetry OTLP (gRPC / HTTP)",
+      "description": "The OpenTelemetry Collector exports processed and PII-redacted trace spans over OTLP to Jaeger v2.",
+      "verified": false
+    },
+    {
+      "fromSlot": "metrics-store",
+      "toSlot": "telemetry-pipeline",
+      "protocol": "Prometheus / OpenMetrics HTTP Scrape or OTLP Export",
+      "description": "Prometheus scrapes collector-exported application metrics or ingests metrics pushed via OTLP/Remote-Write.",
+      "verified": false
+    }
+  ],
+  "securityPrerequisites": [
+    "Keep OTLP (4317/4318), Prometheus (9090), and Jaeger UI (16686) on private networks behind TLS and authenticated reverse proxies.",
+    "Configure OpenTelemetry Collector redaction processors to strip credentials, bearer tokens, and PII from trace attributes and logs before export.",
+    "Configure memory_limiter on the Collector and persistent trace/TSDB retention limits before production rollout."
+  ],
+  "deploymentNotes": {
+    "targetEnvironments": ["docker-compose", "linux/amd64", "linux/arm64"],
+    "estimatedResources": "Minimum 1.5 GB RAM for Collector + Prometheus + Jaeger (scale TSDB and trace storage according to ingestion volume).",
+    "quickstartSteps": [
+      "Start Jaeger v2 (docker.io/jaegertracing/jaeger:2.23.0) with OTLP ingestion enabled.",
+      "Start Prometheus (docker.io/prom/prometheus:v3.17.0) configured to scrape OpenMetrics targets or receive OTLP metrics.",
+      "Start OpenTelemetry Collector (docker.io/otel/opentelemetry-collector-contrib:0.167.0) with memory_limiter, redaction processors, and Jaeger/Prometheus exporters.",
+      "Point application OTEL_EXPORTER_OTLP_ENDPOINT variables at the Collector on your private network."
+    ]
+  },
+  "governance": {
+    "license": "Apache-2.0",
+    "maintainers": [
+      {
+        "name": "BLANDSKRON",
+        "url": "https://github.com/Blandskron"
+      }
+    ],
+    "validation": {
+      "status": "verified",
+      "verifiedAt": "2026-12-28",
+      "verifiedBy": "cl.blandskron/kronregistry-maintainers",
+      "evidence": [
+        {
+          "kind": "repository",
+          "url": "https://github.com/open-telemetry/opentelemetry-collector-releases",
+          "summary": "Verified OpenTelemetry Collector 0.167.0 OTLP receiver, processor, and exporter pipeline."
+        },
+        {
+          "kind": "repository",
+          "url": "https://github.com/prometheus/prometheus",
+          "summary": "Verified stable Prometheus 3.17.0 OpenMetrics and OTLP metrics backend."
+        },
+        {
+          "kind": "repository",
+          "url": "https://github.com/jaegertracing/jaeger",
+          "summary": "Verified stable Jaeger 2.23.0 OpenTelemetry-native OTLP distributed tracing backend."
+        }
+      ]
+    }
+  },
+  "extensions": {}
+}

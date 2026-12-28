@@ -1,0 +1,195 @@
+{
+  "$schema": "../../../../../schemas/v1/component.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "dev.agentgateway/agentgateway",
+  "namespace": "dev.agentgateway",
+  "name": "agentgateway",
+  "displayName": "Agentgateway",
+  "summary": "Linux Foundation open-source data plane proxy for Model Context Protocol (MCP), Agent-to-Agent (A2A), and LLM traffic with security and observability.",
+  "description": "Agentgateway is an Apache-2.0 Linux Foundation open-source proxy written in Rust for AI-native protocols including Model Context Protocol (MCP), Agent-to-Agent (A2A), and LLM APIs. It provides unified routing, OAuth/JWT authentication, fine-grained tool authorization, rate limiting, and OpenTelemetry/Prometheus observability across agent-to-tool, agent-to-LLM, and agent-to-agent communications.",
+  "category": "mcp-gateway",
+  "tags": [
+    "mcp",
+    "mcp-gateway",
+    "a2a",
+    "ai-agents",
+    "proxy",
+    "rust",
+    "linux-foundation",
+    "self-hosted"
+  ],
+  "componentType": "gateway",
+  "lifecycle": "stable",
+  "vendor": {
+    "name": "Agentgateway (Linux Foundation)",
+    "url": "https://agentgateway.dev",
+    "repository": "https://github.com/agentgateway/agentgateway",
+    "maintainers": [
+      {
+        "name": "Agentgateway Maintainers",
+        "url": "https://github.com/agentgateway"
+      }
+    ]
+  },
+  "capabilities": [
+    {
+      "id": "mcp.gateway.proxy",
+      "summary": "Proxies, federates, authenticates, and enforces tool-level access policies over Model Context Protocol (MCP) and Agent-to-Agent (A2A) endpoints.",
+      "maturity": "stable",
+      "protocols": ["Model Context Protocol (MCP)", "A2A", "HTTP/1.1", "HTTP/2"],
+      "evidence": "https://agentgateway.dev/docs/"
+    },
+    {
+      "id": "observability.telemetry.hooks",
+      "summary": "Emits OpenTelemetry OTLP traces, structured access logs, and Prometheus metrics for MCP tool invocations and LLM proxy requests.",
+      "maturity": "stable",
+      "protocols": ["OpenTelemetry OTLP", "Prometheus"],
+      "evidence": "https://agentgateway.dev/docs/"
+    }
+  ],
+  "versioning": {
+    "scheme": "semver",
+    "latest": "1.8.1",
+    "latestStable": "1.8.1",
+    "versions": [
+      {
+        "version": "1.8.1",
+        "channel": "stable",
+        "releasedAt": "2026-12-01",
+        "sourceTag": "v1.8.1",
+        "releaseUrl": "https://github.com/agentgateway/agentgateway/releases/tag/v1.8.1",
+        "notes": "Verified latest stable 1.8 release published on GitHub Releases with multi-platform binaries and SHA-256 checksums."
+      },
+      {
+        "version": "1.8.0",
+        "channel": "stable",
+        "releasedAt": "2026-12-01",
+        "sourceTag": "v1.8.0",
+        "releaseUrl": "https://github.com/agentgateway/agentgateway/releases/tag/v1.8.0",
+        "notes": "Previous verified stable minor release in the 1.8 line."
+      }
+    ],
+    "policy": "Semantic Versioning published via GitHub Releases with per-binary SHA-256 checksum files."
+  },
+  "requirements": {
+    "runtimes": [
+      {
+        "name": "os-binary",
+        "required": true,
+        "notes": "Self-contained static Rust binary distributed via GitHub Releases for Linux, macOS, and Windows."
+      }
+    ],
+    "platforms": [
+      "linux/amd64",
+      "linux/arm64",
+      "darwin/arm64",
+      "windows/amd64"
+    ],
+    "storage": [],
+    "resources": {
+      "recommendedMemoryMb": 128,
+      "notes": "Lightweight Rust data-plane proxy; memory scales with concurrent SSE/streamable-HTTP sessions and configured routing rules."
+    }
+  },
+  "dependencies": {
+    "required": [],
+    "optional": [],
+    "runtimeServices": []
+  },
+  "compatibility": {
+    "standalone": true,
+    "ecosystemIndependent": true,
+    "protocols": [
+      "Model Context Protocol (MCP)",
+      "A2A",
+      "HTTP/1.1",
+      "HTTP/2",
+      "OpenTelemetry OTLP",
+      "Prometheus"
+    ],
+    "standards": [
+      "Model Context Protocol (MCP)",
+      "OAuth 2.0",
+      "OpenID Connect Core 1.0"
+    ],
+    "integratesWith": [],
+    "incompatibleWith": []
+  },
+  "distribution": {
+    "primary": "github-release",
+    "installable": true,
+    "packages": [
+      {
+        "registryType": "github-release",
+        "identifier": "agentgateway/agentgateway",
+        "version": "1.8.1",
+        "registryUrl": "https://github.com/agentgateway/agentgateway/releases/tag/v1.8.1",
+        "artifactUrl": "https://github.com/agentgateway/agentgateway/releases/download/v1.8.1/agentgateway-linux-amd64",
+        "platforms": [
+          "linux/amd64",
+          "linux/arm64",
+          "darwin/arm64",
+          "windows/amd64"
+        ],
+        "runtimeHint": "binary",
+        "installCommand": "gh release download v1.8.1 --repo agentgateway/agentgateway --pattern 'agentgateway-*'",
+        "role": "primary",
+        "digest": "sha256:69ed119d794b772eaeab84e7384043a8557c3b336c7a1988284ad682549bb191",
+        "provenance": "Verified SHA-256 digest of agentgateway-linux-amd64 from official GitHub Release v1.8.1.",
+        "notes": "Verify downloaded binary against its accompanying .sha256 file before execution."
+      }
+    ],
+    "remotes": []
+  },
+  "interfaces": {
+    "documentation": {
+      "homepage": "https://agentgateway.dev",
+      "readme": "https://github.com/agentgateway/agentgateway/blob/main/README.md",
+      "llmsTxt": null,
+      "agentGuide": null,
+      "changelog": "https://github.com/agentgateway/agentgateway/releases",
+      "guides": [
+        {
+          "title": "Agentgateway Official Documentation",
+          "url": "https://agentgateway.dev/docs/"
+        }
+      ]
+    },
+    "apiContracts": [],
+    "skills": []
+  },
+  "governance": {
+    "license": "Apache-2.0",
+    "licenseUrl": "https://github.com/agentgateway/agentgateway/blob/main/LICENSE",
+    "noticeUrl": null,
+    "security": {
+      "policyUrl": "https://github.com/agentgateway/agentgateway/blob/main/SECURITY.md",
+      "advisoriesUrl": "https://github.com/agentgateway/agentgateway/security/advisories",
+      "threatModelUrl": null,
+      "externalAudit": false,
+      "knownLimitations": [
+        "Configure TLS, JWT/OAuth caller authentication, and explicit tool allowlists before exposing proxied MCP servers beyond private networks.",
+        "KronRegistry has not independently verified a third-party security audit report for release 1.8.1; review upstream Agentgateway security advisories before deployment."
+      ]
+    },
+    "validation": {
+      "status": "verified",
+      "level": "community",
+      "verifiedAt": "2026-12-28",
+      "verifiedBy": "cl.blandskron/kronregistry-maintainers",
+      "evidence": [
+        {
+          "kind": "repository",
+          "url": "https://github.com/agentgateway/agentgateway",
+          "summary": "Verified Apache-2.0 license, SECURITY.md, and official Linux Foundation Agentgateway repository."
+        },
+        {
+          "kind": "release",
+          "url": "https://github.com/agentgateway/agentgateway/releases/tag/v1.8.1",
+          "summary": "Verified stable release v1.8.1 published 2026-12-01 with multi-platform binaries and SHA-256 digests."
+        }
+      ]
+    }
+  },
+  "extensions": {}
+}

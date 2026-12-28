@@ -4,7 +4,7 @@
 
 ## Scope and Governance
 
-- **Current status:** Release `v1.0.0` live on GitHub Pages (`18` verified components across `13` namespaces covering all `10` categories, `6` multi-provider blueprints, `36` capabilities); active branches are `main` and `develop`.
+- **Current status:** Release `v1.0.0` live on GitHub Pages (`22` verified components across `17` namespaces, `20` installable covering all `10` categories, `8` multi-provider blueprints, `38` capabilities); active branches are `main` and `develop`.
 - **Maintenance rule:** Keep static JSON endpoints (`/.well-known/kronregistry.json`, `llms.txt`, `registry/v1/*`, `catalog/v1/*`) 100% functional as a zero-server fallback. Never introduce managed databases or paid cloud dependencies without crossing the adoption thresholds in [`ROADMAP.md`](ROADMAP.md) and adding a new ADR.
 - **Language:** English is the primary language for all code, schemas, manifests, tests, CI workflows, and public documentation.
 - **Independence:** KronRegistry must remain provider-neutral, independent of KronForge, and free of mandatory dependencies on the Kron ecosystem. Third-party namespaces (e.g., `org.example/component`) must always work identically to first-party entries.

@@ -19,7 +19,7 @@ test('Cycle 1 live catalog passes strict validation with zero errors and zero wa
   });
   assert.equal(report.ok, true, JSON.stringify(report.errors, null, 2));
   assert.deepEqual(report.warnings, []);
-  assert.equal(report.stats.components, 18);
+  assert.equal(report.stats.components, 22);
 });
 
 test('catalog accurately represents all first-party and community components without fabricated releases', async () => {
@@ -29,6 +29,7 @@ test('catalog accurately represents all first-party and community components wit
   assert.deepEqual(
     [...byId.keys()].sort(),
     [
+      'ai.vllm/vllm',
       'cl.blandskron/agnara',
       'cl.blandskron/krondesignsystem',
       'cl.blandskron/kroniam',
@@ -36,9 +37,12 @@ test('catalog accurately represents all first-party and community components wit
       'cl.blandskron/kronmcp',
       'cl.blandskron/kronrag',
       'com.ollama/ollama',
+      'dev.agentgateway/agentgateway',
       'io.github.aquasecurity/trivy',
       'io.github.sigstore/cosign',
+      'io.jaegertracing/jaeger',
       'io.milvus/milvus',
+      'io.nats/nats-server',
       'io.opentelemetry/opentelemetry-collector',
       'io.prometheus/prometheus',
       'io.valkey/valkey',
@@ -105,12 +109,29 @@ test('catalog accurately represents all first-party and community components wit
   assert.equal(byId.get('io.github.aquasecurity/trivy').latestStable, null);
   assert.equal(byId.get('io.github.aquasecurity/trivy').installable, true);
 
-  // Every taxonomy category is populated
+  assert.equal(byId.get('dev.agentgateway/agentgateway').lifecycle, 'stable');
+  assert.equal(byId.get('dev.agentgateway/agentgateway').latestStable, '1.8.1');
+  assert.equal(byId.get('dev.agentgateway/agentgateway').installable, true);
+
+  assert.equal(byId.get('io.jaegertracing/jaeger').lifecycle, 'stable');
+  assert.equal(byId.get('io.jaegertracing/jaeger').latestStable, '2.23.0');
+  assert.equal(byId.get('io.jaegertracing/jaeger').installable, true);
+
+  assert.equal(byId.get('io.nats/nats-server').lifecycle, 'stable');
+  assert.equal(byId.get('io.nats/nats-server').latestStable, '2.15.4');
+  assert.equal(byId.get('io.nats/nats-server').installable, true);
+
+  assert.equal(byId.get('ai.vllm/vllm').lifecycle, 'beta');
+  assert.equal(byId.get('ai.vllm/vllm').latest, '0.36.0');
+  assert.equal(byId.get('ai.vllm/vllm').latestStable, null);
+  assert.equal(byId.get('ai.vllm/vllm').installable, true);
+
+  // Every taxonomy category contains at least one installable component
   const categories = await readJson(path.join(repoRoot, 'registry', 'v1', 'categories.json'));
   assert.equal(categories.categoryCount, 10);
   assert.ok(
-    categories.categories.every((cat) => cat.components.length >= 1),
-    'Expected every taxonomy category to contain at least one registered component',
+    categories.categories.every((cat) => cat.components.some((c) => c.installable === true)),
+    'Expected every taxonomy category to contain at least one installable component',
   );
 
   // Pre-1.0 published components
@@ -175,7 +196,7 @@ test('CLI validate script succeeds in --json --strict mode', async () => {
   );
   const parsed = JSON.parse(stdout);
   assert.equal(parsed.ok, true);
-  assert.equal(parsed.stats.components, 18);
+  assert.equal(parsed.stats.components, 22);
   assert.deepEqual(parsed.errors, []);
   assert.deepEqual(parsed.warnings, []);
 });

@@ -8,6 +8,12 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) an
 
 ### Added
 
+- **Wave 3 Full 10/10 Installable Coverage & Interchangeable Blueprints (`taxonomyVersion: 1.4.0`, 38 capabilities, 22 components across 17 namespaces, 8 blueprints):**
+  - `dev.agentgateway/agentgateway` (`stable`, `1.8.1`, `Apache-2.0`, GitHub Releases with verified SHA-256 digest) — first installable component in `mcp-gateway`, achieving 10/10 installable category coverage.
+  - `ai.vllm/vllm` (`beta`, `0.36.0`, `Apache-2.0`, `docker.io/vllm/vllm-openai:v0.36.0` with SHA-256 digest) — drop-in `local-inference` substitute for `com.ollama/ollama`.
+  - `io.jaegertracing/jaeger` (`stable`, `2.23.0`, `Apache-2.0`, `docker.io/jaegertracing/jaeger:2.23.0` with SHA-256 digest) — CNCF graduated OTLP distributed tracing backend.
+  - `io.nats/nats-server` (`stable`, `2.15.4`, `Apache-2.0`, `docker.io/library/nats:2.15.4` with SHA-256 digest) — drop-in `response-cache` / `storage.pubsub.streams` alternative to `io.valkey/valkey`.
+  - **Seventh & Eighth Multi-Provider Blueprints:** `cl.blandskron/open-observability-stack` (`beta`, `1.0.0`, 100% CNCF Collector + Prometheus + Jaeger) and `cl.blandskron/governed-mcp-agent-gateway` (`stable`, `1.0.0`, Agentgateway + KronIAM/Keycloak + OPA + optional Prometheus).
 - **Wave 2 Multi-Provider Catalog Expansion (`taxonomyVersion: 1.3.0`, 36 capabilities, 18 components across 13 namespaces) & Verified Federation Example:**
   - `io.milvus/milvus` (`stable`, `3.0.8`, `Apache-2.0`, `docker.io/milvusdb/milvus:v3.0.8` with SHA-256 digest) — verified drop-in substitute for `tech.qdrant/qdrant` in the `local-ai-rag-stack` `vector-store` slot.
   - `io.opentelemetry/opentelemetry-collector` (`beta`, `0.167.0`, `Apache-2.0`, `docker.io/otel/opentelemetry-collector-contrib:0.167.0` with SHA-256 digest).

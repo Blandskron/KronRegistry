@@ -111,7 +111,7 @@ test('MCP server enforces protocol lifecycle, read-only annotations, and all 5 t
     method: 'tools/call',
     params: { name: 'list_blueprints', arguments: {} },
   });
-  assert.equal(bpListRes.result.structuredContent.blueprintCount, 6);
+  assert.equal(bpListRes.result.structuredContent.blueprintCount, 8);
 
   const bpEvalRes = await server.handleMessage({
     jsonrpc: '2.0',

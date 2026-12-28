@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "taxonomyVersion": "1.3.0",
+  "taxonomyVersion": "1.4.0",
   "categoryCount": 10,
   "categories": [
     {
@@ -34,6 +34,16 @@
           "latest": "3.0.8",
           "manifestPath": "catalog/v1/components/io.milvus/milvus/manifest.json",
           "manifestUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/components/io.milvus/milvus/manifest.json"
+        },
+        {
+          "id": "io.nats/nats-server",
+          "displayName": "NATS Server",
+          "summary": "CNCF incubating high-performance cloud-native messaging, JetStream event streaming, and distributed key-value store server.",
+          "lifecycle": "stable",
+          "installable": true,
+          "latest": "2.15.4",
+          "manifestPath": "catalog/v1/components/io.nats/nats-server/manifest.json",
+          "manifestUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/components/io.nats/nats-server/manifest.json"
         },
         {
           "id": "io.valkey/valkey",
@@ -151,6 +161,16 @@
       "description": "Provider-agnostic language model gateways, canonical protocol translation, routing, and model governance.",
       "components": [
         {
+          "id": "ai.vllm/vllm",
+          "displayName": "vLLM",
+          "summary": "High-throughput open-source LLM and embedding inference serving engine exposing an OpenAI-compatible HTTP API with PagedAttention.",
+          "lifecycle": "beta",
+          "installable": true,
+          "latest": "0.36.0",
+          "manifestPath": "catalog/v1/components/ai.vllm/vllm/manifest.json",
+          "manifestUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/components/ai.vllm/vllm/manifest.json"
+        },
+        {
           "id": "cl.blandskron/kronllm",
           "displayName": "KronLLM",
           "summary": "Self-hosted, provider-agnostic LLM gateway (in construction; E0 foundation stage with no installable release yet).",
@@ -186,6 +206,16 @@
           "latest": null,
           "manifestPath": "catalog/v1/components/cl.blandskron/kronmcp/manifest.json",
           "manifestUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/components/cl.blandskron/kronmcp/manifest.json"
+        },
+        {
+          "id": "dev.agentgateway/agentgateway",
+          "displayName": "Agentgateway",
+          "summary": "Linux Foundation open-source data plane proxy for Model Context Protocol (MCP), Agent-to-Agent (A2A), and LLM traffic with security and observability.",
+          "lifecycle": "stable",
+          "installable": true,
+          "latest": "1.8.1",
+          "manifestPath": "catalog/v1/components/dev.agentgateway/agentgateway/manifest.json",
+          "manifestUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/components/dev.agentgateway/agentgateway/manifest.json"
         }
       ]
     },
@@ -194,6 +224,16 @@
       "title": "Observability & Telemetry",
       "description": "Structured logging, metrics, distributed tracing, and audit verification infrastructure.",
       "components": [
+        {
+          "id": "io.jaegertracing/jaeger",
+          "displayName": "Jaeger",
+          "summary": "CNCF graduated open-source distributed tracing backend built on OpenTelemetry OTLP for storing, querying, and visualizing service traces.",
+          "lifecycle": "stable",
+          "installable": true,
+          "latest": "2.23.0",
+          "manifestPath": "catalog/v1/components/io.jaegertracing/jaeger/manifest.json",
+          "manifestUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/components/io.jaegertracing/jaeger/manifest.json"
+        },
         {
           "id": "io.opentelemetry/opentelemetry-collector",
           "displayName": "OpenTelemetry Collector",
