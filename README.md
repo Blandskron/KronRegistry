@@ -6,7 +6,7 @@ KronRegistry provides a standardized, statically hosted catalog that enables dev
 
 - **Organization:** [BLANDSKRON](https://github.com/Blandskron) · [blandskron.cl](https://blandskron.cl)
 - **License:** [Apache-2.0](LICENSE) (trademarks excluded per [NOTICE](NOTICE))
-- **Current Phase:** **Cycles 1–5 Completed** (Catalog & Schemas · Static Search & Pages · Dependency Resolver · Reusable Blueprints · Read-Only MCP Server & Agent Skills — v0.5.0)
+- **Current Phase:** **Cycles 1–6 Completed** (Catalog & Schemas · Static Search & Pages · Dependency Resolver · Reusable Blueprints · Read-Only MCP Server & Skills · Third-Party Federation & Verification — v0.6.0)
 
 ---
 
@@ -72,6 +72,15 @@ npm run blueprint -- cl.blandskron/authenticated-rag-service --json
 # Start read-only Model Context Protocol (MCP) server over stdio
 npm run mcp
 
+# Verify a component manifest submission (namespace ownership, SPDX allowlist, digests)
+npm run verify:submission -- catalog/v1/components/cl.blandskron/kroniam/manifest.json --json
+
+# Audit verification freshness across all components and blueprints
+npm run freshness -- --markdown
+
+# Load and isolate a federated multi-registry configuration
+npm run federate -- <federation-config.json> --json
+
 # Verify GitHub Pages static surface over local loopback HTTP
 npm run smoke
 
@@ -90,7 +99,8 @@ npm run quality
 KronRegistry/
 ├── .github/workflows/
 │   ├── ci.yml                      # Cross-platform CI quality gate (Linux, Windows, macOS)
-│   └── pages.yml                   # Static GitHub Pages publishing workflow (SHA-pinned)
+│   ├── pages.yml                   # Static GitHub Pages publishing workflow (SHA-pinned)
+│   └── freshness-audit.yml         # Scheduled weekly freshness & optional URL audit workflow
 ├── .well-known/kronregistry.json   # Generated RFC 8615 static discovery document
 ├── catalog/v1/
 │   ├── taxonomy.json               # Canonical categories & functional capability vocabulary
@@ -103,11 +113,13 @@ KronRegistry/
 │   ├── blueprints.json             # Reusable application blueprints catalog index
 │   ├── capabilities.json           # Inverted capability index
 │   └── categories.json             # Category-grouped catalog index
-├── schemas/v1/                     # JSON Schema Draft 2020-12 contracts (9 schemas)
-├── src/                            # Modular SOLID validation, query, resolver, blueprint & smoke engine
-├── scripts/                        # Zero-dependency CLIs (build, validate, search, resolve, blueprint, smoke)
-├── tests/                          # Unit, SemVer, query, resolver, blueprint, swap, smoke & integration tests
-├── docs/                           # Architecture, Manifest Spec, Agent Guide, KronForge Integration, ADRs (0001-0007)
+├── schemas/v1/                     # JSON Schema Draft 2020-12 contracts (10 schemas)
+├── skills/                         # Portable Agent Skills (discover-components, evaluate-stack, author-manifest)
+├── server.json                     # Official MCP Registry server.json manifest
+├── src/                            # Modular SOLID engine (config, io, schema, domain, application, mcp)
+├── scripts/                        # Zero-dependency CLIs (build, validate, search, resolve, blueprint, mcp, federate, freshness, verify, smoke)
+├── tests/                          # Full automated test suites (unit, rules, MCP, skills, federation, smoke, integration)
+├── docs/                           # Architecture, Manifest Spec, Agent Guide, MCP, Federation, Governance, ADRs (0001-0009)
 ├── llms.txt                        # Generated Agent-First root map
 ├── AGENTS.md                       # Operating rules for coding agents
 ├── CONTRIBUTING.md                 # Contribution guidelines and review gates
@@ -125,9 +137,12 @@ KronRegistry/
 | [Manifest Specification v1](docs/MANIFEST_SPEC.md) | Normative schema reference, semantic rules, versioning rules, and extension slots |
 | [Agent Guide](docs/AGENT_GUIDE.md) | Recommended workflow and guardrails for Codex, Claude Code, Gemini, and other AI agents |
 | [MCP Server & Skills Guide](docs/MCP_SERVER.md) | Read-only MCP server setup, tool contracts, cross-client configs, and OWASP security checklist |
+| [Federation Specification](docs/FEDERATION.md) | Multi-registry static federation, namespace fencing, and fault quarantine |
+| [Governance & Trust Tiers](docs/GOVERNANCE.md) | Trust tiers (`official`, `community`, `third-party`), namespace ownership, SPDX allowlist, and deprecation |
+| [Third-Party Trial Evidence](docs/THIRD_PARTY_TRIAL.md) | Reproducible end-to-end third-party submission and federation trial results |
 | [KronForge Interoperability](docs/KRONFORGE_INTEGRATION.md) | Non-normative HTTP-contract integration guide preserving bidirectional independence |
 | [Registry Contracts Research](docs/research/REGISTRY_CONTRACTS.md) | Comparative analysis of Docker Hub/OCI, npm, PyPI, and MCP Registry contracts |
-| [Architectural Decision Records](docs/adr/README.md) | Recorded technical decisions (ADR-0001 through ADR-0008) |
+| [Architectural Decision Records](docs/adr/README.md) | Recorded technical decisions (ADR-0001 through ADR-0009) |
 | [Roadmap](ROADMAP.md) | Incremental 7-cycle plan with deliverables, tests, acceptance criteria, and DoD |
 | [Contributing](CONTRIBUTING.md) | How to add or update first-party and third-party components |
 | [Security](SECURITY.md) | Vulnerability reporting, trust boundaries, and manifest verification rules |

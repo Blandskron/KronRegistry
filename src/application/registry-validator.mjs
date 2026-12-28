@@ -22,6 +22,7 @@ import {
   readText,
 } from '../io/json-store.mjs';
 import { validateSkillDocument } from '../domain/skill-validator.mjs';
+import { validateContributionSubmission } from '../domain/verification-rules.mjs';
 import { validateJsonSchema } from '../schema/validator.mjs';
 import { evaluateBlueprint } from './blueprint-resolver.mjs';
 import {
@@ -79,6 +80,7 @@ export async function validateRegistry(rootDir, options = {}) {
       readJson(paths.compatibilitySchema),
       readJson(paths.blueprintSchema),
       readJson(paths.blueprintsSchema),
+      readJson(paths.federationSchema),
       readJson(paths.resolutionPlanSchema),
     ]);
   } catch (error) {
@@ -140,6 +142,7 @@ export async function validateRegistry(rootDir, options = {}) {
         validateTaxonomyAlignment(manifest, file.relativePath, taxonomyIndex),
         validateVersioningAndDistribution(manifest, file.relativePath),
         validateInterfacesAndFreshness(manifest, file.relativePath, { referenceDate }),
+        validateContributionSubmission(manifest, file.relativePath),
       ];
 
       for (const result of ruleResults) {

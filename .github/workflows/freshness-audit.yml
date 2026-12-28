@@ -1,0 +1,43 @@
+name: Scheduled Freshness & Verification Audit
+
+on:
+  schedule:
+    - cron: '0 6 * * 1'
+  workflow_dispatch:
+    inputs:
+      check_urls:
+        description: Probe upstream HTTPS repository and evidence URLs
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: freshness-audit
+  cancel-in-progress: true
+
+jobs:
+  freshness:
+    name: Audit verification freshness and catalog integrity
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js 24
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 24
+
+      - name: Run freshness audit and publish step summary
+        env:
+          CHECK_URLS: ${{ inputs.check_urls == true && '--check-urls' || '' }}
+        run: |
+          npm run freshness -- --markdown $CHECK_URLS | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Run strict catalog validation
+        run: npm run validate -- --strict

@@ -27,7 +27,7 @@ KronRegistry is a **declarative metadata registry**, not a package host or execu
    - External manifest URLs are restricted to `https://`.
 4. **Freshness enforcement:** Manifests carry `governance.validation.verifiedAt`. Validation emits a warning after 90 days and fails after 180 days without re-verification so stale security or version claims cannot silently linger.
 
-## Known Limitations (Cycle 1)
+## Known Limitations
 
 - No independent third-party security audit of KronRegistry schemas or tooling has been performed.
-- Upstream artifact digests (`sha256` / `sha512`) and automated cryptographic namespace ownership verification are planned for Cycle 6; in Cycle 1, verification relies on direct repository/registry inspection recorded in `governance.validation.evidence`.
+- Domain reverse-DNS namespace ownership is verified statically via `vendor.url` / `governance.validation.evidence` host alignment rather than live DNS TXT challenges; live cryptographic attestation remains optional for future enhancement without breaking v1 schemas.

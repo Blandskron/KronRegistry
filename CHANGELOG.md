@@ -4,6 +4,15 @@ All notable changes to **KronRegistry** are documented in this file.
 
 This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning](https://semver.org/).
 
+## [0.6.0] - 2026-12-27 (Cycle 6 — Third-Party Federation, Governance & Automated Verification)
+
+### Added
+
+- **Federation Contract & Fault-Isolated Loader (`schemas/v1/federation.schema.json`, `src/application/federation.mjs`, `scripts/federate.mjs`):** Aggregates independent KronRegistry-compatible static catalogs discovered via `/.well-known/kronregistry.json` with ascending priority collision resolution, strict `allowedNamespaces` fencing, full remote schema validation, SSRF origin guards, and fault quarantine.
+- **Namespace Ownership, SPDX Allowlist & Provenance Verification (`src/domain/verification-rules.mjs`, `scripts/verify-submission.mjs`):** Automatically enforces reserved official namespaces (`cl.blandskron`), GitHub owner parity (`io.github.<owner>`), domain reverse-DNS host matching, OSI-approved SPDX license allowlists, and exact SHA-256/SHA-512 digest lengths inside `npm run validate -- --strict`.
+- **Freshness Auditor & Scheduled Workflow (`src/application/freshness-auditor.mjs`, `scripts/freshness-report.mjs`, `.github/workflows/freshness-audit.yml`):** Weekly scheduled freshness audit publishing Markdown step summaries with optional `--check-urls` upstream reachability checks.
+- **Governance, Federation, Trial & ADR Docs:** Added [docs/FEDERATION.md](docs/FEDERATION.md), [docs/GOVERNANCE.md](docs/GOVERNANCE.md), [docs/THIRD_PARTY_TRIAL.md](docs/THIRD_PARTY_TRIAL.md), [ADR-0009](docs/adr/ADR-0009-federation-and-namespace-verification.md), `tests/verification-rules.test.mjs`, and `tests/federation.test.mjs`.
+
 ## [0.5.0] - 2026-12-27 (Cycle 5 — Read-Only MCP Server & Portable Agent Skills)
 
 ### Added

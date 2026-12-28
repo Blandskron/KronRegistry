@@ -87,7 +87,7 @@ When hosted on GitHub Pages (with `.nojekyll` disabling Jekyll filtering of `.we
 | Controlled taxonomy | `/catalog/v1/taxonomy.json` | Canonical category and capability vocabulary |
 | Component manifest | `/catalog/v1/components/{namespace}/{name}/manifest.json` | Full normative component contract |
 | Application blueprint | `/catalog/v1/blueprints/{namespace}/{name}/blueprint.json` | Full declarative capability-slot architecture blueprint |
-| JSON Schemas | `/schemas/v1/{component,taxonomy,index,discovery,search-index,compatibility,resolution-plan,blueprint,blueprints}.schema.json` | Draft 2020-12 contract schemas |
+| JSON Schemas | `/schemas/v1/{component,taxonomy,index,discovery,search-index,compatibility,resolution-plan,blueprint,blueprints,federation}.schema.json` | Draft 2020-12 contract schemas |
 
 ---
 
@@ -104,13 +104,18 @@ The validation and build toolchain follows strict layer boundaries with **zero e
 | `src/domain/semver-range.mjs` | Domain | SemVer/PEP 440-compatible range parsing, satisfaction, and `maxSatisfying` | `semver` only |
 | `src/domain/rules.mjs` | Domain | Composable semantic rules (path parity, taxonomy, versioning honesty, range syntax, freshness, cycle detection) | `semver`, `semver-range` |
 | `src/domain/blueprint-rules.mjs` | Domain | Blueprint semantic rules (path parity, slot capabilities, installability/maturity honesty, wiring, freshness) | `semver-range` |
+| `src/domain/skill-validator.mjs` | Domain | Open Agent Skills front matter, line budget, least-privilege `allowed-tools`, and OWASP remote-script validator | `node:path` |
+| `src/domain/verification-rules.mjs` | Domain | Namespace ownership, OSI SPDX license allowlist, and SHA-256/SHA-512 provenance digest verification | None (pure JS) |
 | `src/application/query-engine.mjs` | Application | Deterministic lexical tokenization, multi-facet filtering, and ranked search over `search-index.json` | `config`, `io` |
 | `src/application/resolver.mjs` | Application | Transitive topological dependency resolution, conflict detection, and platform/service aggregation | `config`, `domain`, `builder` |
 | `src/application/blueprint-resolver.mjs` | Application | Evaluates blueprints and custom/third-party slot overrides against capabilities and Cycle 3 resolver | `config`, `builder`, `resolver` |
+| `src/application/federation.mjs` | Application | Fault-isolated multi-registry static federation loader with namespace fencing and priority resolution | `config`, `io`, `schema`, `domain` |
+| `src/application/freshness-auditor.mjs` | Application | Verification freshness age classification and optional live HTTPS reachability auditor | `builder` |
 | `src/application/smoke-checker.mjs` | Application | Loopback HTTP static server verifier mirroring GitHub Pages public paths | `node:http`, `node:fs/promises`, `config` |
 | `src/application/registry-builder.mjs` | Application | Deterministic generation of all 8 static projections & `llms.txt` | `config`, `io`, `query-engine` |
-| `src/application/registry-validator.mjs` | Application | Orchestrates schema validation + semantic rules + blueprint resolver + parity checks | `config`, `io`, `schema`, `domain`, `builder`, `blueprint-resolver` |
-| `scripts/{build,validate,search,resolve,blueprint,smoke-site}.mjs` | CLI Entry Points | Thin executable wrappers with human and `--json` outputs | `application` |
+| `src/application/registry-validator.mjs` | Application | Orchestrates schema validation + semantic rules + blueprint resolver + skill conformance + parity checks | `config`, `io`, `schema`, `domain`, `builder`, `blueprint-resolver` |
+| `src/mcp/{data-source,tools,server}.mjs` | MCP Interface | Zero-dependency read-only JSON-RPC 2.0 `stdio` MCP server (local & SSRF-safe remote static sources) | `config`, `io`, `schema`, `application` |
+| `scripts/{build,validate,search,resolve,blueprint,mcp-server,federate,freshness-report,verify-submission,smoke-site}.mjs` | CLI Entry Points | Thin executable wrappers with human, Markdown, and `--json` outputs | `application`, `mcp` |
 
 ### SOLID Alignment
 

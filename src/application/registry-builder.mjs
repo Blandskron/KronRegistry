@@ -431,6 +431,7 @@ export function generateDiscoveryDocument(metadata = REGISTRY_METADATA) {
       resolutionPlan: `${base}schemas/v1/resolution-plan.schema.json`,
       blueprint: `${base}schemas/v1/blueprint.schema.json`,
       blueprints: `${base}schemas/v1/blueprints.schema.json`,
+      federation: `${base}schemas/v1/federation.schema.json`,
     },
   };
 }
@@ -465,6 +466,7 @@ export function generateLlmsTxt(indexProjection, blueprintsProjection, metadata 
     `- [Resolution Plan Schema v1](${base}schemas/v1/resolution-plan.schema.json)`,
     `- [Blueprint Schema v1](${base}schemas/v1/blueprint.schema.json)`,
     `- [Blueprints Index Schema v1](${base}schemas/v1/blueprints.schema.json)`,
+    `- [Federation Schema v1](${base}schemas/v1/federation.schema.json)`,
     `- [Taxonomy Schema v1](${base}schemas/v1/taxonomy.schema.json)`,
     `- [Discovery Schema v1](${base}schemas/v1/discovery.schema.json)`,
     '',

@@ -80,7 +80,8 @@
         "compatibility",
         "resolutionPlan",
         "blueprint",
-        "blueprints"
+        "blueprints",
+        "federation"
       ],
       "properties": {
         "component": { "type": "string", "pattern": "^https://[^\\s]+$" },
@@ -91,7 +92,8 @@
         "compatibility": { "type": "string", "pattern": "^https://[^\\s]+$" },
         "resolutionPlan": { "type": "string", "pattern": "^https://[^\\s]+$" },
         "blueprint": { "type": "string", "pattern": "^https://[^\\s]+$" },
-        "blueprints": { "type": "string", "pattern": "^https://[^\\s]+$" }
+        "blueprints": { "type": "string", "pattern": "^https://[^\\s]+$" },
+        "federation": { "type": "string", "pattern": "^https://[^\\s]+$" }
       }
     }
   }

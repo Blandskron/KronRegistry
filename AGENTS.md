@@ -4,8 +4,8 @@
 
 ## Scope and Governance
 
-- **Current completed cycles:** Cycles 1–5 (Architecture & Initial Catalog · Static Publishing & Search · Dependency & Compatibility Resolution · Reusable Blueprints & KronForge Interoperability · Read-Only MCP Server & Agent Skills).
-- **Cycle gate rule:** Never advance into Cycle 6 or later cycles in [`ROADMAP.md`](ROADMAP.md) without explicit maintainer approval.
+- **Current completed cycles:** Cycles 1–6 (Architecture & Initial Catalog · Static Publishing & Search · Dependency & Compatibility Resolution · Reusable Blueprints & KronForge Interoperability · Read-Only MCP Server & Agent Skills · Third-Party Federation, Governance & Automated Verification).
+- **Cycle gate rule:** Never advance into Cycle 7 (adoption-gated API, web portal & advanced services) in [`ROADMAP.md`](ROADMAP.md) without explicit maintainer approval and measured adoption evidence.
 - **Language:** English is the primary language for all code, schemas, manifests, tests, CI workflows, and public documentation.
 - **Independence:** KronRegistry must remain provider-neutral, independent of KronForge, and free of mandatory dependencies on the Kron ecosystem. Third-party namespaces (e.g., `org.example/component`) must always work identically to first-party entries.
 - **Repository boundaries:** Never modify external repositories, never push to remotes, and never publish tags, packages, or releases without explicit authorization.
@@ -62,6 +62,9 @@ npm run search -- --json             # Query static search index with multi-face
 npm run resolve -- <id> --json       # Resolve dependencies, constraints, and compatibility
 npm run blueprint -- --list --json   # List or evaluate capability-slot application blueprints
 npm run mcp                          # Start read-only stdio MCP server (local or --remote <https-url>)
+npm run federate -- <cfg.json>       # Load and verify a multi-registry federated catalog
+npm run verify:submission -- <file>  # Verify namespace ownership, SPDX license, and digests
+npm run freshness -- --markdown      # Audit verification freshness across components and blueprints
 npm run smoke                        # Verify static HTTP surface via local loopback server
 npm test                             # Run all unit and integration tests
 npm run quality                      # Run validate (--strict) + test + smoke

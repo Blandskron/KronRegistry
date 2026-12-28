@@ -1,6 +1,6 @@
 {
   "name": "kronregistry",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "private": true,
   "type": "module",
   "description": "Open-source, provider-neutral, machine-readable infrastructure component registry for developers and AI agents.",
@@ -38,6 +38,9 @@
     "resolve": "node scripts/resolve.mjs",
     "blueprint": "node scripts/blueprint.mjs",
     "mcp": "node scripts/mcp-server.mjs",
+    "federate": "node scripts/federate.mjs",
+    "freshness": "node scripts/freshness-report.mjs",
+    "verify:submission": "node scripts/verify-submission.mjs",
     "smoke": "node scripts/smoke-site.mjs",
     "test": "node --test tests/*.test.mjs",
     "quality": "npm run validate -- --strict && npm test && npm run smoke"

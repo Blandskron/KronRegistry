@@ -1,0 +1,181 @@
+export const APPROVED_OSI_SPDX_LICENSES = new Set([
+  '0BSD',
+  'AGPL-3.0-only',
+  'AGPL-3.0-or-later',
+  'Apache-2.0',
+  'BSD-2-Clause',
+  'BSD-3-Clause',
+  'CC0-1.0',
+  'EUPL-1.2',
+  'GPL-2.0-only',
+  'GPL-2.0-or-later',
+  'GPL-3.0-only',
+  'GPL-3.0-or-later',
+  'ISC',
+  'LGPL-2.1-only',
+  'LGPL-3.0-only',
+  'LGPL-3.0-or-later',
+  'MIT',
+  'MPL-2.0',
+  'PostgreSQL',
+  'Unlicense',
+  'Zlib',
+]);
+
+const OFFICIAL_NAMESPACES = new Map([
+  [
+    'cl.blandskron',
+    {
+      allowedRepoOwners: ['blandskron'],
+      expectedDomain: 'blandskron.cl',
+    },
+  ],
+]);
+
+function parseUrlHost(rawUrl) {
+  if (!rawUrl || typeof rawUrl !== 'string') return null;
+  try {
+    return new URL(rawUrl).hostname.toLowerCase();
+  } catch {
+    return null;
+  }
+}
+
+function parseGitHubOwner(repoUrl) {
+  if (!repoUrl || typeof repoUrl !== 'string') return null;
+  try {
+    const parsed = new URL(repoUrl);
+    if (parsed.hostname.toLowerCase() !== 'github.com') return null;
+    const segments = parsed.pathname.split('/').filter(Boolean);
+    return segments[0] ? segments[0].toLowerCase() : null;
+  } catch {
+    return null;
+  }
+}
+
+function hostMatchesDomain(hostname, domain) {
+  if (!hostname || !domain) return false;
+  return hostname === domain || hostname.endsWith(`.${domain}`);
+}
+
+/**
+ * Validates that every SPDX identifier inside a license expression is on the OSI allowlist.
+ */
+export function validateSpdxLicenseAllowlist(licenseExpr, label) {
+  const errors = [];
+  if (typeof licenseExpr !== 'string' || !licenseExpr.trim()) {
+    return { errors: [`${label}: missing SPDX license expression`], warnings: [] };
+  }
+
+  const parts = licenseExpr.split(/\s+(?:OR|AND)\s+/);
+  for (const part of parts) {
+    const baseLicense = part.split(/\s+WITH\s+/)[0].trim();
+    if (!APPROVED_OSI_SPDX_LICENSES.has(baseLicense)) {
+      errors.push(
+        `${label}: license "${baseLicense}" in "${licenseExpr}" is not in the approved open-source SPDX allowlist`,
+      );
+    }
+  }
+
+  return { errors, warnings: [] };
+}
+
+/**
+ * Verifies namespace ownership and trust-tier alignment to prevent namespace hijacking
+ * in first-party, community, and third-party submissions.
+ */
+export function validateNamespaceOwnership(manifest, label) {
+  const errors = [];
+  const warnings = [];
+  const ns = manifest.namespace;
+  const level = manifest.governance?.validation?.level;
+  const repoUrl = manifest.vendor?.repository;
+  const vendorUrl = manifest.vendor?.url ?? null;
+
+  if (OFFICIAL_NAMESPACES.has(ns)) {
+    const rule = OFFICIAL_NAMESPACES.get(ns);
+    if (level !== 'official') {
+      errors.push(
+        `${label}: namespace "${ns}" is reserved for official entries (got validation.level "${level}")`,
+      );
+    }
+    const ghOwner = parseGitHubOwner(repoUrl);
+    if (!ghOwner || !rule.allowedRepoOwners.includes(ghOwner)) {
+      errors.push(
+        `${label}: official namespace "${ns}" requires repository under GitHub owner "${rule.allowedRepoOwners.join('|')}" (got "${repoUrl}")`,
+      );
+    }
+    return { errors, warnings };
+  }
+
+  if (level === 'official') {
+    errors.push(
+      `${label}: validation.level "official" is reserved for official registry namespaces, not "${ns}"`,
+    );
+  }
+
+  // GitHub OIDC-compatible namespace: io.github.<owner>
+  if (ns.startsWith('io.github.')) {
+    const expectedOwner = ns.slice('io.github.'.length).toLowerCase();
+    const ghOwner = parseGitHubOwner(repoUrl);
+    if (!ghOwner || ghOwner !== expectedOwner) {
+      errors.push(
+        `${label}: namespace "${ns}" requires vendor.repository owned by GitHub account "${expectedOwner}" (got "${repoUrl}")`,
+      );
+    }
+    return { errors, warnings };
+  }
+
+  // Domain reverse-DNS namespace (e.g., org.example -> example.org)
+  const expectedDomain = ns.split('.').reverse().join('.').toLowerCase();
+  const vendorHost = parseUrlHost(vendorUrl);
+  const evidenceHosts = (manifest.governance?.validation?.evidence ?? [])
+    .map((item) => parseUrlHost(item.url))
+    .filter(Boolean);
+
+  const domainMatched =
+    hostMatchesDomain(vendorHost, expectedDomain) ||
+    evidenceHosts.some((host) => hostMatchesDomain(host, expectedDomain));
+
+  if (!domainMatched) {
+    errors.push(
+      `${label}: reverse-DNS namespace "${ns}" requires vendor.url or validation evidence matching domain "${expectedDomain}" (or use "io.github.<owner>" for GitHub-verified ownership)`,
+    );
+  }
+
+  return { errors, warnings };
+}
+
+/**
+ * Validates cryptographic digest length on distribution packages when provided.
+ */
+export function validateProvenanceDigests(manifest, label) {
+  const errors = [];
+  for (const pkg of manifest.distribution?.packages ?? []) {
+    if (!pkg.digest) continue;
+    const isSha256 = /^sha256:[a-f0-9]{64}$/.test(pkg.digest);
+    const isSha512 = /^sha512:[a-f0-9]{128}$/.test(pkg.digest);
+    if (!isSha256 && !isSha512) {
+      errors.push(
+        `${label}: package "${pkg.identifier}" digest "${pkg.digest}" must be a full 64-hex sha256 or 128-hex sha512 hash`,
+      );
+    }
+  }
+  return { errors, warnings: [] };
+}
+
+export function validateContributionSubmission(manifest, label) {
+  const results = [
+    validateSpdxLicenseAllowlist(manifest.governance?.license, label),
+    validateNamespaceOwnership(manifest, label),
+    validateProvenanceDigests(manifest, label),
+  ];
+
+  const errors = [];
+  const warnings = [];
+  for (const res of results) {
+    errors.push(...res.errors);
+    warnings.push(...res.warnings);
+  }
+  return { ok: errors.length === 0, errors, warnings };
+}

@@ -25,6 +25,7 @@ export function createRegistryPaths(rootDir) {
     resolutionPlanSchema: path.join(root, 'schemas', 'v1', 'resolution-plan.schema.json'),
     blueprintSchema: path.join(root, 'schemas', 'v1', 'blueprint.schema.json'),
     blueprintsSchema: path.join(root, 'schemas', 'v1', 'blueprints.schema.json'),
+    federationSchema: path.join(root, 'schemas', 'v1', 'federation.schema.json'),
     catalogDir: path.join(root, 'catalog', 'v1'),
     taxonomyFile: path.join(root, 'catalog', 'v1', 'taxonomy.json'),
     componentsDir: path.join(root, 'catalog', 'v1', 'components'),
