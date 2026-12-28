@@ -8,13 +8,14 @@ This guide defines the deterministic, low-token workflow for AI coding agents (*
 
 Do **not** scan the repository tree blindly or guess versions from training memory. Follow this exact order:
 
-1. **Discover entry points:** Read [`/.well-known/kronregistry.json`](../.well-known/kronregistry.json) (machine JSON) or [`/llms.txt`](../llms.txt) (concise Markdown map).
+1. **Discover entry points:** Read [`/.well-known/kronregistry.json`](../.well-known/kronregistry.json) (machine JSON) or [`/llms.txt`](../llms.txt) (concise Markdown map). If your client supports Model Context Protocol (MCP), connect to the read-only MCP server (`npm run mcp` or `--remote <https-url>`, see [MCP Server & Skills Guide](MCP_SERVER.md)) or load the portable Agent Skills under [`skills/`](../skills/).
 2. **Filter candidates cheaply:**
-   - Need a specific functional capability (e.g., `identity.oidc.provider`, `rag.retrieval.hybrid`, `ui.design-tokens`)? Read [`/registry/v1/capabilities.json`](../registry/v1/capabilities.json).
-   - Need multi-facet filtering (license, protocol, runtime, platform, installability) or text search? Read [`/registry/v1/search-index.json`](../registry/v1/search-index.json) or run `npm run search -- --capability <id> --installable --json` in a local clone.
-   - Comparing across categories or scanning the full catalog? Read [`/registry/v1/index.json`](../registry/v1/index.json).
-   - Checking transitive dependencies, optional integrations, or platform compatibility before composing a stack? Read [`/registry/v1/compatibility.json`](../registry/v1/compatibility.json) or run `npm run resolve -- <id1> <id2> --strict-installable --json`.
-   - Starting from a multi-component reference architecture (e.g., Authenticated RAG or HTTP+MCP service)? Read [`/registry/v1/blueprints.json`](../registry/v1/blueprints.json) or run `npm run blueprint -- <blueprint-id> [--bind slot=componentId] [--include-optional] --json`.
+   - Need a specific functional capability (e.g., `identity.oidc.provider`, `rag.retrieval.hybrid`, `ui.design-tokens`)? Read [`/registry/v1/capabilities.json`](../registry/v1/capabilities.json) or call MCP tool `list_capabilities`.
+   - Need multi-facet filtering (license, protocol, runtime, platform, installability) or text search? Read [`/registry/v1/search-index.json`](../registry/v1/search-index.json), query the optional read-only HTTP API (`GET /api/v1/components`, contract at [`api/v1/openapi.json`](../api/v1/openapi.json)), call MCP tool `search_components`, or run `npm run search -- --capability <id> --installable --json`.
+   - Comparing across categories or scanning the full catalog? Read [`/registry/v1/index.json`](../registry/v1/index.json) or open the static-first Web Catalog Explorer ([`index.html`](../index.html)).
+   - Checking transitive dependencies, optional integrations, or platform compatibility before composing a stack? Read [`/registry/v1/compatibility.json`](../registry/v1/compatibility.json), call MCP tool `resolve_stack`, query `GET /api/v1/resolve?components=...`, or run `npm run resolve -- <id1> <id2> --strict-installable --json`.
+   - Starting from a multi-component reference architecture (e.g., Authenticated RAG or HTTP+MCP service)? Read [`/registry/v1/blueprints.json`](../registry/v1/blueprints.json), call MCP tool `list_blueprints`, or run `npm run blueprint -- <blueprint-id> [--bind slot=componentId] [--include-optional] --json`.
+   - Aggregating first-party and third-party registries? Follow the fault-isolated federation contract in [Federation Specification](FEDERATION.md) (`npm run federate -- <federation-config.json> --json`).
 3. **Apply hard eligibility filters BEFORE recommending a component:**
    - Check `installable === true` before proposing installation.
    - Check `lifecycle`:

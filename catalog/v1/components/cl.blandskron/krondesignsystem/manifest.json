@@ -291,8 +291,8 @@
         },
         {
           "kind": "registry",
-          "url": "https://www.npmjs.com/package/@blandskron/design-system",
-          "summary": "Verified npm registry publication @blandskron/design-system@0.1.0-alpha.1 (dist-tags alpha and latest)."
+          "url": "https://registry.npmjs.org/@blandskron/design-system",
+          "summary": "Verified npm registry publication @blandskron/design-system@0.1.0-alpha.1 (dist-tags alpha and latest) via official npm registry metadata API."
         }
       ]
     }

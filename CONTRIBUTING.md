@@ -15,19 +15,20 @@ Thank you for your interest in contributing to **KronRegistry**. KronRegistry is
 
 ### 1. Choose a Reverse-DNS Namespace and Component Slug
 
-Components are uniquely identified as `<namespace>/<name>` using reverse-DNS notation (see [ADR-0002](docs/adr/ADR-0002-reverse-dns-component-identifiers.md)):
+Components are uniquely identified as `<namespace>/<name>` using reverse-DNS notation (see [ADR-0002](docs/adr/ADR-0002-reverse-dns-component-identifiers.md) and [Governance & Trust Tiers](docs/GOVERNANCE.md)):
 
-- Example: `org.example/open-cache`
+- Example: `org.example/open-cache` or `io.github.myorg/open-cache`
 - Directory path: `catalog/v1/components/org.example/open-cache/manifest.json`
 - `$schema`: `../../../../../schemas/v1/component.schema.json`
+- **Namespace ownership:** Reserved namespaces (`cl.blandskron`) are restricted to `official` maintainers; `io.github.<owner>` namespaces must match the `vendor.repository` GitHub owner; custom domain namespaces must match `vendor.url` host or prove ownership in the PR.
 
 ### 2. Verify Upstream Facts
 
 Before writing a manifest, check the component's official repository and package registries:
 
-- Exact SPDX license identifier and `LICENSE` URL.
+- Exact OSI-approved SPDX license identifier (see [Governance & Trust Tiers](docs/GOVERNANCE.md)) and `LICENSE` URL.
 - Exact published versions on GitHub Releases, Docker Hub/OCI, npm, or PyPI (if no release exists, set `lifecycle: "in-development"`, `latest: null`, `latestStable: null`, `installable: false`, and `validation.status: "provisional"`).
-- Real runtime requirements, required/optional dependencies, and verified integrations.
+- Real runtime requirements, required/optional dependencies, verified integrations, and well-formed `sha256:` / `sha512:` digests when declared.
 - Real documentation URLs (`README.md`, `llms.txt`, agent guides, OpenAPI/MCP contracts, `SKILL.md` files).
 - Honest `governance.security.externalAudit` and `knownLimitations`.
 
@@ -43,9 +44,11 @@ Requires Node.js >= 24 (zero `npm install` needed):
 
 ```bash
 npm run build
-npm run validate -- --strict
-npm test
+npm run verify:submission -- catalog/v1/components/<namespace>/<name>/manifest.json --json
+npm run quality
 ```
+
+`npm run quality` runs `npm run validate -- --strict`, `npm test`, and `npm run smoke` (verifying all static HTTP endpoints).
 
 ### 5. Submit a Pull Request
 

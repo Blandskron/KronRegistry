@@ -5,6 +5,7 @@
 KronRegistry provides a standardized, statically hosted catalog that enables developers and coding agents (such as Codex, Claude Code, and Gemini) to discover, evaluate, compare, and integrate software infrastructure components by verified capabilities, versions, requirements, dependencies, compatibility, distribution channels, API contracts, and governance posture.
 
 - **Organization:** [BLANDSKRON](https://github.com/Blandskron) · [blandskron.cl](https://blandskron.cl)
+- **Live Static Registry & Web Explorer:** [blandskron.github.io/KronRegistry](https://blandskron.github.io/KronRegistry/) · [`.well-known/kronregistry.json`](https://blandskron.github.io/KronRegistry/.well-known/kronregistry.json) · [`llms.txt`](https://blandskron.github.io/KronRegistry/llms.txt)
 - **License:** [Apache-2.0](LICENSE) (trademarks excluded per [NOTICE](NOTICE))
 - **Current Phase:** **All 7 Cycles Completed (`v0.7.0`)** — Static Catalog & Schemas · Search & GitHub Pages · Dependency Resolver · Reusable Blueprints · Read-Only MCP Server & Skills · Federation & Verification · Accessible Web Portal, OpenAPI 3.1.0 Read-Only API & Advisory Release Monitor
 
@@ -12,7 +13,7 @@ KronRegistry provides a standardized, statically hosted catalog that enables dev
 
 ## Design Principles
 
-1. **Static-first, zero server overhead:** Canonical JSON manifests + JSON Schema Draft 2020-12 + deterministically generated static projections compatible with GitHub Pages and any CDN. No database or always-on backend is required in Cycle 1.
+1. **Static-first, zero server overhead:** Canonical JSON manifests + JSON Schema Draft 2020-12 + deterministically generated static projections compatible with GitHub Pages and any CDN. No database or always-on backend is required.
 2. **Agent-First discovery:** Exposes [`.well-known/kronregistry.json`](.well-known/kronregistry.json), [`llms.txt`](llms.txt), compact [`registry/v1/index.json`](registry/v1/index.json), and inverted capability/category indexes so agents can evaluate components within a minimal token budget.
 3. **Open standards over reinvention:** Delegates artifact hosting to established registries (OCI/Docker Hub, npm, PyPI, GitHub Releases) instead of duplicating binary storage. See [Registry Contracts Research](docs/research/REGISTRY_CONTRACTS.md).
 4. **Provider-neutral & Kron-independent:** Component manifests use reverse-DNS namespaces (e.g., `org.example/open-cache`, `cl.blandskron/kroniam`) and carry zero mandatory coupling to Kron products or to [KronForge](https://github.com/Blandskron/KronForge).
@@ -125,10 +126,10 @@ KronRegistry/
 ├── schemas/v1/                     # JSON Schema Draft 2020-12 contracts (10 schemas)
 ├── skills/                         # Portable Agent Skills (discover-components, evaluate-stack, author-manifest)
 ├── server.json                     # Official MCP Registry server.json manifest
-├── src/                            # Modular SOLID engine (config, io, schema, domain, application, mcp)
-├── scripts/                        # Zero-dependency CLIs (build, validate, search, resolve, blueprint, mcp, federate, freshness, verify, smoke)
-├── tests/                          # Full automated test suites (unit, rules, MCP, skills, federation, smoke, integration)
-├── docs/                           # Architecture, Manifest Spec, Agent Guide, MCP, Federation, Governance, ADRs (0001-0009)
+├── src/                            # Modular SOLID engine (config, io, schema, domain, application, mcp, api)
+├── scripts/                        # Zero-dependency CLIs (build, validate, search, resolve, blueprint, mcp, api, federate, freshness, upstream, verify, smoke)
+├── tests/                          # Full automated test suites (unit, rules, MCP, API, portal, skills, federation, release-monitor, smoke, integration)
+├── docs/                           # Architecture, Manifest Spec, Agent Guide, MCP, Federation, Governance, Operations, ADRs (0001-0010)
 ├── llms.txt                        # Generated Agent-First root map
 ├── AGENTS.md                       # Operating rules for coding agents
 ├── CONTRIBUTING.md                 # Contribution guidelines and review gates
