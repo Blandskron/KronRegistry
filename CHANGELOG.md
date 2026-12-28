@@ -4,6 +4,12 @@ All notable changes to **KronRegistry** are documented in this file.
 
 This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Changed
+
+- **Catalog sync (`cl.blandskron/kronrag` -> `0.3.0`):** Verified and updated `cl.blandskron/kronrag` to published upstream release `0.3.0` (`2026-12-28`, multi-arch Docker Hub OCI image `blandskron/kronrag:0.3.0` with SHA-256 manifest-list digest, bundled `kronrag init` setup kit export, API-backed `kronrag load` folder synchronization, OpenAPI `3.1.0` v`0.3.0`), and regenerated deterministic static projections.
+
 ## [1.0.0] - 2026-12-27 (First Stable Release — Multi-Provider Catalog, Blueprints & MCP Packaging)
 
 ### Added

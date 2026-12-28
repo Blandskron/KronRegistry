@@ -133,7 +133,7 @@ test('validateProvenanceDigests validates exact SHA-256 and SHA-512 lengths', ()
 
 test('auditCatalogFreshness and CLIs report accurate freshness and verify real submissions', async () => {
   const freshReport = await auditCatalogFreshness(repoRoot, {
-    referenceDate: new Date('2026-12-27T00:00:00Z'),
+    referenceDate: new Date('2026-12-28T00:00:00Z'),
   });
   assert.equal(freshReport.ok, true);
   assert.equal(freshReport.summary.total, 14); // 10 components + 4 blueprints

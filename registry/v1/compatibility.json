@@ -187,9 +187,10 @@
       "installable": true,
       "standalone": true,
       "ecosystemIndependent": true,
-      "latest": "0.2.0",
+      "latest": "0.3.0",
       "latestStable": null,
       "availableVersions": [
+        "0.3.0",
         "0.2.0",
         "0.1.0"
       ],

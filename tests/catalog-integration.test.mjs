@@ -15,7 +15,7 @@ const repoRoot = path.resolve(__dirname, '..');
 test('Cycle 1 live catalog passes strict validation with zero errors and zero warnings', async () => {
   const report = await validateRegistry(repoRoot, {
     checkParity: true,
-    referenceDate: new Date('2026-12-27T00:00:00Z'),
+    referenceDate: new Date('2026-12-28T00:00:00Z'),
   });
   assert.equal(report.ok, true, JSON.stringify(report.errors, null, 2));
   assert.deepEqual(report.warnings, []);
@@ -65,7 +65,7 @@ test('catalog accurately represents all first-party and community components wit
 
   // Pre-1.0 published components
   assert.equal(byId.get('cl.blandskron/kronrag').lifecycle, 'beta');
-  assert.equal(byId.get('cl.blandskron/kronrag').latest, '0.2.0');
+  assert.equal(byId.get('cl.blandskron/kronrag').latest, '0.3.0');
   assert.equal(byId.get('cl.blandskron/kronrag').latestStable, null);
   assert.equal(byId.get('cl.blandskron/kronrag').installable, true);
 

@@ -34,9 +34,9 @@
   "capabilities": [
     {
       "id": "rag.document.ingestion",
-      "summary": "Sandboxed extraction and versioned, deduplicated ingestion for PDF, Word, Excel, PowerPoint, plain text, Markdown, HTML, CSV, JSON, XML, and single web pages.",
+      "summary": "Sandboxed extraction and versioned, deduplicated ingestion for PDF, Word, Excel, PowerPoint, plain text, Markdown, HTML, CSV, JSON, XML, and single web pages, plus CLI folder synchronization (kronrag load) over the HTTP API.",
       "maturity": "beta",
-      "evidence": "https://github.com/Blandskron/KronRAG/blob/main/README.md"
+      "evidence": "https://github.com/Blandskron/KronRAG/blob/main/CHANGELOG.md"
     },
     {
       "id": "rag.document.chunking",
@@ -86,10 +86,16 @@
   ],
   "versioning": {
     "scheme": "semver",
-    "latest": "0.2.0",
+    "latest": "0.3.0",
     "latestStable": null,
-    "sourceVersion": "0.2.0",
+    "sourceVersion": "0.3.0",
     "versions": [
+      {
+        "version": "0.3.0",
+        "channel": "beta",
+        "releasedAt": "2026-12-28",
+        "notes": "Published on Docker Hub (blandskron/kronrag:0.3.0). Adds bundled setup kit export (kronrag init), API-backed directory synchronization (kronrag load with optional --delete), and FIFO ordering for concurrently due jobs; no database migration or reindexing required from 0.2.0."
+      },
       {
         "version": "0.2.0",
         "channel": "beta",
@@ -195,28 +201,30 @@
       {
         "registryType": "oci",
         "identifier": "docker.io/blandskron/kronrag",
-        "version": "0.2.0",
+        "version": "0.3.0",
         "registryUrl": "https://hub.docker.com/r/blandskron/kronrag",
-        "tags": ["0.2.0", "0.1.0", "latest"],
+        "tags": ["0.3.0", "0.2.0", "0.1.0", "latest"],
         "platforms": ["linux/amd64", "linux/arm64"],
         "runtimeHint": "docker",
-        "installCommand": "docker pull blandskron/kronrag:0.2.0",
-        "role": "primary"
+        "installCommand": "docker pull blandskron/kronrag:0.3.0",
+        "role": "primary",
+        "digest": "sha256:887c82cd32c5bdc921e412a4fa33acca0b5e502c3f4dc2521d4aff6bb923b858",
+        "notes": "Multi-arch image also exports its version-matched local setup kit via docker run --rm blandskron/kronrag:0.3.0 init | tar -xf -."
       },
       {
         "registryType": "docker-compose",
         "identifier": "Blandskron/KronRAG/compose.yaml",
-        "version": "0.2.0",
+        "version": "0.3.0",
         "artifactUrl": "https://raw.githubusercontent.com/Blandskron/KronRAG/main/compose.yaml",
         "runtimeHint": "docker compose",
         "installCommand": "docker compose up -d --wait",
         "role": "auxiliary",
-        "notes": "Bundles KronRAG with pgvector/pgvector:0.8.7-pg18 and an optional ollama profile."
+        "notes": "Bundles KronRAG 0.3.0 with pgvector/pgvector:0.8.7-pg18 and an optional ollama profile."
       },
       {
         "registryType": "git-source",
         "identifier": "https://github.com/Blandskron/KronRAG.git",
-        "version": "0.2.0",
+        "version": "0.3.0",
         "registryUrl": "https://github.com/Blandskron/KronRAG",
         "runtimeHint": "docker compose",
         "installCommand": "git clone https://github.com/Blandskron/KronRAG.git && cd KronRAG && cp .env.example .env && docker compose up -d --wait",
@@ -275,18 +283,18 @@
     "validation": {
       "status": "verified",
       "level": "official",
-      "verifiedAt": "2026-12-27",
+      "verifiedAt": "2026-12-28",
       "verifiedBy": "cl.blandskron/kronregistry-maintainers",
       "evidence": [
         {
           "kind": "repository",
           "url": "https://github.com/Blandskron/KronRAG",
-          "summary": "Verified pyproject.toml (0.2.0), compose.yaml, llms.txt, docs/openapi.json (OpenAPI 3.1.0), and CI workflow with pgvector and KronIAM tests."
+          "summary": "Verified pyproject.toml (0.3.0), CHANGELOG.md (0.3.0), compose.yaml (blandskron/kronrag:0.3.0), llms.txt, docs/agente.md, docs/openapi.json (OpenAPI 3.1.0, v0.3.0), and CI workflow with pgvector and KronIAM tests."
         },
         {
           "kind": "registry",
           "url": "https://hub.docker.com/r/blandskron/kronrag",
-          "summary": "Verified published multi-arch Docker Hub tags 0.1.0, 0.2.0, and latest (amd64/arm64)."
+          "summary": "Verified published multi-arch Docker Hub tags 0.1.0, 0.2.0, 0.3.0 (digest sha256:887c82cd32c5bdc921e412a4fa33acca0b5e502c3f4dc2521d4aff6bb923b858), and latest (linux/amd64, linux/arm64)."
         }
       ]
     }

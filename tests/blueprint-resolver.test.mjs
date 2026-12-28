@@ -114,7 +114,7 @@ test('swapping a Kron component in a blueprint slot for a conforming third-party
   assert.deepEqual(
     swapped.resolution.installOrder.map((i) => [i.id, i.resolvedVersion]),
     [
-      ['cl.blandskron/kronrag', '0.2.0'],
+      ['cl.blandskron/kronrag', '0.3.0'],
       ['org.example/open-oidc', '2.1.0'],
     ],
   );
@@ -140,7 +140,7 @@ test('swapping KronIAM for real catalog third-party org.keycloak/keycloak in aut
   assert.deepEqual(
     swapped.resolution.installOrder.map((i) => [i.id, i.resolvedVersion]),
     [
-      ['cl.blandskron/kronrag', '0.2.0'],
+      ['cl.blandskron/kronrag', '0.3.0'],
       ['org.keycloak/keycloak', '26.8.4'],
     ],
   );

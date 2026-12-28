@@ -23,7 +23,7 @@ test('checkUpstreamReleases detects updates, up-to-date entries, first releases,
       return jsonResponse({ results: [{ name: 'latest' }, { name: '1.2.0' }, { name: '1.1.0' }] });
     }
     if (url.includes('hub.docker.com/v2/repositories/blandskron/kronrag')) {
-      return jsonResponse({ results: [{ name: 'latest' }, { name: '0.2.0' }] });
+      return jsonResponse({ results: [{ name: 'latest' }, { name: '0.3.0' }] });
     }
     if (url.includes('pypi.org/pypi/agnara/json')) {
       return jsonResponse({ info: { version: '1.0.4' } });

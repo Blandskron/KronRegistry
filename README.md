@@ -23,14 +23,14 @@ KronRegistry provides a standardized, statically hosted catalog that enables dev
 
 ## Registered Catalog (10 Verified Components)
 
-All registered entries were verified directly against their official GitHub repositories and upstream package registries (Docker Hub, Quay.io, PyPI, npm) on `2026-12-27`.
+All registered entries were verified directly against their official GitHub repositories and upstream package registries (Docker Hub, Quay.io, PyPI, npm) (latest verification `2026-12-28`).
 
 | Component | ID | Tier | Category | Lifecycle | Latest | Installable | Primary Distribution | License | Validation |
 |---|---|---|---|---|---|---|---|---|---|
 | **KronIAM** | [`cl.blandskron/kroniam`](catalog/v1/components/cl.blandskron/kroniam/manifest.json) | `official` | `identity-access` | `stable` | `1.1.0` | Yes | OCI (`blandskron/kroniam`) | Apache-2.0 | `verified` |
 | **Keycloak** | [`org.keycloak/keycloak`](catalog/v1/components/org.keycloak/keycloak/manifest.json) | `community` | `identity-access` | `stable` | `26.8.4` | Yes | OCI (`quay.io/keycloak/keycloak`) | Apache-2.0 | `verified` |
 | **Agnara** | [`cl.blandskron/agnara`](catalog/v1/components/cl.blandskron/agnara/manifest.json) | `official` | `backend-framework` | `stable` | `1.0.4` | Yes | PyPI (`agnara` + 6 adapters) | Apache-2.0 | `verified` |
-| **KronRAG** | [`cl.blandskron/kronrag`](catalog/v1/components/cl.blandskron/kronrag/manifest.json) | `official` | `knowledge-retrieval` | `beta` | `0.2.0` | Yes | OCI (`blandskron/kronrag`) | Apache-2.0 | `verified` |
+| **KronRAG** | [`cl.blandskron/kronrag`](catalog/v1/components/cl.blandskron/kronrag/manifest.json) | `official` | `knowledge-retrieval` | `beta` | `0.3.0` | Yes | OCI (`blandskron/kronrag`) | Apache-2.0 | `verified` |
 | **Qdrant** | [`tech.qdrant/qdrant`](catalog/v1/components/tech.qdrant/qdrant/manifest.json) | `community` | `data-storage` | `stable` | `1.21.0` | Yes | OCI (`docker.io/qdrant/qdrant`) | Apache-2.0 | `verified` |
 | **Valkey** | [`io.valkey/valkey`](catalog/v1/components/io.valkey/valkey/manifest.json) | `community` | `data-storage` | `stable` | `9.2.2` | Yes | OCI (`docker.io/valkey/valkey`) | BSD-3-Clause | `verified` |
 | **Ollama** | [`com.ollama/ollama`](catalog/v1/components/com.ollama/ollama/manifest.json) | `community` | `llm-gateway` | `beta` | `0.40.26` | Yes | OCI (`docker.io/ollama/ollama`) | MIT | `verified` |

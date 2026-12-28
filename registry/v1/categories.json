@@ -108,7 +108,7 @@
           "summary": "Self-hosted open-source RAG platform for document ingestion, hybrid vector/BM25 retrieval, and grounded answers with citations.",
           "lifecycle": "beta",
           "installable": true,
-          "latest": "0.2.0",
+          "latest": "0.3.0",
           "manifestPath": "catalog/v1/components/cl.blandskron/kronrag/manifest.json",
           "manifestUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/components/cl.blandskron/kronrag/manifest.json"
         }

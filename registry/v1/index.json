@@ -189,7 +189,7 @@
       "installable": true,
       "standalone": true,
       "ecosystemIndependent": true,
-      "latest": "0.2.0",
+      "latest": "0.3.0",
       "latestStable": null,
       "capabilities": [
         "observability.telemetry.hooks",
@@ -209,7 +209,7 @@
       "license": "Apache-2.0",
       "validationStatus": "verified",
       "validationLevel": "official",
-      "verifiedAt": "2026-12-27",
+      "verifiedAt": "2026-12-28",
       "manifestPath": "catalog/v1/components/cl.blandskron/kronrag/manifest.json",
       "manifestUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/components/cl.blandskron/kronrag/manifest.json",
       "repository": "https://github.com/Blandskron/KronRAG",

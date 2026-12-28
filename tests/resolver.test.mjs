@@ -206,7 +206,7 @@ test('resolves real catalog stacks (KronMCP -> Agnara and KronRAG + optional Kro
     ragWithOptional.installOrder.map((i) => [i.id, i.resolvedVersion]),
     [
       ['cl.blandskron/kroniam', '1.1.0'],
-      ['cl.blandskron/kronrag', '0.2.0'],
+      ['cl.blandskron/kronrag', '0.3.0'],
     ],
   );
   assert.deepEqual(ragWithOptional.platformCompatibility.commonContainerPlatforms, [
