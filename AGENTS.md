@@ -17,7 +17,7 @@ Before changing schemas, manifests, or tooling:
 1. [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)
 2. [`docs/MANIFEST_SPEC.md`](docs/MANIFEST_SPEC.md)
 3. [`ROADMAP.md`](ROADMAP.md)
-4. [`docs/adr/README.md`](docs/adr/README.md)
+4. [`docs/DECISIONS.md`](docs/DECISIONS.md)
 
 ## Non-Negotiable Rules
 
@@ -36,13 +36,14 @@ Before changing schemas, manifests, or tooling:
 
 ### 3. Modularity & Zero-Dependency Quality Gate
 
-- Runtime tooling under `src/` and `scripts/` uses standard Node.js >= 24 ESM with **zero** third-party runtime dependencies ([ADR-0003](docs/adr/ADR-0003-zero-dependency-node-quality-gate.md)).
+- Runtime tooling under `src/` and `scripts/` uses standard Node.js >= 24 ESM with **zero** third-party runtime dependencies ([ADR-0003](docs/DECISIONS.md#adr-0003)).
 - Respect layer separation:
   - `src/schema/` is pure (no filesystem I/O, no domain coupling).
   - `src/domain/` contains pure domain logic (SemVer, validation rules) with no filesystem I/O.
   - `src/io/` handles filesystem access.
   - `src/application/` orchestrates projections and validation using injected paths/options.
-- Any architectural departure requires adding or updating an ADR under `docs/adr/`.
+  - `src/index.mjs` and `types/index.d.ts` expose the public zero-dependency ESM SDK surface.
+- Any architectural departure requires appending an ADR entry to [`docs/DECISIONS.md`](docs/DECISIONS.md).
 
 ### 4. Security & Supply Chain
 

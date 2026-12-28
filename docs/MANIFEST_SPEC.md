@@ -1,8 +1,9 @@
 # Component Manifest Specification (v1.0.0)
 
 **Schema:** [`schemas/v1/component.schema.json`](../schemas/v1/component.schema.json) (`https://blandskron.github.io/KronRegistry/schemas/v1/component.schema.json`)  
+**Sibling Contracts:** [`blueprint.schema.json`](../schemas/v1/blueprint.schema.json) · [`federation.schema.json`](../schemas/v1/federation.schema.json) · [`taxonomy.schema.json`](../schemas/v1/taxonomy.schema.json)  
 **Meta-schema:** JSON Schema Draft 2020-12  
-**Status:** Normative (Cycle 1)
+**Status:** Normative (v1.x)
 
 ---
 
@@ -93,4 +94,4 @@ Updating `verifiedAt` without inspecting the upstream repository and package reg
 ## 7. Schema Evolution Policy
 
 - Additive optional fields may be introduced within `schemas/v1/` without breaking existing manifests (`1.x.0`).
-- Breaking changes (removing required fields, renaming identifiers, tightening incompatible enums) MUST be released under a new major directory `schemas/v2/` while keeping `schemas/v1/` intact for backward compatibility.
+- Breaking changes (removing required fields, renaming identifiers, tightening incompatible enums) MUST be released under a new major directory `schemas/v2/` with an ADR entry in [`docs/DECISIONS.md`](DECISIONS.md), while keeping `schemas/v1/` intact for backward compatibility.

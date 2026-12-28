@@ -200,7 +200,7 @@ npm run quality
 | [Manifest Specification v1](https://github.com/Blandskron/KronRegistry/blob/main/docs/MANIFEST_SPEC.md) | Normative schema reference, semantic rules, versioning honesty, freshness, and extension slots |
 | [Agent, MCP & Interoperability Guide](https://github.com/Blandskron/KronRegistry/blob/main/docs/AGENT_GUIDE.md) | Discovery workflow, read-only MCP server setup, portable Agent Skills, OWASP guardrails, and external orchestrator read-only HTTP contract |
 | [Governance, Federation & Operations](https://github.com/Blandskron/KronRegistry/blob/main/docs/GOVERNANCE.md) | Trust tiers, namespace ownership, OSI SPDX allowlist, multi-registry federation, hosting cost envelope, OpenAPI HTTP API, and scheduled workflows |
-| [Architectural Decision Records](https://github.com/Blandskron/KronRegistry/blob/main/docs/adr/README.md) | Recorded technical decisions (ADR-0001 through ADR-0010) |
+| [Architectural Decisions (ADRs)](https://github.com/Blandskron/KronRegistry/blob/main/docs/DECISIONS.md) | Single consolidated record of technical decisions (ADR-0001 through ADR-0011) |
 | [Roadmap](https://github.com/Blandskron/KronRegistry/blob/main/ROADMAP.md) | Unified roadmap covering completed baselines, Track A/B operations, and Track C adoption gates |
 | [Contributing](https://github.com/Blandskron/KronRegistry/blob/main/CONTRIBUTING.md) | How to add or update first-party and third-party components |
 | [Security](https://github.com/Blandskron/KronRegistry/blob/main/SECURITY.md) | Vulnerability reporting, trust boundaries, and manifest verification rules |

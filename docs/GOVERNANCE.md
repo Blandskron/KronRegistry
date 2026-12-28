@@ -38,7 +38,7 @@ Enforced in `src/domain/verification-rules.mjs` (`npm run validate -- --strict` 
 
 ## 3. Multi-Registry Static Federation
 
-**Schema:** [`schemas/v1/federation.schema.json`](../schemas/v1/federation.schema.json) · **Example:** [`examples/federation.example.json`](../examples/federation.example.json) · **CLI:** `npm run federate -- examples/federation.example.json --json`
+**Schema:** [`schemas/v1/federation.schema.json`](../schemas/v1/federation.schema.json) · **Example:** [`examples/federation.example.json`](../examples/federation.example.json) · **Decision:** [ADR-0009](DECISIONS.md#adr-0009) · **CLI:** `npm run federate -- examples/federation.example.json --json`
 
 Any static origin (GitHub Pages, Cloudflare Pages, S3/R2, or internal HTTP server) becomes a compatible federated source by publishing `/.well-known/kronregistry.json`, `/registry/v1/index.json`, and `/catalog/v1/components/<ns>/<name>/manifest.json` conforming to `schemas/v1/`.
 
@@ -103,6 +103,6 @@ All third-party submission, anti-hijacking, and multi-registry federation scenar
 |---|---|---|
 | [`.github/workflows/ci.yml`](../.github/workflows/ci.yml) | Every push & PR | Blocks merge if schemas, semantics, skills, tests, smoke, or deterministic parity fail across Linux, Windows, and macOS |
 | [`.github/workflows/pages.yml`](../.github/workflows/pages.yml) | Push to `main` (static paths) | Runs `npm run quality`, stages public-only `_site`, and deploys to GitHub Pages with `include-hidden-files: true` |
-| [`.github/workflows/publish-mcp.yml`](../.github/workflows/publish-mcp.yml) | Tag `v*` + manual | Runs `npm run quality`, verifies version parity, pushes multi-arch OCI to GHCR (plus optional Docker Hub), publishes `io.github.Blandskron/kronregistry` via OIDC to the Official MCP Registry, publishes `@blandskron/kronregistry` to npm (via `NPM_TOKEN` or OIDC Trusted Publishing with provenance), and creates the GitHub Release |
+| [`.github/workflows/publish-mcp.yml`](../.github/workflows/publish-mcp.yml) | Tag `v*` + manual | Runs `npm run quality`, verifies version parity, pushes multi-arch OCI to GHCR (plus optional Docker Hub), publishes `@blandskron/kronregistry` to npm via **OIDC Trusted Publishing with Sigstore provenance** (zero static `NPM_TOKEN` needed), publishes `io.github.Blandskron/kronregistry` via OIDC + Cosign to the Official MCP Registry (idempotently), and creates the GitHub Release ([ADR-0011](DECISIONS.md#adr-0011)) |
 | [`.github/workflows/freshness-audit.yml`](../.github/workflows/freshness-audit.yml) | Mondays `06:00 UTC` + manual | Audits 90/180-day verification age (with optional `check_urls=true`) |
 | [`.github/workflows/upstream-monitor.yml`](../.github/workflows/upstream-monitor.yml) | Mondays `07:00 UTC` + manual | Read-only advisory upstream release drift check (`autoMergeAllowed: false`, optional `GITHUB_TOKEN` scoped strictly to `api.github.com`); maintainers verify upstream changelogs and security notes before opening a PR |

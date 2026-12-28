@@ -21,9 +21,11 @@ KronRegistry is a **declarative metadata registry**, not a package host or execu
 1. **Metadata is data, not execution authority:** Reading a manifest, `llms.txt`, or `registry/v1/index.json` never authorizes automatic package installation, script execution, or credential transmission. Agents and developers must inspect `installCommand`, `lifecycle`, `installable`, and `governance.security.knownLimitations` before installing any component.
 2. **External audit honesty:** A KronRegistry `validation.status: "verified"` means the manifest metadata was verified against the component's official repository and upstream package registries on `verifiedAt`. It is **not** a third-party security audit or production certification of the underlying software. Check `governance.security.externalAudit` independently.
 3. **Supply-chain hygiene in KronRegistry itself:**
-   - Zero third-party runtime npm dependencies in validation and build scripts (`src/`, `scripts/`).
+   - Zero third-party runtime npm dependencies in validation, SDK, MCP/API servers, and build scripts (`src/`, `scripts/`).
    - No remote code execution or external network fetching during `npm run build`, `npm run validate`, or `npm test`.
-   - All GitHub Actions workflows pin third-party actions by full commit SHA and request minimal `permissions: contents: read`.
+   - All GitHub Actions workflows pin third-party actions by full commit SHA and request minimal job-scoped permissions (`contents: read` by default).
+   - Release artifacts publish via keyless GitHub Actions OIDC: `@blandskron/kronregistry` uses npm Trusted Publishing with Sigstore provenance, and `mcp-publisher` binaries are verified with Cosign before publishing to the Official MCP Registry.
+   - Optional `GITHUB_TOKEN` in the advisory release monitor is scoped strictly to `https://api.github.com` and never transmitted to other registries.
    - External manifest URLs are restricted to `https://`.
 4. **Freshness enforcement:** Manifests carry `governance.validation.verifiedAt`. Validation emits a warning after 90 days and fails after 180 days without re-verification so stale security or version claims cannot silently linger.
 

@@ -15,7 +15,7 @@ Thank you for your interest in contributing to **KronRegistry**. KronRegistry is
 
 ### 1. Choose a Reverse-DNS Namespace and Component Slug
 
-Components are uniquely identified as `<namespace>/<name>` using reverse-DNS notation (see [ADR-0002](docs/adr/ADR-0002-reverse-dns-component-identifiers.md) and [Governance & Trust Tiers](docs/GOVERNANCE.md)):
+Components are uniquely identified as `<namespace>/<name>` using reverse-DNS notation (see [ADR-0002](docs/DECISIONS.md#adr-0002) and [Governance & Trust Tiers](docs/GOVERNANCE.md)):
 
 - Example: `org.example/open-cache` or `io.github.myorg/open-cache`
 - Directory path: `catalog/v1/components/org.example/open-cache/manifest.json`
@@ -60,6 +60,6 @@ npm run quality
 
 ## Schema and Tooling Contributions
 
-- Breaking changes to `schemas/v1/` are prohibited once published; breaking contract revisions must introduce `schemas/v2/` with an accompanying ADR in `docs/adr/`.
-- Keep `src/` modular, pure where possible, and free of third-party runtime dependencies ([ADR-0003](docs/adr/ADR-0003-zero-dependency-node-quality-gate.md)).
+- Breaking changes to `schemas/v1/` are prohibited once published; breaking contract revisions must introduce `schemas/v2/` with an accompanying ADR in [`docs/DECISIONS.md`](docs/DECISIONS.md).
+- Keep `src/` modular, pure where possible, and free of third-party runtime dependencies ([ADR-0003](docs/DECISIONS.md#adr-0003)).
 - Add unit tests (positive and negative cases) for every new validation rule or schema keyword.

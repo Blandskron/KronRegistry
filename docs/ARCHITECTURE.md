@@ -28,6 +28,7 @@ flowchart TD
   subgraph Engine["Zero-Dependency Node.js 24 Engine (SOLID Layers)"]
     VAL["src/schema + src/domain\n(Validator, SemVer, Rules, Skills, Verification)"]
     BLD["src/application\n(Builder, Search, Resolver, Blueprints, Federation, Audits)"]
+    SDK["src/index.mjs + types/index.d.ts + scripts/cli.mjs\n(Programmatic ESM SDK, TypeScript Types & Unified CLI)"]
     SRV["src/mcp + src/api\n(Read-Only MCP stdio & Optional OpenAPI HTTP Server)"]
   end
 
@@ -54,6 +55,7 @@ flowchart TD
   BLP --> BLD
   BLD --> WK
   BLD --> PROJ
+  BLD --> SDK
   BLD --> SRV
   WK --> AG
   PROJ --> AG
@@ -61,6 +63,7 @@ flowchart TD
   SRV --> AG
   WEB --> DEV
   PROJ --> DEV
+  SDK --> DEV
   OAPI --> DEV
   MAN -. "delegated install" .-> EXT
 ```
@@ -96,7 +99,7 @@ When hosted on GitHub Pages (with `.nojekyll` and `include-hidden-files: true` o
 
 ## 3. SOLID Modular Code Structure (`src/` & `scripts/`)
 
-All runtime tooling uses standard **Node.js >= 24 ESM** with **zero third-party runtime dependencies** ([ADR-0003](adr/ADR-0003-zero-dependency-node-quality-gate.md)):
+All runtime tooling uses standard **Node.js >= 24 ESM** with **zero third-party runtime dependencies** ([ADR-0003](DECISIONS.md#adr-0003), [ADR-0011](DECISIONS.md#adr-0011)):
 
 | Module | Layer | Responsibility | Dependencies |
 |---|---|---|---|
@@ -118,9 +121,11 @@ All runtime tooling uses standard **Node.js >= 24 ESM** with **zero third-party 
 | `src/application/smoke-checker.mjs` | Application | Loopback HTTP static server verifier mirroring GitHub Pages public paths (portal, OpenAPI, JSON) | `node:http`, `node:fs/promises`, `config` |
 | `src/application/registry-builder.mjs` | Application | Deterministic generation of all static projections and `llms.txt` | `config`, `io`, `query-engine` |
 | `src/application/registry-validator.mjs` | Application | Orchestrates schema validation, semantic rules, blueprint resolution, skill conformance, OpenAPI, and parity checks | `config`, `io`, `schema`, `domain`, `builder`, `blueprint-resolver` |
+| `src/index.mjs` & `types/index.d.ts` | Public SDK Interface | Zero-dependency programmatic ESM SDK (`searchCatalog`, `listComponents`, `getComponent`, `listCapabilities`, `listBlueprints`, `resolveStack`, `resolveBlueprint`, plus full engine exports) and bundled TypeScript types | `config`, `io`, `schema`, `domain`, `application` |
 | `src/api/http-server.mjs` | HTTP API Interface | Optional stateless read-only OpenAPI 3.1.0 HTTP server (`ETag`/`304`, CSP, RFC 9457, static fallback) | `node:http`, `node:crypto`, `config`, `io`, `application` |
 | `src/mcp/{data-source,tools,server}.mjs` | MCP Interface | Zero-dependency read-only JSON-RPC 2.0 `stdio` MCP server (local & SSRF-safe remote static sources) | `config`, `io`, `schema`, `application` |
-| `scripts/*.mjs` | CLI Entry Points | Thin executable wrappers (`build`, `validate`, `search`, `resolve`, `blueprint`, `mcp-server`, `api-server`, `federate`, `freshness-report`, `check-upstream`, `verify-submission`, `smoke-site`) | `application`, `api`, `mcp` |
+| `scripts/cli.mjs` & `scripts/*.mjs` | CLI Entry Points | Unified `kronregistry` CLI plus dedicated wrappers (`build`, `validate`, `search`, `resolve`, `blueprint`, `mcp-server`, `api-server`, `federate`, `freshness-report`, `check-upstream`, `verify-submission`, `smoke-site`) | `application`, `api`, `mcp` |
+| `examples/federation.example.json` | Reference Config | Schema-validated multi-registry static federation example exercised in `tests/federation.test.mjs` | `federation.schema.json` |
 
 ### SOLID Alignment
 

@@ -47,4 +47,4 @@ Use this skill before integrating multiple components into a project so version 
 
 ## Fallback Workflow (CLI / Static Files)
 
-- Run `npm run resolve -- <id1> <id2> --strict-installable --json` or `npm run blueprint -- <blueprint-id> --bind <slot>=<component> --json`, or inspect `registry/v1/compatibility.json` and `registry/v1/blueprints.json`.
+- Run `npx -y @blandskron/kronregistry resolve <id1> <id2> --strict-installable --json` or `npx -y @blandskron/kronregistry blueprint <blueprint-id> --bind <slot>=<component> --json` (or `npm run resolve` / `npm run blueprint` in a local checkout), or inspect `registry/v1/compatibility.json` and `registry/v1/blueprints.json`.
