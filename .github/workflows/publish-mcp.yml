@@ -1,4 +1,4 @@
-name: Publish Multi-Channel Release (OCI, MCP Registry, npm & GitHub Release)
+name: Publish Multi-Channel Release (OCI, npm, MCP Registry & GitHub Release)
 
 on:
   workflow_dispatch:
@@ -15,7 +15,7 @@ concurrency:
 
 jobs:
   publish:
-    name: Validate and publish GHCR, Docker Hub, MCP Registry, and npm
+    name: Validate and publish GHCR, Docker Hub, npm, and MCP Registry
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
@@ -122,34 +122,7 @@ jobs:
             index:org.opencontainers.image.source=https://github.com/Blandskron/KronRegistry
             index:io.modelcontextprotocol.server.name=io.github.Blandskron/kronregistry
 
-      - name: Install Cosign for mcp-publisher signature verification
-        uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
-
-      - name: Download and verify official mcp-publisher binary
-        run: |
-          set -euo pipefail
-          os="$(uname -s | tr '[:upper:]' '[:lower:]')"
-          arch="$(uname -m | sed 's/x86_64/amd64/;s/aarch64/arm64/')"
-          archive="mcp-publisher_${os}_${arch}.tar.gz"
-          base_url="https://github.com/modelcontextprotocol/registry/releases/download/${MCP_PUBLISHER_VERSION}"
-
-          curl --fail --location --silent --show-error --output "$archive" "$base_url/$archive"
-          curl --fail --location --silent --show-error --output "$archive.sigstore.json" "$base_url/$archive.sigstore.json"
-          cosign verify-blob \
-            --bundle "$archive.sigstore.json" \
-            --certificate-identity "https://github.com/modelcontextprotocol/registry/.github/workflows/release.yml@refs/tags/${MCP_PUBLISHER_VERSION}" \
-            --certificate-oidc-issuer "https://token.actions.githubusercontent.com" \
-            "$archive"
-          tar xzf "$archive" mcp-publisher
-          rm -f "$archive" "$archive.sigstore.json"
-
-      - name: Authenticate to official MCP Registry via GitHub OIDC
-        run: ./mcp-publisher login github-oidc
-
-      - name: Publish server.json to official MCP Registry
-        run: ./mcp-publisher publish --skip-existing
-
-      - name: Publish @blandskron/kronregistry to npm (NPM_TOKEN or OIDC Trusted Publishing)
+      - name: Publish @blandskron/kronregistry to npm (OIDC Trusted Publishing or NPM_TOKEN)
         id: npm-publish
         env:
           PKG_NAME: ${{ steps.meta.outputs.package_name }}
@@ -178,15 +151,63 @@ jobs:
           if npm publish --provenance --access public; then
             echo "status=published-oidc" >> "$GITHUB_OUTPUT"
           else
-            echo "::warning::npm publish skipped: configure NPM_TOKEN secret or npm Trusted Publishing (OIDC) for ${PKG_NAME} on npmjs.com."
+            echo "::warning::npm publish skipped: configure Trusted Publisher (GitHub Actions -> Blandskron/KronRegistry -> publish-mcp.yml) on npmjs.com or set NPM_TOKEN secret."
             echo "status=unconfigured" >> "$GITHUB_OUTPUT"
           fi
+
+      - name: Check whether Official MCP Registry already has this version
+        id: mcp-check
+        env:
+          VERSION: ${{ steps.meta.outputs.version }}
+        run: |
+          set -euo pipefail
+          EXISTS="$(node -e "
+            const ver = process.env.VERSION;
+            const res = await fetch('https://registry.modelcontextprotocol.io/v0/servers?search=io.github.Blandskron/kronregistry');
+            if (!res.ok) { console.log('false'); process.exit(0); }
+            const data = await res.json();
+            const found = (data.servers || []).some((s) => s.server?.name === 'io.github.Blandskron/kronregistry' && s.server?.version === ver);
+            console.log(found ? 'true' : 'false');
+          ")"
+          echo "exists=${EXISTS}" >> "$GITHUB_OUTPUT"
+
+      - name: Install Cosign for mcp-publisher signature verification
+        if: steps.mcp-check.outputs.exists != 'true'
+        uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
+
+      - name: Download and verify official mcp-publisher binary
+        if: steps.mcp-check.outputs.exists != 'true'
+        run: |
+          set -euo pipefail
+          os="$(uname -s | tr '[:upper:]' '[:lower:]')"
+          arch="$(uname -m | sed 's/x86_64/amd64/;s/aarch64/arm64/')"
+          archive="mcp-publisher_${os}_${arch}.tar.gz"
+          base_url="https://github.com/modelcontextprotocol/registry/releases/download/${MCP_PUBLISHER_VERSION}"
+
+          curl --fail --location --silent --show-error --output "$archive" "$base_url/$archive"
+          curl --fail --location --silent --show-error --output "$archive.sigstore.json" "$base_url/$archive.sigstore.json"
+          cosign verify-blob \
+            --bundle "$archive.sigstore.json" \
+            --certificate-identity "https://github.com/modelcontextprotocol/registry/.github/workflows/release.yml@refs/tags/${MCP_PUBLISHER_VERSION}" \
+            --certificate-oidc-issuer "https://token.actions.githubusercontent.com" \
+            "$archive"
+          tar xzf "$archive" mcp-publisher
+          rm -f "$archive" "$archive.sigstore.json"
+
+      - name: Authenticate to official MCP Registry via GitHub OIDC
+        if: steps.mcp-check.outputs.exists != 'true'
+        run: ./mcp-publisher login github-oidc
+
+      - name: Publish server.json to official MCP Registry
+        if: steps.mcp-check.outputs.exists != 'true'
+        run: ./mcp-publisher publish --skip-existing
 
       - name: Write multi-channel publication summary
         env:
           VERSION: ${{ steps.meta.outputs.version }}
           DOCKERHUB_ENABLED: ${{ steps.dockerhub-check.outputs.enabled }}
           NPM_STATUS: ${{ steps.npm-publish.outputs.status }}
+          MCP_EXISTS: ${{ steps.mcp-check.outputs.exists }}
         run: |
           {
             echo "## KronRegistry v${VERSION} Publication Summary"
@@ -194,13 +215,17 @@ jobs:
             echo "| Channel | Status | Target |"
             echo "|---|---|---|"
             echo "| **GHCR (OCI)** | Published | \`ghcr.io/blandskron/kronregistry:${VERSION}\` (+ \`:latest\`) |"
-            echo "| **Official MCP Registry** | Published (OIDC) | \`io.github.Blandskron/kronregistry\` \`${VERSION}\` |"
+            if [ "$MCP_EXISTS" = "true" ]; then
+              echo "| **Official MCP Registry** | Already published | \`io.github.Blandskron/kronregistry\` \`${VERSION}\` |"
+            else
+              echo "| **Official MCP Registry** | Published (OIDC) | \`io.github.Blandskron/kronregistry\` \`${VERSION}\` |"
+            fi
             if [ "$DOCKERHUB_ENABLED" = "true" ]; then
               echo "| **Docker Hub (OCI)** | Published | \`blandskron/kronregistry:${VERSION}\` (+ \`:latest\`) |"
             else
               echo "| **Docker Hub (OCI)** | Skipped | Add \`DOCKERHUB_TOKEN\` secret to auto-mirror |"
             fi
-            echo "| **npm** | \`${NPM_STATUS}\` | \`@blandskron/kronregistry@${VERSION}\` (auto via \`NPM_TOKEN\` or OIDC Trusted Publishing) |"
+            echo "| **npm** | \`${NPM_STATUS}\` | \`@blandskron/kronregistry@${VERSION}\` (auto via OIDC Trusted Publishing or \`NPM_TOKEN\`) |"
           } >> "$GITHUB_STEP_SUMMARY"
 
   github-release:

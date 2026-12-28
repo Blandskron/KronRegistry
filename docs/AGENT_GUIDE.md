@@ -75,13 +75,13 @@ KronRegistry publishes a multi-arch (`linux/amd64`, `linux/arm64`) non-root OCI 
 
 ```bash
 # Run read-only MCP stdio server via container
-docker run -i --rm ghcr.io/blandskron/kronregistry:1.1.0
+docker run -i --rm ghcr.io/blandskron/kronregistry:1.2.0
 
 # Optional: run stateless OpenAPI 3.1.0 read-only HTTP API via the same image
-docker run --rm -p 8787:8787 --entrypoint node ghcr.io/blandskron/kronregistry:1.1.0 scripts/api-server.mjs --host 0.0.0.0
+docker run --rm -p 8787:8787 --entrypoint node ghcr.io/blandskron/kronregistry:1.2.0 scripts/api-server.mjs --host 0.0.0.0
 ```
 
-`package.json` (`@blandskron/kronregistry`, `"bin": { "kronregistry-mcp": "scripts/mcp-server.mjs" }`, `"mcpName": "io.github.Blandskron/kronregistry"`) publishes automatically on every `v*` tag (or manual dispatch) once either an `NPM_TOKEN` repository secret or npm Trusted Publishing (OIDC) is configured for `@blandskron/kronregistry`. Optional Docker Hub mirroring (`blandskron/kronregistry`) also activates automatically when `DOCKERHUB_TOKEN` is configured.
+`package.json` (`@blandskron/kronregistry`, `"bin": { "kronregistry", "kronregistry-mcp", "kronregistry-api" }`, `"mcpName": "io.github.Blandskron/kronregistry"`, full ESM SDK + TypeScript declarations) publishes automatically on every `v*` tag (or manual dispatch) via npm Trusted Publishing (OIDC) or `NPM_TOKEN` with `--provenance --access public`. Optional Docker Hub mirroring (`blandskron/kronregistry`) also activates automatically when `DOCKERHUB_TOKEN` is configured.
 
 ---
 

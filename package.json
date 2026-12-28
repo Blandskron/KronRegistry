@@ -1,9 +1,11 @@
 {
   "name": "@blandskron/kronregistry",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "mcpName": "io.github.Blandskron/kronregistry",
   "type": "module",
-  "description": "Open-source, provider-neutral, machine-readable infrastructure component registry and read-only MCP server for developers and AI agents.",
+  "sideEffects": false,
+  "description": "Open-source, provider-neutral infrastructure component registry, zero-dependency Node.js/TypeScript SDK, CLI, OpenAPI 3.1.0 server, and read-only MCP server.",
+  "readme": "README.md",
   "license": "Apache-2.0",
   "author": {
     "name": "BLANDSKRON",
@@ -17,8 +19,25 @@
   "bugs": {
     "url": "https://github.com/Blandskron/KronRegistry/issues"
   },
+  "main": "./src/index.mjs",
+  "types": "./types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./types/index.d.ts",
+      "import": "./src/index.mjs"
+    },
+    "./mcp": {
+      "import": "./src/mcp/server.mjs"
+    },
+    "./api": {
+      "import": "./src/api/http-server.mjs"
+    },
+    "./package.json": "./package.json"
+  },
   "bin": {
-    "kronregistry-mcp": "scripts/mcp-server.mjs"
+    "kronregistry": "scripts/cli.mjs",
+    "kronregistry-mcp": "scripts/mcp-server.mjs",
+    "kronregistry-api": "scripts/api-server.mjs"
   },
   "files": [
     ".nojekyll",
@@ -35,6 +54,7 @@
     "server.json",
     "skills/",
     "src/",
+    "types/",
     "LICENSE",
     "NOTICE",
     "README.md"
@@ -45,12 +65,21 @@
   "keywords": [
     "registry",
     "catalog",
+    "component-registry",
+    "service-catalog",
     "infrastructure",
+    "blueprints",
+    "dependency-resolver",
     "agent-first",
     "ai-agents",
     "json-schema",
     "mcp",
-    "open-standards"
+    "mcp-server",
+    "model-context-protocol",
+    "openapi",
+    "cncf",
+    "open-standards",
+    "zero-dependency"
   ],
   "engines": {
     "node": ">=24.0.0"

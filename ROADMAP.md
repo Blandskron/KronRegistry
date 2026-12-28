@@ -4,7 +4,7 @@ Single unified roadmap for **KronRegistry** — an open-source, provider-neutral
 
 ---
 
-## Completed Baseline (`v1.1.0`, Live)
+## Completed Baseline (`v1.2.0`, Live)
 
 All foundational architecture cycles and the multi-provider 10/10 installable catalog are **completed, verified, and live** on GitHub Pages at [blandskron.github.io/KronRegistry](https://blandskron.github.io/KronRegistry/).
 
@@ -15,9 +15,9 @@ All foundational architecture cycles and the multi-provider 10/10 installable ca
 | **Multi-Provider Blueprints & Agent Surfaces** | `4` verified capability-slot application blueprints (`authenticated-rag-service`, `dual-surface-capability-service`, `local-ai-rag-stack`, `authenticated-web-application`), zero-dependency read-only `stdio` MCP server (`@blandskron/kronregistry` `kronregistry-mcp`, local & remote HTTPS mirror), official-schema-validated `server.json`, and 3 OWASP-checked portable Agent Skills (`skills/*/SKILL.md`). |
 | **Governance & Federation** | Multi-registry static federation (`federation.schema.json`, `npm run federate`) with priority collision handling, `allowedNamespaces` fencing, subpath-safe SSRF isolation, fault quarantine, namespace ownership rules, OSI SPDX allowlist, digest checks (`npm run verify:submission`), and weekly freshness audits. |
 | **Portal, Read-Only API & Release Monitor** | Accessible zero-CDN static Web Catalog Explorer (`index.html`, `portal/`), optional stateless read-only OpenAPI 3.1.0 HTTP API (`api/v1/openapi.json`, `npm run api`) with `ETag`/`304` and strict CSP, and weekly advisory upstream release monitor (`npm run upstream`, `autoMergeAllowed: false`, scoped optional `GITHUB_TOKEN`). |
-| **Full 10/10 Installable Expansion (`v1.1.0`)** | Expanded taxonomy to `v1.4.0` (`38` capabilities), synced `cl.blandskron/kronrag` to `0.3.0`, onboarded 12 verified CNCF/Linux Foundation/OSS components (`Prometheus`, `OPA`, `OpenBao`, `Cosign`, `Milvus`, `OpenTelemetry Collector`, `Trivy`, `OpenTofu`, `Agentgateway`, `vLLM`, `Jaeger`, `NATS`) achieving `10/10` installable category coverage and full slot substitutability, added 4 blueprints (`8` total) and runnable `examples/federation.example.json`, and automated multi-channel publishing (`GHCR`, `MCP Registry`, `GitHub Releases`, optional `Docker Hub`, and `npm` via `NPM_TOKEN` or OIDC Trusted Publishing). |
+| **Full 10/10 Installable Expansion (`v1.1.0` – `v1.2.0`)** | Expanded taxonomy to `v1.4.0` (`38` capabilities), synced `cl.blandskron/kronrag` to `0.3.0`, onboarded 12 verified CNCF/Linux Foundation/OSS components achieving `10/10` installable category coverage and full slot substitutability, added 4 blueprints (`8` total), shipped zero-dependency ESM SDK (`src/index.mjs`) + TypeScript types (`types/index.d.ts`) + unified CLI (`kronregistry`, `kronregistry-mcp`, `kronregistry-api`) + `examples/federation.example.json`, and automated idempotent multi-channel publishing (`GHCR`, `npm` OIDC/`NPM_TOKEN` with provenance, `MCP Registry`, `GitHub Releases`, optional `Docker Hub`). |
 
-**`v1.1.0` Production Baseline (`2026-12-28`):** `22` components across `17` namespaces (`20` installable covering all `10/10` categories, `2` in-development), `8` verified multi-provider blueprints, `38` active capabilities, `3` Agent Skills, `61/61` automated tests, `54/54` static HTTP smoke endpoints, `30/30` fresh entries (`0` broken URLs), `$0/month` static hosting cost.
+**`v1.2.0` Production Baseline (`2026-12-28`):** `22` components across `17` namespaces (`20` installable covering all `10/10` categories, `2` in-development), `8` verified multi-provider blueprints, `38` active capabilities, `3` Agent Skills, `64/64` automated tests, `54/54` static HTTP smoke endpoints, `30/30` fresh entries (`0` broken URLs), `$0/month` static hosting cost.
 
 ---
 

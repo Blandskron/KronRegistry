@@ -20,6 +20,7 @@ COPY --chown=node:node schemas ./schemas
 COPY --chown=node:node scripts ./scripts
 COPY --chown=node:node skills ./skills
 COPY --chown=node:node src ./src
+COPY --chown=node:node types ./types
 
 USER node
 

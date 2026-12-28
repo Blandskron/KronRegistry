@@ -4,6 +4,18 @@ All notable changes to **KronRegistry** are documented in this file.
 
 This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning](https://semver.org/).
 
+## [1.2.0] - 2026-12-28 (Zero-Dependency ESM SDK, TypeScript Types, Unified CLI & npmjs.com Polish)
+
+### Added
+
+- **Programmatic Zero-Dependency ESM SDK (`src/index.mjs`) & TypeScript Declarations (`types/index.d.ts`):** Exposes zero-config helpers (`searchCatalog`, `listComponents`, `getComponent`, `listCapabilities`, `listBlueprints`, `resolveStack`, `resolveBlueprint`) plus full engine exports (`package.json` `main`, `types`, `exports` for `.`, `./mcp`, `./api`, and `sideEffects: false`).
+- **Unified `kronregistry` CLI & `kronregistry-api` Bin (`scripts/cli.mjs`, `package.json`):** Enables zero-install `npx -y @blandskron/kronregistry <search|resolve|blueprint|mcp|api|federate|validate|freshness|upstream|verify>` alongside `kronregistry-mcp` and `kronregistry-api`, covered by `tests/sdk-and-cli.test.mjs`.
+
+### Changed
+
+- **npmjs.com Package Presentation (`README.md`, `package.json`):** Added Shields.io status badges, top-of-page `npx` / SDK / MCP Quick Start snippets, 8-blueprint summary table, enriched keywords, and canonical absolute GitHub/Pages URLs so every link renders cleanly on `npmjs.com` as well as GitHub.
+- **Idempotent Multi-Channel Release Ordering (`.github/workflows/publish-mcp.yml`):** Publishes `@blandskron/kronregistry` to npm (OIDC Trusted Publishing or `NPM_TOKEN` with `--provenance`) before Official MCP Registry verification, and checks existing MCP Registry versions cleanly so manual workflow re-runs never fail on already-published versions.
+
 ## [1.1.0] - 2026-12-28 (10/10 Installable Coverage, 22 Components, 8 Blueprints & Automated Multi-Channel Publishing)
 
 ### Added
