@@ -18,7 +18,7 @@ Cycle 4 introduces reusable application blueprints composing multiple infrastruc
    - A `stable` blueprint MUST bind all `required: true` slots exclusively to `stable` components; pre-1.0 required bindings require the blueprint's own `maturity` to be `beta` or lower.
    - Wiring edges explicitly declare `verified: true | false` so unverified cross-component integrations are never overstated.
 3. **Strict Bidirectional Independence with KronForge:**
-   - KronRegistry exposes blueprints purely via static HTTP JSON (`registry/v1/blueprints.json`, `catalog/v1/blueprints/<ns>/<name>/blueprint.json`) and documents loose, read-only HTTP consumption in [KRONFORGE_INTEGRATION.md](../KRONFORGE_INTEGRATION.md).
+   - KronRegistry exposes blueprints purely via static HTTP JSON (`registry/v1/blueprints.json`, `catalog/v1/blueprints/<ns>/<name>/blueprint.json`) and documents loose, read-only HTTP consumption in [docs/AGENT_GUIDE.md](../AGENT_GUIDE.md#5-external-orchestrator-interoperability-non-normative).
    - Zero `kronforge` imports, packages, or schema dependencies exist in KronRegistry (enforced automatically by `tests/blueprint-resolver.test.mjs`).
 
 ## Alternatives Considered

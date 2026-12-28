@@ -4,8 +4,8 @@
 
 ## Scope and Governance
 
-- **Current completed cycles:** Cycles 1–7 (Architecture & Initial Catalog · Static Publishing & Search · Dependency & Compatibility Resolution · Reusable Blueprints & KronForge Interoperability · Read-Only MCP Server & Agent Skills · Third-Party Federation, Governance & Automated Verification · Static-First Web Portal, OpenAPI 3.1.0 Read-Only API & Advisory Upstream Release Monitor).
-- **Maintenance rule:** Keep static JSON endpoints (`/.well-known/kronregistry.json`, `llms.txt`, `registry/v1/*`, `catalog/v1/*`) 100% functional as a zero-server fallback. Never introduce managed databases or paid cloud dependencies without a new adoption-gate ADR.
+- **Current status:** Stage 1 Foundation closed (`v0.7.0`, Cycles 1–7 completed and live on GitHub Pages); active branches are `main` and `develop`.
+- **Maintenance rule:** Keep static JSON endpoints (`/.well-known/kronregistry.json`, `llms.txt`, `registry/v1/*`, `catalog/v1/*`) 100% functional as a zero-server fallback. Never introduce managed databases or paid cloud dependencies without crossing the adoption thresholds in [`ROADMAP.md`](ROADMAP.md) and adding a new ADR.
 - **Language:** English is the primary language for all code, schemas, manifests, tests, CI workflows, and public documentation.
 - **Independence:** KronRegistry must remain provider-neutral, independent of KronForge, and free of mandatory dependencies on the Kron ecosystem. Third-party namespaces (e.g., `org.example/component`) must always work identically to first-party entries.
 - **Repository boundaries:** Never modify external repositories, never push to remotes, and never publish tags, packages, or releases without explicit authorization.

@@ -6,7 +6,7 @@
 
 ## Context
 
-Cycle 7 in [`ROADMAP.md`](../../ROADMAP.md) covers an accessible web catalog explorer, a read-only HTTP API with an OpenAPI 3.1.0 specification, and an upstream release monitor. As recorded in [`docs/ADOPTION_GATE_ASSESSMENT.md`](../ADOPTION_GATE_ASSESSMENT.md), current measured adoption is early (6 official components, 2 blueprints, `< 100 KB` total catalog payload). Committing to a managed database or paid cloud hosting would introduce recurring cost and operational complexity ahead of demand.
+Cycle 7 in [`ROADMAP.md`](../../ROADMAP.md) covers an accessible web catalog explorer, a read-only HTTP API with an OpenAPI 3.1.0 specification, and an upstream release monitor. At assessment time (`2026-12-27`), measured adoption is early (`6` official components, `2` blueprints, `< 100 KB` total catalog payload). Committing to a managed database or paid cloud hosting would introduce recurring cost and operational complexity ahead of demand (deferred until the adoption thresholds in [`ROADMAP.md`](../../ROADMAP.md#track-c--adoption-gated-infrastructure-scaling-deferred) are crossed).
 
 ## Decision
 

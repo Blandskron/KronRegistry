@@ -1,40 +1,107 @@
-# Governance, Trust Tiers, and Lifecycle Policy
+# Governance, Federation, and Operations Guide
 
-This document governs component admission, namespace ownership verification, trust tiers, deprecation/yanking, and ongoing freshness audits for **KronRegistry**.
+This guide defines **KronRegistry's** trust tiers, namespace ownership and license rules, multi-registry static federation, and operational/security posture.
 
 ---
 
-## 1. Trust Tiers (`governance.validation.level`)
+## 1. Trust Tiers & Namespace Ownership
+
+### Trust Tiers (`governance.validation.level`)
 
 | Tier | Scope | Admission & Verification Requirements |
 |---|---|---|
-| `official` | Reserved for official maintainer namespaces (e.g., `cl.blandskron`) | Verified directly against official repository + upstream registries; maintained by core KronRegistry maintainers. |
-| `community` | Open-source projects contributed via PR under `io.github.<owner>` or domain reverse-DNS | Must pass `npm run verify:submission`, `npm run validate -- --strict`, namespace ownership check, OSI SPDX allowlist, and independent maintainer review. |
-| `third-party` | Components hosted in federated external registries or external submissions | Must conform to `component.schema.json`, namespace fencing (`allowedNamespaces`), SPDX allowlist, and honest security disclosure (`externalAudit`, `knownLimitations`). |
+| `official` | Reserved maintainer namespaces (e.g., `cl.blandskron`) | Verified directly against official repositories and upstream registries by core maintainers. |
+| `community` | Open-source submissions via PR under `io.github.<owner>` or domain reverse-DNS | Must pass `npm run verify:submission`, `npm run quality`, namespace ownership checks, OSI SPDX allowlist, and maintainer review. |
+| `third-party` | Components hosted in federated static catalogs or external submissions | Must conform to `component.schema.json`, `allowedNamespaces` fencing, OSI SPDX allowlist, and honest security disclosure (`externalAudit`, `knownLimitations`). |
 
-> **Important:** `validation.status: "verified"` confirms manifest metadata accuracy on `verifiedAt`; it is **never** a substitute for an independent security audit (`governance.security.externalAudit`).
+> **Important:** `validation.status: "verified"` confirms manifest metadata accuracy on `verifiedAt`; it is **never** an independent security audit (`governance.security.externalAudit`).
 
----
+### Automated Ownership, License & Provenance Rules
 
-## 2. Namespace Ownership Rules
-
-Enforced automatically in `src/domain/verification-rules.mjs` (`npm run validate -- --strict` and `npm run verify:submission`):
+Enforced in `src/domain/verification-rules.mjs` (`npm run validate -- --strict` and `npm run verify:submission`):
 
 1. **Reserved official namespaces (`cl.blandskron`):** Restricted to `validation.level: "official"` with repositories under `https://github.com/Blandskron/`.
-2. **GitHub namespaces (`io.github.<owner>`):** `vendor.repository` must resolve to `https://github.com/<owner>/...` (case-insensitive owner match), preventing impersonation across GitHub accounts.
-3. **Domain reverse-DNS namespaces (e.g., `org.example`, `com.acme`):** Either `vendor.url` or a cited `governance.validation.evidence[]` URL must match the reversed domain (`example.org` or `*.example.org`).
+2. **GitHub namespaces (`io.github.<owner>`):** `vendor.repository` must match `https://github.com/<owner>/...` (case-insensitive owner match).
+3. **Domain reverse-DNS namespaces (e.g., `org.example`):** `vendor.url` or a cited `governance.validation.evidence[]` URL must match the reversed domain (`example.org` or `*.example.org`).
+4. **OSI SPDX allowlist:** Every `governance.license` expression (including `OR` / `AND` compounds) must contain only OSI-approved open-source licenses (`Apache-2.0`, `MIT`, `BSD-2-Clause`, `BSD-3-Clause`, `ISC`, `MPL-2.0`, `GPL-*`, `LGPL-*`, `AGPL-*`, `EUPL-1.2`, `Unlicense`, `CC0-1.0`, `0BSD`, `Zlib`, `PostgreSQL`).
+5. **Cryptographic digests:** Any declared `digest` must provide an exact 64-hex `sha256:` or 128-hex `sha512:` value.
 
 ---
 
-## 3. Open-Source License Allowlist & Provenance
+## 2. Freshness, Deprecation, and Yanking Lifecycle
 
-- Every component's `governance.license` SPDX expression (including `OR` / `AND` combinations) must consist exclusively of OSI-approved open-source licenses in `APPROVED_OSI_SPDX_LICENSES` (`Apache-2.0`, `MIT`, `BSD-2-Clause`, `BSD-3-Clause`, `ISC`, `MPL-2.0`, `GPL-*`, `LGPL-*`, `AGPL-*`, `EUPL-1.2`, `Unlicense`, `CC0-1.0`, `0BSD`, `Zlib`, `PostgreSQL`).
-- Any package declaring a cryptographic `digest` must provide a full 64-hex `sha256:` or 128-hex `sha512:` hash.
+- **Freshness thresholds:** `0–90` days passes, `91–180` days warns, `> 180` days or future dates fail CI.
+- **Yanking a version:** Set `"yanked": true` in `versioning.versions[]`; the resolver skips yanked versions and validation forbids `latestStable` from pointing to them.
+- **Deprecating/archiving a component:** Transition `lifecycle` to `"deprecated"` or `"archived"` and retain historical manifest paths so existing URLs do not silently 404.
 
 ---
 
-## 4. Freshness, Deprecation, and Yanking Lifecycle
+## 3. Multi-Registry Static Federation
 
-- **Freshness monitoring:** `.github/workflows/freshness-audit.yml` runs `npm run freshness -- --markdown` weekly (and on demand with optional `--check-urls`) to track verification age against the 90-day warning and 180-day failure thresholds.
-- **Yanking a version:** Mark an individual compromised or withdrawn release with `"yanked": true` inside `versioning.versions[]`. The Cycle 3 resolver automatically excludes yanked versions and validation forbids `latestStable` from pointing to a yanked entry.
-- **Deprecating or archiving a component:** Transition `lifecycle` to `"deprecated"` or `"archived"`, update `governance.validation.status` to `"deprecated"` when unmaintained, and retain historical manifest paths so existing links do not silently 404.
+**Schema:** [`schemas/v1/federation.schema.json`](../schemas/v1/federation.schema.json) · **CLI:** `npm run federate -- <federation.json> [--json]`
+
+Any static origin (GitHub Pages, Cloudflare Pages, S3/R2, or internal HTTP server) becomes a compatible federated source by publishing `/.well-known/kronregistry.json`, `/registry/v1/index.json`, and `/catalog/v1/components/<ns>/<name>/manifest.json` conforming to `schemas/v1/`.
+
+```json
+{
+  "$schema": "https://blandskron.github.io/KronRegistry/schemas/v1/federation.schema.json",
+  "schemaVersion": "1.0.0",
+  "federationId": "org.example/platform-federation",
+  "registries": [
+    {
+      "id": "cl.blandskron/kronregistry",
+      "name": "KronRegistry Official",
+      "trustTier": "official",
+      "priority": 1,
+      "discoveryUrl": "https://blandskron.github.io/KronRegistry/.well-known/kronregistry.json",
+      "allowedNamespaces": ["cl.blandskron"]
+    },
+    {
+      "id": "org.example/partner-registry",
+      "name": "Example Foundation Registry",
+      "trustTier": "third-party",
+      "priority": 50,
+      "discoveryUrl": "https://registry.example.org/.well-known/kronregistry.json",
+      "allowedNamespaces": ["org.example"]
+    }
+  ]
+}
+```
+
+### Federation Security & Isolation Guarantees
+
+1. **Priority ordering:** Ascending `priority` (`1` wins over `50`); lower-priority duplicates are rejected with `NAMESPACE_COLLISION`.
+2. **Namespace fencing (`allowedNamespaces`):** Manifests outside a source's permitted namespaces are quarantined with `NAMESPACE_VIOLATION`.
+3. **Full remote validation:** Every remote manifest passes JSON Schema, namespace ownership, SPDX allowlist, and digest checks before admission.
+4. **Fault quarantine:** Offline or malformed registries are isolated (`status: "quarantined"`, `REGISTRY_LOAD_FAILED`) without affecting healthy sources.
+5. **Subpath-safe SSRF guard:** Only `https://` (or loopback `127.0.0.1` in tests) is permitted, and all index/manifest fetches are fenced strictly inside the site prefix derived before `/.well-known/` (supporting both root origins and project subpaths like `/KronRegistry/`).
+
+All third-party submission, anti-hijacking, and multi-registry federation scenarios are verified continuously by automated suites in [`tests/verification-rules.test.mjs`](../tests/verification-rules.test.mjs), [`tests/federation.test.mjs`](../tests/federation.test.mjs), and [`tests/registry-builder.test.mjs`](../tests/registry-builder.test.mjs).
+
+---
+
+## 4. Operations, Hosting Cost & Security Posture
+
+### Hosting Modes & Cost Envelope
+
+| Deployment Mode | Infrastructure | Cost | Surface Served |
+|---|---|---|---|
+| **Static GitHub Pages (Default)** | GitHub Pages ([`.github/workflows/pages.yml`](../.github/workflows/pages.yml)) | **$0 / month** | Web Catalog Explorer (`index.html`, `portal/`), OpenAPI 3.1.0 spec, `/.well-known/kronregistry.json`, `llms.txt`, `schemas/v1/*`, `registry/v1/*`, `catalog/v1/*` |
+| **Optional Stateless Read-Only HTTP API** | Node.js >= 24 (`npm run api [-- --host 0.0.0.0 --port 8080]`) | Minimal single-process compute (0 database) | All static assets plus dynamic `/api/v1/{health,components,resolve,blueprints,capabilities,categories,compatibility,discovery,openapi.json}` |
+| **Local / Air-Gapped Agent Mode** | Node.js >= 24 (`npm run mcp`, `search`, `resolve`, `blueprint`) | **$0** | Offline discovery, resolution, blueprints, and MCP `stdio` tools |
+
+### HTTP API Caching & Security Headers
+
+- **Liveness:** `GET /api/v1/health` (`200 OK`, `Cache-Control: no-store`).
+- **Caching:** Strong SHA-256 `ETag`, `Cache-Control: public, max-age=300`, `If-None-Match` -> `304 Not Modified`.
+- **Errors & write blocking:** RFC 9457 `application/problem+json`; `POST`/`PUT`/`PATCH`/`DELETE` return `405 Method Not Allowed`.
+- **Headers & XSS hygiene:** Strict `Content-Security-Policy` (`default-src 'self'; object-src 'none'; frame-ancestors 'none'`), `X-Content-Type-Options: nosniff`, `Referrer-Policy: no-referrer`, `X-Frame-Options: DENY`, zero external CDNs, and zero `innerHTML` in `portal/app.js`.
+
+### Automated Workflows & Release Triage
+
+| Workflow | Trigger | Policy |
+|---|---|---|
+| [`.github/workflows/ci.yml`](../.github/workflows/ci.yml) | Every push & PR | Blocks merge if schemas, semantics, skills, tests, smoke, or deterministic parity fail across Linux, Windows, and macOS |
+| [`.github/workflows/pages.yml`](../.github/workflows/pages.yml) | Push to `main` (static paths) | Runs `npm run quality`, stages public-only `_site`, and deploys to GitHub Pages with `include-hidden-files: true` |
+| [`.github/workflows/freshness-audit.yml`](../.github/workflows/freshness-audit.yml) | Mondays `06:00 UTC` + manual | Audits 90/180-day verification age (with optional `check_urls=true`) |
+| [`.github/workflows/upstream-monitor.yml`](../.github/workflows/upstream-monitor.yml) | Mondays `07:00 UTC` + manual | Read-only advisory upstream release drift check (`autoMergeAllowed: false`); maintainers verify upstream changelogs and security notes before opening a PR |

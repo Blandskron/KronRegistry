@@ -7,7 +7,7 @@ KronRegistry provides a standardized, statically hosted catalog that enables dev
 - **Organization:** [BLANDSKRON](https://github.com/Blandskron) · [blandskron.cl](https://blandskron.cl)
 - **Live Static Registry & Web Explorer:** [blandskron.github.io/KronRegistry](https://blandskron.github.io/KronRegistry/) · [`.well-known/kronregistry.json`](https://blandskron.github.io/KronRegistry/.well-known/kronregistry.json) · [`llms.txt`](https://blandskron.github.io/KronRegistry/llms.txt)
 - **License:** [Apache-2.0](LICENSE) (trademarks excluded per [NOTICE](NOTICE))
-- **Current Phase:** **All 7 Cycles Completed (`v0.7.0`)** — Static Catalog & Schemas · Search & GitHub Pages · Dependency Resolver · Reusable Blueprints · Read-Only MCP Server & Skills · Federation & Verification · Accessible Web Portal, OpenAPI 3.1.0 Read-Only API & Advisory Release Monitor
+- **Current Phase:** **Stage 1 Foundation Closed (`v0.7.0`)** — Static Catalog & Schemas · Search & Live GitHub Pages · Dependency Resolver · Reusable Blueprints · Read-Only MCP Server & Skills · Federation & Governance · Accessible Web Portal, OpenAPI 3.1.0 Read-Only API & Advisory Release Monitor
 
 ---
 
@@ -15,7 +15,7 @@ KronRegistry provides a standardized, statically hosted catalog that enables dev
 
 1. **Static-first, zero server overhead:** Canonical JSON manifests + JSON Schema Draft 2020-12 + deterministically generated static projections compatible with GitHub Pages and any CDN. No database or always-on backend is required.
 2. **Agent-First discovery:** Exposes [`.well-known/kronregistry.json`](.well-known/kronregistry.json), [`llms.txt`](llms.txt), compact [`registry/v1/index.json`](registry/v1/index.json), and inverted capability/category indexes so agents can evaluate components within a minimal token budget.
-3. **Open standards over reinvention:** Delegates artifact hosting to established registries (OCI/Docker Hub, npm, PyPI, GitHub Releases) instead of duplicating binary storage. See [Registry Contracts Research](docs/research/REGISTRY_CONTRACTS.md).
+3. **Open standards over reinvention:** Delegates artifact hosting to established registries (OCI/Docker Hub, npm, PyPI, GitHub Releases) instead of duplicating binary storage. See [Architecture](docs/ARCHITECTURE.md).
 4. **Provider-neutral & Kron-independent:** Component manifests use reverse-DNS namespaces (e.g., `org.example/open-cache`, `cl.blandskron/kroniam`) and carry zero mandatory coupling to Kron products or to [KronForge](https://github.com/Blandskron/KronForge).
 5. **Verifiable truth only:** No fabricated versions, capabilities, or compatibility claims. Under-construction components are explicitly flagged (`lifecycle: "in-development"`, `installable: false`, `latest: null`) so agents never hallucinate nonexistent installs.
 
@@ -129,11 +129,11 @@ KronRegistry/
 ├── src/                            # Modular SOLID engine (config, io, schema, domain, application, mcp, api)
 ├── scripts/                        # Zero-dependency CLIs (build, validate, search, resolve, blueprint, mcp, api, federate, freshness, upstream, verify, smoke)
 ├── tests/                          # Full automated test suites (unit, rules, MCP, API, portal, skills, federation, release-monitor, smoke, integration)
-├── docs/                           # Architecture, Manifest Spec, Agent Guide, MCP, Federation, Governance, Operations, ADRs (0001-0010)
+├── docs/                           # Architecture, Manifest Spec, Agent Guide (MCP/Skills/Interop), Governance (Federation/Ops), ADRs (0001-0010)
 ├── llms.txt                        # Generated Agent-First root map
 ├── AGENTS.md                       # Operating rules for coding agents
 ├── CONTRIBUTING.md                 # Contribution guidelines and review gates
-├── ROADMAP.md                      # 7-cycle incremental delivery roadmap
+├── ROADMAP.md                      # Unified project roadmap (Stage 1 closed, Stage 2 backlog)
 └── SECURITY.md                     # Security policy and supply-chain boundaries
 ```
 
@@ -143,19 +143,12 @@ KronRegistry/
 
 | Document | Purpose |
 |---|---|
-| [Architecture](docs/ARCHITECTURE.md) | Static JSON + GitHub Pages design, SOLID modules, URL contracts, and independence boundaries |
-| [Manifest Specification v1](docs/MANIFEST_SPEC.md) | Normative schema reference, semantic rules, versioning rules, and extension slots |
-| [Agent Guide](docs/AGENT_GUIDE.md) | Recommended workflow and guardrails for Codex, Claude Code, Gemini, and other AI agents |
-| [MCP Server & Skills Guide](docs/MCP_SERVER.md) | Read-only MCP server setup, tool contracts, cross-client configs, and OWASP security checklist |
-| [Federation Specification](docs/FEDERATION.md) | Multi-registry static federation, namespace fencing, and fault quarantine |
-| [Governance & Trust Tiers](docs/GOVERNANCE.md) | Trust tiers (`official`, `community`, `third-party`), namespace ownership, SPDX allowlist, and deprecation |
-| [Operations Runbook](docs/OPERATIONS.md) | Hosting cost envelope, read-only HTTP API caching/security headers, and release triage |
-| [Cycle 7 Adoption Gate Assessment](docs/ADOPTION_GATE_ASSESSMENT.md) | Measured baseline metrics and zero-cost architectural scope for Cycle 7 |
-| [Third-Party Trial Evidence](docs/THIRD_PARTY_TRIAL.md) | Reproducible end-to-end third-party submission and federation trial results |
-| [KronForge Interoperability](docs/KRONFORGE_INTEGRATION.md) | Non-normative HTTP-contract integration guide preserving bidirectional independence |
-| [Registry Contracts Research](docs/research/REGISTRY_CONTRACTS.md) | Comparative analysis of Docker Hub/OCI, npm, PyPI, and MCP Registry contracts |
+| [Architecture](docs/ARCHITECTURE.md) | Static JSON + GitHub Pages design, standards alignment, SOLID modules, URL contracts, and independence boundaries |
+| [Manifest Specification v1](docs/MANIFEST_SPEC.md) | Normative schema reference, semantic rules, versioning honesty, freshness, and extension slots |
+| [Agent, MCP & Interoperability Guide](docs/AGENT_GUIDE.md) | Discovery workflow, read-only MCP server setup, portable Agent Skills, OWASP guardrails, and external orchestrator/KronForge read-only HTTP contract |
+| [Governance, Federation & Operations](docs/GOVERNANCE.md) | Trust tiers, namespace ownership, OSI SPDX allowlist, multi-registry federation, hosting cost envelope, OpenAPI HTTP API, and scheduled workflows |
 | [Architectural Decision Records](docs/adr/README.md) | Recorded technical decisions (ADR-0001 through ADR-0010) |
-| [Roadmap](ROADMAP.md) | Incremental 7-cycle plan with deliverables, tests, acceptance criteria, and DoD |
+| [Roadmap](ROADMAP.md) | Unified roadmap covering closed Stage 1 foundation and Stage 2 growth & adoption triggers |
 | [Contributing](CONTRIBUTING.md) | How to add or update first-party and third-party components |
 | [Security](SECURITY.md) | Vulnerability reporting, trust boundaries, and manifest verification rules |
 | [Changelog](CHANGELOG.md) | Versioned project history |
