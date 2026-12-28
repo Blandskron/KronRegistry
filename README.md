@@ -6,7 +6,7 @@ KronRegistry provides a standardized, statically hosted catalog that enables dev
 
 - **Organization:** [BLANDSKRON](https://github.com/Blandskron) · [blandskron.cl](https://blandskron.cl)
 - **License:** [Apache-2.0](LICENSE) (trademarks excluded per [NOTICE](NOTICE))
-- **Current Phase:** **Cycles 1–4 Completed** (Catalog & Schemas · Static Search & Pages · Dependency Resolver · Reusable Blueprints & KronForge Interoperability — v0.4.0)
+- **Current Phase:** **Cycles 1–5 Completed** (Catalog & Schemas · Static Search & Pages · Dependency Resolver · Reusable Blueprints · Read-Only MCP Server & Agent Skills — v0.5.0)
 
 ---
 
@@ -69,6 +69,9 @@ npm run resolve -- cl.blandskron/kronrag --include-optional --json
 # List or evaluate reusable capability-slot application blueprints (supports --bind slot=comp)
 npm run blueprint -- cl.blandskron/authenticated-rag-service --json
 
+# Start read-only Model Context Protocol (MCP) server over stdio
+npm run mcp
+
 # Verify GitHub Pages static surface over local loopback HTTP
 npm run smoke
 
@@ -121,9 +124,10 @@ KronRegistry/
 | [Architecture](docs/ARCHITECTURE.md) | Static JSON + GitHub Pages design, SOLID modules, URL contracts, and independence boundaries |
 | [Manifest Specification v1](docs/MANIFEST_SPEC.md) | Normative schema reference, semantic rules, versioning rules, and extension slots |
 | [Agent Guide](docs/AGENT_GUIDE.md) | Recommended workflow and guardrails for Codex, Claude Code, Gemini, and other AI agents |
+| [MCP Server & Skills Guide](docs/MCP_SERVER.md) | Read-only MCP server setup, tool contracts, cross-client configs, and OWASP security checklist |
 | [KronForge Interoperability](docs/KRONFORGE_INTEGRATION.md) | Non-normative HTTP-contract integration guide preserving bidirectional independence |
 | [Registry Contracts Research](docs/research/REGISTRY_CONTRACTS.md) | Comparative analysis of Docker Hub/OCI, npm, PyPI, and MCP Registry contracts |
-| [Architectural Decision Records](docs/adr/README.md) | Recorded technical decisions (ADR-0001 through ADR-0007) |
+| [Architectural Decision Records](docs/adr/README.md) | Recorded technical decisions (ADR-0001 through ADR-0008) |
 | [Roadmap](ROADMAP.md) | Incremental 7-cycle plan with deliverables, tests, acceptance criteria, and DoD |
 | [Contributing](CONTRIBUTING.md) | How to add or update first-party and third-party components |
 | [Security](SECURITY.md) | Vulnerability reporting, trust boundaries, and manifest verification rules |

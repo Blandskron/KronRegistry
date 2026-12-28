@@ -2,7 +2,7 @@
 
 KronRegistry evolves through seven incremental cycles. Each cycle delivers a verifiable, standalone capability increment and acts as an explicit approval gate before advancing.
 
-> **Governance Rule:** **Cycles 1, 2, 3, and 4** are completed and verified. Cycles 5 through 7 are planned and must not begin without explicit maintainer approval.
+> **Governance Rule:** **Cycles 1 through 5** are completed and verified. Cycles 6 and 7 are planned and must not begin without explicit maintainer approval.
 
 ```mermaid
 flowchart LR
@@ -22,8 +22,8 @@ flowchart LR
 | [Cycle 2](#cycle-2-static-publishing-search-and-component-discovery) | Static publishing, search, and component discovery | **Completed** |
 | [Cycle 3](#cycle-3-dependency-and-compatibility-resolution) | Dependency and compatibility resolution | **Completed** |
 | [Cycle 4](#cycle-4-reusable-application-blueprints-and-kronforge-integration) | Reusable application blueprints and KronForge integration | **Completed** |
-| [Cycle 5](#cycle-5-mcp-server-and-skills-for-external-agents) | MCP server and skills for external agents | Planned (awaiting approval) |
-| [Cycle 6](#cycle-6-third-party-registries-contributions-and-component-verification) | Third-party registries, contributions, and component verification | Planned |
+| [Cycle 5](#cycle-5-mcp-server-and-skills-for-external-agents) | MCP server and skills for external agents | **Completed** |
+| [Cycle 6](#cycle-6-third-party-registries-contributions-and-component-verification) | Third-party registries, contributions, and component verification | Planned (awaiting approval) |
 | [Cycle 7](#cycle-7-api-web-portal-and-advanced-services-adoption-gated) | API, web portal, and advanced services (adoption-gated) | Planned |
 
 ---
@@ -200,7 +200,7 @@ flowchart LR
 
 ## Cycle 5: MCP Server and Skills for External Agents
 
-**Status:** Planned
+**Status:** Completed (v0.5.0)
 
 ### Objectives
 

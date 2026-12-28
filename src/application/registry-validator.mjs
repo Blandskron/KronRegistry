@@ -16,10 +16,12 @@ import {
 import {
   discoverBlueprintFiles,
   discoverManifestFiles,
+  discoverSkillFiles,
   fileExists,
   readJson,
   readText,
 } from '../io/json-store.mjs';
+import { validateSkillDocument } from '../domain/skill-validator.mjs';
 import { validateJsonSchema } from '../schema/validator.mjs';
 import { evaluateBlueprint } from './blueprint-resolver.mjs';
 import {
@@ -220,7 +222,16 @@ export async function validateRegistry(rootDir, options = {}) {
     }
   }
 
-  // 6. Generated projections schema & byte-parity checks
+  // 6. Validate Agent Skills under skills/*/SKILL.md (when present)
+  const skillFiles = await discoverSkillFiles(paths.skillsDir, paths.root);
+  for (const file of skillFiles) {
+    const content = await readText(file.absolutePath);
+    const skillRes = validateSkillDocument(content, file.relativePath);
+    errors.push(...skillRes.errors);
+    warnings.push(...skillRes.warnings);
+  }
+
+  // 7. Generated projections schema & byte-parity checks
   if (checkParity && errors.length === 0) {
     const expectedIndex = generateIndexProjection(manifestRecords, taxonomy, metadata);
     const expectedCapabilities = generateCapabilitiesProjection(manifestRecords, taxonomy, metadata);
@@ -311,6 +322,7 @@ export async function validateRegistry(rootDir, options = {}) {
     stats: {
       components: manifestRecords.length,
       blueprints: blueprintRecords.length,
+      skills: skillFiles.length,
       categories: taxonomyIndex.categoryIds.size,
       capabilities: taxonomyIndex.capabilityIds.size,
     },

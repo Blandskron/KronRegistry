@@ -1,0 +1,43 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.blandskron/kronregistry",
+  "title": "KronRegistry MCP Server",
+  "description": "Read-only Model Context Protocol server for discovering, comparing, and resolving open-source infrastructure components and capability-slot blueprints from KronRegistry static JSON projections.",
+  "version": "0.5.0",
+  "websiteUrl": "https://blandskron.github.io/KronRegistry/",
+  "repository": {
+    "url": "https://github.com/Blandskron/KronRegistry",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "git",
+      "identifier": "https://github.com/Blandskron/KronRegistry.git",
+      "version": "0.5.0",
+      "runtimeHint": "node",
+      "runtimeArguments": [
+        {
+          "type": "positional",
+          "value": "scripts/mcp-server.mjs"
+        }
+      ],
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "_meta": {
+    "cl.blandskron/kronregistry": {
+      "readOnly": true,
+      "zeroRuntimeDependencies": true,
+      "nodeEngine": ">=24.0.0",
+      "tools": [
+        "search_components",
+        "get_component",
+        "list_capabilities",
+        "resolve_stack",
+        "list_blueprints"
+      ]
+    }
+  }
+}

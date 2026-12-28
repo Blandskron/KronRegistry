@@ -1,0 +1,222 @@
+import assert from 'node:assert/strict';
+import { spawn } from 'node:child_process';
+import fs from 'node:fs/promises';
+import http from 'node:http';
+import path from 'node:path';
+import test from 'node:test';
+import { fileURLToPath } from 'node:url';
+import { readJson } from '../src/io/json-store.mjs';
+import { createLocalDataSource, createRemoteDataSource } from '../src/mcp/data-source.mjs';
+import { createMcpServer } from '../src/mcp/server.mjs';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const repoRoot = path.resolve(__dirname, '..');
+
+test('MCP server enforces protocol lifecycle, read-only annotations, and all 5 tools locally', async () => {
+  const dataSource = createLocalDataSource(repoRoot);
+  const server = createMcpServer({ dataSource });
+
+  const initRes = await server.handleMessage({
+    jsonrpc: '2.0',
+    id: 1,
+    method: 'initialize',
+    params: { protocolVersion: '2025-11-25', clientInfo: { name: 'test-client', version: '1.0' } },
+  });
+  assert.equal(initRes.result.protocolVersion, '2025-11-25');
+  assert.equal(initRes.result.serverInfo.name, 'kronregistry-mcp');
+
+  assert.equal(
+    await server.handleMessage({ jsonrpc: '2.0', method: 'notifications/initialized' }),
+    null,
+  );
+
+  const pingRes = await server.handleMessage({ jsonrpc: '2.0', id: 2, method: 'ping' });
+  assert.deepEqual(pingRes.result, {});
+
+  const listRes = await server.handleMessage({ jsonrpc: '2.0', id: 3, method: 'tools/list' });
+  const toolNames = listRes.result.tools.map((t) => t.name);
+  assert.deepEqual(toolNames, [
+    'search_components',
+    'get_component',
+    'list_capabilities',
+    'resolve_stack',
+    'list_blueprints',
+  ]);
+  for (const tool of listRes.result.tools) {
+    assert.equal(tool.annotations.readOnlyHint, true);
+    assert.equal(tool.annotations.destructiveHint, false);
+    assert.equal(tool.annotations.idempotentHint, true);
+    assert.equal(tool.annotations.openWorldHint, false);
+  }
+
+  // 1. search_components
+  const searchRes = await server.handleMessage({
+    jsonrpc: '2.0',
+    id: 4,
+    method: 'tools/call',
+    params: {
+      name: 'search_components',
+      arguments: { capability: 'identity.oidc.provider', installable: true },
+    },
+  });
+  assert.equal(searchRes.result.structuredContent.total, 1);
+  assert.equal(searchRes.result.structuredContent.matches[0].id, 'cl.blandskron/kroniam');
+
+  // 2. get_component (valid + missing)
+  const getRes = await server.handleMessage({
+    jsonrpc: '2.0',
+    id: 5,
+    method: 'tools/call',
+    params: { name: 'get_component', arguments: { id: 'cl.blandskron/agnara' } },
+  });
+  assert.equal(getRes.result.structuredContent.versioning.latestStable, '1.0.4');
+
+  const missingRes = await server.handleMessage({
+    jsonrpc: '2.0',
+    id: 6,
+    method: 'tools/call',
+    params: { name: 'get_component', arguments: { id: 'org.example/does-not-exist' } },
+  });
+  assert.equal(missingRes.result.isError, true);
+
+  // 3. list_capabilities
+  const capRes = await server.handleMessage({
+    jsonrpc: '2.0',
+    id: 7,
+    method: 'tools/call',
+    params: { name: 'list_capabilities', arguments: { domain: 'knowledge-retrieval' } },
+  });
+  assert.ok(capRes.result.structuredContent.count >= 5);
+
+  // 4. resolve_stack
+  const resolveRes = await server.handleMessage({
+    jsonrpc: '2.0',
+    id: 8,
+    method: 'tools/call',
+    params: {
+      name: 'resolve_stack',
+      arguments: { components: ['cl.blandskron/kronrag'], includeOptional: true, strictInstallable: true },
+    },
+  });
+  assert.equal(resolveRes.result.structuredContent.ok, true);
+  assert.equal(resolveRes.result.structuredContent.installOrder.length, 2);
+
+  // 5. list_blueprints (list + evaluate)
+  const bpListRes = await server.handleMessage({
+    jsonrpc: '2.0',
+    id: 9,
+    method: 'tools/call',
+    params: { name: 'list_blueprints', arguments: {} },
+  });
+  assert.equal(bpListRes.result.structuredContent.blueprintCount, 2);
+
+  const bpEvalRes = await server.handleMessage({
+    jsonrpc: '2.0',
+    id: 10,
+    method: 'tools/call',
+    params: {
+      name: 'list_blueprints',
+      arguments: { blueprintId: 'cl.blandskron/authenticated-rag-service' },
+    },
+  });
+  assert.equal(bpEvalRes.result.structuredContent.ok, true);
+
+  // Protocol error handling
+  const parseErr = await server.handleRawLine('{invalid json');
+  assert.equal(parseErr.error.code, -32700);
+
+  const methodErr = await server.handleMessage({ jsonrpc: '2.0', id: 11, method: 'unknown/method' });
+  assert.equal(methodErr.error.code, -32601);
+
+  const invalidParams = await server.handleMessage({
+    jsonrpc: '2.0',
+    id: 12,
+    method: 'tools/call',
+    params: { name: 'get_component', arguments: { id: 'not-a-reverse-dns-id' } },
+  });
+  assert.equal(invalidParams.error.code, -32602);
+});
+
+test('MCP stdio server process handles newline-delimited JSON-RPC over stdin/stdout', async () => {
+  const child = spawn(process.execPath, [path.join(repoRoot, 'scripts', 'mcp-server.mjs')], {
+    cwd: repoRoot,
+    stdio: ['pipe', 'pipe', 'pipe'],
+  });
+
+  const responses = [];
+  let stderr = '';
+  child.stderr.on('data', (chunk) => {
+    stderr += chunk.toString('utf8');
+  });
+
+  const done = new Promise((resolve, reject) => {
+    let buffer = '';
+    child.stdout.on('data', (chunk) => {
+      buffer += chunk.toString('utf8');
+      const lines = buffer.split('\n');
+      buffer = lines.pop() ?? '';
+      for (const line of lines) {
+        if (line.trim()) responses.push(JSON.parse(line));
+      }
+      if (responses.length >= 2) {
+        child.stdin.end();
+      }
+    });
+    child.on('error', reject);
+    child.on('close', (code) => resolve(code));
+  });
+
+  child.stdin.write(`${JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'initialize', params: {} })}\n`);
+  child.stdin.write(`${JSON.stringify({ jsonrpc: '2.0', id: 2, method: 'tools/call', params: { name: 'search_components', arguments: { license: 'MIT' } } })}\n`);
+
+  const exitCode = await done;
+  assert.equal(exitCode, 0, stderr);
+  assert.equal(responses.length, 2);
+  assert.equal(responses[0].id, 1);
+  assert.equal(responses[1].result.structuredContent.matches[0].id, 'cl.blandskron/krondesignsystem');
+});
+
+test('remote MCP data source serves static HTTP mirror safely and rejects non-HTTPS origins', async () => {
+  assert.throws(() => createRemoteDataSource('http://untrusted.example.com/registry/'));
+  assert.throws(() => createRemoteDataSource('file:///etc/passwd'));
+
+  const server = http.createServer(async (req, res) => {
+    const rel = new URL(req.url ?? '/', 'http://127.0.0.1').pathname.replace(/^\/+/, '');
+    try {
+      const data = await fs.readFile(path.join(repoRoot, rel));
+      res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
+      res.end(data);
+    } catch {
+      res.writeHead(404);
+      res.end('Not Found');
+    }
+  });
+
+  await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
+  const { port } = server.address();
+
+  try {
+    const remoteSource = createRemoteDataSource(`http://127.0.0.1:${port}/`);
+    const mcp = createMcpServer({ dataSource: remoteSource });
+    const res = await mcp.handleMessage({
+      jsonrpc: '2.0',
+      id: 1,
+      method: 'tools/call',
+      params: { name: 'resolve_stack', arguments: { components: ['cl.blandskron/kronmcp'] } },
+    });
+    assert.equal(res.result.structuredContent.ok, true);
+    assert.deepEqual(
+      res.result.structuredContent.installOrder.map((i) => i.id),
+      ['cl.blandskron/agnara', 'cl.blandskron/kronmcp'],
+    );
+  } finally {
+    await new Promise((resolve) => server.close(resolve));
+  }
+});
+
+test('MCP Registry server.json manifest conforms to expected metadata contract', async () => {
+  const serverJson = await readJson(path.join(repoRoot, 'server.json'));
+  assert.equal(serverJson.name, 'io.github.blandskron/kronregistry');
+  assert.equal(serverJson.packages[0].transport.type, 'stdio');
+  assert.equal(serverJson._meta['cl.blandskron/kronregistry'].readOnly, true);
+});

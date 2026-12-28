@@ -78,3 +78,7 @@ export async function discoverManifestFiles(componentsDir, rootDir) {
 export async function discoverBlueprintFiles(blueprintsDir, rootDir) {
   return discoverFilesByName(blueprintsDir, rootDir, 'blueprint.json');
 }
+
+export async function discoverSkillFiles(skillsDir, rootDir) {
+  return discoverFilesByName(skillsDir, rootDir, 'SKILL.md');
+}

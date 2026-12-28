@@ -38,6 +38,8 @@ export function createRegistryPaths(rootDir) {
     blueprintsFile: path.join(root, 'registry', 'v1', 'blueprints.json'),
     wellKnownFile: path.join(root, '.well-known', 'kronregistry.json'),
     llmsTxtFile: path.join(root, 'llms.txt'),
+    skillsDir: path.join(root, 'skills'),
+    mcpServerManifest: path.join(root, 'server.json'),
   });
 }
 

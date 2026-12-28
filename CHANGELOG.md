@@ -4,6 +4,15 @@ All notable changes to **KronRegistry** are documented in this file.
 
 This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning](https://semver.org/).
 
+## [0.5.0] - 2026-12-27 (Cycle 5 — Read-Only MCP Server & Portable Agent Skills)
+
+### Added
+
+- **Read-Only MCP Server (`src/mcp/`, `scripts/mcp-server.mjs`):** Zero-dependency JSON-RPC 2.0 `stdio` MCP server exposing five read-only, idempotent tools (`search_components`, `get_component`, `list_capabilities`, `resolve_stack`, `list_blueprints`) backed by either offline local projections (`--root`) or SSRF-safe remote static HTTPS mirrors (`--remote`).
+- **MCP Registry Manifest (`server.json`):** Standard `server.json` descriptor aligned with `https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json`.
+- **Portable Agent Skills (`skills/*/SKILL.md`):** Shipped `discover-components`, `evaluate-stack`, and `author-manifest` conforming to the open Agent Skills format, validated automatically in `npm run validate -- --strict` via `src/domain/skill-validator.mjs` (front matter, 500-line limit, least-privilege `allowed-tools`, and OWASP remote-script execution prevention).
+- **Documentation, ADR & Tests:** Added [docs/MCP_SERVER.md](docs/MCP_SERVER.md), [ADR-0008](docs/adr/ADR-0008-readonly-mcp-server-and-agent-skills.md), `tests/skills-conformance.test.mjs`, and `tests/mcp-server.test.mjs`.
+
 ## [0.4.0] - 2026-12-27 (Cycle 4 — Reusable Application Blueprints & KronForge Interoperability)
 
 ### Added
