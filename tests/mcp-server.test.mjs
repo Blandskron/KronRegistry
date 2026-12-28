@@ -227,7 +227,7 @@ test('remote MCP data source serves static HTTP mirror safely and rejects non-HT
 test('MCP Registry server.json manifest conforms to expected metadata contract', async () => {
   const serverJson = await readJson(path.join(repoRoot, 'server.json'));
   const pkg = await readJson(path.join(repoRoot, 'package.json'));
-  assert.equal(serverJson.name, 'io.github.blandskron/kronregistry');
+  assert.equal(serverJson.name, 'io.github.Blandskron/kronregistry');
   assert.equal(serverJson.version, pkg.version);
   assert.ok(serverJson.description.length <= 100, 'MCP Registry schema caps description at 100 chars');
   assert.equal(pkg.mcpName, serverJson.name);

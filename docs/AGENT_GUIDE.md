@@ -71,7 +71,7 @@ Every tool declares `annotations: { readOnlyHint: true, destructiveHint: false, 
 
 ### Container Distribution (GHCR) & Official MCP Registry
 
-KronRegistry publishes a multi-arch (`linux/amd64`, `linux/arm64`) non-root OCI image via [`.github/workflows/publish-mcp.yml`](../.github/workflows/publish-mcp.yml) and registers `io.github.blandskron/kronregistry` in the official Model Context Protocol Registry using GitHub OIDC:
+KronRegistry publishes a multi-arch (`linux/amd64`, `linux/arm64`) non-root OCI image via [`.github/workflows/publish-mcp.yml`](../.github/workflows/publish-mcp.yml) and registers `io.github.Blandskron/kronregistry` in the official Model Context Protocol Registry using GitHub OIDC:
 
 ```bash
 # Run read-only MCP stdio server via container
@@ -81,7 +81,7 @@ docker run -i --rm ghcr.io/blandskron/kronregistry:1.0.0
 docker run --rm -p 8787:8787 --entrypoint node ghcr.io/blandskron/kronregistry:1.0.0 scripts/api-server.mjs --host 0.0.0.0
 ```
 
-`package.json` (`@blandskron/kronregistry`, `"bin": { "kronregistry-mcp": "scripts/mcp-server.mjs" }`, `"mcpName": "io.github.blandskron/kronregistry"`) is also ready for npm publication once maintainer npm credentials are configured (`npm login && npm publish --access public`, or by adding `NPM_TOKEN` to repository secrets).
+`package.json` (`@blandskron/kronregistry`, `"bin": { "kronregistry-mcp": "scripts/mcp-server.mjs" }`, `"mcpName": "io.github.Blandskron/kronregistry"`) is also ready for npm publication once maintainer npm credentials are configured (`npm login && npm publish --access public`, or by adding `NPM_TOKEN` to repository secrets).
 
 ---
 

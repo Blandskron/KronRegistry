@@ -1,6 +1,6 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "io.github.blandskron/kronregistry",
+  "name": "io.github.Blandskron/kronregistry",
   "title": "KronRegistry MCP Server",
   "description": "Read-only MCP server for discovering and resolving open-source infrastructure in KronRegistry.",
   "version": "1.0.0",

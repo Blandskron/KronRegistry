@@ -5,7 +5,7 @@ LABEL org.opencontainers.image.title="KronRegistry MCP Server" \
       org.opencontainers.image.url="https://blandskron.github.io/KronRegistry/" \
       org.opencontainers.image.source="https://github.com/Blandskron/KronRegistry" \
       org.opencontainers.image.licenses="Apache-2.0" \
-      io.modelcontextprotocol.server.name="io.github.blandskron/kronregistry"
+      io.modelcontextprotocol.server.name="io.github.Blandskron/kronregistry"
 
 WORKDIR /app
 

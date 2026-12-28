@@ -68,7 +68,7 @@ jobs:
             ${{ env.IMAGE_NAME }}:latest
           annotations: |
             index:org.opencontainers.image.source=https://github.com/Blandskron/KronRegistry
-            index:io.modelcontextprotocol.server.name=io.github.blandskron/kronregistry
+            index:io.modelcontextprotocol.server.name=io.github.Blandskron/kronregistry
 
       - name: Install Cosign for mcp-publisher signature verification
         uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4

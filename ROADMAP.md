@@ -32,7 +32,7 @@ Future work prioritizes real catalog utility while keeping static JSON endpoints
 
 ### Track B — Upstream Package & MCP Registry Distribution
 
-- Publish `@blandskron/kronregistry` to npm (`npm login && npm publish --access public`) when maintainer npm credentials are configured, then optionally publish `server.json` (`io.github.blandskron/kronregistry`) via `mcp-publisher` to the official MCP Registry.
+- Publish `@blandskron/kronregistry` to npm (`npm login && npm publish --access public`, or add `NPM_TOKEN` secret for `.github/workflows/publish-mcp.yml`) when maintainer npm credentials are configured (`io.github.Blandskron/kronregistry` OCI server is published via GitHub Actions OIDC).
 
 ### Track C — Adoption-Gated Infrastructure Scaling (Deferred)
 
