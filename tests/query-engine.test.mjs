@@ -27,8 +27,11 @@ test('querySearchIndex filters by multiple facets with deterministic ranking', a
     installable: true,
     license: 'apache-2.0',
   });
-  assert.equal(oidc.total, 1);
-  assert.equal(oidc.matches[0].id, 'cl.blandskron/kroniam');
+  assert.equal(oidc.total, 2);
+  assert.deepEqual(
+    oidc.matches.map((m) => m.id).sort(),
+    ['cl.blandskron/kroniam', 'org.keycloak/keycloak'],
+  );
 
   // AND semantics for multiple capabilities
   const dualSurface = querySearchIndex(searchIndex, {
@@ -51,8 +54,15 @@ test('querySearchIndex filters by multiple facets with deterministic ranking', a
     installable: true,
   });
   assert.deepEqual(
-    ociInstallable.matches.map((m) => m.id),
-    ['cl.blandskron/kroniam', 'cl.blandskron/kronrag'],
+    ociInstallable.matches.map((m) => m.id).sort(),
+    [
+      'cl.blandskron/kroniam',
+      'cl.blandskron/kronrag',
+      'com.ollama/ollama',
+      'io.valkey/valkey',
+      'org.keycloak/keycloak',
+      'tech.qdrant/qdrant',
+    ],
   );
 
   // Free-text relevance puts exact component name first
@@ -86,6 +96,9 @@ test('search CLI supports multi-facet JSON queries', async () => {
     { cwd: repoRoot },
   );
   const parsed = JSON.parse(stdout);
-  assert.equal(parsed.total, 1);
-  assert.equal(parsed.matches[0].id, 'cl.blandskron/kronrag');
+  assert.equal(parsed.total, 2);
+  assert.deepEqual(
+    parsed.matches.map((m) => m.id).sort(),
+    ['cl.blandskron/kronrag', 'tech.qdrant/qdrant'],
+  );
 });

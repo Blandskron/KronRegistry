@@ -19,10 +19,10 @@ test('Cycle 1 live catalog passes strict validation with zero errors and zero wa
   });
   assert.equal(report.ok, true, JSON.stringify(report.errors, null, 2));
   assert.deepEqual(report.warnings, []);
-  assert.equal(report.stats.components, 6);
+  assert.equal(report.stats.components, 10);
 });
 
-test('Cycle 1 catalog accurately represents all six initial Blandskron components without fabricated releases', async () => {
+test('catalog accurately represents all first-party and community components without fabricated releases', async () => {
   const index = await readJson(path.join(repoRoot, 'registry', 'v1', 'index.json'));
   const byId = new Map(index.components.map((component) => [component.id, component]));
 
@@ -35,10 +35,14 @@ test('Cycle 1 catalog accurately represents all six initial Blandskron component
       'cl.blandskron/kronllm',
       'cl.blandskron/kronmcp',
       'cl.blandskron/kronrag',
+      'com.ollama/ollama',
+      'io.valkey/valkey',
+      'org.keycloak/keycloak',
+      'tech.qdrant/qdrant',
     ],
   );
 
-  // Stable published components
+  // Stable published first-party & community components
   assert.equal(byId.get('cl.blandskron/kroniam').lifecycle, 'stable');
   assert.equal(byId.get('cl.blandskron/kroniam').latestStable, '1.1.0');
   assert.equal(byId.get('cl.blandskron/kroniam').installable, true);
@@ -47,11 +51,28 @@ test('Cycle 1 catalog accurately represents all six initial Blandskron component
   assert.equal(byId.get('cl.blandskron/agnara').latestStable, '1.0.4');
   assert.equal(byId.get('cl.blandskron/agnara').installable, true);
 
+  assert.equal(byId.get('org.keycloak/keycloak').lifecycle, 'stable');
+  assert.equal(byId.get('org.keycloak/keycloak').latestStable, '26.8.4');
+  assert.equal(byId.get('org.keycloak/keycloak').installable, true);
+
+  assert.equal(byId.get('tech.qdrant/qdrant').lifecycle, 'stable');
+  assert.equal(byId.get('tech.qdrant/qdrant').latestStable, '1.21.0');
+  assert.equal(byId.get('tech.qdrant/qdrant').installable, true);
+
+  assert.equal(byId.get('io.valkey/valkey').lifecycle, 'stable');
+  assert.equal(byId.get('io.valkey/valkey').latestStable, '9.2.2');
+  assert.equal(byId.get('io.valkey/valkey').installable, true);
+
   // Pre-1.0 published components
   assert.equal(byId.get('cl.blandskron/kronrag').lifecycle, 'beta');
   assert.equal(byId.get('cl.blandskron/kronrag').latest, '0.2.0');
   assert.equal(byId.get('cl.blandskron/kronrag').latestStable, null);
   assert.equal(byId.get('cl.blandskron/kronrag').installable, true);
+
+  assert.equal(byId.get('com.ollama/ollama').lifecycle, 'beta');
+  assert.equal(byId.get('com.ollama/ollama').latest, '0.40.26');
+  assert.equal(byId.get('com.ollama/ollama').latestStable, null);
+  assert.equal(byId.get('com.ollama/ollama').installable, true);
 
   assert.equal(byId.get('cl.blandskron/krondesignsystem').lifecycle, 'alpha');
   assert.equal(byId.get('cl.blandskron/krondesignsystem').latest, '0.1.0-alpha.1');
@@ -104,7 +125,7 @@ test('CLI validate script succeeds in --json --strict mode', async () => {
   );
   const parsed = JSON.parse(stdout);
   assert.equal(parsed.ok, true);
-  assert.equal(parsed.stats.components, 6);
+  assert.equal(parsed.stats.components, 10);
   assert.deepEqual(parsed.errors, []);
   assert.deepEqual(parsed.warnings, []);
 });

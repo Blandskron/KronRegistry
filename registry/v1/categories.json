@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "taxonomyVersion": "1.0.0",
+  "taxonomyVersion": "1.1.0",
   "categoryCount": 10,
   "categories": [
     {
@@ -24,7 +24,28 @@
       "id": "data-storage",
       "title": "Data Storage & Indexing",
       "description": "Relational, vector, document, and object storage infrastructure components.",
-      "components": []
+      "components": [
+        {
+          "id": "io.valkey/valkey",
+          "displayName": "Valkey",
+          "summary": "Linux Foundation open-source in-memory key-value data store, cache, pub/sub broker, and streams engine licensed under BSD-3-Clause.",
+          "lifecycle": "stable",
+          "installable": true,
+          "latest": "9.2.2",
+          "manifestPath": "catalog/v1/components/io.valkey/valkey/manifest.json",
+          "manifestUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/components/io.valkey/valkey/manifest.json"
+        },
+        {
+          "id": "tech.qdrant/qdrant",
+          "displayName": "Qdrant",
+          "summary": "High-performance open-source vector database and hybrid vector search engine written in Rust with HTTP OpenAPI and gRPC interfaces.",
+          "lifecycle": "stable",
+          "installable": true,
+          "latest": "1.21.0",
+          "manifestPath": "catalog/v1/components/tech.qdrant/qdrant/manifest.json",
+          "manifestUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/components/tech.qdrant/qdrant/manifest.json"
+        }
+      ]
     },
     {
       "id": "design-system",
@@ -63,6 +84,16 @@
           "latest": "1.1.0",
           "manifestPath": "catalog/v1/components/cl.blandskron/kroniam/manifest.json",
           "manifestUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/components/cl.blandskron/kroniam/manifest.json"
+        },
+        {
+          "id": "org.keycloak/keycloak",
+          "displayName": "Keycloak",
+          "summary": "Open-source identity and access management server providing OpenID Connect, OAuth 2.0, SAML 2.0, multi-realm federation, and RBAC.",
+          "lifecycle": "stable",
+          "installable": true,
+          "latest": "26.8.4",
+          "manifestPath": "catalog/v1/components/org.keycloak/keycloak/manifest.json",
+          "manifestUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/components/org.keycloak/keycloak/manifest.json"
         }
       ]
     },
@@ -97,6 +128,16 @@
           "latest": null,
           "manifestPath": "catalog/v1/components/cl.blandskron/kronllm/manifest.json",
           "manifestUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/components/cl.blandskron/kronllm/manifest.json"
+        },
+        {
+          "id": "com.ollama/ollama",
+          "displayName": "Ollama",
+          "summary": "Open-source self-hosted runtime for pulling and serving local open-weight language and embedding models over a REST HTTP API.",
+          "lifecycle": "beta",
+          "installable": true,
+          "latest": "0.40.26",
+          "manifestPath": "catalog/v1/components/com.ollama/ollama/manifest.json",
+          "manifestUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/components/com.ollama/ollama/manifest.json"
         }
       ]
     },

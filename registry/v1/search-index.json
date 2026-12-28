@@ -1,8 +1,8 @@
 {
   "$schema": "../../schemas/v1/search-index.schema.json",
   "schemaVersion": "1.0.0",
-  "taxonomyVersion": "1.0.0",
-  "documentCount": 6,
+  "taxonomyVersion": "1.1.0",
+  "documentCount": 10,
   "facets": {
     "categories": [
       {
@@ -10,12 +10,16 @@
         "count": 1
       },
       {
+        "value": "data-storage",
+        "count": 2
+      },
+      {
         "value": "design-system",
         "count": 1
       },
       {
         "value": "identity-access",
-        "count": 1
+        "count": 2
       },
       {
         "value": "knowledge-retrieval",
@@ -23,7 +27,7 @@
       },
       {
         "value": "llm-gateway",
-        "count": 1
+        "count": 2
       },
       {
         "value": "mcp-gateway",
@@ -33,23 +37,27 @@
     "capabilities": [
       {
         "value": "identity.authentication.methods",
-        "count": 1
+        "count": 2
       },
       {
         "value": "identity.oauth2.authorization",
-        "count": 1
+        "count": 2
       },
       {
         "value": "identity.oidc.provider",
-        "count": 1
+        "count": 2
       },
       {
         "value": "identity.rbac.multi-tenant",
+        "count": 2
+      },
+      {
+        "value": "llm.inference.local",
         "count": 1
       },
       {
         "value": "llm.protocol.translation",
-        "count": 1
+        "count": 2
       },
       {
         "value": "mcp.gateway.execution-core",
@@ -61,11 +69,11 @@
       },
       {
         "value": "observability.audit-log",
-        "count": 1
+        "count": 2
       },
       {
         "value": "observability.telemetry.hooks",
-        "count": 2
+        "count": 3
       },
       {
         "value": "operations.backup-restore",
@@ -89,7 +97,7 @@
       },
       {
         "value": "rag.retrieval.hybrid",
-        "count": 1
+        "count": 2
       },
       {
         "value": "runtime.adapter.a2a",
@@ -120,6 +128,18 @@
         "count": 1
       },
       {
+        "value": "storage.cache.key-value",
+        "count": 1
+      },
+      {
+        "value": "storage.pubsub.streams",
+        "count": 1
+      },
+      {
+        "value": "storage.vector.search",
+        "count": 1
+      },
+      {
         "value": "ui.components.framework-agnostic",
         "count": 1
       },
@@ -139,7 +159,7 @@
       },
       {
         "value": "beta",
-        "count": 1
+        "count": 2
       },
       {
         "value": "in-development",
@@ -147,17 +167,21 @@
       },
       {
         "value": "stable",
-        "count": 2
+        "count": 5
       }
     ],
     "licenses": [
       {
         "value": "Apache-2.0",
-        "count": 5
+        "count": 7
+      },
+      {
+        "value": "BSD-3-Clause",
+        "count": 1
       },
       {
         "value": "MIT",
-        "count": 1
+        "count": 2
       }
     ],
     "protocols": [
@@ -178,6 +202,14 @@
         "count": 1
       },
       {
+        "value": "gRPC",
+        "count": 1
+      },
+      {
+        "value": "HTTP/1.1",
+        "count": 3
+      },
+      {
         "value": "HTTP/ASGI",
         "count": 1
       },
@@ -186,12 +218,32 @@
         "count": 2
       },
       {
+        "value": "JSON",
+        "count": 1
+      },
+      {
+        "value": "JWKS",
+        "count": 1
+      },
+      {
+        "value": "JWT",
+        "count": 1
+      },
+      {
+        "value": "LDAP",
+        "count": 1
+      },
+      {
         "value": "Model Context Protocol (MCP)",
         "count": 2
       },
       {
-        "value": "OAuth 2.0",
+        "value": "NDJSON",
         "count": 1
+      },
+      {
+        "value": "OAuth 2.0",
+        "count": 2
       },
       {
         "value": "OAuth 2.0 (Authorization Code + PKCE S256)",
@@ -218,12 +270,16 @@
         "count": 1
       },
       {
+        "value": "OpenAI-compatible REST",
+        "count": 1
+      },
+      {
         "value": "OpenAPI",
         "count": 1
       },
       {
         "value": "OpenID Connect 1.0",
-        "count": 1
+        "count": 2
       },
       {
         "value": "OpenTelemetry API",
@@ -234,11 +290,23 @@
         "count": 1
       },
       {
+        "value": "PKCE",
+        "count": 1
+      },
+      {
         "value": "PKCE S256",
         "count": 1
       },
       {
         "value": "Prometheus",
+        "count": 2
+      },
+      {
+        "value": "RESP2",
+        "count": 1
+      },
+      {
+        "value": "RESP3",
         "count": 1
       },
       {
@@ -246,7 +314,15 @@
         "count": 1
       },
       {
+        "value": "SAML 2.0",
+        "count": 1
+      },
+      {
         "value": "Server-Sent Events (SSE)",
+        "count": 1
+      },
+      {
+        "value": "TLS",
         "count": 1
       },
       {
@@ -255,7 +331,7 @@
       },
       {
         "value": "WebAuthn",
-        "count": 1
+        "count": 2
       }
     ],
     "runtimes": [
@@ -265,7 +341,11 @@
       },
       {
         "value": "docker",
-        "count": 4
+        "count": 8
+      },
+      {
+        "value": "java",
+        "count": 1
       },
       {
         "value": "node",
@@ -295,7 +375,7 @@
       },
       {
         "value": "oci",
-        "count": 2
+        "count": 6
       },
       {
         "value": "pypi",
@@ -305,11 +385,19 @@
     "platforms": [
       {
         "value": "linux/amd64",
-        "count": 4
+        "count": 8
+      },
+      {
+        "value": "linux/arm",
+        "count": 1
       },
       {
         "value": "linux/arm64",
-        "count": 4
+        "count": 8
+      },
+      {
+        "value": "linux/ppc64le",
+        "count": 2
       },
       {
         "value": "os-independent (py3-none-any)",
@@ -1575,6 +1663,648 @@
       ],
       "manifestPath": "catalog/v1/components/cl.blandskron/kronrag/manifest.json",
       "manifestUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/components/cl.blandskron/kronrag/manifest.json"
+    },
+    {
+      "id": "com.ollama/ollama",
+      "namespace": "com.ollama",
+      "name": "ollama",
+      "displayName": "Ollama",
+      "summary": "Open-source self-hosted runtime for pulling and serving local open-weight language and embedding models over a REST HTTP API.",
+      "category": "llm-gateway",
+      "componentType": "runtime",
+      "lifecycle": "beta",
+      "installable": true,
+      "standalone": true,
+      "ecosystemIndependent": true,
+      "latest": "0.40.26",
+      "latestStable": null,
+      "license": "MIT",
+      "validationStatus": "verified",
+      "validationLevel": "community",
+      "capabilities": [
+        "llm.inference.local",
+        "llm.protocol.translation"
+      ],
+      "protocols": [
+        "HTTP/1.1",
+        "JSON",
+        "NDJSON",
+        "OpenAI-compatible REST"
+      ],
+      "standards": [
+        "OCI Image"
+      ],
+      "runtimes": [
+        "docker"
+      ],
+      "platforms": [
+        "linux/amd64",
+        "linux/arm64"
+      ],
+      "distributionTypes": [
+        "oci"
+      ],
+      "tags": [
+        "embeddings",
+        "gpu",
+        "llm",
+        "local-inference",
+        "model-runtime",
+        "openai-compatible",
+        "self-hosted"
+      ],
+      "tokens": [
+        "1.1",
+        "alongside",
+        "an",
+        "and",
+        "api",
+        "beta",
+        "calling",
+        "chat",
+        "com",
+        "com.ollama",
+        "compatible",
+        "completion",
+        "cpu",
+        "deepseek",
+        "docker",
+        "downloads",
+        "embedding",
+        "embeddings",
+        "endpoints",
+        "exposes",
+        "for",
+        "gateway",
+        "gemma",
+        "generation",
+        "gpu",
+        "hardware",
+        "hosted",
+        "http",
+        "image",
+        "including",
+        "inference",
+        "is",
+        "it",
+        "json",
+        "language",
+        "licensed",
+        "llama",
+        "llm",
+        "llm-gateway",
+        "llm.inference.local",
+        "llm.protocol.translation",
+        "local",
+        "local-inference",
+        "locally",
+        "manages",
+        "mit",
+        "mit-licensed",
+        "model",
+        "model-runtime",
+        "models",
+        "native",
+        "ndjson",
+        "oci",
+        "ollama",
+        "on",
+        "open",
+        "open-source",
+        "open-weight",
+        "openai",
+        "openai-compatible",
+        "others",
+        "outputs",
+        "over",
+        "protocol",
+        "pulling",
+        "qwen",
+        "rest",
+        "runner",
+        "runtime",
+        "self",
+        "self-hosted",
+        "server",
+        "serves",
+        "serving",
+        "source",
+        "structured",
+        "supporting",
+        "tool",
+        "tool-calling",
+        "translation",
+        "weight"
+      ],
+      "manifestPath": "catalog/v1/components/com.ollama/ollama/manifest.json",
+      "manifestUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/components/com.ollama/ollama/manifest.json"
+    },
+    {
+      "id": "io.valkey/valkey",
+      "namespace": "io.valkey",
+      "name": "valkey",
+      "displayName": "Valkey",
+      "summary": "Linux Foundation open-source in-memory key-value data store, cache, pub/sub broker, and streams engine licensed under BSD-3-Clause.",
+      "category": "data-storage",
+      "componentType": "service",
+      "lifecycle": "stable",
+      "installable": true,
+      "standalone": true,
+      "ecosystemIndependent": true,
+      "latest": "9.2.2",
+      "latestStable": "9.2.2",
+      "license": "BSD-3-Clause",
+      "validationStatus": "verified",
+      "validationLevel": "community",
+      "capabilities": [
+        "storage.cache.key-value",
+        "storage.pubsub.streams"
+      ],
+      "protocols": [
+        "RESP2",
+        "RESP3",
+        "TLS"
+      ],
+      "standards": [
+        "OCI Image",
+        "RESP2",
+        "RESP3"
+      ],
+      "runtimes": [
+        "docker"
+      ],
+      "platforms": [
+        "linux/amd64",
+        "linux/arm",
+        "linux/arm64",
+        "linux/ppc64le"
+      ],
+      "distributionTypes": [
+        "oci"
+      ],
+      "tags": [
+        "cache",
+        "in-memory",
+        "key-value",
+        "linux-foundation",
+        "pubsub",
+        "resp3",
+        "self-hosted",
+        "streams"
+      ],
+      "tokens": [
+        "7.2.4",
+        "acls",
+        "and",
+        "aof",
+        "append",
+        "append-only",
+        "availability",
+        "bitmaps",
+        "broker",
+        "bsd",
+        "bsd-3-clause",
+        "cache",
+        "channels",
+        "clause",
+        "clustering",
+        "consumer",
+        "consumer-group",
+        "data",
+        "data-storage",
+        "docker",
+        "durability",
+        "engine",
+        "forked",
+        "foundation",
+        "foundation-hosted",
+        "from",
+        "group",
+        "hashes",
+        "high",
+        "high-performance",
+        "horizontal",
+        "hosted",
+        "image",
+        "in",
+        "in-memory",
+        "io",
+        "io.valkey",
+        "is",
+        "it",
+        "key",
+        "key-value",
+        "latency",
+        "license",
+        "licensed",
+        "linux",
+        "linux-foundation",
+        "lists",
+        "low",
+        "low-latency",
+        "memory",
+        "messaging",
+        "native",
+        "oci",
+        "only",
+        "open",
+        "open-source",
+        "optional",
+        "over",
+        "performance",
+        "permissive",
+        "persistence",
+        "protocols",
+        "pub",
+        "publish",
+        "pubsub",
+        "rdb",
+        "redis",
+        "replication",
+        "resp2",
+        "resp3",
+        "rich",
+        "self",
+        "self-hosted",
+        "sentinel",
+        "service",
+        "sets",
+        "sorted",
+        "source",
+        "stable",
+        "storage",
+        "storage.cache.key-value",
+        "storage.pubsub.streams",
+        "store",
+        "streams",
+        "strings",
+        "structure",
+        "structures",
+        "sub",
+        "subscribe",
+        "supporting",
+        "supports",
+        "the",
+        "tls",
+        "under",
+        "valkey",
+        "value",
+        "wire"
+      ],
+      "manifestPath": "catalog/v1/components/io.valkey/valkey/manifest.json",
+      "manifestUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/components/io.valkey/valkey/manifest.json"
+    },
+    {
+      "id": "org.keycloak/keycloak",
+      "namespace": "org.keycloak",
+      "name": "keycloak",
+      "displayName": "Keycloak",
+      "summary": "Open-source identity and access management server providing OpenID Connect, OAuth 2.0, SAML 2.0, multi-realm federation, and RBAC.",
+      "category": "identity-access",
+      "componentType": "service",
+      "lifecycle": "stable",
+      "installable": true,
+      "standalone": true,
+      "ecosystemIndependent": true,
+      "latest": "26.8.4",
+      "latestStable": "26.8.4",
+      "license": "Apache-2.0",
+      "validationStatus": "verified",
+      "validationLevel": "community",
+      "capabilities": [
+        "identity.authentication.methods",
+        "identity.oauth2.authorization",
+        "identity.oidc.provider",
+        "identity.rbac.multi-tenant",
+        "observability.audit-log"
+      ],
+      "protocols": [
+        "HTTP/1.1",
+        "JWKS",
+        "JWT",
+        "LDAP",
+        "OAuth 2.0",
+        "OpenID Connect 1.0",
+        "PKCE",
+        "SAML 2.0",
+        "WebAuthn"
+      ],
+      "standards": [
+        "OCI Image",
+        "OpenID Connect Core 1.0",
+        "RFC 6749 (OAuth 2.0)",
+        "RFC 7636 (PKCE)",
+        "SAML 2.0"
+      ],
+      "runtimes": [
+        "docker",
+        "java"
+      ],
+      "platforms": [
+        "linux/amd64",
+        "linux/arm64",
+        "linux/ppc64le"
+      ],
+      "distributionTypes": [
+        "oci"
+      ],
+      "tags": [
+        "cncf",
+        "iam",
+        "oauth2",
+        "oidc",
+        "rbac",
+        "saml",
+        "self-hosted",
+        "sso"
+      ],
+      "tokens": [
+        "1.0",
+        "1.1",
+        "2.0",
+        "6749",
+        "7636",
+        "access",
+        "active",
+        "admin",
+        "administrative",
+        "and",
+        "apache",
+        "apache-2.0",
+        "api",
+        "applications",
+        "audit",
+        "auditing",
+        "authentication",
+        "authorization",
+        "based",
+        "brokering",
+        "browser",
+        "client",
+        "cncf",
+        "code",
+        "composite",
+        "configurable",
+        "connect",
+        "control",
+        "core",
+        "credentials",
+        "device",
+        "directory",
+        "discovery",
+        "docker",
+        "dynamic",
+        "endpoints",
+        "enterprise",
+        "event",
+        "exposing",
+        "federation",
+        "fine",
+        "fine-grained",
+        "flows",
+        "for",
+        "full",
+        "grained",
+        "groups",
+        "hosted",
+        "http",
+        "iam",
+        "id",
+        "identity",
+        "identity-access",
+        "identity.authentication.methods",
+        "identity.oauth2.authorization",
+        "identity.oidc.provider",
+        "identity.rbac.multi-tenant",
+        "image",
+        "incubating",
+        "introspection",
+        "is",
+        "isolation",
+        "it",
+        "java",
+        "jwks",
+        "jwt",
+        "keycloak",
+        "ldap",
+        "listener",
+        "log",
+        "logging",
+        "login",
+        "management",
+        "metadata",
+        "methods",
+        "mfa",
+        "modern",
+        "multi",
+        "multi-realm",
+        "multi-tenancy",
+        "multi-tenant",
+        "oauth",
+        "oauth2",
+        "observability",
+        "observability.audit-log",
+        "oci",
+        "oidc",
+        "open",
+        "open-source",
+        "openid",
+        "org",
+        "org.keycloak",
+        "organizations",
+        "passkeys",
+        "passwords",
+        "per",
+        "per-realm",
+        "pkce",
+        "pluggable",
+        "provider",
+        "providing",
+        "rbac",
+        "realm",
+        "registration",
+        "revocation",
+        "rfc",
+        "role",
+        "role-based",
+        "roles",
+        "saml",
+        "self",
+        "self-hosted",
+        "server",
+        "service",
+        "services",
+        "social",
+        "solution",
+        "source",
+        "spis",
+        "sso",
+        "stable",
+        "structured",
+        "supporting",
+        "supports",
+        "tenancy",
+        "tenant",
+        "token",
+        "tokens",
+        "totp",
+        "user",
+        "webauthn",
+        "with"
+      ],
+      "manifestPath": "catalog/v1/components/org.keycloak/keycloak/manifest.json",
+      "manifestUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/components/org.keycloak/keycloak/manifest.json"
+    },
+    {
+      "id": "tech.qdrant/qdrant",
+      "namespace": "tech.qdrant",
+      "name": "qdrant",
+      "displayName": "Qdrant",
+      "summary": "High-performance open-source vector database and hybrid vector search engine written in Rust with HTTP OpenAPI and gRPC interfaces.",
+      "category": "data-storage",
+      "componentType": "service",
+      "lifecycle": "stable",
+      "installable": true,
+      "standalone": true,
+      "ecosystemIndependent": true,
+      "latest": "1.21.0",
+      "latestStable": "1.21.0",
+      "license": "Apache-2.0",
+      "validationStatus": "verified",
+      "validationLevel": "community",
+      "capabilities": [
+        "observability.telemetry.hooks",
+        "rag.retrieval.hybrid",
+        "storage.vector.search"
+      ],
+      "protocols": [
+        "HTTP/1.1",
+        "Prometheus",
+        "gRPC"
+      ],
+      "standards": [
+        "OCI Image",
+        "OpenAPI 3.0",
+        "Protocol Buffers"
+      ],
+      "runtimes": [
+        "docker"
+      ],
+      "platforms": [
+        "linux/amd64",
+        "linux/arm64"
+      ],
+      "distributionTypes": [
+        "oci"
+      ],
+      "tags": [
+        "grpc",
+        "hnsw",
+        "hybrid-search",
+        "rag",
+        "rust",
+        "self-hosted",
+        "vector-database",
+        "vector-search"
+      ],
+      "tokens": [
+        "1.1",
+        "3.0",
+        "an",
+        "and",
+        "apache",
+        "apache-2.0",
+        "apis",
+        "bm25",
+        "buffers",
+        "combines",
+        "compatible",
+        "data",
+        "data-storage",
+        "database",
+        "dense",
+        "distributed",
+        "docker",
+        "e.g",
+        "embeddings",
+        "endpoints",
+        "engine",
+        "exposes",
+        "filtering",
+        "filters",
+        "fusion",
+        "grpc",
+        "high",
+        "high-performance",
+        "hnsw",
+        "hooks",
+        "hosted",
+        "http",
+        "hybrid",
+        "hybrid-search",
+        "image",
+        "in",
+        "indexing",
+        "interfaces",
+        "is",
+        "it",
+        "json",
+        "lexical",
+        "metadata",
+        "metrics",
+        "multi",
+        "multi-vector",
+        "native",
+        "observability",
+        "observability.telemetry.hooks",
+        "oci",
+        "open",
+        "open-source",
+        "openapi",
+        "payload",
+        "performance",
+        "prometheus",
+        "prometheus-compatible",
+        "protocol",
+        "qdrant",
+        "quantization",
+        "rag",
+        "rag.retrieval.hybrid",
+        "rank",
+        "reciprocal",
+        "replication",
+        "rest",
+        "retrieval",
+        "rich",
+        "rust",
+        "search",
+        "self",
+        "self-hosted",
+        "semantic",
+        "service",
+        "sharding",
+        "similarity",
+        "snapshots",
+        "source",
+        "sparse",
+        "splade",
+        "stable",
+        "storage",
+        "storage.vector.search",
+        "stores",
+        "structured",
+        "tech",
+        "tech.qdrant",
+        "telemetry",
+        "vector",
+        "vector-database",
+        "vector-search",
+        "vectors",
+        "with",
+        "written"
+      ],
+      "manifestPath": "catalog/v1/components/tech.qdrant/qdrant/manifest.json",
+      "manifestUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/components/tech.qdrant/qdrant/manifest.json"
     }
   ]
 }

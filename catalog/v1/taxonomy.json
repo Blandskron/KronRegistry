@@ -1,7 +1,7 @@
 {
   "$schema": "../../schemas/v1/taxonomy.schema.json",
   "schemaVersion": "1.0.0",
-  "taxonomyVersion": "1.0.0",
+  "taxonomyVersion": "1.1.0",
   "updatedAt": "2026-12-27",
   "categories": [
     {
@@ -85,6 +85,12 @@
       "domain": "llm-gateway",
       "title": "Canonical LLM Protocol Translation",
       "description": "Translates between a canonical language model schema and vendor wire formats (e.g., OpenAI, Anthropic, Gemini)."
+    },
+    {
+      "id": "llm.inference.local",
+      "domain": "llm-gateway",
+      "title": "Self-Hosted Local LLM & Embedding Inference",
+      "description": "Runs open-weight language and embedding models locally and serves inference requests over HTTP APIs."
     },
     {
       "id": "rag.document.ingestion",
@@ -205,6 +211,24 @@
       "domain": "data-storage",
       "title": "Encrypted Backup & Recovery",
       "description": "Supports encrypted online backups, verification, and clean-state restoration."
+    },
+    {
+      "id": "storage.vector.search",
+      "domain": "data-storage",
+      "title": "Vector Similarity Indexing & Filtered Search",
+      "description": "Stores high-dimensional dense and sparse vectors with approximate nearest-neighbor indexing and payload filtering."
+    },
+    {
+      "id": "storage.cache.key-value",
+      "domain": "data-storage",
+      "title": "In-Memory Key-Value Data Store & Cache",
+      "description": "Provides low-latency in-memory key-value data structures, caching, optional persistence, replication, and clustering."
+    },
+    {
+      "id": "storage.pubsub.streams",
+      "domain": "data-storage",
+      "title": "In-Memory Pub/Sub & Event Streams",
+      "description": "Supports publish/subscribe messaging channels and append-only ordered event streams."
     }
   ]
 }

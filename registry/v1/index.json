@@ -7,8 +7,8 @@
     "baseUrl": "https://blandskron.github.io/KronRegistry/",
     "repository": "https://github.com/Blandskron/KronRegistry"
   },
-  "taxonomyVersion": "1.0.0",
-  "componentCount": 6,
+  "taxonomyVersion": "1.1.0",
+  "componentCount": 10,
   "components": [
     {
       "id": "cl.blandskron/agnara",
@@ -214,6 +214,134 @@
       "manifestUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/components/cl.blandskron/kronrag/manifest.json",
       "repository": "https://github.com/Blandskron/KronRAG",
       "llmsTxt": "https://raw.githubusercontent.com/Blandskron/KronRAG/main/llms.txt",
+      "skillsCount": 0
+    },
+    {
+      "id": "com.ollama/ollama",
+      "namespace": "com.ollama",
+      "name": "ollama",
+      "displayName": "Ollama",
+      "summary": "Open-source self-hosted runtime for pulling and serving local open-weight language and embedding models over a REST HTTP API.",
+      "category": "llm-gateway",
+      "componentType": "runtime",
+      "lifecycle": "beta",
+      "installable": true,
+      "standalone": true,
+      "ecosystemIndependent": true,
+      "latest": "0.40.26",
+      "latestStable": null,
+      "capabilities": [
+        "llm.inference.local",
+        "llm.protocol.translation"
+      ],
+      "distributionTypes": [
+        "oci"
+      ],
+      "license": "MIT",
+      "validationStatus": "verified",
+      "validationLevel": "community",
+      "verifiedAt": "2026-12-27",
+      "manifestPath": "catalog/v1/components/com.ollama/ollama/manifest.json",
+      "manifestUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/components/com.ollama/ollama/manifest.json",
+      "repository": "https://github.com/ollama/ollama",
+      "llmsTxt": null,
+      "skillsCount": 0
+    },
+    {
+      "id": "io.valkey/valkey",
+      "namespace": "io.valkey",
+      "name": "valkey",
+      "displayName": "Valkey",
+      "summary": "Linux Foundation open-source in-memory key-value data store, cache, pub/sub broker, and streams engine licensed under BSD-3-Clause.",
+      "category": "data-storage",
+      "componentType": "service",
+      "lifecycle": "stable",
+      "installable": true,
+      "standalone": true,
+      "ecosystemIndependent": true,
+      "latest": "9.2.2",
+      "latestStable": "9.2.2",
+      "capabilities": [
+        "storage.cache.key-value",
+        "storage.pubsub.streams"
+      ],
+      "distributionTypes": [
+        "oci"
+      ],
+      "license": "BSD-3-Clause",
+      "validationStatus": "verified",
+      "validationLevel": "community",
+      "verifiedAt": "2026-12-27",
+      "manifestPath": "catalog/v1/components/io.valkey/valkey/manifest.json",
+      "manifestUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/components/io.valkey/valkey/manifest.json",
+      "repository": "https://github.com/valkey-io/valkey",
+      "llmsTxt": null,
+      "skillsCount": 0
+    },
+    {
+      "id": "org.keycloak/keycloak",
+      "namespace": "org.keycloak",
+      "name": "keycloak",
+      "displayName": "Keycloak",
+      "summary": "Open-source identity and access management server providing OpenID Connect, OAuth 2.0, SAML 2.0, multi-realm federation, and RBAC.",
+      "category": "identity-access",
+      "componentType": "service",
+      "lifecycle": "stable",
+      "installable": true,
+      "standalone": true,
+      "ecosystemIndependent": true,
+      "latest": "26.8.4",
+      "latestStable": "26.8.4",
+      "capabilities": [
+        "identity.authentication.methods",
+        "identity.oauth2.authorization",
+        "identity.oidc.provider",
+        "identity.rbac.multi-tenant",
+        "observability.audit-log"
+      ],
+      "distributionTypes": [
+        "oci"
+      ],
+      "license": "Apache-2.0",
+      "validationStatus": "verified",
+      "validationLevel": "community",
+      "verifiedAt": "2026-12-27",
+      "manifestPath": "catalog/v1/components/org.keycloak/keycloak/manifest.json",
+      "manifestUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/components/org.keycloak/keycloak/manifest.json",
+      "repository": "https://github.com/keycloak/keycloak",
+      "llmsTxt": null,
+      "skillsCount": 0
+    },
+    {
+      "id": "tech.qdrant/qdrant",
+      "namespace": "tech.qdrant",
+      "name": "qdrant",
+      "displayName": "Qdrant",
+      "summary": "High-performance open-source vector database and hybrid vector search engine written in Rust with HTTP OpenAPI and gRPC interfaces.",
+      "category": "data-storage",
+      "componentType": "service",
+      "lifecycle": "stable",
+      "installable": true,
+      "standalone": true,
+      "ecosystemIndependent": true,
+      "latest": "1.21.0",
+      "latestStable": "1.21.0",
+      "capabilities": [
+        "observability.telemetry.hooks",
+        "rag.retrieval.hybrid",
+        "storage.vector.search"
+      ],
+      "distributionTypes": [
+        "oci"
+      ],
+      "license": "Apache-2.0",
+      "validationStatus": "verified",
+      "validationLevel": "community",
+      "verifiedAt": "2026-12-27",
+      "manifestPath": "catalog/v1/components/tech.qdrant/qdrant/manifest.json",
+      "manifestUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/components/tech.qdrant/qdrant/manifest.json",
+      "repository": "https://github.com/qdrant/qdrant",
+      "llmsTxt": null,
       "skillsCount": 0
     }
   ]

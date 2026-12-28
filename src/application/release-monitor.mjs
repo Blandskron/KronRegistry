@@ -8,6 +8,15 @@ function pickHighestSemver(candidates) {
   return valid[0];
 }
 
+function pickHighestReleaseSemver(candidates) {
+  const normalized = candidates.map((v) => String(v ?? '').replace(/^v/, ''));
+  const stable = normalized.filter((v) => isValidSemver(v) && !v.includes('-'));
+  if (stable.length > 0) {
+    return pickHighestSemver(stable);
+  }
+  return pickHighestSemver(normalized);
+}
+
 function parseGitHubRepoSlug(repoUrl) {
   try {
     const parsed = new URL(repoUrl);
@@ -45,10 +54,18 @@ export async function probePrimaryUpstream(manifest, options = {}) {
 
   if (primaryType === 'oci' && primaryPkg?.identifier?.startsWith('docker.io/')) {
     const repoPath = primaryPkg.identifier.slice('docker.io/'.length);
-    const url = `https://hub.docker.com/v2/repositories/${repoPath}/tags?page_size=25`;
+    const url = `https://hub.docker.com/v2/repositories/${repoPath}/tags?page_size=100`;
     const data = await fetchJson(url, fetchImpl);
     const tags = (data.results ?? []).map((item) => item.name);
-    return { source: 'docker-hub', url, upstreamLatest: pickHighestSemver(tags) };
+    const dockerLatest = pickHighestReleaseSemver(tags);
+    if (dockerLatest && !dockerLatest.includes('-')) {
+      return { source: 'docker-hub', url, upstreamLatest: dockerLatest };
+    }
+    const slug = parseGitHubRepoSlug(manifest.vendor.repository);
+    if (!slug) {
+      return { source: 'docker-hub', url, upstreamLatest: dockerLatest };
+    }
+    // Fall through to GitHub Releases when Docker Hub page 1 only has variant/OS-suffixed tags
   }
 
   if (primaryType === 'pypi' && primaryPkg?.identifier) {

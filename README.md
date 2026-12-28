@@ -21,18 +21,22 @@ KronRegistry provides a standardized, statically hosted catalog that enables dev
 
 ---
 
-## Initial Catalog (Cycle 1)
+## Registered Catalog (10 Verified Components)
 
-All six initial entries were verified directly against their official GitHub repositories and upstream package registries (Docker Hub, PyPI, npm) on `2026-12-27`.
+All registered entries were verified directly against their official GitHub repositories and upstream package registries (Docker Hub, Quay.io, PyPI, npm) on `2026-12-27`.
 
-| Component | ID | Category | Lifecycle | Latest | Installable | Primary Distribution | License | Validation |
-|---|---|---|---|---|---|---|---|---|
-| **KronIAM** | [`cl.blandskron/kroniam`](catalog/v1/components/cl.blandskron/kroniam/manifest.json) | `identity-access` | `stable` | `1.1.0` | Yes | OCI (`blandskron/kroniam`) | Apache-2.0 | `verified` |
-| **Agnara** | [`cl.blandskron/agnara`](catalog/v1/components/cl.blandskron/agnara/manifest.json) | `backend-framework` | `stable` | `1.0.4` | Yes | PyPI (`agnara` + 6 adapters) | Apache-2.0 | `verified` |
-| **KronRAG** | [`cl.blandskron/kronrag`](catalog/v1/components/cl.blandskron/kronrag/manifest.json) | `knowledge-retrieval` | `beta` | `0.2.0` | Yes | OCI (`blandskron/kronrag`) | Apache-2.0 | `verified` |
-| **KronDesignSystem** | [`cl.blandskron/krondesignsystem`](catalog/v1/components/cl.blandskron/krondesignsystem/manifest.json) | `design-system` | `alpha` | `0.1.0-alpha.1` | Yes | npm (`@blandskron/design-system`) | MIT | `verified` |
-| **KronLLM** | [`cl.blandskron/kronllm`](catalog/v1/components/cl.blandskron/kronllm/manifest.json) | `llm-gateway` | `in-development` | _unreleased_ | No | Git source (E0 foundation) | Apache-2.0 | `provisional` |
-| **KronMCP** | [`cl.blandskron/kronmcp`](catalog/v1/components/cl.blandskron/kronmcp/manifest.json) | `mcp-gateway` | `in-development` | _unreleased_ | No | Git source (E1 in progress; requires `agnara>=1.0.4,<1.1`) | Apache-2.0 | `provisional` |
+| Component | ID | Tier | Category | Lifecycle | Latest | Installable | Primary Distribution | License | Validation |
+|---|---|---|---|---|---|---|---|---|---|
+| **KronIAM** | [`cl.blandskron/kroniam`](catalog/v1/components/cl.blandskron/kroniam/manifest.json) | `official` | `identity-access` | `stable` | `1.1.0` | Yes | OCI (`blandskron/kroniam`) | Apache-2.0 | `verified` |
+| **Keycloak** | [`org.keycloak/keycloak`](catalog/v1/components/org.keycloak/keycloak/manifest.json) | `community` | `identity-access` | `stable` | `26.8.4` | Yes | OCI (`quay.io/keycloak/keycloak`) | Apache-2.0 | `verified` |
+| **Agnara** | [`cl.blandskron/agnara`](catalog/v1/components/cl.blandskron/agnara/manifest.json) | `official` | `backend-framework` | `stable` | `1.0.4` | Yes | PyPI (`agnara` + 6 adapters) | Apache-2.0 | `verified` |
+| **KronRAG** | [`cl.blandskron/kronrag`](catalog/v1/components/cl.blandskron/kronrag/manifest.json) | `official` | `knowledge-retrieval` | `beta` | `0.2.0` | Yes | OCI (`blandskron/kronrag`) | Apache-2.0 | `verified` |
+| **Qdrant** | [`tech.qdrant/qdrant`](catalog/v1/components/tech.qdrant/qdrant/manifest.json) | `community` | `data-storage` | `stable` | `1.21.0` | Yes | OCI (`docker.io/qdrant/qdrant`) | Apache-2.0 | `verified` |
+| **Valkey** | [`io.valkey/valkey`](catalog/v1/components/io.valkey/valkey/manifest.json) | `community` | `data-storage` | `stable` | `9.2.2` | Yes | OCI (`docker.io/valkey/valkey`) | BSD-3-Clause | `verified` |
+| **Ollama** | [`com.ollama/ollama`](catalog/v1/components/com.ollama/ollama/manifest.json) | `community` | `llm-gateway` | `beta` | `0.40.26` | Yes | OCI (`docker.io/ollama/ollama`) | MIT | `verified` |
+| **KronDesignSystem** | [`cl.blandskron/krondesignsystem`](catalog/v1/components/cl.blandskron/krondesignsystem/manifest.json) | `official` | `design-system` | `alpha` | `0.1.0-alpha.1` | Yes | npm (`@blandskron/design-system`) | MIT | `verified` |
+| **KronLLM** | [`cl.blandskron/kronllm`](catalog/v1/components/cl.blandskron/kronllm/manifest.json) | `official` | `llm-gateway` | `in-development` | _unreleased_ | No | Git source (E0 foundation) | Apache-2.0 | `provisional` |
+| **KronMCP** | [`cl.blandskron/kronmcp`](catalog/v1/components/cl.blandskron/kronmcp/manifest.json) | `official` | `mcp-gateway` | `in-development` | _unreleased_ | No | Git source (E1 in progress; requires `agnara>=1.0.4,<1.1`) | Apache-2.0 | `provisional` |
 
 ---
 

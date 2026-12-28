@@ -4,7 +4,16 @@ All notable changes to **KronRegistry** are documented in this file.
 
 This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning](https://semver.org/).
 
-## [Unreleased] — Stage 1 Foundation Closure
+## [Unreleased] — Stage 2 Multi-Provider Catalog Expansion & Stage 1 Closure
+
+### Added
+
+- **Verified Third-Party Open-Source Components (Stage 2 Track B):** Onboarded four live-verified community infrastructure components under independent reverse-DNS namespaces, expanding the catalog to 10 components (`8` installable) and `29` taxonomy capabilities (`taxonomyVersion: 1.1.0`):
+  - `org.keycloak/keycloak` (`stable`, `26.8.4`, `Apache-2.0`, `quay.io/keycloak/keycloak:26.8.4` with verified SHA-256 manifest-list digest) — verified drop-in substitute for the `identity-provider` capability slot in `cl.blandskron/authenticated-rag-service`.
+  - `tech.qdrant/qdrant` (`stable`, `1.21.0`, `Apache-2.0`, `docker.io/qdrant/qdrant:v1.21.0`, OpenAPI + gRPC).
+  - `io.valkey/valkey` (`stable`, `9.2.2`, `BSD-3-Clause`, `docker.io/valkey/valkey:9.2.2`).
+  - `com.ollama/ollama` (`beta`, `0.40.26`, `MIT`, `docker.io/ollama/ollama:0.40.26`).
+- **Release Monitor Multi-Tag Normalization (`src/application/release-monitor.mjs`):** Supports `v`-prefixed Docker Hub tags, fetches up to 100 tags per page, and falls back cleanly to GitHub Releases when page 1 only contains OS/GPU variant tags.
 
 ### Fixed
 

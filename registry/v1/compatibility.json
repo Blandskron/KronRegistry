@@ -1,7 +1,7 @@
 {
   "$schema": "../../schemas/v1/compatibility.schema.json",
   "schemaVersion": "1.0.0",
-  "componentCount": 6,
+  "componentCount": 10,
   "components": [
     {
       "id": "cl.blandskron/agnara",
@@ -239,6 +239,135 @@
           "notes": "Verified in CI (tests/test_kroniam.py) against blandskron/kroniam:1.0.1."
         }
       ],
+      "incompatibleWith": []
+    },
+    {
+      "id": "com.ollama/ollama",
+      "displayName": "Ollama",
+      "lifecycle": "beta",
+      "installable": true,
+      "standalone": true,
+      "ecosystemIndependent": true,
+      "latest": "0.40.26",
+      "latestStable": null,
+      "availableVersions": [
+        "0.40.26",
+        "0.40.25"
+      ],
+      "platforms": [
+        "linux/amd64",
+        "linux/arm64"
+      ],
+      "protocols": [
+        "HTTP/1.1",
+        "NDJSON",
+        "OpenAI-compatible REST"
+      ],
+      "requiredComponents": [],
+      "optionalComponents": [],
+      "requiredBy": [],
+      "runtimeServices": [],
+      "integratesWith": [],
+      "incompatibleWith": []
+    },
+    {
+      "id": "io.valkey/valkey",
+      "displayName": "Valkey",
+      "lifecycle": "stable",
+      "installable": true,
+      "standalone": true,
+      "ecosystemIndependent": true,
+      "latest": "9.2.2",
+      "latestStable": "9.2.2",
+      "availableVersions": [
+        "9.2.2",
+        "9.1.5",
+        "8.1.13"
+      ],
+      "platforms": [
+        "linux/amd64",
+        "linux/arm",
+        "linux/arm64",
+        "linux/ppc64le"
+      ],
+      "protocols": [
+        "RESP2",
+        "RESP3",
+        "TLS"
+      ],
+      "requiredComponents": [],
+      "optionalComponents": [],
+      "requiredBy": [],
+      "runtimeServices": [],
+      "integratesWith": [],
+      "incompatibleWith": []
+    },
+    {
+      "id": "org.keycloak/keycloak",
+      "displayName": "Keycloak",
+      "lifecycle": "stable",
+      "installable": true,
+      "standalone": true,
+      "ecosystemIndependent": true,
+      "latest": "26.8.4",
+      "latestStable": "26.8.4",
+      "availableVersions": [
+        "26.8.4",
+        "26.8.3"
+      ],
+      "platforms": [
+        "linux/amd64",
+        "linux/arm64",
+        "linux/ppc64le"
+      ],
+      "protocols": [
+        "HTTP/1.1",
+        "LDAP",
+        "OAuth 2.0",
+        "OpenID Connect 1.0",
+        "SAML 2.0",
+        "WebAuthn"
+      ],
+      "requiredComponents": [],
+      "optionalComponents": [],
+      "requiredBy": [],
+      "runtimeServices": [
+        {
+          "name": "postgresql",
+          "required": false,
+          "purpose": "Recommended persistent relational database for production deployments (dev mode uses embedded H2)."
+        }
+      ],
+      "integratesWith": [],
+      "incompatibleWith": []
+    },
+    {
+      "id": "tech.qdrant/qdrant",
+      "displayName": "Qdrant",
+      "lifecycle": "stable",
+      "installable": true,
+      "standalone": true,
+      "ecosystemIndependent": true,
+      "latest": "1.21.0",
+      "latestStable": "1.21.0",
+      "availableVersions": [
+        "1.21.0",
+        "1.20.4"
+      ],
+      "platforms": [
+        "linux/amd64",
+        "linux/arm64"
+      ],
+      "protocols": [
+        "HTTP/1.1",
+        "Prometheus",
+        "gRPC"
+      ],
+      "requiredComponents": [],
+      "optionalComponents": [],
+      "requiredBy": [],
+      "runtimeServices": [],
+      "integratesWith": [],
       "incompatibleWith": []
     }
   ]

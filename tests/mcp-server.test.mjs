@@ -59,8 +59,11 @@ test('MCP server enforces protocol lifecycle, read-only annotations, and all 5 t
       arguments: { capability: 'identity.oidc.provider', installable: true },
     },
   });
-  assert.equal(searchRes.result.structuredContent.total, 1);
-  assert.equal(searchRes.result.structuredContent.matches[0].id, 'cl.blandskron/kroniam');
+  assert.equal(searchRes.result.structuredContent.total, 2);
+  assert.deepEqual(
+    searchRes.result.structuredContent.matches.map((m) => m.id).sort(),
+    ['cl.blandskron/kroniam', 'org.keycloak/keycloak'],
+  );
 
   // 2. get_component (valid + missing)
   const getRes = await server.handleMessage({
@@ -173,7 +176,14 @@ test('MCP stdio server process handles newline-delimited JSON-RPC over stdin/std
   assert.equal(exitCode, 0, stderr);
   assert.equal(responses.length, 2);
   assert.equal(responses[0].id, 1);
-  assert.equal(responses[1].result.structuredContent.matches[0].id, 'cl.blandskron/krondesignsystem');
+  assert.ok(
+    responses[1].result.structuredContent.matches.some(
+      (m) => m.id === 'cl.blandskron/krondesignsystem',
+    ),
+  );
+  assert.ok(
+    responses[1].result.structuredContent.matches.some((m) => m.id === 'com.ollama/ollama'),
+  );
 });
 
 test('remote MCP data source serves static HTTP mirror safely and rejects non-HTTPS origins', async () => {

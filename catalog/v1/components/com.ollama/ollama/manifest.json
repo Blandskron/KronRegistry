@@ -1,0 +1,192 @@
+{
+  "$schema": "../../../../../schemas/v1/component.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "com.ollama/ollama",
+  "namespace": "com.ollama",
+  "name": "ollama",
+  "displayName": "Ollama",
+  "summary": "Open-source self-hosted runtime for pulling and serving local open-weight language and embedding models over a REST HTTP API.",
+  "description": "Ollama is an MIT-licensed open-source local model runner and HTTP inference server supporting open-weight language and embedding models (including Gemma, Qwen, DeepSeek, Llama, and others) on CPU and GPU hardware. It exposes a native local REST API for chat, generation, tool calling, structured outputs, and embeddings alongside OpenAI-compatible HTTP endpoints.",
+  "category": "llm-gateway",
+  "tags": [
+    "llm",
+    "local-inference",
+    "embeddings",
+    "self-hosted",
+    "gpu",
+    "openai-compatible",
+    "model-runtime"
+  ],
+  "componentType": "runtime",
+  "lifecycle": "beta",
+  "vendor": {
+    "name": "Ollama",
+    "url": "https://ollama.com",
+    "repository": "https://github.com/ollama/ollama",
+    "maintainers": [
+      {
+        "name": "Ollama Team",
+        "url": "https://github.com/ollama"
+      }
+    ]
+  },
+  "capabilities": [
+    {
+      "id": "llm.inference.local",
+      "summary": "Downloads, manages, and serves open-weight chat, completion, tool-calling, and embedding models locally over HTTP.",
+      "maturity": "beta",
+      "protocols": ["HTTP/1.1", "JSON", "NDJSON"],
+      "evidence": "https://github.com/ollama/ollama/blob/main/docs/api.md"
+    },
+    {
+      "id": "llm.protocol.translation",
+      "summary": "Exposes OpenAI-compatible HTTP chat/completion/embedding endpoints alongside Ollama's native REST API.",
+      "maturity": "beta",
+      "protocols": ["HTTP/1.1", "OpenAI-compatible REST"],
+      "evidence": "https://docs.ollama.com"
+    }
+  ],
+  "versioning": {
+    "scheme": "semver",
+    "latest": "0.40.26",
+    "latestStable": null,
+    "versions": [
+      {
+        "version": "0.40.26",
+        "channel": "beta",
+        "releasedAt": "2026-12-24",
+        "sourceTag": "v0.40.26",
+        "releaseUrl": "https://github.com/ollama/ollama/releases/tag/v0.40.26",
+        "notes": "Verified pre-1.0 release v0.40.26 published on GitHub Releases and Docker Hub."
+      },
+      {
+        "version": "0.40.25",
+        "channel": "beta",
+        "releasedAt": "2026-12-19",
+        "sourceTag": "v0.40.25",
+        "releaseUrl": "https://github.com/ollama/ollama/releases/tag/v0.40.25",
+        "notes": "Previous verified pre-1.0 release v0.40.25."
+      }
+    ],
+    "policy": "Pre-1.0 rapid release cadence (0.x); pin exact container tags when reproducibility is required."
+  },
+  "requirements": {
+    "runtimes": [
+      {
+        "name": "docker",
+        "required": false,
+        "notes": "Official multi-arch OCI container image on Docker Hub (optional NVIDIA/AMD ROCm GPU passthrough); native installers also exist for Linux, macOS, and Windows."
+      }
+    ],
+    "platforms": [
+      "linux/amd64",
+      "linux/arm64"
+    ],
+    "storage": [
+      "local-disk"
+    ],
+    "resources": {
+      "recommendedMemoryMb": 8192,
+      "notes": "RAM/VRAM and disk needs depend heavily on loaded model parameter count and quantization (8 GB minimum for small 7B–8B quantized models)."
+    }
+  },
+  "dependencies": {
+    "required": [],
+    "optional": [],
+    "runtimeServices": []
+  },
+  "compatibility": {
+    "standalone": true,
+    "ecosystemIndependent": true,
+    "protocols": [
+      "HTTP/1.1",
+      "NDJSON",
+      "OpenAI-compatible REST"
+    ],
+    "standards": [
+      "OCI Image"
+    ],
+    "integratesWith": [],
+    "incompatibleWith": []
+  },
+  "distribution": {
+    "primary": "oci",
+    "installable": true,
+    "packages": [
+      {
+        "registryType": "oci",
+        "identifier": "docker.io/ollama/ollama",
+        "version": "0.40.26",
+        "registryUrl": "https://hub.docker.com/r/ollama/ollama",
+        "tags": ["0.40.26", "latest"],
+        "platforms": ["linux/amd64", "linux/arm64"],
+        "runtimeHint": "docker",
+        "installCommand": "docker pull docker.io/ollama/ollama:0.40.26",
+        "role": "primary",
+        "notes": "Official Ollama container image listening on port 11434."
+      }
+    ],
+    "remotes": []
+  },
+  "interfaces": {
+    "documentation": {
+      "homepage": "https://ollama.com",
+      "readme": "https://github.com/ollama/ollama/blob/main/README.md",
+      "llmsTxt": null,
+      "agentGuide": null,
+      "changelog": "https://github.com/ollama/ollama/releases",
+      "guides": [
+        {
+          "title": "Ollama Official Documentation",
+          "url": "https://docs.ollama.com"
+        },
+        {
+          "title": "Ollama REST API Reference",
+          "url": "https://github.com/ollama/ollama/blob/main/docs/api.md"
+        }
+      ]
+    },
+    "apiContracts": [],
+    "skills": []
+  },
+  "governance": {
+    "license": "MIT",
+    "licenseUrl": "https://github.com/ollama/ollama/blob/main/LICENSE",
+    "noticeUrl": null,
+    "security": {
+      "policyUrl": "https://github.com/ollama/ollama/blob/main/SECURITY.md",
+      "advisoriesUrl": "https://github.com/ollama/ollama/security/advisories",
+      "threatModelUrl": null,
+      "externalAudit": false,
+      "knownLimitations": [
+        "Pre-1.0 software (0.x): APIs, model formats, and defaults may evolve rapidly between minor releases.",
+        "Ollama binds without built-in multi-user authentication on port 11434; place behind an authenticated reverse proxy and private network boundary before exposing beyond localhost.",
+        "KronRegistry has not independently verified a third-party security audit report for release 0.40.26."
+      ]
+    },
+    "validation": {
+      "status": "verified",
+      "level": "community",
+      "verifiedAt": "2026-12-27",
+      "verifiedBy": "cl.blandskron/kronregistry-maintainers",
+      "evidence": [
+        {
+          "kind": "repository",
+          "url": "https://github.com/ollama/ollama",
+          "summary": "Verified MIT license, SECURITY.md, and official REST API documentation (docs/api.md)."
+        },
+        {
+          "kind": "release",
+          "url": "https://github.com/ollama/ollama/releases/tag/v0.40.26",
+          "summary": "Verified release v0.40.26 published 2026-12-24 on GitHub Releases."
+        },
+        {
+          "kind": "registry",
+          "url": "https://hub.docker.com/r/ollama/ollama",
+          "summary": "Verified Docker Hub multi-arch OCI tag ollama/ollama:0.40.26 (linux/amd64, linux/arm64)."
+        }
+      ]
+    }
+  },
+  "extensions": {}
+}

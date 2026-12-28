@@ -1,0 +1,208 @@
+{
+  "$schema": "../../../../../schemas/v1/component.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "tech.qdrant/qdrant",
+  "namespace": "tech.qdrant",
+  "name": "qdrant",
+  "displayName": "Qdrant",
+  "summary": "High-performance open-source vector database and hybrid vector search engine written in Rust with HTTP OpenAPI and gRPC interfaces.",
+  "description": "Qdrant is an open-source vector similarity search engine and vector database written in Rust. It stores dense, sparse, and multi-vector embeddings with rich JSON payload filtering, HNSW indexing, quantization, distributed sharding/replication, Prometheus metrics, and native REST (OpenAPI) and gRPC APIs.",
+  "category": "data-storage",
+  "tags": [
+    "vector-database",
+    "vector-search",
+    "hnsw",
+    "hybrid-search",
+    "rust",
+    "rag",
+    "grpc",
+    "self-hosted"
+  ],
+  "componentType": "service",
+  "lifecycle": "stable",
+  "vendor": {
+    "name": "Qdrant",
+    "url": "https://qdrant.tech",
+    "repository": "https://github.com/qdrant/qdrant",
+    "maintainers": [
+      {
+        "name": "Qdrant Team",
+        "url": "https://github.com/qdrant"
+      }
+    ]
+  },
+  "capabilities": [
+    {
+      "id": "storage.vector.search",
+      "summary": "Dense, sparse, and multi-vector HNSW similarity search with payload metadata filtering, quantization, and snapshots.",
+      "maturity": "stable",
+      "protocols": ["HTTP/1.1", "gRPC"],
+      "evidence": "https://qdrant.tech/documentation/"
+    },
+    {
+      "id": "rag.retrieval.hybrid",
+      "summary": "Combines dense semantic embeddings and sparse lexical vectors (e.g., BM25/SPLADE) with Reciprocal Rank Fusion and metadata filters.",
+      "maturity": "stable",
+      "protocols": ["HTTP/1.1", "gRPC"],
+      "evidence": "https://qdrant.tech/documentation/"
+    },
+    {
+      "id": "observability.telemetry.hooks",
+      "summary": "Exposes Prometheus-compatible /metrics and structured telemetry endpoints.",
+      "maturity": "stable",
+      "protocols": ["Prometheus"],
+      "evidence": "https://qdrant.tech/documentation/"
+    }
+  ],
+  "versioning": {
+    "scheme": "semver",
+    "latest": "1.21.0",
+    "latestStable": "1.21.0",
+    "versions": [
+      {
+        "version": "1.21.0",
+        "channel": "stable",
+        "releasedAt": "2026-12-21",
+        "sourceTag": "v1.21.0",
+        "releaseUrl": "https://github.com/qdrant/qdrant/releases/tag/v1.21.0",
+        "notes": "Verified stable release v1.21.0 published on GitHub Releases and Docker Hub."
+      },
+      {
+        "version": "1.20.4",
+        "channel": "stable",
+        "releasedAt": "2026-12-15",
+        "sourceTag": "v1.20.4",
+        "releaseUrl": "https://github.com/qdrant/qdrant/releases/tag/v1.20.4",
+        "notes": "Previous verified stable maintenance release in the 1.20 series."
+      }
+    ],
+    "policy": "Semantic Versioning; Docker Hub release tags use a leading v prefix (e.g., qdrant/qdrant:v1.21.0)."
+  },
+  "requirements": {
+    "runtimes": [
+      {
+        "name": "docker",
+        "required": false,
+        "notes": "Official multi-arch OCI container image is the standard deployment method; native Rust binaries are also published on GitHub Releases."
+      }
+    ],
+    "platforms": [
+      "linux/amd64",
+      "linux/arm64"
+    ],
+    "storage": [
+      "local-ssd"
+    ],
+    "resources": {
+      "recommendedMemoryMb": 1024,
+      "notes": "Memory requirements scale with vector dimensionality, collection size, and whether quantization or on-disk storage is enabled."
+    }
+  },
+  "dependencies": {
+    "required": [],
+    "optional": [],
+    "runtimeServices": []
+  },
+  "compatibility": {
+    "standalone": true,
+    "ecosystemIndependent": true,
+    "protocols": [
+      "HTTP/1.1",
+      "gRPC",
+      "Prometheus"
+    ],
+    "standards": [
+      "OpenAPI 3.0",
+      "Protocol Buffers",
+      "OCI Image"
+    ],
+    "integratesWith": [],
+    "incompatibleWith": []
+  },
+  "distribution": {
+    "primary": "oci",
+    "installable": true,
+    "packages": [
+      {
+        "registryType": "oci",
+        "identifier": "docker.io/qdrant/qdrant",
+        "version": "1.21.0",
+        "registryUrl": "https://hub.docker.com/r/qdrant/qdrant",
+        "tags": ["v1.21.0", "latest"],
+        "platforms": ["linux/amd64", "linux/arm64"],
+        "runtimeHint": "docker",
+        "installCommand": "docker pull docker.io/qdrant/qdrant:v1.21.0",
+        "role": "primary",
+        "notes": "Official multi-arch container image exposing REST (6333) and gRPC (6334) ports."
+      }
+    ],
+    "remotes": []
+  },
+  "interfaces": {
+    "documentation": {
+      "homepage": "https://qdrant.tech",
+      "readme": "https://github.com/qdrant/qdrant/blob/master/README.md",
+      "llmsTxt": null,
+      "agentGuide": null,
+      "changelog": "https://github.com/qdrant/qdrant/releases",
+      "guides": [
+        {
+          "title": "Qdrant Official Documentation",
+          "url": "https://qdrant.tech/documentation/"
+        },
+        {
+          "title": "Qdrant gRPC Protocol Definitions",
+          "url": "https://github.com/qdrant/qdrant/tree/master/lib/api/src/grpc/proto"
+        }
+      ]
+    },
+    "apiContracts": [
+      {
+        "type": "openapi",
+        "specVersion": "3.0",
+        "url": "https://raw.githubusercontent.com/qdrant/qdrant/master/docs/redoc/master/openapi.json",
+        "description": "Official Qdrant REST API OpenAPI specification for collections, points, search, snapshots, and cluster management."
+      }
+    ],
+    "skills": []
+  },
+  "governance": {
+    "license": "Apache-2.0",
+    "licenseUrl": "https://github.com/qdrant/qdrant/blob/master/LICENSE",
+    "noticeUrl": null,
+    "security": {
+      "policyUrl": "https://qdrant.tech/security/",
+      "advisoriesUrl": "https://github.com/qdrant/qdrant/security/advisories",
+      "threatModelUrl": null,
+      "externalAudit": false,
+      "knownLimitations": [
+        "Authentication (API keys / JWT RBAC) and TLS must be explicitly configured before exposing Qdrant on non-loopback networks.",
+        "KronRegistry has not independently verified a third-party security audit report for release 1.21.0; consult upstream Qdrant security documentation."
+      ]
+    },
+    "validation": {
+      "status": "verified",
+      "level": "community",
+      "verifiedAt": "2026-12-27",
+      "verifiedBy": "cl.blandskron/kronregistry-maintainers",
+      "evidence": [
+        {
+          "kind": "repository",
+          "url": "https://github.com/qdrant/qdrant",
+          "summary": "Verified Apache-2.0 license, OpenAPI specification, and gRPC proto contracts in official repository."
+        },
+        {
+          "kind": "release",
+          "url": "https://github.com/qdrant/qdrant/releases/tag/v1.21.0",
+          "summary": "Verified stable release v1.21.0 published 2026-12-21 on GitHub Releases."
+        },
+        {
+          "kind": "registry",
+          "url": "https://hub.docker.com/r/qdrant/qdrant",
+          "summary": "Verified Docker Hub multi-arch OCI tag qdrant/qdrant:v1.21.0 (linux/amd64, linux/arm64)."
+        }
+      ]
+    }
+  },
+  "extensions": {}
+}

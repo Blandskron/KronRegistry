@@ -1,0 +1,247 @@
+{
+  "$schema": "../../../../../schemas/v1/component.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "org.keycloak/keycloak",
+  "namespace": "org.keycloak",
+  "name": "keycloak",
+  "displayName": "Keycloak",
+  "summary": "Open-source identity and access management server providing OpenID Connect, OAuth 2.0, SAML 2.0, multi-realm federation, and RBAC.",
+  "description": "Keycloak is a CNCF incubating open-source identity and access management (IAM) solution for modern applications and services. It supports OpenID Connect 1.0, OAuth 2.0, SAML 2.0, identity brokering, LDAP/Active Directory user federation, multi-realm and organizations multi-tenancy, WebAuthn/MFA authentication flows, fine-grained role-based access control, and structured login/admin event auditing.",
+  "category": "identity-access",
+  "tags": [
+    "iam",
+    "oidc",
+    "oauth2",
+    "saml",
+    "sso",
+    "rbac",
+    "self-hosted",
+    "cncf"
+  ],
+  "componentType": "service",
+  "lifecycle": "stable",
+  "vendor": {
+    "name": "Keycloak",
+    "url": "https://www.keycloak.org",
+    "repository": "https://github.com/keycloak/keycloak",
+    "maintainers": [
+      {
+        "name": "Keycloak Community",
+        "url": "https://github.com/keycloak"
+      }
+    ]
+  },
+  "capabilities": [
+    {
+      "id": "identity.oidc.provider",
+      "summary": "Full OpenID Connect 1.0 provider exposing per-realm discovery metadata, JWKS endpoints, ID tokens, and dynamic client registration.",
+      "maturity": "stable",
+      "protocols": ["OpenID Connect 1.0", "JWT", "JWKS"],
+      "evidence": "https://www.keycloak.org/documentation"
+    },
+    {
+      "id": "identity.oauth2.authorization",
+      "summary": "OAuth 2.0 authorization server supporting Authorization Code with PKCE, Client Credentials, Device Authorization, token introspection, and revocation.",
+      "maturity": "stable",
+      "protocols": ["OAuth 2.0", "PKCE"],
+      "evidence": "https://www.keycloak.org/documentation"
+    },
+    {
+      "id": "identity.authentication.methods",
+      "summary": "Configurable browser and API authentication supporting passwords, TOTP/WebAuthn passkeys, social/enterprise identity brokering, and SAML 2.0.",
+      "maturity": "stable",
+      "protocols": ["WebAuthn", "SAML 2.0", "LDAP"],
+      "evidence": "https://www.keycloak.org/documentation"
+    },
+    {
+      "id": "identity.rbac.multi-tenant",
+      "summary": "Multi-tenant realm isolation, Organizations, groups, composite realm/client roles, and fine-grained authorization services.",
+      "maturity": "stable",
+      "evidence": "https://www.keycloak.org/documentation"
+    },
+    {
+      "id": "observability.audit-log",
+      "summary": "Structured user login and administrative event logging with pluggable event listener SPIs.",
+      "maturity": "stable",
+      "evidence": "https://www.keycloak.org/documentation"
+    }
+  ],
+  "versioning": {
+    "scheme": "semver",
+    "latest": "26.8.4",
+    "latestStable": "26.8.4",
+    "versions": [
+      {
+        "version": "26.8.4",
+        "channel": "stable",
+        "releasedAt": "2026-12-21",
+        "sourceTag": "26.8.4",
+        "releaseUrl": "https://github.com/keycloak/keycloak/releases/tag/26.8.4",
+        "notes": "Verified stable release published on GitHub Releases and Quay.io."
+      },
+      {
+        "version": "26.8.3",
+        "channel": "stable",
+        "releasedAt": "2026-12-15",
+        "sourceTag": "26.8.3",
+        "releaseUrl": "https://github.com/keycloak/keycloak/releases/tag/26.8.3",
+        "notes": "Previous verified stable patch release in the 26.8 line."
+      }
+    ],
+    "policy": "Semantic Versioning with regular major/minor releases; pin exact container tags or digests in production."
+  },
+  "requirements": {
+    "runtimes": [
+      {
+        "name": "docker",
+        "required": false,
+        "notes": "Recommended via official Quay.io multi-arch OCI container image."
+      },
+      {
+        "name": "java",
+        "version": ">=21",
+        "required": false,
+        "notes": "Required only for bare-metal distribution outside the official OCI container."
+      }
+    ],
+    "platforms": [
+      "linux/amd64",
+      "linux/arm64",
+      "linux/ppc64le"
+    ],
+    "storage": [
+      "postgresql",
+      "mariadb",
+      "mysql"
+    ],
+    "resources": {
+      "recommendedMemoryMb": 1024,
+      "notes": "JVM-based Quarkus runtime; allocate external relational database and TLS termination for production deployments."
+    }
+  },
+  "dependencies": {
+    "required": [],
+    "optional": [],
+    "runtimeServices": [
+      {
+        "name": "postgresql",
+        "required": false,
+        "purpose": "Recommended persistent relational database for production deployments (dev mode uses embedded H2)."
+      }
+    ]
+  },
+  "compatibility": {
+    "standalone": true,
+    "ecosystemIndependent": true,
+    "protocols": [
+      "HTTP/1.1",
+      "OpenID Connect 1.0",
+      "OAuth 2.0",
+      "SAML 2.0",
+      "WebAuthn",
+      "LDAP"
+    ],
+    "standards": [
+      "OpenID Connect Core 1.0",
+      "RFC 6749 (OAuth 2.0)",
+      "RFC 7636 (PKCE)",
+      "SAML 2.0",
+      "OCI Image"
+    ],
+    "integratesWith": [],
+    "incompatibleWith": []
+  },
+  "distribution": {
+    "primary": "oci",
+    "installable": true,
+    "packages": [
+      {
+        "registryType": "oci",
+        "identifier": "quay.io/keycloak/keycloak",
+        "version": "26.8.4",
+        "registryUrl": "https://quay.io/repository/keycloak/keycloak",
+        "tags": ["26.8.4", "26.8", "latest"],
+        "platforms": ["linux/amd64", "linux/arm64", "linux/ppc64le"],
+        "runtimeHint": "docker",
+        "installCommand": "docker pull quay.io/keycloak/keycloak:26.8.4",
+        "role": "primary",
+        "digest": "sha256:d6fa62cdbf02f731d58ecc23d26dc90d3696a7bd839d6452189ad19b454bb165",
+        "notes": "Official Quarkus-based multi-arch container image hosted on Quay.io."
+      }
+    ],
+    "remotes": []
+  },
+  "interfaces": {
+    "documentation": {
+      "homepage": "https://www.keycloak.org",
+      "readme": "https://github.com/keycloak/keycloak/blob/main/README.md",
+      "llmsTxt": null,
+      "agentGuide": null,
+      "changelog": "https://github.com/keycloak/keycloak/releases",
+      "guides": [
+        {
+          "title": "Official Keycloak Documentation",
+          "url": "https://www.keycloak.org/documentation"
+        },
+        {
+          "title": "Keycloak Admin REST API Reference",
+          "url": "https://www.keycloak.org/docs-api/latest/rest-api/index.html"
+        }
+      ]
+    },
+    "apiContracts": [
+      {
+        "type": "oidc-discovery",
+        "specVersion": "1.0",
+        "endpointPath": "/realms/{realm}/.well-known/openid-configuration",
+        "description": "Standard per-realm OpenID Connect Discovery and JWKS metadata endpoints."
+      },
+      {
+        "type": "openapi",
+        "specVersion": "3.0",
+        "url": "https://www.keycloak.org/docs-api/latest/rest-api/index.html",
+        "description": "Keycloak Admin REST API documentation for managing realms, clients, organizations, users, and roles."
+      }
+    ],
+    "skills": []
+  },
+  "governance": {
+    "license": "Apache-2.0",
+    "licenseUrl": "https://github.com/keycloak/keycloak/blob/main/LICENSE.txt",
+    "noticeUrl": null,
+    "security": {
+      "policyUrl": "https://github.com/keycloak/keycloak/blob/main/SECURITY.md",
+      "advisoriesUrl": "https://github.com/keycloak/keycloak/security/advisories",
+      "threatModelUrl": null,
+      "externalAudit": false,
+      "knownLimitations": [
+        "Production deployments require an external relational database (e.g., PostgreSQL), HTTPS/TLS reverse proxy or native TLS, and hardened hostname configuration rather than start-dev mode.",
+        "KronRegistry has not independently verified a third-party security audit report for release 26.8.4; consult upstream Keycloak security advisories before production rollout."
+      ]
+    },
+    "validation": {
+      "status": "verified",
+      "level": "community",
+      "verifiedAt": "2026-12-27",
+      "verifiedBy": "cl.blandskron/kronregistry-maintainers",
+      "evidence": [
+        {
+          "kind": "repository",
+          "url": "https://github.com/keycloak/keycloak",
+          "summary": "Verified Apache-2.0 license (LICENSE.txt), SECURITY.md, and official CNCF/Keycloak repository metadata."
+        },
+        {
+          "kind": "release",
+          "url": "https://github.com/keycloak/keycloak/releases/tag/26.8.4",
+          "summary": "Verified stable release 26.8.4 published 2026-12-21 on GitHub Releases."
+        },
+        {
+          "kind": "registry",
+          "url": "https://quay.io/repository/keycloak/keycloak",
+          "summary": "Verified multi-arch OCI manifest list quay.io/keycloak/keycloak:26.8.4 (linux/amd64, linux/arm64, linux/ppc64le) with SHA-256 digest."
+        }
+      ]
+    }
+  },
+  "extensions": {}
+}

@@ -37,14 +37,29 @@ test('checkUpstreamReleases detects updates, up-to-date entries, first releases,
     if (url.includes('api.github.com/repos/Blandskron/KronMCP/releases')) {
       return jsonResponse({ message: 'rate limit' }, 403);
     }
+    if (url.includes('api.github.com/repos/keycloak/keycloak/releases')) {
+      return jsonResponse([{ tag_name: '26.8.4', draft: false }]);
+    }
+    if (url.includes('hub.docker.com/v2/repositories/qdrant/qdrant')) {
+      return jsonResponse({ results: [{ name: 'latest' }, { name: 'v1.21.0' }] });
+    }
+    if (url.includes('hub.docker.com/v2/repositories/valkey/valkey')) {
+      return jsonResponse({ results: [{ name: 'latest' }, { name: '9.2.2-alpine3.25' }] });
+    }
+    if (url.includes('api.github.com/repos/valkey-io/valkey/releases')) {
+      return jsonResponse([{ tag_name: '9.2.2', draft: false }]);
+    }
+    if (url.includes('hub.docker.com/v2/repositories/ollama/ollama')) {
+      return jsonResponse({ results: [{ name: 'latest' }, { name: '0.40.26' }] });
+    }
     return jsonResponse({}, 404);
   };
 
   const report = await checkUpstreamReleases(repoRoot, { fetch: mockFetch });
   assert.equal(report.autoMergeAllowed, false);
-  assert.equal(report.summary.total, 6);
+  assert.equal(report.summary.total, 10);
   assert.equal(report.summary.updatesAvailable, 2); // KronIAM 1.2.0 + KronDesignSystem 0.1.0-alpha.2
-  assert.equal(report.summary.upToDate, 2); // Agnara 1.0.4 + KronRAG 0.2.0
+  assert.equal(report.summary.upToDate, 6); // Agnara, KronRAG, Keycloak, Qdrant, Valkey, Ollama
   assert.equal(report.summary.unreleased, 1); // KronLLM []
   assert.equal(report.summary.failed, 1); // KronMCP 403 isolated cleanly
 
@@ -54,6 +69,10 @@ test('checkUpstreamReleases detects updates, up-to-date entries, first releases,
   assert.equal(byId.get('cl.blandskron/krondesignsystem').status, 'update-available');
   assert.equal(byId.get('cl.blandskron/agnara').status, 'up-to-date');
   assert.equal(byId.get('cl.blandskron/kronrag').status, 'up-to-date');
+  assert.equal(byId.get('org.keycloak/keycloak').status, 'up-to-date');
+  assert.equal(byId.get('tech.qdrant/qdrant').status, 'up-to-date');
+  assert.equal(byId.get('io.valkey/valkey').status, 'up-to-date');
+  assert.equal(byId.get('com.ollama/ollama').status, 'up-to-date');
   assert.equal(byId.get('cl.blandskron/kronllm').status, 'unreleased');
   assert.equal(byId.get('cl.blandskron/kronmcp').status, 'check-failed');
 });

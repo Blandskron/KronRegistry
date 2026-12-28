@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
-  "taxonomyVersion": "1.0.0",
-  "capabilityCount": 25,
+  "taxonomyVersion": "1.1.0",
+  "capabilityCount": 29,
   "capabilities": [
     {
       "id": "identity.authentication.methods",
@@ -17,6 +17,15 @@
           "installable": true,
           "manifestPath": "catalog/v1/components/cl.blandskron/kroniam/manifest.json",
           "manifestUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/components/cl.blandskron/kroniam/manifest.json"
+        },
+        {
+          "id": "org.keycloak/keycloak",
+          "displayName": "Keycloak",
+          "maturity": "stable",
+          "lifecycle": "stable",
+          "installable": true,
+          "manifestPath": "catalog/v1/components/org.keycloak/keycloak/manifest.json",
+          "manifestUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/components/org.keycloak/keycloak/manifest.json"
         }
       ]
     },
@@ -34,6 +43,15 @@
           "installable": true,
           "manifestPath": "catalog/v1/components/cl.blandskron/kroniam/manifest.json",
           "manifestUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/components/cl.blandskron/kroniam/manifest.json"
+        },
+        {
+          "id": "org.keycloak/keycloak",
+          "displayName": "Keycloak",
+          "maturity": "stable",
+          "lifecycle": "stable",
+          "installable": true,
+          "manifestPath": "catalog/v1/components/org.keycloak/keycloak/manifest.json",
+          "manifestUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/components/org.keycloak/keycloak/manifest.json"
         }
       ]
     },
@@ -51,6 +69,15 @@
           "installable": true,
           "manifestPath": "catalog/v1/components/cl.blandskron/kroniam/manifest.json",
           "manifestUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/components/cl.blandskron/kroniam/manifest.json"
+        },
+        {
+          "id": "org.keycloak/keycloak",
+          "displayName": "Keycloak",
+          "maturity": "stable",
+          "lifecycle": "stable",
+          "installable": true,
+          "manifestPath": "catalog/v1/components/org.keycloak/keycloak/manifest.json",
+          "manifestUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/components/org.keycloak/keycloak/manifest.json"
         }
       ]
     },
@@ -68,6 +95,32 @@
           "installable": true,
           "manifestPath": "catalog/v1/components/cl.blandskron/kroniam/manifest.json",
           "manifestUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/components/cl.blandskron/kroniam/manifest.json"
+        },
+        {
+          "id": "org.keycloak/keycloak",
+          "displayName": "Keycloak",
+          "maturity": "stable",
+          "lifecycle": "stable",
+          "installable": true,
+          "manifestPath": "catalog/v1/components/org.keycloak/keycloak/manifest.json",
+          "manifestUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/components/org.keycloak/keycloak/manifest.json"
+        }
+      ]
+    },
+    {
+      "id": "llm.inference.local",
+      "domain": "llm-gateway",
+      "title": "Self-Hosted Local LLM & Embedding Inference",
+      "description": "Runs open-weight language and embedding models locally and serves inference requests over HTTP APIs.",
+      "components": [
+        {
+          "id": "com.ollama/ollama",
+          "displayName": "Ollama",
+          "maturity": "beta",
+          "lifecycle": "beta",
+          "installable": true,
+          "manifestPath": "catalog/v1/components/com.ollama/ollama/manifest.json",
+          "manifestUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/components/com.ollama/ollama/manifest.json"
         }
       ]
     },
@@ -85,6 +138,15 @@
           "installable": false,
           "manifestPath": "catalog/v1/components/cl.blandskron/kronllm/manifest.json",
           "manifestUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/components/cl.blandskron/kronllm/manifest.json"
+        },
+        {
+          "id": "com.ollama/ollama",
+          "displayName": "Ollama",
+          "maturity": "beta",
+          "lifecycle": "beta",
+          "installable": true,
+          "manifestPath": "catalog/v1/components/com.ollama/ollama/manifest.json",
+          "manifestUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/components/com.ollama/ollama/manifest.json"
         }
       ]
     },
@@ -136,6 +198,15 @@
           "installable": true,
           "manifestPath": "catalog/v1/components/cl.blandskron/kroniam/manifest.json",
           "manifestUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/components/cl.blandskron/kroniam/manifest.json"
+        },
+        {
+          "id": "org.keycloak/keycloak",
+          "displayName": "Keycloak",
+          "maturity": "stable",
+          "lifecycle": "stable",
+          "installable": true,
+          "manifestPath": "catalog/v1/components/org.keycloak/keycloak/manifest.json",
+          "manifestUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/components/org.keycloak/keycloak/manifest.json"
         }
       ]
     },
@@ -162,6 +233,15 @@
           "installable": true,
           "manifestPath": "catalog/v1/components/cl.blandskron/kronrag/manifest.json",
           "manifestUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/components/cl.blandskron/kronrag/manifest.json"
+        },
+        {
+          "id": "tech.qdrant/qdrant",
+          "displayName": "Qdrant",
+          "maturity": "stable",
+          "lifecycle": "stable",
+          "installable": true,
+          "manifestPath": "catalog/v1/components/tech.qdrant/qdrant/manifest.json",
+          "manifestUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/components/tech.qdrant/qdrant/manifest.json"
         }
       ]
     },
@@ -264,6 +344,15 @@
           "installable": true,
           "manifestPath": "catalog/v1/components/cl.blandskron/kronrag/manifest.json",
           "manifestUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/components/cl.blandskron/kronrag/manifest.json"
+        },
+        {
+          "id": "tech.qdrant/qdrant",
+          "displayName": "Qdrant",
+          "maturity": "stable",
+          "lifecycle": "stable",
+          "installable": true,
+          "manifestPath": "catalog/v1/components/tech.qdrant/qdrant/manifest.json",
+          "manifestUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/components/tech.qdrant/qdrant/manifest.json"
         }
       ]
     },
@@ -383,6 +472,57 @@
           "installable": true,
           "manifestPath": "catalog/v1/components/cl.blandskron/kronrag/manifest.json",
           "manifestUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/components/cl.blandskron/kronrag/manifest.json"
+        }
+      ]
+    },
+    {
+      "id": "storage.cache.key-value",
+      "domain": "data-storage",
+      "title": "In-Memory Key-Value Data Store & Cache",
+      "description": "Provides low-latency in-memory key-value data structures, caching, optional persistence, replication, and clustering.",
+      "components": [
+        {
+          "id": "io.valkey/valkey",
+          "displayName": "Valkey",
+          "maturity": "stable",
+          "lifecycle": "stable",
+          "installable": true,
+          "manifestPath": "catalog/v1/components/io.valkey/valkey/manifest.json",
+          "manifestUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/components/io.valkey/valkey/manifest.json"
+        }
+      ]
+    },
+    {
+      "id": "storage.pubsub.streams",
+      "domain": "data-storage",
+      "title": "In-Memory Pub/Sub & Event Streams",
+      "description": "Supports publish/subscribe messaging channels and append-only ordered event streams.",
+      "components": [
+        {
+          "id": "io.valkey/valkey",
+          "displayName": "Valkey",
+          "maturity": "stable",
+          "lifecycle": "stable",
+          "installable": true,
+          "manifestPath": "catalog/v1/components/io.valkey/valkey/manifest.json",
+          "manifestUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/components/io.valkey/valkey/manifest.json"
+        }
+      ]
+    },
+    {
+      "id": "storage.vector.search",
+      "domain": "data-storage",
+      "title": "Vector Similarity Indexing & Filtered Search",
+      "description": "Stores high-dimensional dense and sparse vectors with approximate nearest-neighbor indexing and payload filtering.",
+      "components": [
+        {
+          "id": "tech.qdrant/qdrant",
+          "displayName": "Qdrant",
+          "maturity": "stable",
+          "lifecycle": "stable",
+          "installable": true,
+          "manifestPath": "catalog/v1/components/tech.qdrant/qdrant/manifest.json",
+          "manifestUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/components/tech.qdrant/qdrant/manifest.json"
         }
       ]
     },

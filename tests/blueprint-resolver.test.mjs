@@ -124,6 +124,32 @@ test('swapping a Kron component in a blueprint slot for a conforming third-party
   ]);
 });
 
+test('swapping KronIAM for real catalog third-party org.keycloak/keycloak in authenticated-rag-service resolves cleanly', async () => {
+  const swapped = await resolveRegistryBlueprint(repoRoot, 'cl.blandskron/authenticated-rag-service', {
+    strictInstallable: true,
+    slotOverrides: {
+      'identity-provider': 'org.keycloak/keycloak@>=26.0.0',
+    },
+  });
+
+  assert.equal(swapped.ok, true, JSON.stringify(swapped.conflicts));
+  const idSlot = swapped.slotBindings.find((s) => s.slotId === 'identity-provider');
+  assert.equal(idSlot.source, 'override');
+  assert.equal(idSlot.componentId, 'org.keycloak/keycloak');
+  assert.equal(idSlot.satisfied, true);
+  assert.deepEqual(
+    swapped.resolution.installOrder.map((i) => [i.id, i.resolvedVersion]),
+    [
+      ['cl.blandskron/kronrag', '0.2.0'],
+      ['org.keycloak/keycloak', '26.8.4'],
+    ],
+  );
+  assert.deepEqual(swapped.resolution.platformCompatibility.commonContainerPlatforms, [
+    'linux/amd64',
+    'linux/arm64',
+  ]);
+});
+
 test('rejects non-conforming slot substitution and unknown slot names', async () => {
   const badCap = await resolveRegistryBlueprint(repoRoot, 'cl.blandskron/authenticated-rag-service', {
     slotOverrides: {

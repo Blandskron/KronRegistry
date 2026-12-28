@@ -32,9 +32,10 @@ Future work prioritizes real catalog utility while keeping static JSON endpoints
 
 ### Track B — Community Adoption & Official Distribution
 
-- Cut the first stable tagged release (`v1.0.0`) after maintainer review of the closed Stage 1 surface.
+- **Done (first third-party wave on `develop`):** Onboarded four verified third-party open-source infrastructure components (`org.keycloak/keycloak`, `tech.qdrant/qdrant`, `io.valkey/valkey`, `com.ollama/ollama`) across four external reverse-DNS namespaces, enabling live cross-provider slot substitution (e.g., swapping `cl.blandskron/kroniam` for `org.keycloak/keycloak` in `authenticated-rag-service`).
+- Cut the first stable tagged release (`v1.0.0`) after maintainer review and merge to `main`.
 - Register KronRegistry's read-only MCP server (`server.json`) in the upstream official MCP Registry once maintainer release authorization is granted.
-- Onboard external open-source component manifests (`io.github.<owner>/*` and domain reverse-DNS namespaces) and federated third-party static registries per [docs/GOVERNANCE.md](docs/GOVERNANCE.md).
+- Continue onboarding external open-source component manifests (`io.github.<owner>/*` and domain reverse-DNS namespaces) and federated third-party static registries per [docs/GOVERNANCE.md](docs/GOVERNANCE.md).
 
 ### Track C — Adoption-Gated Infrastructure Scaling (Deferred)
 

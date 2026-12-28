@@ -27,7 +27,7 @@ test('read-only HTTP API conforms to OpenAPI 3.1.0, caching (ETag/304), security
     assert.ok(healthRes.headers.get('content-security-policy').includes("default-src 'self'"));
     const health = await healthRes.json();
     assert.equal(health.status, 'ok');
-    assert.equal(health.components, 6);
+    assert.equal(health.components, 10);
     assert.equal(health.blueprints, 2);
 
     const openApiRes = await fetch(`${origin}/api/v1/openapi.json`);
@@ -47,8 +47,11 @@ test('read-only HTTP API conforms to OpenAPI 3.1.0, caching (ETag/304), security
     const etag = firstCompRes.headers.get('etag');
     assert.ok(etag && etag.startsWith('"'));
     const compData = await firstCompRes.json();
-    assert.equal(compData.total, 1);
-    assert.equal(compData.matches[0].id, 'cl.blandskron/kroniam');
+    assert.equal(compData.total, 2);
+    assert.deepEqual(
+      compData.matches.map((m) => m.id).sort(),
+      ['cl.blandskron/kroniam', 'org.keycloak/keycloak'],
+    );
 
     const cachedRes = await fetch(
       `${origin}/api/v1/components?capability=identity.oidc.provider&installable=true`,
@@ -107,7 +110,7 @@ test('read-only HTTP API conforms to OpenAPI 3.1.0, caching (ETag/304), security
 
     const staticIndexRes = await fetch(`${origin}/registry/v1/index.json`);
     assert.equal(staticIndexRes.status, 200);
-    assert.equal((await staticIndexRes.json()).componentCount, 6);
+    assert.equal((await staticIndexRes.json()).componentCount, 10);
 
     // 9. Concurrent read burst (50 parallel requests)
     const burst = await Promise.all(

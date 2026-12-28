@@ -1,0 +1,205 @@
+{
+  "$schema": "../../../../../schemas/v1/component.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "io.valkey/valkey",
+  "namespace": "io.valkey",
+  "name": "valkey",
+  "displayName": "Valkey",
+  "summary": "Linux Foundation open-source in-memory key-value data store, cache, pub/sub broker, and streams engine licensed under BSD-3-Clause.",
+  "description": "Valkey is a high-performance, Linux Foundation-hosted open-source key-value data structure store forked from Redis 7.2.4 under the permissive BSD-3-Clause license. It supports rich in-memory data structures, optional RDB/AOF durability, RESP2/RESP3 wire protocols, pub/sub channels, streams, TLS, ACLs, replication, Sentinel high availability, and horizontal clustering.",
+  "category": "data-storage",
+  "tags": [
+    "cache",
+    "key-value",
+    "in-memory",
+    "resp3",
+    "pubsub",
+    "streams",
+    "linux-foundation",
+    "self-hosted"
+  ],
+  "componentType": "service",
+  "lifecycle": "stable",
+  "vendor": {
+    "name": "Valkey (Linux Foundation)",
+    "url": "https://valkey.io",
+    "repository": "https://github.com/valkey-io/valkey",
+    "maintainers": [
+      {
+        "name": "Valkey Technical Steering Committee",
+        "url": "https://github.com/valkey-io"
+      }
+    ]
+  },
+  "capabilities": [
+    {
+      "id": "storage.cache.key-value",
+      "summary": "Low-latency in-memory key-value store supporting strings, hashes, lists, sets, sorted sets, bitmaps, RDB/AOF persistence, replication, and clustering.",
+      "maturity": "stable",
+      "protocols": ["RESP2", "RESP3"],
+      "evidence": "https://valkey.io/docs/"
+    },
+    {
+      "id": "storage.pubsub.streams",
+      "summary": "Native publish/subscribe messaging channels and append-only consumer-group streams over RESP2/RESP3.",
+      "maturity": "stable",
+      "protocols": ["RESP2", "RESP3"],
+      "evidence": "https://valkey.io/commands/"
+    }
+  ],
+  "versioning": {
+    "scheme": "semver",
+    "latest": "9.2.2",
+    "latestStable": "9.2.2",
+    "versions": [
+      {
+        "version": "9.2.2",
+        "channel": "stable",
+        "releasedAt": "2026-12-09",
+        "sourceTag": "9.2.2",
+        "releaseUrl": "https://github.com/valkey-io/valkey/releases/tag/9.2.2",
+        "notes": "Verified latest stable 9.2 release published on GitHub Releases and Docker Hub."
+      },
+      {
+        "version": "9.1.5",
+        "channel": "stable",
+        "releasedAt": "2026-12-09",
+        "sourceTag": "9.1.5",
+        "releaseUrl": "https://github.com/valkey-io/valkey/releases/tag/9.1.5",
+        "notes": "Verified stable maintenance release in the 9.1 series."
+      },
+      {
+        "version": "8.1.13",
+        "channel": "stable",
+        "releasedAt": "2026-12-09",
+        "sourceTag": "8.1.13",
+        "releaseUrl": "https://github.com/valkey-io/valkey/releases/tag/8.1.13",
+        "notes": "Verified stable maintenance release in the 8.1 series."
+      }
+    ],
+    "policy": "Semantic Versioning with parallel maintained stable minor lines; pin exact tags in production."
+  },
+  "requirements": {
+    "runtimes": [
+      {
+        "name": "docker",
+        "required": false,
+        "notes": "Official multi-arch OCI container image on Docker Hub; can also be built from C source on Linux/macOS."
+      }
+    ],
+    "platforms": [
+      "linux/amd64",
+      "linux/arm64",
+      "linux/ppc64le",
+      "linux/arm"
+    ],
+    "storage": [
+      "in-memory",
+      "local-disk"
+    ],
+    "resources": {
+      "recommendedMemoryMb": 256,
+      "notes": "In-memory workload sizing depends directly on dataset size, eviction policy (maxmemory), and AOF/RDB fork overhead."
+    }
+  },
+  "dependencies": {
+    "required": [],
+    "optional": [],
+    "runtimeServices": []
+  },
+  "compatibility": {
+    "standalone": true,
+    "ecosystemIndependent": true,
+    "protocols": [
+      "RESP2",
+      "RESP3",
+      "TLS"
+    ],
+    "standards": [
+      "RESP2",
+      "RESP3",
+      "OCI Image"
+    ],
+    "integratesWith": [],
+    "incompatibleWith": []
+  },
+  "distribution": {
+    "primary": "oci",
+    "installable": true,
+    "packages": [
+      {
+        "registryType": "oci",
+        "identifier": "docker.io/valkey/valkey",
+        "version": "9.2.2",
+        "registryUrl": "https://hub.docker.com/r/valkey/valkey",
+        "tags": ["9.2.2", "9.2.2-alpine3.25", "latest"],
+        "platforms": ["linux/amd64", "linux/arm64", "linux/ppc64le", "linux/arm"],
+        "runtimeHint": "docker",
+        "installCommand": "docker pull docker.io/valkey/valkey:9.2.2",
+        "role": "primary",
+        "notes": "Official Valkey multi-arch container image (port 6379)."
+      }
+    ],
+    "remotes": []
+  },
+  "interfaces": {
+    "documentation": {
+      "homepage": "https://valkey.io",
+      "readme": "https://github.com/valkey-io/valkey/blob/unstable/README.md",
+      "llmsTxt": null,
+      "agentGuide": null,
+      "changelog": "https://github.com/valkey-io/valkey/releases",
+      "guides": [
+        {
+          "title": "Valkey Documentation",
+          "url": "https://valkey.io/docs/"
+        },
+        {
+          "title": "Valkey Command Reference",
+          "url": "https://valkey.io/commands/"
+        }
+      ]
+    },
+    "apiContracts": [],
+    "skills": []
+  },
+  "governance": {
+    "license": "BSD-3-Clause",
+    "licenseUrl": "https://github.com/valkey-io/valkey/blob/unstable/COPYING",
+    "noticeUrl": null,
+    "security": {
+      "policyUrl": "https://github.com/valkey-io/valkey/blob/unstable/SECURITY.md",
+      "advisoriesUrl": "https://github.com/valkey-io/valkey/security/advisories",
+      "threatModelUrl": null,
+      "externalAudit": false,
+      "knownLimitations": [
+        "Valkey is designed for trusted private networks; enable ACL authentication, TLS, and protected-mode bindings rather than exposing port 6379 directly to the public internet.",
+        "KronRegistry has not independently verified a third-party security audit report for release 9.2.2; review upstream Valkey security advisories before deployment."
+      ]
+    },
+    "validation": {
+      "status": "verified",
+      "level": "community",
+      "verifiedAt": "2026-12-27",
+      "verifiedBy": "cl.blandskron/kronregistry-maintainers",
+      "evidence": [
+        {
+          "kind": "repository",
+          "url": "https://github.com/valkey-io/valkey",
+          "summary": "Verified BSD-3-Clause license (COPYING), SECURITY.md, and official Linux Foundation Valkey repository."
+        },
+        {
+          "kind": "release",
+          "url": "https://github.com/valkey-io/valkey/releases/tag/9.2.2",
+          "summary": "Verified stable release 9.2.2 published 2026-12-09 on GitHub Releases."
+        },
+        {
+          "kind": "registry",
+          "url": "https://hub.docker.com/r/valkey/valkey",
+          "summary": "Verified Docker Hub multi-arch OCI tag valkey/valkey:9.2.2 (linux/amd64, linux/arm64, linux/ppc64le, linux/arm)."
+        }
+      ]
+    }
+  },
+  "extensions": {}
+}
