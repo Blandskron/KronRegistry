@@ -11,16 +11,8 @@
   },
   "packages": [
     {
-      "registryType": "git",
-      "identifier": "https://github.com/Blandskron/KronRegistry.git",
-      "version": "1.0.0",
-      "runtimeHint": "node",
-      "runtimeArguments": [
-        {
-          "type": "positional",
-          "value": "scripts/mcp-server.mjs"
-        }
-      ],
+      "registryType": "oci",
+      "identifier": "ghcr.io/blandskron/kronregistry:1.0.0",
       "transport": {
         "type": "stdio"
       }
