@@ -1,8 +1,8 @@
 {
   "$schema": "../../schemas/v1/search-index.schema.json",
   "schemaVersion": "1.0.0",
-  "taxonomyVersion": "1.1.0",
-  "documentCount": 10,
+  "taxonomyVersion": "1.2.0",
+  "documentCount": 14,
   "facets": {
     "categories": [
       {
@@ -15,6 +15,10 @@
       },
       {
         "value": "design-system",
+        "count": 1
+      },
+      {
+        "value": "developer-tools",
         "count": 1
       },
       {
@@ -32,6 +36,14 @@
       {
         "value": "mcp-gateway",
         "count": 1
+      },
+      {
+        "value": "observability",
+        "count": 1
+      },
+      {
+        "value": "security",
+        "count": 2
       }
     ],
     "capabilities": [
@@ -69,11 +81,15 @@
       },
       {
         "value": "observability.audit-log",
-        "count": 2
+        "count": 4
+      },
+      {
+        "value": "observability.metrics.monitoring",
+        "count": 1
       },
       {
         "value": "observability.telemetry.hooks",
-        "count": 3
+        "count": 6
       },
       {
         "value": "operations.backup-restore",
@@ -124,7 +140,19 @@
         "count": 1
       },
       {
+        "value": "security.artifact.signing",
+        "count": 1
+      },
+      {
+        "value": "security.policy.enforcement",
+        "count": 1
+      },
+      {
         "value": "security.privacy.redaction",
+        "count": 1
+      },
+      {
+        "value": "security.secrets.management",
         "count": 1
       },
       {
@@ -167,13 +195,13 @@
       },
       {
         "value": "stable",
-        "count": 5
+        "count": 9
       }
     ],
     "licenses": [
       {
         "value": "Apache-2.0",
-        "count": 7
+        "count": 10
       },
       {
         "value": "BSD-3-Clause",
@@ -182,6 +210,10 @@
       {
         "value": "MIT",
         "count": 2
+      },
+      {
+        "value": "MPL-2.0",
+        "count": 1
       }
     ],
     "protocols": [
@@ -207,7 +239,7 @@
       },
       {
         "value": "HTTP/1.1",
-        "count": 3
+        "count": 6
       },
       {
         "value": "HTTP/ASGI",
@@ -218,8 +250,12 @@
         "count": 2
       },
       {
-        "value": "JSON",
+        "value": "HTTPS",
         "count": 1
+      },
+      {
+        "value": "JSON",
+        "count": 3
       },
       {
         "value": "JWKS",
@@ -227,7 +263,7 @@
       },
       {
         "value": "JWT",
-        "count": 1
+        "count": 2
       },
       {
         "value": "LDAP",
@@ -247,6 +283,10 @@
       },
       {
         "value": "OAuth 2.0 (Authorization Code + PKCE S256)",
+        "count": 1
+      },
+      {
+        "value": "OCI Distribution",
         "count": 1
       },
       {
@@ -279,7 +319,11 @@
       },
       {
         "value": "OpenID Connect 1.0",
-        "count": 2
+        "count": 4
+      },
+      {
+        "value": "OpenMetrics",
+        "count": 1
       },
       {
         "value": "OpenTelemetry API",
@@ -287,7 +331,7 @@
       },
       {
         "value": "OpenTelemetry OTLP",
-        "count": 1
+        "count": 2
       },
       {
         "value": "PKCE",
@@ -299,7 +343,11 @@
       },
       {
         "value": "Prometheus",
-        "count": 2
+        "count": 5
+      },
+      {
+        "value": "PromQL",
+        "count": 1
       },
       {
         "value": "RESP2",
@@ -322,8 +370,16 @@
         "count": 1
       },
       {
-        "value": "TLS",
+        "value": "Sigstore Bundle",
         "count": 1
+      },
+      {
+        "value": "Syslog",
+        "count": 1
+      },
+      {
+        "value": "TLS",
+        "count": 2
       },
       {
         "value": "TOTP/MFA",
@@ -341,7 +397,7 @@
       },
       {
         "value": "docker",
-        "count": 8
+        "count": 11
       },
       {
         "value": "java",
@@ -349,6 +405,10 @@
       },
       {
         "value": "node",
+        "count": 1
+      },
+      {
+        "value": "os-binary",
         "count": 1
       },
       {
@@ -367,7 +427,7 @@
       },
       {
         "value": "github-release",
-        "count": 2
+        "count": 3
       },
       {
         "value": "npm",
@@ -375,7 +435,7 @@
       },
       {
         "value": "oci",
-        "count": 6
+        "count": 9
       },
       {
         "value": "pypi",
@@ -384,19 +444,35 @@
     ],
     "platforms": [
       {
-        "value": "linux/amd64",
-        "count": 8
-      },
-      {
-        "value": "linux/arm",
+        "value": "darwin/amd64",
         "count": 1
       },
       {
+        "value": "darwin/arm64",
+        "count": 1
+      },
+      {
+        "value": "linux/amd64",
+        "count": 12
+      },
+      {
+        "value": "linux/arm",
+        "count": 3
+      },
+      {
         "value": "linux/arm64",
-        "count": 8
+        "count": 12
       },
       {
         "value": "linux/ppc64le",
+        "count": 4
+      },
+      {
+        "value": "linux/riscv64",
+        "count": 2
+      },
+      {
+        "value": "linux/s390x",
         "count": 2
       },
       {
@@ -405,6 +481,10 @@
       },
       {
         "value": "web-browser",
+        "count": 1
+      },
+      {
+        "value": "windows/amd64",
         "count": 1
       }
     ]
@@ -1806,6 +1886,298 @@
       "manifestUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/components/com.ollama/ollama/manifest.json"
     },
     {
+      "id": "io.github.sigstore/cosign",
+      "namespace": "io.github.sigstore",
+      "name": "cosign",
+      "displayName": "Sigstore Cosign",
+      "summary": "Open-source CLI for cryptographically signing and verifying OCI container images, release binaries, SBOMs, and supply-chain attestations.",
+      "category": "developer-tools",
+      "componentType": "cli",
+      "lifecycle": "stable",
+      "installable": true,
+      "standalone": true,
+      "ecosystemIndependent": true,
+      "latest": "3.1.7",
+      "latestStable": "3.1.7",
+      "license": "Apache-2.0",
+      "validationStatus": "verified",
+      "validationLevel": "community",
+      "capabilities": [
+        "security.artifact.signing"
+      ],
+      "protocols": [
+        "HTTPS",
+        "OCI Distribution",
+        "OpenID Connect 1.0",
+        "Sigstore Bundle"
+      ],
+      "standards": [
+        "CycloneDX",
+        "OCI Image",
+        "SPDX",
+        "Sigstore Bundle",
+        "in-toto Attestation"
+      ],
+      "runtimes": [
+        "os-binary"
+      ],
+      "platforms": [
+        "darwin/amd64",
+        "darwin/arm64",
+        "linux/amd64",
+        "linux/arm64",
+        "windows/amd64"
+      ],
+      "distributionTypes": [
+        "github-release"
+      ],
+      "tags": [
+        "cli",
+        "oci",
+        "openssf",
+        "sbom",
+        "signing",
+        "sigstore",
+        "supply-chain",
+        "verification"
+      ],
+      "tokens": [
+        "1.0",
+        "air",
+        "air-gapped",
+        "and",
+        "apache",
+        "apache-2.0",
+        "archive",
+        "artifact",
+        "attestation",
+        "attestations",
+        "based",
+        "binaries",
+        "binary",
+        "blobs",
+        "bundle",
+        "bundles",
+        "certificates",
+        "chain",
+        "cli",
+        "connect",
+        "container",
+        "cosign",
+        "cryptographic",
+        "cryptographically",
+        "cyclonedx",
+        "developer",
+        "developer-tools",
+        "distribution",
+        "ephemeral",
+        "for",
+        "foundation",
+        "fulcio",
+        "gapped",
+        "github",
+        "github-release",
+        "hardware",
+        "https",
+        "image",
+        "images",
+        "in",
+        "in-toto",
+        "io",
+        "io.github.sigstore",
+        "is",
+        "it",
+        "key",
+        "key-based",
+        "keyless",
+        "keys",
+        "kms",
+        "linux",
+        "logs",
+        "oci",
+        "oidc",
+        "open",
+        "open-source",
+        "openid",
+        "openssf",
+        "or",
+        "os",
+        "os-binary",
+        "project",
+        "provenance",
+        "providing",
+        "rekor",
+        "release",
+        "sbom",
+        "sboms",
+        "security",
+        "security.artifact.signing",
+        "signing",
+        "signs",
+        "sigstore",
+        "software",
+        "source",
+        "spdx",
+        "stable",
+        "supply",
+        "supply-chain",
+        "supports",
+        "tools",
+        "toto",
+        "transparency",
+        "using",
+        "verification",
+        "verifies",
+        "verifying",
+        "workflows"
+      ],
+      "manifestPath": "catalog/v1/components/io.github.sigstore/cosign/manifest.json",
+      "manifestUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/components/io.github.sigstore/cosign/manifest.json"
+    },
+    {
+      "id": "io.prometheus/prometheus",
+      "namespace": "io.prometheus",
+      "name": "prometheus",
+      "displayName": "Prometheus",
+      "summary": "CNCF graduated open-source time-series metrics monitoring system, PromQL query engine, and alerting server.",
+      "category": "observability",
+      "componentType": "service",
+      "lifecycle": "stable",
+      "installable": true,
+      "standalone": true,
+      "ecosystemIndependent": true,
+      "latest": "3.17.0",
+      "latestStable": "3.17.0",
+      "license": "Apache-2.0",
+      "validationStatus": "verified",
+      "validationLevel": "community",
+      "capabilities": [
+        "observability.metrics.monitoring",
+        "observability.telemetry.hooks"
+      ],
+      "protocols": [
+        "HTTP/1.1",
+        "OpenMetrics",
+        "OpenTelemetry OTLP",
+        "PromQL",
+        "Prometheus"
+      ],
+      "standards": [
+        "OCI Image",
+        "OpenMetrics 1.0",
+        "OpenTelemetry OTLP"
+      ],
+      "runtimes": [
+        "docker"
+      ],
+      "platforms": [
+        "linux/amd64",
+        "linux/arm",
+        "linux/arm64",
+        "linux/ppc64le",
+        "linux/riscv64",
+        "linux/s390x"
+      ],
+      "distributionTypes": [
+        "oci"
+      ],
+      "tags": [
+        "alerting",
+        "cncf",
+        "metrics",
+        "monitoring",
+        "observability",
+        "openmetrics",
+        "promql",
+        "self-hosted"
+      ],
+      "tokens": [
+        "1.0",
+        "1.1",
+        "alerting",
+        "and",
+        "apache",
+        "apache-2.0",
+        "api",
+        "based",
+        "cncf",
+        "dimensional",
+        "docker",
+        "endpoints",
+        "engine",
+        "evaluates",
+        "evaluation",
+        "exposes",
+        "exposition",
+        "graduated",
+        "hooks",
+        "hosted",
+        "http",
+        "image",
+        "in",
+        "ingestion",
+        "ingests",
+        "interoperates",
+        "io",
+        "io.prometheus",
+        "is",
+        "it",
+        "local",
+        "metric",
+        "metrics",
+        "monitoring",
+        "natively",
+        "observability",
+        "observability.metrics.monitoring",
+        "observability.telemetry.hooks",
+        "oci",
+        "open",
+        "open-source",
+        "openmetrics",
+        "opentelemetry",
+        "otlp",
+        "over",
+        "prometheus",
+        "promql",
+        "pull",
+        "pull-based",
+        "queries",
+        "query",
+        "querying",
+        "receiver",
+        "recording",
+        "remote",
+        "remote-write",
+        "rule",
+        "rules",
+        "scrapes",
+        "scraping",
+        "self",
+        "self-hosted",
+        "self-monitoring",
+        "series",
+        "server",
+        "service",
+        "source",
+        "stable",
+        "storage",
+        "stores",
+        "support",
+        "system",
+        "systems",
+        "telemetry",
+        "them",
+        "time",
+        "time-series",
+        "toolkit",
+        "tsdb",
+        "with",
+        "write"
+      ],
+      "manifestPath": "catalog/v1/components/io.prometheus/prometheus/manifest.json",
+      "manifestUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/components/io.prometheus/prometheus/manifest.json"
+    },
+    {
       "id": "io.valkey/valkey",
       "namespace": "io.valkey",
       "name": "valkey",
@@ -2160,6 +2532,361 @@
       ],
       "manifestPath": "catalog/v1/components/org.keycloak/keycloak/manifest.json",
       "manifestUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/components/org.keycloak/keycloak/manifest.json"
+    },
+    {
+      "id": "org.openbao/openbao",
+      "namespace": "org.openbao",
+      "name": "openbao",
+      "displayName": "OpenBao",
+      "summary": "Linux Foundation open-source secrets management, encryption-as-a-service, and identity-based access control server licensed under MPL-2.0.",
+      "category": "security",
+      "componentType": "service",
+      "lifecycle": "stable",
+      "installable": true,
+      "standalone": true,
+      "ecosystemIndependent": true,
+      "latest": "2.7.4",
+      "latestStable": "2.7.4",
+      "license": "MPL-2.0",
+      "validationStatus": "verified",
+      "validationLevel": "community",
+      "capabilities": [
+        "observability.audit-log",
+        "observability.telemetry.hooks",
+        "security.secrets.management"
+      ],
+      "protocols": [
+        "HTTP/1.1",
+        "JSON",
+        "JWT",
+        "OpenID Connect 1.0",
+        "Prometheus",
+        "Syslog",
+        "TLS"
+      ],
+      "standards": [
+        "OCI Image",
+        "OpenAPI 3.0"
+      ],
+      "runtimes": [
+        "docker"
+      ],
+      "platforms": [
+        "linux/amd64",
+        "linux/arm",
+        "linux/arm64",
+        "linux/ppc64le",
+        "linux/riscv64",
+        "linux/s390x"
+      ],
+      "distributionTypes": [
+        "oci"
+      ],
+      "tags": [
+        "encryption",
+        "kms",
+        "linux-foundation",
+        "openssf",
+        "pki",
+        "secrets-management",
+        "security",
+        "self-hosted"
+      ],
+      "tokens": [
+        "1.0",
+        "1.1",
+        "3.0",
+        "access",
+        "acl",
+        "and",
+        "approle",
+        "as",
+        "at",
+        "audit",
+        "authenticated",
+        "authentication",
+        "based",
+        "ca",
+        "certificate",
+        "cloud",
+        "compatible",
+        "connect",
+        "control",
+        "credentials",
+        "database",
+        "devices",
+        "docker",
+        "dynamic",
+        "encrypted",
+        "encryption",
+        "encryption-as-a-service",
+        "engine",
+        "every",
+        "exposes",
+        "fields",
+        "file",
+        "fine",
+        "fine-grained",
+        "for",
+        "forked",
+        "foundation",
+        "grained",
+        "hashed",
+        "hmac",
+        "hmac-hashed",
+        "hooks",
+        "hosted",
+        "http",
+        "identity",
+        "identity-based",
+        "image",
+        "internal",
+        "is",
+        "issuance",
+        "it",
+        "json",
+        "jwt",
+        "key",
+        "key-value",
+        "kms",
+        "kubernetes",
+        "kv",
+        "lease",
+        "leases",
+        "license",
+        "licensed",
+        "lifecycle",
+        "linux",
+        "linux-foundation",
+        "lived",
+        "log",
+        "logging",
+        "management",
+        "methods",
+        "metrics",
+        "monitoring",
+        "mpl",
+        "mpl-2.0",
+        "observability",
+        "observability.audit-log",
+        "observability.telemetry.hooks",
+        "oci",
+        "oidc",
+        "open",
+        "open-source",
+        "openapi",
+        "openbao",
+        "openid",
+        "openssf",
+        "org",
+        "org.openbao",
+        "pki",
+        "platform",
+        "pluggable",
+        "policies",
+        "prometheus",
+        "prometheus-compatible",
+        "provides",
+        "recording",
+        "request",
+        "response",
+        "revocation",
+        "seal",
+        "secrets",
+        "secrets-management",
+        "security",
+        "security.secrets.management",
+        "self",
+        "self-hosted",
+        "sensitive",
+        "server",
+        "service",
+        "short",
+        "short-lived",
+        "socket",
+        "source",
+        "stable",
+        "state",
+        "storage",
+        "structured",
+        "sys",
+        "syslog",
+        "telemetry",
+        "the",
+        "tls",
+        "tokens",
+        "transit",
+        "under",
+        "v1",
+        "value",
+        "with"
+      ],
+      "manifestPath": "catalog/v1/components/org.openbao/openbao/manifest.json",
+      "manifestUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/components/org.openbao/openbao/manifest.json"
+    },
+    {
+      "id": "org.openpolicyagent/opa",
+      "namespace": "org.openpolicyagent",
+      "name": "opa",
+      "displayName": "Open Policy Agent (OPA)",
+      "summary": "CNCF graduated open-source general-purpose policy engine evaluating declarative Rego authorization and compliance policies.",
+      "category": "security",
+      "componentType": "service",
+      "lifecycle": "stable",
+      "installable": true,
+      "standalone": true,
+      "ecosystemIndependent": true,
+      "latest": "1.23.3",
+      "latestStable": "1.23.3",
+      "license": "Apache-2.0",
+      "validationStatus": "verified",
+      "validationLevel": "community",
+      "capabilities": [
+        "observability.audit-log",
+        "observability.telemetry.hooks",
+        "security.policy.enforcement"
+      ],
+      "protocols": [
+        "HTTP/1.1",
+        "JSON",
+        "Prometheus"
+      ],
+      "standards": [
+        "OCI Image",
+        "Rego v1"
+      ],
+      "runtimes": [
+        "docker"
+      ],
+      "platforms": [
+        "linux/amd64",
+        "linux/arm64"
+      ],
+      "distributionTypes": [
+        "oci"
+      ],
+      "tags": [
+        "abac",
+        "authorization",
+        "cncf",
+        "policy-as-code",
+        "rbac",
+        "rego",
+        "security",
+        "self-hosted"
+      ],
+      "tokens": [
+        "1.1",
+        "abac",
+        "admission",
+        "against",
+        "agent",
+        "allow",
+        "and",
+        "apache",
+        "apache-2.0",
+        "api",
+        "application",
+        "are",
+        "as",
+        "audit",
+        "auditing",
+        "authorization",
+        "bundle",
+        "bundles",
+        "capturing",
+        "cli",
+        "cncf",
+        "code",
+        "compatible",
+        "compliance",
+        "control",
+        "counters",
+        "decision",
+        "decision-making",
+        "declarative",
+        "decouples",
+        "deny",
+        "docker",
+        "embedded",
+        "emits",
+        "endpoint",
+        "enforcement",
+        "engine",
+        "evaluated",
+        "evaluates",
+        "evaluating",
+        "evaluation",
+        "exposes",
+        "for",
+        "from",
+        "general",
+        "general-purpose",
+        "go",
+        "graduated",
+        "hooks",
+        "hosted",
+        "http",
+        "image",
+        "in",
+        "inputs",
+        "is",
+        "json",
+        "language",
+        "latency",
+        "library",
+        "locally",
+        "log",
+        "logs",
+        "making",
+        "metrics",
+        "observability",
+        "observability.audit-log",
+        "observability.telemetry.hooks",
+        "oci",
+        "opa",
+        "open",
+        "open-source",
+        "openpolicyagent",
+        "or",
+        "org",
+        "org.openpolicyagent",
+        "outcomes",
+        "over",
+        "platform",
+        "policies",
+        "policy",
+        "policy-as-code",
+        "prometheus",
+        "prometheus-compatible",
+        "purpose",
+        "rbac",
+        "rego",
+        "reporting",
+        "rest",
+        "runtime",
+        "security",
+        "security.policy.enforcement",
+        "self",
+        "self-hosted",
+        "service",
+        "signed",
+        "source",
+        "stable",
+        "status",
+        "structured",
+        "support",
+        "telemetry",
+        "that",
+        "the",
+        "v1",
+        "via",
+        "webassembly",
+        "with",
+        "written"
+      ],
+      "manifestPath": "catalog/v1/components/org.openpolicyagent/opa/manifest.json",
+      "manifestUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/components/org.openpolicyagent/opa/manifest.json"
     },
     {
       "id": "tech.qdrant/qdrant",

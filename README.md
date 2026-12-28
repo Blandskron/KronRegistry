@@ -7,7 +7,7 @@ KronRegistry provides a standardized, statically hosted catalog that enables dev
 - **Organization:** [BLANDSKRON](https://github.com/Blandskron) · [blandskron.cl](https://blandskron.cl)
 - **Live Static Registry & Web Explorer:** [blandskron.github.io/KronRegistry](https://blandskron.github.io/KronRegistry/) · [`.well-known/kronregistry.json`](https://blandskron.github.io/KronRegistry/.well-known/kronregistry.json) · [`llms.txt`](https://blandskron.github.io/KronRegistry/llms.txt)
 - **License:** [Apache-2.0](LICENSE) (trademarks excluded per [NOTICE](NOTICE))
-- **Current Release:** **`v1.0.0` (Stable)** — 10 Verified Components (`5` namespaces) · 4 Multi-Provider Blueprints · 29 Capabilities · Live GitHub Pages Explorer · Read-Only MCP Server & Skills · Federation & Governance · OpenAPI 3.1.0 Read-Only API & Advisory Release Monitor
+- **Current Release:** **`v1.0.0` (Stable)** — 14 Verified Components (`9` namespaces, all `10` categories populated) · 5 Multi-Provider Blueprints · 33 Capabilities · Live GitHub Pages Explorer · Read-Only MCP Server & Skills · Federation & Governance · OpenAPI 3.1.0 Read-Only API & Advisory Release Monitor
 
 ---
 
@@ -21,9 +21,9 @@ KronRegistry provides a standardized, statically hosted catalog that enables dev
 
 ---
 
-## Registered Catalog (10 Verified Components)
+## Registered Catalog (14 Verified Components)
 
-All registered entries were verified directly against their official GitHub repositories and upstream package registries (Docker Hub, Quay.io, PyPI, npm) (latest verification `2026-12-28`).
+All registered entries were verified directly against their official GitHub repositories and upstream package registries (Docker Hub, Quay.io, PyPI, npm, GitHub Releases) (latest verification `2026-12-28`).
 
 | Component | ID | Tier | Category | Lifecycle | Latest | Installable | Primary Distribution | License | Validation |
 |---|---|---|---|---|---|---|---|---|---|
@@ -34,6 +34,10 @@ All registered entries were verified directly against their official GitHub repo
 | **Qdrant** | [`tech.qdrant/qdrant`](catalog/v1/components/tech.qdrant/qdrant/manifest.json) | `community` | `data-storage` | `stable` | `1.21.0` | Yes | OCI (`docker.io/qdrant/qdrant`) | Apache-2.0 | `verified` |
 | **Valkey** | [`io.valkey/valkey`](catalog/v1/components/io.valkey/valkey/manifest.json) | `community` | `data-storage` | `stable` | `9.2.2` | Yes | OCI (`docker.io/valkey/valkey`) | BSD-3-Clause | `verified` |
 | **Ollama** | [`com.ollama/ollama`](catalog/v1/components/com.ollama/ollama/manifest.json) | `community` | `llm-gateway` | `beta` | `0.40.26` | Yes | OCI (`docker.io/ollama/ollama`) | MIT | `verified` |
+| **Prometheus** | [`io.prometheus/prometheus`](catalog/v1/components/io.prometheus/prometheus/manifest.json) | `community` | `observability` | `stable` | `3.17.0` | Yes | OCI (`docker.io/prom/prometheus`) | Apache-2.0 | `verified` |
+| **Open Policy Agent (OPA)** | [`org.openpolicyagent/opa`](catalog/v1/components/org.openpolicyagent/opa/manifest.json) | `community` | `security` | `stable` | `1.23.3` | Yes | OCI (`docker.io/openpolicyagent/opa`) | Apache-2.0 | `verified` |
+| **OpenBao** | [`org.openbao/openbao`](catalog/v1/components/org.openbao/openbao/manifest.json) | `community` | `security` | `stable` | `2.7.4` | Yes | OCI (`docker.io/openbao/openbao`) | MPL-2.0 | `verified` |
+| **Sigstore Cosign** | [`io.github.sigstore/cosign`](catalog/v1/components/io.github.sigstore/cosign/manifest.json) | `community` | `developer-tools` | `stable` | `3.1.7` | Yes | GitHub Releases (`sigstore/cosign`) | Apache-2.0 | `verified` |
 | **KronDesignSystem** | [`cl.blandskron/krondesignsystem`](catalog/v1/components/cl.blandskron/krondesignsystem/manifest.json) | `official` | `design-system` | `alpha` | `0.1.0-alpha.1` | Yes | npm (`@blandskron/design-system`) | MIT | `verified` |
 | **KronLLM** | [`cl.blandskron/kronllm`](catalog/v1/components/cl.blandskron/kronllm/manifest.json) | `official` | `llm-gateway` | `in-development` | _unreleased_ | No | Git source (E0 foundation) | Apache-2.0 | `provisional` |
 | **KronMCP** | [`cl.blandskron/kronmcp`](catalog/v1/components/cl.blandskron/kronmcp/manifest.json) | `official` | `mcp-gateway` | `in-development` | _unreleased_ | No | Git source (E1 in progress; requires `agnara>=1.0.4,<1.1`) | Apache-2.0 | `provisional` |

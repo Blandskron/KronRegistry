@@ -1,0 +1,231 @@
+{
+  "$schema": "../../../../../schemas/v1/component.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "org.openbao/openbao",
+  "namespace": "org.openbao",
+  "name": "openbao",
+  "displayName": "OpenBao",
+  "summary": "Linux Foundation open-source secrets management, encryption-as-a-service, and identity-based access control server licensed under MPL-2.0.",
+  "description": "OpenBao is a Linux Foundation / OpenSSF open-source secrets management platform forked under the MPL-2.0 license. It provides encrypted key-value secrets storage, dynamic short-lived credentials, PKI certificate issuance, transit encryption-as-a-service, pluggable authentication methods (OIDC/JWT, Kubernetes, AppRole), fine-grained ACL policies, structured audit logging, and Prometheus telemetry.",
+  "category": "security",
+  "tags": [
+    "security",
+    "secrets-management",
+    "kms",
+    "pki",
+    "encryption",
+    "linux-foundation",
+    "openssf",
+    "self-hosted"
+  ],
+  "componentType": "service",
+  "lifecycle": "stable",
+  "vendor": {
+    "name": "OpenBao (Linux Foundation)",
+    "url": "https://openbao.org",
+    "repository": "https://github.com/openbao/openbao",
+    "maintainers": [
+      {
+        "name": "OpenBao Technical Steering Committee",
+        "url": "https://github.com/openbao"
+      }
+    ]
+  },
+  "capabilities": [
+    {
+      "id": "security.secrets.management",
+      "summary": "Encrypted KV secrets engine, dynamic database/cloud credentials, internal PKI CA, transit encryption, and lease/revocation lifecycle management.",
+      "maturity": "stable",
+      "protocols": ["HTTP/1.1", "TLS", "JSON"],
+      "evidence": "https://openbao.org/docs/"
+    },
+    {
+      "id": "observability.audit-log",
+      "summary": "Pluggable file, syslog, and socket audit devices recording every authenticated request and response with HMAC-hashed sensitive fields.",
+      "maturity": "stable",
+      "protocols": ["JSON", "Syslog"],
+      "evidence": "https://openbao.org/docs/"
+    },
+    {
+      "id": "observability.telemetry.hooks",
+      "summary": "Exposes Prometheus-compatible telemetry metrics at /v1/sys/metrics for monitoring storage, leases, tokens, and seal state.",
+      "maturity": "stable",
+      "protocols": ["Prometheus"],
+      "evidence": "https://openbao.org/api-docs/"
+    }
+  ],
+  "versioning": {
+    "scheme": "semver",
+    "latest": "2.7.4",
+    "latestStable": "2.7.4",
+    "versions": [
+      {
+        "version": "2.7.4",
+        "channel": "stable",
+        "releasedAt": "2026-12-17",
+        "sourceTag": "v2.7.4",
+        "releaseUrl": "https://github.com/openbao/openbao/releases/tag/v2.7.4",
+        "notes": "Verified latest stable 2.7 release published on GitHub Releases and Docker Hub (openbao/openbao:2.7.4)."
+      },
+      {
+        "version": "2.7.3",
+        "channel": "stable",
+        "releasedAt": "2026-11-19",
+        "sourceTag": "v2.7.3",
+        "releaseUrl": "https://github.com/openbao/openbao/releases/tag/v2.7.3",
+        "notes": "Previous verified stable patch release in the 2.7 series."
+      },
+      {
+        "version": "2.6.6",
+        "channel": "stable",
+        "releasedAt": "2026-11-19",
+        "sourceTag": "v2.6.6",
+        "releaseUrl": "https://github.com/openbao/openbao/releases/tag/v2.6.6",
+        "notes": "Verified maintenance patch release in the 2.6 series."
+      }
+    ],
+    "policy": "Semantic Versioning with parallel maintained stable minor lines; pin exact tags or digests in production."
+  },
+  "requirements": {
+    "runtimes": [
+      {
+        "name": "docker",
+        "required": false,
+        "notes": "Official multi-arch OCI container image on Docker Hub; native Go binaries and packages are also distributed via GitHub Releases."
+      }
+    ],
+    "platforms": [
+      "linux/amd64",
+      "linux/arm64",
+      "linux/arm",
+      "linux/ppc64le",
+      "linux/riscv64",
+      "linux/s390x"
+    ],
+    "storage": [
+      "raft",
+      "postgresql",
+      "local-disk"
+    ],
+    "resources": {
+      "recommendedMemoryMb": 512,
+      "notes": "Production deployments require TLS termination, persistent integrated Raft or PostgreSQL storage, and hardened unseal/auto-unseal procedures."
+    }
+  },
+  "dependencies": {
+    "required": [],
+    "optional": [],
+    "runtimeServices": []
+  },
+  "compatibility": {
+    "standalone": true,
+    "ecosystemIndependent": true,
+    "protocols": [
+      "HTTP/1.1",
+      "TLS",
+      "OpenID Connect 1.0",
+      "JWT",
+      "Prometheus"
+    ],
+    "standards": [
+      "OpenAPI 3.0",
+      "OCI Image"
+    ],
+    "integratesWith": [],
+    "incompatibleWith": []
+  },
+  "distribution": {
+    "primary": "oci",
+    "installable": true,
+    "packages": [
+      {
+        "registryType": "oci",
+        "identifier": "docker.io/openbao/openbao",
+        "version": "2.7.4",
+        "registryUrl": "https://hub.docker.com/r/openbao/openbao",
+        "tags": ["2.7.4", "2.7", "latest"],
+        "platforms": [
+          "linux/amd64",
+          "linux/arm64",
+          "linux/arm",
+          "linux/ppc64le",
+          "linux/riscv64",
+          "linux/s390x"
+        ],
+        "runtimeHint": "docker",
+        "installCommand": "docker pull docker.io/openbao/openbao:2.7.4",
+        "role": "primary",
+        "digest": "sha256:6e7c059d654591ae0bc342e9d86d7f8e8c63ecc3353d1b7ea9087da302969908",
+        "notes": "Official multi-arch OpenBao container image serving the HTTP/HTTPS API on port 8200."
+      }
+    ],
+    "remotes": []
+  },
+  "interfaces": {
+    "documentation": {
+      "homepage": "https://openbao.org",
+      "readme": "https://github.com/openbao/openbao/blob/main/README.md",
+      "llmsTxt": null,
+      "agentGuide": null,
+      "changelog": "https://github.com/openbao/openbao/releases",
+      "guides": [
+        {
+          "title": "OpenBao Official Documentation",
+          "url": "https://openbao.org/docs/"
+        },
+        {
+          "title": "OpenBao HTTP API Reference",
+          "url": "https://openbao.org/api-docs/"
+        }
+      ]
+    },
+    "apiContracts": [
+      {
+        "type": "openapi",
+        "specVersion": "3.0",
+        "endpointPath": "/v1/sys/internal/specs/openapi",
+        "description": "Dynamic OpenAPI 3.0 specification generated by each OpenBao server reflecting enabled mounts and policies."
+      }
+    ],
+    "skills": []
+  },
+  "governance": {
+    "license": "MPL-2.0",
+    "licenseUrl": "https://github.com/openbao/openbao/blob/main/LICENSE",
+    "noticeUrl": null,
+    "security": {
+      "policyUrl": "https://github.com/openbao/.github/blob/main/SECURITY.md",
+      "advisoriesUrl": "https://github.com/openbao/openbao/security/advisories",
+      "threatModelUrl": null,
+      "externalAudit": false,
+      "knownLimitations": [
+        "Never run OpenBao in -dev mode in production; configure TLS, persistent encrypted storage, audit devices, and proper Shamir/KMS unseal keys.",
+        "KronRegistry has not independently verified a third-party security audit report for release 2.7.4; consult upstream OpenBao security advisories before deployment."
+      ]
+    },
+    "validation": {
+      "status": "verified",
+      "level": "community",
+      "verifiedAt": "2026-12-28",
+      "verifiedBy": "cl.blandskron/kronregistry-maintainers",
+      "evidence": [
+        {
+          "kind": "repository",
+          "url": "https://github.com/openbao/openbao",
+          "summary": "Verified MPL-2.0 license, Linux Foundation OpenBao repository, and official security policy."
+        },
+        {
+          "kind": "release",
+          "url": "https://github.com/openbao/openbao/releases/tag/v2.7.4",
+          "summary": "Verified stable release v2.7.4 published 2026-12-17 on GitHub Releases."
+        },
+        {
+          "kind": "registry",
+          "url": "https://hub.docker.com/r/openbao/openbao",
+          "summary": "Verified Docker Hub multi-arch OCI tag openbao/openbao:2.7.4 with SHA-256 manifest-list digest."
+        }
+      ]
+    }
+  },
+  "extensions": {}
+}

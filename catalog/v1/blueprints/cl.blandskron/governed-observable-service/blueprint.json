@@ -1,0 +1,215 @@
+{
+  "$schema": "../../../../../schemas/v1/blueprint.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "cl.blandskron/governed-observable-service",
+  "namespace": "cl.blandskron",
+  "name": "governed-observable-service",
+  "displayName": "Governed & Observable Microservice Stack",
+  "summary": "Stable multi-provider microservice blueprint combining OIDC identity, capability backend, declarative Rego policy enforcement, Prometheus metrics, and optional OpenBao secrets management.",
+  "description": "Composes five independent open-source infrastructure components declared purely by functional capability slots: an OIDC/OAuth 2.0 identity provider (defaulting to KronIAM and directly swappable with Keycloak), a transport-neutral capability backend, a declarative Rego policy engine (OPA), a Prometheus time-series monitoring server, and an optional OpenBao secrets manager.",
+  "version": "1.0.0",
+  "maturity": "stable",
+  "architecturePattern": "governed-observable-service",
+  "tags": [
+    "microservice",
+    "policy-as-code",
+    "observability",
+    "prometheus",
+    "opa",
+    "secrets-management",
+    "oidc",
+    "multi-provider"
+  ],
+  "useCases": [
+    "Regulated or multi-tenant APIs requiring decoupled Rego authorization decisions, Prometheus operational metrics, and audited secrets rotation.",
+    "Provider-neutral service foundation where identity, policy, telemetry, and secrets slots can be independently replaced without rewriting business capabilities."
+  ],
+  "slots": [
+    {
+      "id": "identity-provider",
+      "title": "Identity & Access Provider",
+      "description": "Authenticates callers and issues OpenID Connect / OAuth 2.0 tokens with multi-tenant roles.",
+      "required": true,
+      "requiredCapabilities": [
+        "identity.oidc.provider",
+        "identity.oauth2.authorization",
+        "identity.rbac.multi-tenant"
+      ],
+      "optionalCapabilities": [
+        "observability.audit-log"
+      ],
+      "acceptedComponentTypes": ["service"],
+      "defaultBinding": {
+        "componentId": "cl.blandskron/kroniam",
+        "versionRange": ">=1.1.0,<2.0.0",
+        "notes": "Stable self-hosted OIDC provider (1.1.0); swappable with org.keycloak/keycloak (26.8.4) via --bind identity-provider=org.keycloak/keycloak."
+      }
+    },
+    {
+      "id": "application-backend",
+      "title": "Application Capability Backend",
+      "description": "Executes typed business capabilities exposed over HTTP/ASGI with policy hooks and telemetry.",
+      "required": true,
+      "requiredCapabilities": [
+        "runtime.capability.kernel",
+        "runtime.adapter.http"
+      ],
+      "optionalCapabilities": [
+        "observability.telemetry.hooks"
+      ],
+      "acceptedComponentTypes": ["framework", "runtime"],
+      "defaultBinding": {
+        "componentId": "cl.blandskron/agnara",
+        "versionRange": ">=1.0.4,<2.0.0",
+        "notes": "Stable Python >=3.14 capability runtime (agnara==1.0.4 + agnara-http==1.0.4)."
+      }
+    },
+    {
+      "id": "policy-engine",
+      "title": "Declarative Policy Engine",
+      "description": "Evaluates decoupled authorization and compliance policies against structured JSON request contexts.",
+      "required": true,
+      "requiredCapabilities": [
+        "security.policy.enforcement"
+      ],
+      "optionalCapabilities": [
+        "observability.audit-log",
+        "observability.telemetry.hooks"
+      ],
+      "acceptedComponentTypes": ["service"],
+      "defaultBinding": {
+        "componentId": "org.openpolicyagent/opa",
+        "versionRange": ">=1.20.0,<2.0.0",
+        "notes": "Stable CNCF Apache-2.0 Rego policy engine (1.23.3)."
+      }
+    },
+    {
+      "id": "metrics-monitoring",
+      "title": "Time-Series Metrics & Alerting",
+      "description": "Scrapes OpenMetrics/Prometheus endpoints and evaluates PromQL queries and alerting rules.",
+      "required": true,
+      "requiredCapabilities": [
+        "observability.metrics.monitoring"
+      ],
+      "acceptedComponentTypes": ["service"],
+      "defaultBinding": {
+        "componentId": "io.prometheus/prometheus",
+        "versionRange": ">=3.13.0,<4.0.0",
+        "notes": "Stable CNCF Apache-2.0 monitoring server (3.17.0)."
+      }
+    },
+    {
+      "id": "secrets-manager",
+      "title": "Optional Centralized Secrets Manager",
+      "description": "Stores, rotates, and leases application credentials, certificates, and encryption keys with audit trails.",
+      "required": false,
+      "requiredCapabilities": [
+        "security.secrets.management"
+      ],
+      "optionalCapabilities": [
+        "observability.audit-log",
+        "observability.telemetry.hooks"
+      ],
+      "acceptedComponentTypes": ["service"],
+      "defaultBinding": {
+        "componentId": "org.openbao/openbao",
+        "versionRange": ">=2.6.0,<3.0.0",
+        "notes": "Stable Linux Foundation MPL-2.0 secrets management server (2.7.4)."
+      }
+    }
+  ],
+  "wiring": [
+    {
+      "fromSlot": "application-backend",
+      "toSlot": "identity-provider",
+      "protocol": "OpenID Connect 1.0 / JWKS",
+      "description": "The host boundary validates incoming caller JWT tokens against the identity provider JWKS metadata before invoking capabilities.",
+      "verified": false
+    },
+    {
+      "fromSlot": "application-backend",
+      "toSlot": "policy-engine",
+      "protocol": "HTTP/REST Policy Decision API",
+      "description": "Pre-handler authorization hooks query the policy engine over localhost or private mTLS with caller principal, capability ID, and resource attributes.",
+      "verified": false
+    },
+    {
+      "fromSlot": "metrics-monitoring",
+      "toSlot": "application-backend",
+      "protocol": "Prometheus / OpenMetrics HTTP Scrape",
+      "description": "Prometheus scrapes application latency, error, and business capability counters over an authenticated private metrics endpoint.",
+      "verified": false
+    },
+    {
+      "fromSlot": "metrics-monitoring",
+      "toSlot": "policy-engine",
+      "protocol": "Prometheus / OpenMetrics HTTP Scrape",
+      "description": "Prometheus scrapes OPA decision latency and policy bundle reload metrics from /metrics.",
+      "verified": false
+    },
+    {
+      "fromSlot": "application-backend",
+      "toSlot": "secrets-manager",
+      "protocol": "HTTPS Secrets Lease API",
+      "description": "Optional secrets manager issues short-lived database credentials and signing keys to authenticated backend instances.",
+      "verified": false
+    }
+  ],
+  "securityPrerequisites": [
+    "Enforce TLS/mTLS across all inter-service hops and keep OPA (8181), Prometheus (9090), and OpenBao (8200) off public internet interfaces.",
+    "Configure OPA authentication/authorization and signed policy bundles, enable Prometheus web-config auth, and never run OpenBao in -dev mode in production.",
+    "Fail closed on policy engine unavailability for privileged write operations and review knownLimitations across every bound component."
+  ],
+  "deploymentNotes": {
+    "targetEnvironments": ["docker-compose", "python>=3.14", "linux/amd64", "linux/arm64"],
+    "estimatedResources": "Minimum 2 GB RAM for KronIAM + Agnara + OPA + Prometheus (2.5 GB+ with optional OpenBao or Keycloak).",
+    "quickstartSteps": [
+      "Deploy the identity-provider slot (cl.blandskron/kroniam:1.1.0 or org.keycloak/keycloak:26.8.4) with TLS enabled.",
+      "Start OPA (docker.io/openpolicyagent/opa:1.23.3) with Rego authorization bundles and Prometheus (docker.io/prom/prometheus:v3.17.0) configured to scrape service metrics.",
+      "Deploy your Python >=3.14 Agnara service wired to verify OIDC tokens and evaluate pre-handler OPA decisions.",
+      "Optionally deploy OpenBao (docker.io/openbao/openbao:2.7.4) with persistent Raft/PostgreSQL storage and audit logging for credential leasing."
+    ]
+  },
+  "governance": {
+    "license": "Apache-2.0",
+    "maintainers": [
+      {
+        "name": "BLANDSKRON",
+        "url": "https://github.com/Blandskron"
+      }
+    ],
+    "validation": {
+      "status": "verified",
+      "verifiedAt": "2026-12-28",
+      "verifiedBy": "cl.blandskron/kronregistry-maintainers",
+      "evidence": [
+        {
+          "kind": "repository",
+          "url": "https://github.com/Blandskron/KronIAM",
+          "summary": "Verified stable KronIAM 1.1.0 OIDC provider (swappable with org.keycloak/keycloak)."
+        },
+        {
+          "kind": "repository",
+          "url": "https://github.com/Blandskron/agnara",
+          "summary": "Verified stable Agnara 1.0.4 capability runtime and HTTP/ASGI transport adapter."
+        },
+        {
+          "kind": "repository",
+          "url": "https://github.com/open-policy-agent/opa",
+          "summary": "Verified stable OPA 1.23.3 Rego policy engine, decision logs, and Prometheus metrics."
+        },
+        {
+          "kind": "repository",
+          "url": "https://github.com/prometheus/prometheus",
+          "summary": "Verified stable Prometheus 3.17.0 time-series metrics scraping and PromQL engine."
+        },
+        {
+          "kind": "repository",
+          "url": "https://github.com/openbao/openbao",
+          "summary": "Verified stable OpenBao 2.7.4 optional centralized secrets management and audit logging."
+        }
+      ]
+    }
+  },
+  "extensions": {}
+}

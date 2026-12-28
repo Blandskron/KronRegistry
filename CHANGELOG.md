@@ -6,6 +6,15 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) an
 
 ## [Unreleased]
 
+### Added
+
+- **Full 10-Category Catalog Expansion (`taxonomyVersion: 1.2.0`, 33 capabilities, 14 components across 9 namespaces):** Onboarded four live-verified stable CNCF/Linux Foundation open-source components covering the previously empty `observability`, `security`, and `developer-tools` categories and adding the first live `io.github.<owner>/*` component:
+  - `io.prometheus/prometheus` (`stable`, `3.17.0`, `Apache-2.0`, `docker.io/prom/prometheus:v3.17.0` with verified SHA-256 digest).
+  - `org.openpolicyagent/opa` (`stable`, `1.23.3`, `Apache-2.0`, `docker.io/openpolicyagent/opa:1.23.3` with verified SHA-256 digest).
+  - `org.openbao/openbao` (`stable`, `2.7.4`, `MPL-2.0`, `docker.io/openbao/openbao:2.7.4` with verified SHA-256 digest).
+  - `io.github.sigstore/cosign` (`stable`, `3.1.7`, `Apache-2.0`, GitHub Releases `sigstore/cosign` with verified `cosign_checksums.txt` SHA-256 digest).
+- **Fifth Multi-Provider Blueprint (`cl.blandskron/governed-observable-service`, `stable`, `1.0.0`):** Composes an OIDC identity provider (`cl.blandskron/kroniam`, swappable with `org.keycloak/keycloak`), capability backend (`cl.blandskron/agnara`), Rego policy engine (`org.openpolicyagent/opa`), Prometheus metrics monitoring (`io.prometheus/prometheus`), and optional secrets management (`org.openbao/openbao`).
+
 ### Changed
 
 - **Catalog sync (`cl.blandskron/kronrag` -> `0.3.0`):** Verified and updated `cl.blandskron/kronrag` to published upstream release `0.3.0` (`2026-12-28`, multi-arch Docker Hub OCI image `blandskron/kronrag:0.3.0` with SHA-256 manifest-list digest, bundled `kronrag init` setup kit export, API-backed `kronrag load` folder synchronization, OpenAPI `3.1.0` v`0.3.0`), and regenerated deterministic static projections.

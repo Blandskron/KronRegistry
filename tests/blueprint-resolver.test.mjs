@@ -178,6 +178,34 @@ test('swapping KronIAM for real catalog third-party org.keycloak/keycloak in aut
       'org.keycloak/keycloak',
     ],
   );
+
+  // Verify governed-observable-service with optional OpenBao & Keycloak substitution
+  const governed = await resolveRegistryBlueprint(
+    repoRoot,
+    'cl.blandskron/governed-observable-service',
+    {
+      includeOptional: true,
+      strictInstallable: true,
+      slotOverrides: {
+        'identity-provider': 'org.keycloak/keycloak',
+      },
+    },
+  );
+  assert.equal(governed.ok, true, JSON.stringify(governed.conflicts));
+  assert.deepEqual(
+    governed.resolution.installOrder.map((i) => i.id).sort(),
+    [
+      'cl.blandskron/agnara',
+      'io.prometheus/prometheus',
+      'org.keycloak/keycloak',
+      'org.openbao/openbao',
+      'org.openpolicyagent/opa',
+    ],
+  );
+  assert.deepEqual(governed.resolution.platformCompatibility.commonContainerPlatforms, [
+    'linux/amd64',
+    'linux/arm64',
+  ]);
 });
 
 test('rejects non-conforming slot substitution and unknown slot names', async () => {
@@ -223,7 +251,7 @@ test('blueprint CLI lists blueprints, evaluates JSON output, and exits non-zero 
     { cwd: repoRoot },
   );
   const listDoc = JSON.parse(listOut);
-  assert.equal(listDoc.blueprintCount, 4);
+  assert.equal(listDoc.blueprintCount, 5);
 
   const { stdout: evalOut } = await execFileAsync(
     process.execPath,

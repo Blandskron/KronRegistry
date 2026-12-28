@@ -1,7 +1,7 @@
 {
   "$schema": "../../schemas/v1/blueprints.schema.json",
   "schemaVersion": "1.0.0",
-  "blueprintCount": 4,
+  "blueprintCount": 5,
   "blueprints": [
     {
       "id": "cl.blandskron/authenticated-rag-service",
@@ -180,6 +180,86 @@
       "verifiedAt": "2026-12-27",
       "blueprintPath": "catalog/v1/blueprints/cl.blandskron/dual-surface-capability-service/blueprint.json",
       "blueprintUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/blueprints/cl.blandskron/dual-surface-capability-service/blueprint.json"
+    },
+    {
+      "id": "cl.blandskron/governed-observable-service",
+      "namespace": "cl.blandskron",
+      "name": "governed-observable-service",
+      "displayName": "Governed & Observable Microservice Stack",
+      "summary": "Stable multi-provider microservice blueprint combining OIDC identity, capability backend, declarative Rego policy enforcement, Prometheus metrics, and optional OpenBao secrets management.",
+      "version": "1.0.0",
+      "maturity": "stable",
+      "architecturePattern": "governed-observable-service",
+      "requiredCapabilities": [
+        "identity.oauth2.authorization",
+        "identity.oidc.provider",
+        "identity.rbac.multi-tenant",
+        "observability.metrics.monitoring",
+        "runtime.adapter.http",
+        "runtime.capability.kernel",
+        "security.policy.enforcement"
+      ],
+      "slots": [
+        {
+          "id": "identity-provider",
+          "required": true,
+          "requiredCapabilities": [
+            "identity.oauth2.authorization",
+            "identity.oidc.provider",
+            "identity.rbac.multi-tenant"
+          ],
+          "defaultComponentId": "cl.blandskron/kroniam",
+          "defaultVersionRange": ">=1.1.0,<2.0.0"
+        },
+        {
+          "id": "application-backend",
+          "required": true,
+          "requiredCapabilities": [
+            "runtime.adapter.http",
+            "runtime.capability.kernel"
+          ],
+          "defaultComponentId": "cl.blandskron/agnara",
+          "defaultVersionRange": ">=1.0.4,<2.0.0"
+        },
+        {
+          "id": "policy-engine",
+          "required": true,
+          "requiredCapabilities": [
+            "security.policy.enforcement"
+          ],
+          "defaultComponentId": "org.openpolicyagent/opa",
+          "defaultVersionRange": ">=1.20.0,<2.0.0"
+        },
+        {
+          "id": "metrics-monitoring",
+          "required": true,
+          "requiredCapabilities": [
+            "observability.metrics.monitoring"
+          ],
+          "defaultComponentId": "io.prometheus/prometheus",
+          "defaultVersionRange": ">=3.13.0,<4.0.0"
+        },
+        {
+          "id": "secrets-manager",
+          "required": false,
+          "requiredCapabilities": [
+            "security.secrets.management"
+          ],
+          "defaultComponentId": "org.openbao/openbao",
+          "defaultVersionRange": ">=2.6.0,<3.0.0"
+        }
+      ],
+      "defaultComponents": [
+        "cl.blandskron/agnara",
+        "cl.blandskron/kroniam",
+        "io.prometheus/prometheus",
+        "org.openbao/openbao",
+        "org.openpolicyagent/opa"
+      ],
+      "validationStatus": "verified",
+      "verifiedAt": "2026-12-28",
+      "blueprintPath": "catalog/v1/blueprints/cl.blandskron/governed-observable-service/blueprint.json",
+      "blueprintUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/blueprints/cl.blandskron/governed-observable-service/blueprint.json"
     },
     {
       "id": "cl.blandskron/local-ai-rag-stack",

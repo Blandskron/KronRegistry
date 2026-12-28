@@ -1,0 +1,201 @@
+{
+  "$schema": "../../../../../schemas/v1/component.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "io.github.sigstore/cosign",
+  "namespace": "io.github.sigstore",
+  "name": "cosign",
+  "displayName": "Sigstore Cosign",
+  "summary": "Open-source CLI for cryptographically signing and verifying OCI container images, release binaries, SBOMs, and supply-chain attestations.",
+  "description": "Cosign is a Linux Foundation / OpenSSF Sigstore project providing keyless OIDC and key-based cryptographic signing, verification, and attestation for OCI container images, software release blobs, and SBOMs. It supports Sigstore bundles, Fulcio ephemeral certificates, Rekor transparency logs, KMS keys, and air-gapped verification workflows.",
+  "category": "developer-tools",
+  "tags": [
+    "supply-chain",
+    "signing",
+    "verification",
+    "sigstore",
+    "oci",
+    "sbom",
+    "cli",
+    "openssf"
+  ],
+  "componentType": "cli",
+  "lifecycle": "stable",
+  "vendor": {
+    "name": "Sigstore (OpenSSF / Linux Foundation)",
+    "url": "https://www.sigstore.dev",
+    "repository": "https://github.com/sigstore/cosign",
+    "maintainers": [
+      {
+        "name": "Sigstore Maintainers",
+        "url": "https://github.com/sigstore"
+      }
+    ]
+  },
+  "capabilities": [
+    {
+      "id": "security.artifact.signing",
+      "summary": "Signs and verifies OCI container images, release archive blobs, SPDX/CycloneDX SBOMs, and in-toto provenance attestations using keyless OIDC or KMS/hardware keys.",
+      "maturity": "stable",
+      "protocols": ["OCI Distribution", "OpenID Connect 1.0", "Sigstore Bundle"],
+      "evidence": "https://docs.sigstore.dev/"
+    }
+  ],
+  "versioning": {
+    "scheme": "semver",
+    "latest": "3.1.7",
+    "latestStable": "3.1.7",
+    "versions": [
+      {
+        "version": "3.1.7",
+        "channel": "stable",
+        "releasedAt": "2026-12-17",
+        "sourceTag": "v3.1.7",
+        "releaseUrl": "https://github.com/sigstore/cosign/releases/tag/v3.1.7",
+        "notes": "Verified latest stable 3.x release published on GitHub Releases with SHA-256 checksums, Sigstore bundles, and SPDX SBOMs."
+      },
+      {
+        "version": "3.1.6",
+        "channel": "stable",
+        "releasedAt": "2026-11-25",
+        "sourceTag": "v3.1.6",
+        "releaseUrl": "https://github.com/sigstore/cosign/releases/tag/v3.1.6",
+        "notes": "Previous verified stable patch release in the 3.1 series."
+      },
+      {
+        "version": "2.6.6",
+        "channel": "stable",
+        "releasedAt": "2026-12-03",
+        "sourceTag": "v2.6.6",
+        "releaseUrl": "https://github.com/sigstore/cosign/releases/tag/v2.6.6",
+        "notes": "Verified maintenance patch release in the 2.6 series."
+      }
+    ],
+    "policy": "Semantic Versioning published via signed GitHub Releases with checksum manifests and Sigstore bundles."
+  },
+  "requirements": {
+    "runtimes": [
+      {
+        "name": "os-binary",
+        "required": true,
+        "notes": "Self-contained static Go binary available for Linux, macOS, and Windows with no external runtime dependencies."
+      }
+    ],
+    "platforms": [
+      "linux/amd64",
+      "linux/arm64",
+      "darwin/amd64",
+      "darwin/arm64",
+      "windows/amd64"
+    ],
+    "storage": [],
+    "resources": {
+      "recommendedMemoryMb": 64,
+      "notes": "CLI utility executing per signing or verification invocation in developer environments and CI pipelines."
+    }
+  },
+  "dependencies": {
+    "required": [],
+    "optional": [],
+    "runtimeServices": []
+  },
+  "compatibility": {
+    "standalone": true,
+    "ecosystemIndependent": true,
+    "protocols": [
+      "HTTPS",
+      "OCI Distribution",
+      "OpenID Connect 1.0"
+    ],
+    "standards": [
+      "Sigstore Bundle",
+      "in-toto Attestation",
+      "SPDX",
+      "CycloneDX",
+      "OCI Image"
+    ],
+    "integratesWith": [],
+    "incompatibleWith": []
+  },
+  "distribution": {
+    "primary": "github-release",
+    "installable": true,
+    "packages": [
+      {
+        "registryType": "github-release",
+        "identifier": "sigstore/cosign",
+        "version": "3.1.7",
+        "registryUrl": "https://github.com/sigstore/cosign/releases/tag/v3.1.7",
+        "artifactUrl": "https://github.com/sigstore/cosign/releases/download/v3.1.7/cosign-linux-amd64",
+        "platforms": [
+          "linux/amd64",
+          "linux/arm64",
+          "darwin/amd64",
+          "darwin/arm64",
+          "windows/amd64"
+        ],
+        "runtimeHint": "cli",
+        "installCommand": "gh release download v3.1.7 --repo sigstore/cosign --pattern 'cosign-*' --pattern 'cosign_checksums.txt'",
+        "role": "primary",
+        "digest": "sha256:51c91de4d1a42872db0067b48518175e8cb08f6c1d53c21bdc8cb1c552f53afe",
+        "provenance": "Verified SHA-256 digest of cosign-linux-amd64 from official v3.1.7 cosign_checksums.txt (with accompanying .sigstore.json bundle and SPDX SBOM).",
+        "notes": "Download the matching OS/arch binary and verify against cosign_checksums.txt before execution."
+      }
+    ],
+    "remotes": []
+  },
+  "interfaces": {
+    "documentation": {
+      "homepage": "https://www.sigstore.dev",
+      "readme": "https://github.com/sigstore/cosign/blob/main/README.md",
+      "llmsTxt": null,
+      "agentGuide": null,
+      "changelog": "https://github.com/sigstore/cosign/releases",
+      "guides": [
+        {
+          "title": "Sigstore Official Documentation",
+          "url": "https://docs.sigstore.dev/"
+        },
+        {
+          "title": "Cosign Installation Guide",
+          "url": "https://docs.sigstore.dev/cosign/system_config/installation/"
+        }
+      ]
+    },
+    "apiContracts": [],
+    "skills": []
+  },
+  "governance": {
+    "license": "Apache-2.0",
+    "licenseUrl": "https://github.com/sigstore/cosign/blob/main/LICENSE",
+    "noticeUrl": null,
+    "security": {
+      "policyUrl": "https://github.com/sigstore/.github/blob/main/SECURITY.md",
+      "advisoriesUrl": "https://github.com/sigstore/cosign/security/advisories",
+      "threatModelUrl": null,
+      "externalAudit": false,
+      "knownLimitations": [
+        "Keyless signing publishes signer OIDC identity claims to the public Rekor transparency log by default; configure private Sigstore instances or key-based signing when identities must remain confidential.",
+        "Always pin --certificate-identity and --certificate-oidc-issuer strictly during keyless verification; KronRegistry has not independently verified a third-party security audit report for release 3.1.7."
+      ]
+    },
+    "validation": {
+      "status": "verified",
+      "level": "community",
+      "verifiedAt": "2026-12-28",
+      "verifiedBy": "cl.blandskron/kronregistry-maintainers",
+      "evidence": [
+        {
+          "kind": "repository",
+          "url": "https://github.com/sigstore/cosign",
+          "summary": "Verified Apache-2.0 license, io.github.sigstore owner parity, and official Sigstore Cosign repository."
+        },
+        {
+          "kind": "release",
+          "url": "https://github.com/sigstore/cosign/releases/tag/v3.1.7",
+          "summary": "Verified stable release v3.1.7 published 2026-12-17 with multi-platform binaries, cosign_checksums.txt (SHA-256), Sigstore bundles, and SPDX SBOMs."
+        }
+      ]
+    }
+  },
+  "extensions": {}
+}

@@ -1,0 +1,215 @@
+{
+  "$schema": "../../../../../schemas/v1/component.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "io.prometheus/prometheus",
+  "namespace": "io.prometheus",
+  "name": "prometheus",
+  "displayName": "Prometheus",
+  "summary": "CNCF graduated open-source time-series metrics monitoring system, PromQL query engine, and alerting server.",
+  "description": "Prometheus is a CNCF graduated open-source systems monitoring and alerting toolkit. It scrapes and ingests dimensional time-series metrics over HTTP (Prometheus exposition, OpenMetrics, and OpenTelemetry OTLP receiver), stores them in a local TSDB with remote write support, evaluates PromQL queries and alerting/recording rules, and exposes a stable HTTP API.",
+  "category": "observability",
+  "tags": [
+    "observability",
+    "metrics",
+    "monitoring",
+    "promql",
+    "openmetrics",
+    "alerting",
+    "cncf",
+    "self-hosted"
+  ],
+  "componentType": "service",
+  "lifecycle": "stable",
+  "vendor": {
+    "name": "Prometheus (CNCF)",
+    "url": "https://prometheus.io",
+    "repository": "https://github.com/prometheus/prometheus",
+    "maintainers": [
+      {
+        "name": "Prometheus Maintainers",
+        "url": "https://github.com/prometheus"
+      }
+    ]
+  },
+  "capabilities": [
+    {
+      "id": "observability.metrics.monitoring",
+      "summary": "Pull-based metric scraping, OTLP/Remote-Write ingestion, local TSDB storage, PromQL querying, and recording/alerting rule evaluation.",
+      "maturity": "stable",
+      "protocols": ["HTTP/1.1", "OpenMetrics", "PromQL", "OpenTelemetry OTLP"],
+      "evidence": "https://prometheus.io/docs/introduction/overview/"
+    },
+    {
+      "id": "observability.telemetry.hooks",
+      "summary": "Exposes self-monitoring /metrics endpoints and interoperates natively with OpenMetrics and OpenTelemetry OTLP metrics.",
+      "maturity": "stable",
+      "protocols": ["Prometheus", "OpenMetrics", "OpenTelemetry OTLP"],
+      "evidence": "https://prometheus.io/docs/prometheus/latest/querying/api/"
+    }
+  ],
+  "versioning": {
+    "scheme": "semver",
+    "latest": "3.17.0",
+    "latestStable": "3.17.0",
+    "versions": [
+      {
+        "version": "3.17.0",
+        "channel": "stable",
+        "releasedAt": "2026-12-11",
+        "sourceTag": "v3.17.0",
+        "releaseUrl": "https://github.com/prometheus/prometheus/releases/tag/v3.17.0",
+        "notes": "Verified latest stable 3.x release published on GitHub Releases and Docker Hub (prom/prometheus:v3.17.0)."
+      },
+      {
+        "version": "3.16.0",
+        "channel": "stable",
+        "releasedAt": "2026-11-05",
+        "sourceTag": "v3.16.0",
+        "releaseUrl": "https://github.com/prometheus/prometheus/releases/tag/v3.16.0",
+        "notes": "Previous verified stable feature release in the 3.x series."
+      },
+      {
+        "version": "3.13.7",
+        "channel": "stable",
+        "releasedAt": "2026-12-09",
+        "sourceTag": "v3.13.7",
+        "releaseUrl": "https://github.com/prometheus/prometheus/releases/tag/v3.13.7",
+        "notes": "Verified LTS maintenance patch release in the 3.13 series."
+      }
+    ],
+    "policy": "Semantic Versioning with regular 3.x minor releases and parallel LTS branches; container tags carry a leading v prefix."
+  },
+  "requirements": {
+    "runtimes": [
+      {
+        "name": "docker",
+        "required": false,
+        "notes": "Official multi-arch OCI container image on Docker Hub; static Go binaries are also published on GitHub Releases."
+      }
+    ],
+    "platforms": [
+      "linux/amd64",
+      "linux/arm64",
+      "linux/arm",
+      "linux/ppc64le",
+      "linux/riscv64",
+      "linux/s390x"
+    ],
+    "storage": [
+      "local-disk"
+    ],
+    "resources": {
+      "recommendedMemoryMb": 512,
+      "notes": "RAM and disk sizing scale with active time-series cardinality, scrape interval, and local TSDB retention period."
+    }
+  },
+  "dependencies": {
+    "required": [],
+    "optional": [],
+    "runtimeServices": []
+  },
+  "compatibility": {
+    "standalone": true,
+    "ecosystemIndependent": true,
+    "protocols": [
+      "HTTP/1.1",
+      "Prometheus",
+      "OpenMetrics",
+      "OpenTelemetry OTLP"
+    ],
+    "standards": [
+      "OpenMetrics 1.0",
+      "OpenTelemetry OTLP",
+      "OCI Image"
+    ],
+    "integratesWith": [],
+    "incompatibleWith": []
+  },
+  "distribution": {
+    "primary": "oci",
+    "installable": true,
+    "packages": [
+      {
+        "registryType": "oci",
+        "identifier": "docker.io/prom/prometheus",
+        "version": "3.17.0",
+        "registryUrl": "https://hub.docker.com/r/prom/prometheus",
+        "tags": ["v3.17.0", "v3", "latest"],
+        "platforms": [
+          "linux/amd64",
+          "linux/arm64",
+          "linux/arm",
+          "linux/ppc64le",
+          "linux/riscv64",
+          "linux/s390x"
+        ],
+        "runtimeHint": "docker",
+        "installCommand": "docker pull docker.io/prom/prometheus:v3.17.0",
+        "role": "primary",
+        "digest": "sha256:a6f2ddb4d32d78318cb4b13444db5bc15121785be19b74599ae1067a9a20761c",
+        "notes": "Official multi-arch Prometheus server image listening on port 9090."
+      }
+    ],
+    "remotes": []
+  },
+  "interfaces": {
+    "documentation": {
+      "homepage": "https://prometheus.io",
+      "readme": "https://github.com/prometheus/prometheus/blob/main/README.md",
+      "llmsTxt": null,
+      "agentGuide": null,
+      "changelog": "https://github.com/prometheus/prometheus/releases",
+      "guides": [
+        {
+          "title": "Prometheus Documentation Overview",
+          "url": "https://prometheus.io/docs/introduction/overview/"
+        },
+        {
+          "title": "Prometheus HTTP Querying API",
+          "url": "https://prometheus.io/docs/prometheus/latest/querying/api/"
+        }
+      ]
+    },
+    "apiContracts": [],
+    "skills": []
+  },
+  "governance": {
+    "license": "Apache-2.0",
+    "licenseUrl": "https://github.com/prometheus/prometheus/blob/main/LICENSE",
+    "noticeUrl": null,
+    "security": {
+      "policyUrl": "https://github.com/prometheus/prometheus/blob/main/SECURITY.md",
+      "advisoriesUrl": "https://github.com/prometheus/prometheus/security/advisories",
+      "threatModelUrl": null,
+      "externalAudit": false,
+      "knownLimitations": [
+        "Prometheus does not enable authentication or TLS by default on port 9090; configure web-config TLS/basic auth or place behind an authenticated reverse proxy on non-loopback networks.",
+        "KronRegistry has not independently verified a third-party security audit report for release 3.17.0; consult upstream Prometheus security advisories before deployment."
+      ]
+    },
+    "validation": {
+      "status": "verified",
+      "level": "community",
+      "verifiedAt": "2026-12-28",
+      "verifiedBy": "cl.blandskron/kronregistry-maintainers",
+      "evidence": [
+        {
+          "kind": "repository",
+          "url": "https://github.com/prometheus/prometheus",
+          "summary": "Verified Apache-2.0 license, SECURITY.md, and CNCF Prometheus official repository."
+        },
+        {
+          "kind": "release",
+          "url": "https://github.com/prometheus/prometheus/releases/tag/v3.17.0",
+          "summary": "Verified stable release v3.17.0 published 2026-12-11 on GitHub Releases."
+        },
+        {
+          "kind": "registry",
+          "url": "https://hub.docker.com/r/prom/prometheus",
+          "summary": "Verified Docker Hub multi-arch OCI tag prom/prometheus:v3.17.0 with SHA-256 manifest-list digest."
+        }
+      ]
+    }
+  },
+  "extensions": {}
+}

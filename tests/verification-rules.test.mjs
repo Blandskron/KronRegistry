@@ -136,14 +136,14 @@ test('auditCatalogFreshness and CLIs report accurate freshness and verify real s
     referenceDate: new Date('2026-12-28T00:00:00Z'),
   });
   assert.equal(freshReport.ok, true);
-  assert.equal(freshReport.summary.total, 14); // 10 components + 4 blueprints
-  assert.equal(freshReport.summary.fresh, 14);
+  assert.equal(freshReport.summary.total, 19); // 14 components + 5 blueprints
+  assert.equal(freshReport.summary.fresh, 19);
 
   const staleReport = await auditCatalogFreshness(repoRoot, {
     referenceDate: new Date('2027-07-15T00:00:00Z'),
   });
   assert.equal(staleReport.ok, false);
-  assert.equal(staleReport.summary.expired, 14);
+  assert.equal(staleReport.summary.expired, 19);
 
   const { stdout: freshCli } = await execFileAsync(
     process.execPath,
@@ -162,4 +162,15 @@ test('auditCatalogFreshness and CLIs report accurate freshness and verify real s
     { cwd: repoRoot },
   );
   assert.equal(JSON.parse(verifyCli).ok, true);
+
+  const { stdout: verifyGhCli } = await execFileAsync(
+    process.execPath,
+    [
+      path.join(repoRoot, 'scripts', 'verify-submission.mjs'),
+      path.join(repoRoot, 'catalog', 'v1', 'components', 'io.github.sigstore', 'cosign', 'manifest.json'),
+      '--json',
+    ],
+    { cwd: repoRoot },
+  );
+  assert.equal(JSON.parse(verifyGhCli).ok, true);
 });

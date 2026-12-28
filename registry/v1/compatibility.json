@@ -1,7 +1,7 @@
 {
   "$schema": "../../schemas/v1/compatibility.schema.json",
   "schemaVersion": "1.0.0",
-  "componentCount": 10,
+  "componentCount": 14,
   "components": [
     {
       "id": "cl.blandskron/agnara",
@@ -272,6 +272,74 @@
       "incompatibleWith": []
     },
     {
+      "id": "io.github.sigstore/cosign",
+      "displayName": "Sigstore Cosign",
+      "lifecycle": "stable",
+      "installable": true,
+      "standalone": true,
+      "ecosystemIndependent": true,
+      "latest": "3.1.7",
+      "latestStable": "3.1.7",
+      "availableVersions": [
+        "3.1.7",
+        "3.1.6",
+        "2.6.6"
+      ],
+      "platforms": [
+        "darwin/amd64",
+        "darwin/arm64",
+        "linux/amd64",
+        "linux/arm64",
+        "windows/amd64"
+      ],
+      "protocols": [
+        "HTTPS",
+        "OCI Distribution",
+        "OpenID Connect 1.0"
+      ],
+      "requiredComponents": [],
+      "optionalComponents": [],
+      "requiredBy": [],
+      "runtimeServices": [],
+      "integratesWith": [],
+      "incompatibleWith": []
+    },
+    {
+      "id": "io.prometheus/prometheus",
+      "displayName": "Prometheus",
+      "lifecycle": "stable",
+      "installable": true,
+      "standalone": true,
+      "ecosystemIndependent": true,
+      "latest": "3.17.0",
+      "latestStable": "3.17.0",
+      "availableVersions": [
+        "3.17.0",
+        "3.16.0",
+        "3.13.7"
+      ],
+      "platforms": [
+        "linux/amd64",
+        "linux/arm",
+        "linux/arm64",
+        "linux/ppc64le",
+        "linux/riscv64",
+        "linux/s390x"
+      ],
+      "protocols": [
+        "HTTP/1.1",
+        "OpenMetrics",
+        "OpenTelemetry OTLP",
+        "Prometheus"
+      ],
+      "requiredComponents": [],
+      "optionalComponents": [],
+      "requiredBy": [],
+      "runtimeServices": [],
+      "integratesWith": [],
+      "incompatibleWith": []
+    },
+    {
       "id": "io.valkey/valkey",
       "displayName": "Valkey",
       "lifecycle": "stable",
@@ -339,6 +407,71 @@
           "purpose": "Recommended persistent relational database for production deployments (dev mode uses embedded H2)."
         }
       ],
+      "integratesWith": [],
+      "incompatibleWith": []
+    },
+    {
+      "id": "org.openbao/openbao",
+      "displayName": "OpenBao",
+      "lifecycle": "stable",
+      "installable": true,
+      "standalone": true,
+      "ecosystemIndependent": true,
+      "latest": "2.7.4",
+      "latestStable": "2.7.4",
+      "availableVersions": [
+        "2.7.4",
+        "2.7.3",
+        "2.6.6"
+      ],
+      "platforms": [
+        "linux/amd64",
+        "linux/arm",
+        "linux/arm64",
+        "linux/ppc64le",
+        "linux/riscv64",
+        "linux/s390x"
+      ],
+      "protocols": [
+        "HTTP/1.1",
+        "JWT",
+        "OpenID Connect 1.0",
+        "Prometheus",
+        "TLS"
+      ],
+      "requiredComponents": [],
+      "optionalComponents": [],
+      "requiredBy": [],
+      "runtimeServices": [],
+      "integratesWith": [],
+      "incompatibleWith": []
+    },
+    {
+      "id": "org.openpolicyagent/opa",
+      "displayName": "Open Policy Agent (OPA)",
+      "lifecycle": "stable",
+      "installable": true,
+      "standalone": true,
+      "ecosystemIndependent": true,
+      "latest": "1.23.3",
+      "latestStable": "1.23.3",
+      "availableVersions": [
+        "1.23.3",
+        "1.23.2"
+      ],
+      "platforms": [
+        "linux/amd64",
+        "linux/arm64"
+      ],
+      "protocols": [
+        "HTTP/1.1",
+        "JSON",
+        "Prometheus"
+      ],
+      "requiredComponents": [],
+      "optionalComponents": [],
+      "requiredBy": [],
+      "runtimeServices": [],
       "integratesWith": [],
       "incompatibleWith": []
     },

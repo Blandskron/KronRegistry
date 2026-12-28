@@ -1,8 +1,8 @@
 {
   "$schema": "../../schemas/v1/taxonomy.schema.json",
   "schemaVersion": "1.0.0",
-  "taxonomyVersion": "1.1.0",
-  "updatedAt": "2026-12-27",
+  "taxonomyVersion": "1.2.0",
+  "updatedAt": "2026-12-28",
   "categories": [
     {
       "id": "identity-access",
@@ -195,6 +195,12 @@
       "description": "Exposes structured telemetry hooks compatible with OpenTelemetry or Prometheus."
     },
     {
+      "id": "observability.metrics.monitoring",
+      "domain": "observability",
+      "title": "Time-Series Metrics Collection & Alerting",
+      "description": "Scrapes, stores, and queries dimensional time-series operational metrics (e.g., PromQL / OpenMetrics) and evaluates alerting rules."
+    },
+    {
       "id": "security.privacy.redaction",
       "domain": "security",
       "title": "PII Detection, Redaction & Retention",
@@ -205,6 +211,24 @@
       "domain": "security",
       "title": "Query-Time Document Access Control",
       "description": "Enforces tenant and principal visibility filters inside storage queries before returning fragments."
+    },
+    {
+      "id": "security.policy.enforcement",
+      "domain": "security",
+      "title": "Declarative Policy-as-Code Evaluation",
+      "description": "Evaluates structured authorization, admission, and compliance policies against JSON inputs via a decoupled policy engine."
+    },
+    {
+      "id": "security.secrets.management",
+      "domain": "security",
+      "title": "Centralized Secrets Management & Encryption",
+      "description": "Securely stores, leases, rotates, audits, and encrypts secrets, credentials, and cryptographic keys behind access policies."
+    },
+    {
+      "id": "security.artifact.signing",
+      "domain": "security",
+      "title": "Supply-Chain Artifact Signing & Verification",
+      "description": "Cryptographically signs and verifies OCI container images, release binaries, SBOMs, and provenance attestations."
     },
     {
       "id": "operations.backup-restore",

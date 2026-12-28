@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "taxonomyVersion": "1.1.0",
+  "taxonomyVersion": "1.2.0",
   "categoryCount": 10,
   "categories": [
     {
@@ -68,7 +68,18 @@
       "id": "developer-tools",
       "title": "Developer & Agent Tooling",
       "description": "CLIs, validators, linters, scaffolding engines, and agent-interoperability tooling.",
-      "components": []
+      "components": [
+        {
+          "id": "io.github.sigstore/cosign",
+          "displayName": "Sigstore Cosign",
+          "summary": "Open-source CLI for cryptographically signing and verifying OCI container images, release binaries, SBOMs, and supply-chain attestations.",
+          "lifecycle": "stable",
+          "installable": true,
+          "latest": "3.1.7",
+          "manifestPath": "catalog/v1/components/io.github.sigstore/cosign/manifest.json",
+          "manifestUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/components/io.github.sigstore/cosign/manifest.json"
+        }
+      ]
     },
     {
       "id": "identity-access",
@@ -162,13 +173,45 @@
       "id": "observability",
       "title": "Observability & Telemetry",
       "description": "Structured logging, metrics, distributed tracing, and audit verification infrastructure.",
-      "components": []
+      "components": [
+        {
+          "id": "io.prometheus/prometheus",
+          "displayName": "Prometheus",
+          "summary": "CNCF graduated open-source time-series metrics monitoring system, PromQL query engine, and alerting server.",
+          "lifecycle": "stable",
+          "installable": true,
+          "latest": "3.17.0",
+          "manifestPath": "catalog/v1/components/io.prometheus/prometheus/manifest.json",
+          "manifestUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/components/io.prometheus/prometheus/manifest.json"
+        }
+      ]
     },
     {
       "id": "security",
       "title": "Security & Privacy Controls",
       "description": "Secrets management, policy enforcement, privacy redaction, and security scanning components.",
-      "components": []
+      "components": [
+        {
+          "id": "org.openbao/openbao",
+          "displayName": "OpenBao",
+          "summary": "Linux Foundation open-source secrets management, encryption-as-a-service, and identity-based access control server licensed under MPL-2.0.",
+          "lifecycle": "stable",
+          "installable": true,
+          "latest": "2.7.4",
+          "manifestPath": "catalog/v1/components/org.openbao/openbao/manifest.json",
+          "manifestUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/components/org.openbao/openbao/manifest.json"
+        },
+        {
+          "id": "org.openpolicyagent/opa",
+          "displayName": "Open Policy Agent (OPA)",
+          "summary": "CNCF graduated open-source general-purpose policy engine evaluating declarative Rego authorization and compliance policies.",
+          "lifecycle": "stable",
+          "installable": true,
+          "latest": "1.23.3",
+          "manifestPath": "catalog/v1/components/org.openpolicyagent/opa/manifest.json",
+          "manifestUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/components/org.openpolicyagent/opa/manifest.json"
+        }
+      ]
     }
   ]
 }

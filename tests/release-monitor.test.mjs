@@ -52,14 +52,26 @@ test('checkUpstreamReleases detects updates, up-to-date entries, first releases,
     if (url.includes('hub.docker.com/v2/repositories/ollama/ollama')) {
       return jsonResponse({ results: [{ name: 'latest' }, { name: '0.40.26' }] });
     }
+    if (url.includes('hub.docker.com/v2/repositories/prom/prometheus')) {
+      return jsonResponse({ results: [{ name: 'latest' }, { name: 'v3.17.0' }] });
+    }
+    if (url.includes('hub.docker.com/v2/repositories/openpolicyagent/opa')) {
+      return jsonResponse({ results: [{ name: 'latest' }, { name: '1.23.3' }] });
+    }
+    if (url.includes('hub.docker.com/v2/repositories/openbao/openbao')) {
+      return jsonResponse({ results: [{ name: 'latest' }, { name: '2.7.4' }] });
+    }
+    if (url.includes('api.github.com/repos/sigstore/cosign/releases')) {
+      return jsonResponse([{ tag_name: 'v3.1.7', draft: false }]);
+    }
     return jsonResponse({}, 404);
   };
 
   const report = await checkUpstreamReleases(repoRoot, { fetch: mockFetch });
   assert.equal(report.autoMergeAllowed, false);
-  assert.equal(report.summary.total, 10);
+  assert.equal(report.summary.total, 14);
   assert.equal(report.summary.updatesAvailable, 2); // KronIAM 1.2.0 + KronDesignSystem 0.1.0-alpha.2
-  assert.equal(report.summary.upToDate, 6); // Agnara, KronRAG, Keycloak, Qdrant, Valkey, Ollama
+  assert.equal(report.summary.upToDate, 10); // Agnara, KronRAG, Keycloak, Qdrant, Valkey, Ollama, Prometheus, OPA, OpenBao, Cosign
   assert.equal(report.summary.unreleased, 1); // KronLLM []
   assert.equal(report.summary.failed, 1); // KronMCP 403 isolated cleanly
 
@@ -73,6 +85,10 @@ test('checkUpstreamReleases detects updates, up-to-date entries, first releases,
   assert.equal(byId.get('tech.qdrant/qdrant').status, 'up-to-date');
   assert.equal(byId.get('io.valkey/valkey').status, 'up-to-date');
   assert.equal(byId.get('com.ollama/ollama').status, 'up-to-date');
+  assert.equal(byId.get('io.prometheus/prometheus').status, 'up-to-date');
+  assert.equal(byId.get('org.openpolicyagent/opa').status, 'up-to-date');
+  assert.equal(byId.get('org.openbao/openbao').status, 'up-to-date');
+  assert.equal(byId.get('io.github.sigstore/cosign').status, 'up-to-date');
   assert.equal(byId.get('cl.blandskron/kronllm').status, 'unreleased');
   assert.equal(byId.get('cl.blandskron/kronmcp').status, 'check-failed');
 });

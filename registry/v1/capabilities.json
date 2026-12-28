@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
-  "taxonomyVersion": "1.1.0",
-  "capabilityCount": 29,
+  "taxonomyVersion": "1.2.0",
+  "capabilityCount": 33,
   "capabilities": [
     {
       "id": "identity.authentication.methods",
@@ -207,6 +207,41 @@
           "installable": true,
           "manifestPath": "catalog/v1/components/org.keycloak/keycloak/manifest.json",
           "manifestUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/components/org.keycloak/keycloak/manifest.json"
+        },
+        {
+          "id": "org.openbao/openbao",
+          "displayName": "OpenBao",
+          "maturity": "stable",
+          "lifecycle": "stable",
+          "installable": true,
+          "manifestPath": "catalog/v1/components/org.openbao/openbao/manifest.json",
+          "manifestUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/components/org.openbao/openbao/manifest.json"
+        },
+        {
+          "id": "org.openpolicyagent/opa",
+          "displayName": "Open Policy Agent (OPA)",
+          "maturity": "stable",
+          "lifecycle": "stable",
+          "installable": true,
+          "manifestPath": "catalog/v1/components/org.openpolicyagent/opa/manifest.json",
+          "manifestUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/components/org.openpolicyagent/opa/manifest.json"
+        }
+      ]
+    },
+    {
+      "id": "observability.metrics.monitoring",
+      "domain": "observability",
+      "title": "Time-Series Metrics Collection & Alerting",
+      "description": "Scrapes, stores, and queries dimensional time-series operational metrics (e.g., PromQL / OpenMetrics) and evaluates alerting rules.",
+      "components": [
+        {
+          "id": "io.prometheus/prometheus",
+          "displayName": "Prometheus",
+          "maturity": "stable",
+          "lifecycle": "stable",
+          "installable": true,
+          "manifestPath": "catalog/v1/components/io.prometheus/prometheus/manifest.json",
+          "manifestUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/components/io.prometheus/prometheus/manifest.json"
         }
       ]
     },
@@ -233,6 +268,33 @@
           "installable": true,
           "manifestPath": "catalog/v1/components/cl.blandskron/kronrag/manifest.json",
           "manifestUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/components/cl.blandskron/kronrag/manifest.json"
+        },
+        {
+          "id": "io.prometheus/prometheus",
+          "displayName": "Prometheus",
+          "maturity": "stable",
+          "lifecycle": "stable",
+          "installable": true,
+          "manifestPath": "catalog/v1/components/io.prometheus/prometheus/manifest.json",
+          "manifestUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/components/io.prometheus/prometheus/manifest.json"
+        },
+        {
+          "id": "org.openbao/openbao",
+          "displayName": "OpenBao",
+          "maturity": "stable",
+          "lifecycle": "stable",
+          "installable": true,
+          "manifestPath": "catalog/v1/components/org.openbao/openbao/manifest.json",
+          "manifestUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/components/org.openbao/openbao/manifest.json"
+        },
+        {
+          "id": "org.openpolicyagent/opa",
+          "displayName": "Open Policy Agent (OPA)",
+          "maturity": "stable",
+          "lifecycle": "stable",
+          "installable": true,
+          "manifestPath": "catalog/v1/components/org.openpolicyagent/opa/manifest.json",
+          "manifestUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/components/org.openpolicyagent/opa/manifest.json"
         },
         {
           "id": "tech.qdrant/qdrant",
@@ -459,6 +521,40 @@
       ]
     },
     {
+      "id": "security.artifact.signing",
+      "domain": "security",
+      "title": "Supply-Chain Artifact Signing & Verification",
+      "description": "Cryptographically signs and verifies OCI container images, release binaries, SBOMs, and provenance attestations.",
+      "components": [
+        {
+          "id": "io.github.sigstore/cosign",
+          "displayName": "Sigstore Cosign",
+          "maturity": "stable",
+          "lifecycle": "stable",
+          "installable": true,
+          "manifestPath": "catalog/v1/components/io.github.sigstore/cosign/manifest.json",
+          "manifestUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/components/io.github.sigstore/cosign/manifest.json"
+        }
+      ]
+    },
+    {
+      "id": "security.policy.enforcement",
+      "domain": "security",
+      "title": "Declarative Policy-as-Code Evaluation",
+      "description": "Evaluates structured authorization, admission, and compliance policies against JSON inputs via a decoupled policy engine.",
+      "components": [
+        {
+          "id": "org.openpolicyagent/opa",
+          "displayName": "Open Policy Agent (OPA)",
+          "maturity": "stable",
+          "lifecycle": "stable",
+          "installable": true,
+          "manifestPath": "catalog/v1/components/org.openpolicyagent/opa/manifest.json",
+          "manifestUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/components/org.openpolicyagent/opa/manifest.json"
+        }
+      ]
+    },
+    {
       "id": "security.privacy.redaction",
       "domain": "security",
       "title": "PII Detection, Redaction & Retention",
@@ -472,6 +568,23 @@
           "installable": true,
           "manifestPath": "catalog/v1/components/cl.blandskron/kronrag/manifest.json",
           "manifestUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/components/cl.blandskron/kronrag/manifest.json"
+        }
+      ]
+    },
+    {
+      "id": "security.secrets.management",
+      "domain": "security",
+      "title": "Centralized Secrets Management & Encryption",
+      "description": "Securely stores, leases, rotates, audits, and encrypts secrets, credentials, and cryptographic keys behind access policies.",
+      "components": [
+        {
+          "id": "org.openbao/openbao",
+          "displayName": "OpenBao",
+          "maturity": "stable",
+          "lifecycle": "stable",
+          "installable": true,
+          "manifestPath": "catalog/v1/components/org.openbao/openbao/manifest.json",
+          "manifestUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/components/org.openbao/openbao/manifest.json"
         }
       ]
     },

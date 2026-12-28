@@ -59,10 +59,23 @@ test('querySearchIndex filters by multiple facets with deterministic ranking', a
       'cl.blandskron/kroniam',
       'cl.blandskron/kronrag',
       'com.ollama/ollama',
+      'io.prometheus/prometheus',
       'io.valkey/valkey',
       'org.keycloak/keycloak',
+      'org.openbao/openbao',
+      'org.openpolicyagent/opa',
       'tech.qdrant/qdrant',
     ],
+  );
+
+  const ghReleases = querySearchIndex(searchIndex, {
+    category: 'developer-tools',
+    distribution: 'github-release',
+    installable: true,
+  });
+  assert.deepEqual(
+    ghReleases.matches.map((m) => m.id),
+    ['io.github.sigstore/cosign'],
   );
 
   // Free-text relevance puts exact component name first

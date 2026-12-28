@@ -1,0 +1,201 @@
+{
+  "$schema": "../../../../../schemas/v1/component.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "org.openpolicyagent/opa",
+  "namespace": "org.openpolicyagent",
+  "name": "opa",
+  "displayName": "Open Policy Agent (OPA)",
+  "summary": "CNCF graduated open-source general-purpose policy engine evaluating declarative Rego authorization and compliance policies.",
+  "description": "Open Policy Agent (OPA) is a CNCF graduated open-source policy engine that decouples policy decision-making from application and platform code. Policies are written in the declarative Rego language and evaluated locally over a REST HTTP API, Go library, WebAssembly, or CLI, with support for signed policy bundles, structured decision audit logs, and Prometheus metrics.",
+  "category": "security",
+  "tags": [
+    "security",
+    "policy-as-code",
+    "authorization",
+    "rego",
+    "rbac",
+    "abac",
+    "cncf",
+    "self-hosted"
+  ],
+  "componentType": "service",
+  "lifecycle": "stable",
+  "vendor": {
+    "name": "Open Policy Agent (CNCF)",
+    "url": "https://www.openpolicyagent.org",
+    "repository": "https://github.com/open-policy-agent/opa",
+    "maintainers": [
+      {
+        "name": "Open Policy Agent Maintainers",
+        "url": "https://github.com/open-policy-agent"
+      }
+    ]
+  },
+  "capabilities": [
+    {
+      "id": "security.policy.enforcement",
+      "summary": "Evaluates declarative Rego authorization, admission control, and compliance policies against structured JSON inputs via HTTP API, CLI, or embedded runtime.",
+      "maturity": "stable",
+      "protocols": ["HTTP/1.1", "JSON"],
+      "evidence": "https://www.openpolicyagent.org/docs/rest-api"
+    },
+    {
+      "id": "observability.audit-log",
+      "summary": "Emits structured policy decision logs capturing evaluated inputs, policy bundles, and allow/deny outcomes for security auditing.",
+      "maturity": "stable",
+      "protocols": ["HTTP/1.1", "JSON"],
+      "evidence": "https://www.openpolicyagent.org/docs/"
+    },
+    {
+      "id": "observability.telemetry.hooks",
+      "summary": "Exposes Prometheus-compatible /metrics endpoint reporting policy evaluation latency, bundle status, and decision counters.",
+      "maturity": "stable",
+      "protocols": ["Prometheus"],
+      "evidence": "https://www.openpolicyagent.org/docs/"
+    }
+  ],
+  "versioning": {
+    "scheme": "semver",
+    "latest": "1.23.3",
+    "latestStable": "1.23.3",
+    "versions": [
+      {
+        "version": "1.23.3",
+        "channel": "stable",
+        "releasedAt": "2026-12-16",
+        "sourceTag": "v1.23.3",
+        "releaseUrl": "https://github.com/open-policy-agent/opa/releases/tag/v1.23.3",
+        "notes": "Verified stable release v1.23.3 published on GitHub Releases and Docker Hub (openpolicyagent/opa:1.23.3)."
+      },
+      {
+        "version": "1.23.2",
+        "channel": "stable",
+        "releasedAt": "2026-12-09",
+        "sourceTag": "v1.23.2",
+        "releaseUrl": "https://github.com/open-policy-agent/opa/releases/tag/v1.23.2",
+        "notes": "Previous verified stable patch release in the 1.23 series."
+      }
+    ],
+    "policy": "Semantic Versioning (Rego v1 default in OPA 1.x); pin exact container tags or SHA-256 digests in production."
+  },
+  "requirements": {
+    "runtimes": [
+      {
+        "name": "docker",
+        "required": false,
+        "notes": "Official multi-arch OCI container image on Docker Hub; standalone static binaries are also published on GitHub Releases."
+      }
+    ],
+    "platforms": [
+      "linux/amd64",
+      "linux/arm64"
+    ],
+    "storage": [
+      "in-memory"
+    ],
+    "resources": {
+      "recommendedMemoryMb": 128,
+      "notes": "Lightweight in-memory Go policy evaluation engine; memory scales with loaded policy bundles and JSON data documents."
+    }
+  },
+  "dependencies": {
+    "required": [],
+    "optional": [],
+    "runtimeServices": []
+  },
+  "compatibility": {
+    "standalone": true,
+    "ecosystemIndependent": true,
+    "protocols": [
+      "HTTP/1.1",
+      "JSON",
+      "Prometheus"
+    ],
+    "standards": [
+      "Rego v1",
+      "OCI Image"
+    ],
+    "integratesWith": [],
+    "incompatibleWith": []
+  },
+  "distribution": {
+    "primary": "oci",
+    "installable": true,
+    "packages": [
+      {
+        "registryType": "oci",
+        "identifier": "docker.io/openpolicyagent/opa",
+        "version": "1.23.3",
+        "registryUrl": "https://hub.docker.com/r/openpolicyagent/opa",
+        "tags": ["1.23.3", "latest"],
+        "platforms": ["linux/amd64", "linux/arm64"],
+        "runtimeHint": "docker",
+        "installCommand": "docker pull docker.io/openpolicyagent/opa:1.23.3",
+        "role": "primary",
+        "digest": "sha256:012b67c82077e3cefb3e461a619d76f02edc1ecac8bb6c5eb1488946ecf92b74",
+        "notes": "Official multi-arch OPA container image exposing REST policy API on port 8181."
+      }
+    ],
+    "remotes": []
+  },
+  "interfaces": {
+    "documentation": {
+      "homepage": "https://www.openpolicyagent.org",
+      "readme": "https://github.com/open-policy-agent/opa/blob/main/README.md",
+      "llmsTxt": null,
+      "agentGuide": null,
+      "changelog": "https://github.com/open-policy-agent/opa/releases",
+      "guides": [
+        {
+          "title": "OPA Official Documentation",
+          "url": "https://www.openpolicyagent.org/docs/"
+        },
+        {
+          "title": "OPA REST API Reference",
+          "url": "https://www.openpolicyagent.org/docs/rest-api"
+        }
+      ]
+    },
+    "apiContracts": [],
+    "skills": []
+  },
+  "governance": {
+    "license": "Apache-2.0",
+    "licenseUrl": "https://github.com/open-policy-agent/opa/blob/main/LICENSE",
+    "noticeUrl": null,
+    "security": {
+      "policyUrl": "https://github.com/open-policy-agent/opa/blob/main/SECURITY.md",
+      "advisoriesUrl": "https://github.com/open-policy-agent/opa/security/advisories",
+      "threatModelUrl": null,
+      "externalAudit": false,
+      "knownLimitations": [
+        "When run as a daemon (opa run --server), enable TLS and authentication/authorization policies (--authentication=token|tls --authorization=basic) before exposing port 8181 beyond localhost or a private sidecar boundary.",
+        "KronRegistry has not independently verified a third-party security audit report for release 1.23.3; review upstream OPA security advisories before deployment."
+      ]
+    },
+    "validation": {
+      "status": "verified",
+      "level": "community",
+      "verifiedAt": "2026-12-28",
+      "verifiedBy": "cl.blandskron/kronregistry-maintainers",
+      "evidence": [
+        {
+          "kind": "repository",
+          "url": "https://github.com/open-policy-agent/opa",
+          "summary": "Verified Apache-2.0 license, SECURITY.md, and official CNCF OPA repository."
+        },
+        {
+          "kind": "release",
+          "url": "https://github.com/open-policy-agent/opa/releases/tag/v1.23.3",
+          "summary": "Verified stable release v1.23.3 published 2026-12-16 on GitHub Releases."
+        },
+        {
+          "kind": "registry",
+          "url": "https://hub.docker.com/r/openpolicyagent/opa",
+          "summary": "Verified Docker Hub multi-arch OCI tag openpolicyagent/opa:1.23.3 (linux/amd64, linux/arm64) with SHA-256 digest."
+        }
+      ]
+    }
+  },
+  "extensions": {}
+}

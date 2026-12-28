@@ -19,7 +19,7 @@ test('Cycle 1 live catalog passes strict validation with zero errors and zero wa
   });
   assert.equal(report.ok, true, JSON.stringify(report.errors, null, 2));
   assert.deepEqual(report.warnings, []);
-  assert.equal(report.stats.components, 10);
+  assert.equal(report.stats.components, 14);
 });
 
 test('catalog accurately represents all first-party and community components without fabricated releases', async () => {
@@ -36,8 +36,12 @@ test('catalog accurately represents all first-party and community components wit
       'cl.blandskron/kronmcp',
       'cl.blandskron/kronrag',
       'com.ollama/ollama',
+      'io.github.sigstore/cosign',
+      'io.prometheus/prometheus',
       'io.valkey/valkey',
       'org.keycloak/keycloak',
+      'org.openbao/openbao',
+      'org.openpolicyagent/opa',
       'tech.qdrant/qdrant',
     ],
   );
@@ -62,6 +66,30 @@ test('catalog accurately represents all first-party and community components wit
   assert.equal(byId.get('io.valkey/valkey').lifecycle, 'stable');
   assert.equal(byId.get('io.valkey/valkey').latestStable, '9.2.2');
   assert.equal(byId.get('io.valkey/valkey').installable, true);
+
+  assert.equal(byId.get('io.prometheus/prometheus').lifecycle, 'stable');
+  assert.equal(byId.get('io.prometheus/prometheus').latestStable, '3.17.0');
+  assert.equal(byId.get('io.prometheus/prometheus').installable, true);
+
+  assert.equal(byId.get('org.openpolicyagent/opa').lifecycle, 'stable');
+  assert.equal(byId.get('org.openpolicyagent/opa').latestStable, '1.23.3');
+  assert.equal(byId.get('org.openpolicyagent/opa').installable, true);
+
+  assert.equal(byId.get('org.openbao/openbao').lifecycle, 'stable');
+  assert.equal(byId.get('org.openbao/openbao').latestStable, '2.7.4');
+  assert.equal(byId.get('org.openbao/openbao').installable, true);
+
+  assert.equal(byId.get('io.github.sigstore/cosign').lifecycle, 'stable');
+  assert.equal(byId.get('io.github.sigstore/cosign').latestStable, '3.1.7');
+  assert.equal(byId.get('io.github.sigstore/cosign').installable, true);
+
+  // Every taxonomy category is populated
+  const categories = await readJson(path.join(repoRoot, 'registry', 'v1', 'categories.json'));
+  assert.equal(categories.categoryCount, 10);
+  assert.ok(
+    categories.categories.every((cat) => cat.components.length >= 1),
+    'Expected every taxonomy category to contain at least one registered component',
+  );
 
   // Pre-1.0 published components
   assert.equal(byId.get('cl.blandskron/kronrag').lifecycle, 'beta');
@@ -125,7 +153,7 @@ test('CLI validate script succeeds in --json --strict mode', async () => {
   );
   const parsed = JSON.parse(stdout);
   assert.equal(parsed.ok, true);
-  assert.equal(parsed.stats.components, 10);
+  assert.equal(parsed.stats.components, 14);
   assert.deepEqual(parsed.errors, []);
   assert.deepEqual(parsed.warnings, []);
 });
