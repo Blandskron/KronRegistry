@@ -38,7 +38,7 @@ Enforced in `src/domain/verification-rules.mjs` (`npm run validate -- --strict` 
 
 ## 3. Multi-Registry Static Federation
 
-**Schema:** [`schemas/v1/federation.schema.json`](../schemas/v1/federation.schema.json) · **CLI:** `npm run federate -- <federation.json> [--json]`
+**Schema:** [`schemas/v1/federation.schema.json`](../schemas/v1/federation.schema.json) · **Example:** [`examples/federation.example.json`](../examples/federation.example.json) · **CLI:** `npm run federate -- examples/federation.example.json --json`
 
 Any static origin (GitHub Pages, Cloudflare Pages, S3/R2, or internal HTTP server) becomes a compatible federated source by publishing `/.well-known/kronregistry.json`, `/registry/v1/index.json`, and `/catalog/v1/components/<ns>/<name>/manifest.json` conforming to `schemas/v1/`.
 

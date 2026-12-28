@@ -1,0 +1,186 @@
+{
+  "$schema": "../../../../../schemas/v1/component.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "io.github.aquasecurity/trivy",
+  "namespace": "io.github.aquasecurity",
+  "name": "trivy",
+  "displayName": "Trivy",
+  "summary": "Open-source security scanner CLI and container for vulnerabilities (CVEs), IaC misconfigurations, exposed secrets, licenses, and SBOM generation.",
+  "description": "Trivy is an Apache-2.0 open-source all-in-one security scanner for container images, filesystems, Git repositories, Kubernetes clusters, and Infrastructure-as-Code templates (OpenTofu/Terraform, Dockerfile, Helm, Kubernetes). It detects OS and language package vulnerabilities, hard-coded secrets, license risks, and misconfigurations, and outputs CycloneDX/SPDX SBOMs and SARIF reports.",
+  "category": "security",
+  "tags": [
+    "security",
+    "vulnerability-scanner",
+    "sbom",
+    "iac-security",
+    "sarif",
+    "supply-chain",
+    "cli",
+    "devsecops"
+  ],
+  "componentType": "cli",
+  "lifecycle": "beta",
+  "vendor": {
+    "name": "Aqua Security Open Source",
+    "url": "https://trivy.dev",
+    "repository": "https://github.com/aquasecurity/trivy",
+    "maintainers": [
+      {
+        "name": "Trivy Maintainers",
+        "url": "https://github.com/aquasecurity"
+      }
+    ]
+  },
+  "capabilities": [
+    {
+      "id": "security.vulnerability.scanning",
+      "summary": "Scans OCI images, filesystems, Git repos, and IaC manifests for CVEs, misconfigurations, exposed secrets, and license risks; generates CycloneDX/SPDX SBOMs and SARIF reports.",
+      "maturity": "beta",
+      "protocols": ["OCI Distribution", "SARIF", "SPDX", "CycloneDX"],
+      "evidence": "https://trivy.dev/docs/latest/"
+    }
+  ],
+  "versioning": {
+    "scheme": "semver",
+    "latest": "0.77.0",
+    "latestStable": null,
+    "versions": [
+      {
+        "version": "0.77.0",
+        "channel": "beta",
+        "releasedAt": "2026-12-01",
+        "sourceTag": "v0.77.0",
+        "releaseUrl": "https://github.com/aquasecurity/trivy/releases/tag/v0.77.0",
+        "notes": "Verified pre-1.0 release v0.77.0 published on GitHub Releases and Docker Hub (aquasec/trivy:0.77.0)."
+      },
+      {
+        "version": "0.76.2",
+        "channel": "beta",
+        "releasedAt": "2026-11-05",
+        "sourceTag": "v0.76.2",
+        "releaseUrl": "https://github.com/aquasecurity/trivy/releases/tag/v0.76.2",
+        "notes": "Previous verified pre-1.0 maintenance release in the 0.76 series."
+      }
+    ],
+    "policy": "Pre-1.0 Semantic Versioning (0.x); pin exact container tags or SHA-256 digests in CI pipelines."
+  },
+  "requirements": {
+    "runtimes": [
+      {
+        "name": "docker",
+        "required": false,
+        "notes": "Official multi-arch OCI container image on Docker Hub; standalone Go binaries are also published on GitHub Releases."
+      }
+    ],
+    "platforms": [
+      "linux/amd64",
+      "linux/arm64",
+      "linux/ppc64le",
+      "linux/s390x"
+    ],
+    "storage": [
+      "local-disk"
+    ],
+    "resources": {
+      "recommendedMemoryMb": 512,
+      "notes": "Requires local cache space for the vulnerability database; supports air-gapped offline database bundles."
+    }
+  },
+  "dependencies": {
+    "required": [],
+    "optional": [],
+    "runtimeServices": []
+  },
+  "compatibility": {
+    "standalone": true,
+    "ecosystemIndependent": true,
+    "protocols": [
+      "HTTPS",
+      "OCI Distribution"
+    ],
+    "standards": [
+      "SARIF 2.1.0",
+      "SPDX",
+      "CycloneDX",
+      "OCI Image"
+    ],
+    "integratesWith": [],
+    "incompatibleWith": []
+  },
+  "distribution": {
+    "primary": "oci",
+    "installable": true,
+    "packages": [
+      {
+        "registryType": "oci",
+        "identifier": "docker.io/aquasec/trivy",
+        "version": "0.77.0",
+        "registryUrl": "https://hub.docker.com/r/aquasec/trivy",
+        "tags": ["0.77.0", "0.76.2", "latest"],
+        "platforms": ["linux/amd64", "linux/arm64", "linux/ppc64le", "linux/s390x"],
+        "runtimeHint": "docker",
+        "installCommand": "docker pull docker.io/aquasec/trivy:0.77.0",
+        "role": "primary",
+        "digest": "sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36",
+        "notes": "Official multi-arch Trivy CLI container image."
+      }
+    ],
+    "remotes": []
+  },
+  "interfaces": {
+    "documentation": {
+      "homepage": "https://trivy.dev",
+      "readme": "https://github.com/aquasecurity/trivy/blob/main/README.md",
+      "llmsTxt": null,
+      "agentGuide": null,
+      "changelog": "https://github.com/aquasecurity/trivy/releases",
+      "guides": [
+        {
+          "title": "Trivy Official Documentation",
+          "url": "https://trivy.dev/docs/latest/"
+        }
+      ]
+    },
+    "apiContracts": [],
+    "skills": []
+  },
+  "governance": {
+    "license": "Apache-2.0",
+    "licenseUrl": "https://github.com/aquasecurity/trivy/blob/main/LICENSE",
+    "noticeUrl": null,
+    "security": {
+      "policyUrl": "https://github.com/aquasecurity/trivy/blob/main/SECURITY.md",
+      "advisoriesUrl": "https://github.com/aquasecurity/trivy/security/advisories",
+      "threatModelUrl": null,
+      "externalAudit": false,
+      "knownLimitations": [
+        "Pre-1.0 CLI (0.x): CLI flags and output formats may evolve between minor releases.",
+        "Vulnerability scan coverage depends on fresh vulnerability database updates and does not replace runtime hardening or manual security reviews; KronRegistry has not independently verified an external security audit for 0.77.0."
+      ]
+    },
+    "validation": {
+      "status": "verified",
+      "level": "community",
+      "verifiedAt": "2026-12-28",
+      "verifiedBy": "cl.blandskron/kronregistry-maintainers",
+      "evidence": [
+        {
+          "kind": "repository",
+          "url": "https://github.com/aquasecurity/trivy",
+          "summary": "Verified Apache-2.0 license, SECURITY.md, and io.github.aquasecurity owner parity."
+        },
+        {
+          "kind": "release",
+          "url": "https://github.com/aquasecurity/trivy/releases/tag/v0.77.0",
+          "summary": "Verified release v0.77.0 published 2026-12-01 on GitHub Releases."
+        },
+        {
+          "kind": "registry",
+          "url": "https://hub.docker.com/r/aquasec/trivy",
+          "summary": "Verified Docker Hub multi-arch OCI tag aquasec/trivy:0.77.0 with SHA-256 manifest-list digest."
+        }
+      ]
+    }
+  },
+  "extensions": {}
+}

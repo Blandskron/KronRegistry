@@ -8,6 +8,13 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) an
 
 ### Added
 
+- **Wave 2 Multi-Provider Catalog Expansion (`taxonomyVersion: 1.3.0`, 36 capabilities, 18 components across 13 namespaces) & Verified Federation Example:**
+  - `io.milvus/milvus` (`stable`, `3.0.8`, `Apache-2.0`, `docker.io/milvusdb/milvus:v3.0.8` with SHA-256 digest) — verified drop-in substitute for `tech.qdrant/qdrant` in the `local-ai-rag-stack` `vector-store` slot.
+  - `io.opentelemetry/opentelemetry-collector` (`beta`, `0.167.0`, `Apache-2.0`, `docker.io/otel/opentelemetry-collector-contrib:0.167.0` with SHA-256 digest).
+  - `io.github.aquasecurity/trivy` (`beta`, `0.77.0`, `Apache-2.0`, `docker.io/aquasec/trivy:0.77.0` with SHA-256 digest).
+  - `org.opentofu/opentofu` (`stable`, `1.13.13`, `MPL-2.0`, GitHub Releases `opentofu/opentofu` with verified `SHA256SUMS` digest).
+  - **Sixth Multi-Provider Blueprint (`cl.blandskron/supply-chain-hardened-delivery`, `beta`, `1.0.0`):** 100% third-party DevSecOps & IaC pipeline composing OpenTofu, Trivy, OPA, Cosign, and optional OpenBao.
+  - **Runnable Federation Reference (`examples/federation.example.json`):** Schema-validated federation configuration verified continuously in `tests/federation.test.mjs`.
 - **Full 10-Category Catalog Expansion (`taxonomyVersion: 1.2.0`, 33 capabilities, 14 components across 9 namespaces):** Onboarded four live-verified stable CNCF/Linux Foundation open-source components covering the previously empty `observability`, `security`, and `developer-tools` categories and adding the first live `io.github.<owner>/*` component:
   - `io.prometheus/prometheus` (`stable`, `3.17.0`, `Apache-2.0`, `docker.io/prom/prometheus:v3.17.0` with verified SHA-256 digest).
   - `org.openpolicyagent/opa` (`stable`, `1.23.3`, `Apache-2.0`, `docker.io/openpolicyagent/opa:1.23.3` with verified SHA-256 digest).

@@ -59,6 +59,9 @@ test('querySearchIndex filters by multiple facets with deterministic ranking', a
       'cl.blandskron/kroniam',
       'cl.blandskron/kronrag',
       'com.ollama/ollama',
+      'io.github.aquasecurity/trivy',
+      'io.milvus/milvus',
+      'io.opentelemetry/opentelemetry-collector',
       'io.prometheus/prometheus',
       'io.valkey/valkey',
       'org.keycloak/keycloak',
@@ -74,8 +77,8 @@ test('querySearchIndex filters by multiple facets with deterministic ranking', a
     installable: true,
   });
   assert.deepEqual(
-    ghReleases.matches.map((m) => m.id),
-    ['io.github.sigstore/cosign'],
+    ghReleases.matches.map((m) => m.id).sort(),
+    ['io.github.sigstore/cosign', 'org.opentofu/opentofu'],
   );
 
   // Free-text relevance puts exact component name first
@@ -109,9 +112,9 @@ test('search CLI supports multi-facet JSON queries', async () => {
     { cwd: repoRoot },
   );
   const parsed = JSON.parse(stdout);
-  assert.equal(parsed.total, 2);
+  assert.equal(parsed.total, 3);
   assert.deepEqual(
     parsed.matches.map((m) => m.id).sort(),
-    ['cl.blandskron/kronrag', 'tech.qdrant/qdrant'],
+    ['cl.blandskron/kronrag', 'io.milvus/milvus', 'tech.qdrant/qdrant'],
   );
 });

@@ -64,14 +64,29 @@ test('checkUpstreamReleases detects updates, up-to-date entries, first releases,
     if (url.includes('api.github.com/repos/sigstore/cosign/releases')) {
       return jsonResponse([{ tag_name: 'v3.1.7', draft: false }]);
     }
+    if (url.includes('hub.docker.com/v2/repositories/milvusdb/milvus')) {
+      return jsonResponse({ results: [{ name: 'latest' }, { name: 'v3.0.8-gpu' }] });
+    }
+    if (url.includes('api.github.com/repos/milvus-io/milvus/releases')) {
+      return jsonResponse([{ tag_name: 'v3.0.8', draft: false }]);
+    }
+    if (url.includes('hub.docker.com/v2/repositories/otel/opentelemetry-collector-contrib')) {
+      return jsonResponse({ results: [{ name: 'latest' }, { name: '0.167.0' }] });
+    }
+    if (url.includes('hub.docker.com/v2/repositories/aquasec/trivy')) {
+      return jsonResponse({ results: [{ name: 'latest' }, { name: '0.77.0' }] });
+    }
+    if (url.includes('api.github.com/repos/opentofu/opentofu/releases')) {
+      return jsonResponse([{ tag_name: 'v1.13.13', draft: false }]);
+    }
     return jsonResponse({}, 404);
   };
 
   const report = await checkUpstreamReleases(repoRoot, { fetch: mockFetch });
   assert.equal(report.autoMergeAllowed, false);
-  assert.equal(report.summary.total, 14);
+  assert.equal(report.summary.total, 18);
   assert.equal(report.summary.updatesAvailable, 2); // KronIAM 1.2.0 + KronDesignSystem 0.1.0-alpha.2
-  assert.equal(report.summary.upToDate, 10); // Agnara, KronRAG, Keycloak, Qdrant, Valkey, Ollama, Prometheus, OPA, OpenBao, Cosign
+  assert.equal(report.summary.upToDate, 14);
   assert.equal(report.summary.unreleased, 1); // KronLLM []
   assert.equal(report.summary.failed, 1); // KronMCP 403 isolated cleanly
 
@@ -89,6 +104,10 @@ test('checkUpstreamReleases detects updates, up-to-date entries, first releases,
   assert.equal(byId.get('org.openpolicyagent/opa').status, 'up-to-date');
   assert.equal(byId.get('org.openbao/openbao').status, 'up-to-date');
   assert.equal(byId.get('io.github.sigstore/cosign').status, 'up-to-date');
+  assert.equal(byId.get('io.milvus/milvus').status, 'up-to-date');
+  assert.equal(byId.get('io.opentelemetry/opentelemetry-collector').status, 'up-to-date');
+  assert.equal(byId.get('io.github.aquasecurity/trivy').status, 'up-to-date');
+  assert.equal(byId.get('org.opentofu/opentofu').status, 'up-to-date');
   assert.equal(byId.get('cl.blandskron/kronllm').status, 'unreleased');
   assert.equal(byId.get('cl.blandskron/kronmcp').status, 'check-failed');
 });
@@ -143,6 +162,27 @@ test('checkUpstreamReleases scopes optional GITHUB_TOKEN strictly to api.github.
       return jsonResponse([
         { tag_name: 'v3.2.0-rc.0', draft: false, prerelease: true },
         { tag_name: 'v3.1.7', draft: false, prerelease: false },
+      ]);
+    }
+    if (url.includes('hub.docker.com/v2/repositories/milvusdb/milvus')) {
+      return jsonResponse({ results: [{ name: 'latest' }, { name: 'v3.0.8-gpu' }] });
+    }
+    if (url.includes('api.github.com/repos/milvus-io/milvus/releases')) {
+      return jsonResponse([
+        { tag_name: 'v3.1.0-rc.1', draft: false, prerelease: true },
+        { tag_name: 'v3.0.8', draft: false, prerelease: false },
+      ]);
+    }
+    if (url.includes('hub.docker.com/v2/repositories/otel/opentelemetry-collector-contrib')) {
+      return jsonResponse({ results: [{ name: '0.167.0' }] });
+    }
+    if (url.includes('hub.docker.com/v2/repositories/aquasec/trivy')) {
+      return jsonResponse({ results: [{ name: '0.77.0' }] });
+    }
+    if (url.includes('api.github.com/repos/opentofu/opentofu/releases')) {
+      return jsonResponse([
+        { tag_name: 'v1.14.0-rc1', draft: false, prerelease: true },
+        { tag_name: 'v1.13.13', draft: false, prerelease: false },
       ]);
     }
     return jsonResponse({}, 404);

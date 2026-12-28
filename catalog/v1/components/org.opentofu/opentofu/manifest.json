@@ -1,0 +1,188 @@
+{
+  "$schema": "../../../../../schemas/v1/component.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "org.opentofu/opentofu",
+  "namespace": "org.opentofu",
+  "name": "opentofu",
+  "displayName": "OpenTofu",
+  "summary": "Linux Foundation open-source declarative Infrastructure-as-Code CLI for planning, validating, and provisioning infrastructure under MPL-2.0.",
+  "description": "OpenTofu is a Linux Foundation open-source Infrastructure-as-Code (IaC) tool licensed under MPL-2.0. It declaratively defines, plans, validates, and reconciles cloud and self-hosted infrastructure resources using HCL/JSON configurations, supporting end-to-end state and plan encryption, provider registries, and reproducible CI automation.",
+  "category": "developer-tools",
+  "tags": [
+    "iac",
+    "infrastructure-as-code",
+    "provisioning",
+    "hcl",
+    "cli",
+    "devops",
+    "linux-foundation",
+    "cncf"
+  ],
+  "componentType": "cli",
+  "lifecycle": "stable",
+  "vendor": {
+    "name": "OpenTofu (Linux Foundation)",
+    "url": "https://opentofu.org",
+    "repository": "https://github.com/opentofu/opentofu",
+    "maintainers": [
+      {
+        "name": "OpenTofu Technical Steering Committee",
+        "url": "https://github.com/opentofu"
+      }
+    ]
+  },
+  "capabilities": [
+    {
+      "id": "devtools.iac.provisioning",
+      "summary": "Declaratively plans, validates, encrypts state, and provisions cloud and self-hosted infrastructure across pluggable provider ecosystems.",
+      "maturity": "stable",
+      "protocols": ["HTTPS", "gRPC"],
+      "evidence": "https://opentofu.org/docs/"
+    }
+  ],
+  "versioning": {
+    "scheme": "semver",
+    "latest": "1.13.13",
+    "latestStable": "1.13.13",
+    "versions": [
+      {
+        "version": "1.13.13",
+        "channel": "stable",
+        "releasedAt": "2026-12-22",
+        "sourceTag": "v1.13.13",
+        "releaseUrl": "https://github.com/opentofu/opentofu/releases/tag/v1.13.13",
+        "notes": "Verified latest stable 1.13 patch release published on GitHub Releases with SHA256SUMS, GPG signatures, and Cosign bundles."
+      },
+      {
+        "version": "1.12.15",
+        "channel": "stable",
+        "releasedAt": "2026-12-22",
+        "sourceTag": "v1.12.15",
+        "releaseUrl": "https://github.com/opentofu/opentofu/releases/tag/v1.12.15",
+        "notes": "Verified maintenance patch release in the 1.12 series."
+      }
+    ],
+    "policy": "Semantic Versioning with parallel supported minor release lines; binaries are published via signed GitHub Releases."
+  },
+  "requirements": {
+    "runtimes": [
+      {
+        "name": "os-binary",
+        "required": true,
+        "notes": "Self-contained static Go binary distributed for Linux, macOS, and Windows."
+      }
+    ],
+    "platforms": [
+      "linux/amd64",
+      "linux/arm64",
+      "darwin/amd64",
+      "darwin/arm64",
+      "windows/amd64"
+    ],
+    "storage": [
+      "local-disk",
+      "s3-compatible"
+    ],
+    "resources": {
+      "recommendedMemoryMb": 256,
+      "notes": "CLI utility executing plan/apply runs locally or in CI; use remote encrypted state backends for team deployments."
+    }
+  },
+  "dependencies": {
+    "required": [],
+    "optional": [],
+    "runtimeServices": []
+  },
+  "compatibility": {
+    "standalone": true,
+    "ecosystemIndependent": true,
+    "protocols": [
+      "HTTPS",
+      "gRPC"
+    ],
+    "standards": [
+      "HCL",
+      "JSON"
+    ],
+    "integratesWith": [],
+    "incompatibleWith": []
+  },
+  "distribution": {
+    "primary": "github-release",
+    "installable": true,
+    "packages": [
+      {
+        "registryType": "github-release",
+        "identifier": "opentofu/opentofu",
+        "version": "1.13.13",
+        "registryUrl": "https://github.com/opentofu/opentofu/releases/tag/v1.13.13",
+        "artifactUrl": "https://github.com/opentofu/opentofu/releases/download/v1.13.13/tofu_1.13.13_linux_amd64.zip",
+        "platforms": [
+          "linux/amd64",
+          "linux/arm64",
+          "darwin/amd64",
+          "darwin/arm64",
+          "windows/amd64"
+        ],
+        "runtimeHint": "cli",
+        "installCommand": "gh release download v1.13.13 --repo opentofu/opentofu --pattern 'tofu_1.13.13_*' --pattern '*SHA256SUMS*'",
+        "role": "primary",
+        "digest": "sha256:fd5382d25a14f19fd03c6190407bd1e940492b81cbf72c00a6d0743a0eba7068",
+        "provenance": "Verified SHA-256 digest of tofu_1.13.13_linux_amd64.zip from official v1.13.13 SHA256SUMS (signed via GPG and Cosign).",
+        "notes": "Verify downloaded archive against tofu_1.13.13_SHA256SUMS and accompanying Cosign/GPG signature before execution."
+      }
+    ],
+    "remotes": []
+  },
+  "interfaces": {
+    "documentation": {
+      "homepage": "https://opentofu.org",
+      "readme": "https://github.com/opentofu/opentofu/blob/main/README.md",
+      "llmsTxt": null,
+      "agentGuide": null,
+      "changelog": "https://github.com/opentofu/opentofu/releases",
+      "guides": [
+        {
+          "title": "OpenTofu Official Documentation",
+          "url": "https://opentofu.org/docs/"
+        }
+      ]
+    },
+    "apiContracts": [],
+    "skills": []
+  },
+  "governance": {
+    "license": "MPL-2.0",
+    "licenseUrl": "https://github.com/opentofu/opentofu/blob/main/LICENSE",
+    "noticeUrl": null,
+    "security": {
+      "policyUrl": "https://github.com/opentofu/opentofu/blob/main/SECURITY.md",
+      "advisoriesUrl": "https://github.com/opentofu/opentofu/security/advisories",
+      "threatModelUrl": null,
+      "externalAudit": false,
+      "knownLimitations": [
+        "State files may contain sensitive infrastructure outputs; enable OpenTofu client-side state encryption and restrict access to remote state storage.",
+        "KronRegistry has not independently verified a third-party security audit report for release 1.13.13; review upstream OpenTofu security advisories before deployment."
+      ]
+    },
+    "validation": {
+      "status": "verified",
+      "level": "community",
+      "verifiedAt": "2026-12-28",
+      "verifiedBy": "cl.blandskron/kronregistry-maintainers",
+      "evidence": [
+        {
+          "kind": "repository",
+          "url": "https://github.com/opentofu/opentofu",
+          "summary": "Verified MPL-2.0 license, SECURITY.md, and official Linux Foundation OpenTofu repository."
+        },
+        {
+          "kind": "release",
+          "url": "https://github.com/opentofu/opentofu/releases/tag/v1.13.13",
+          "summary": "Verified stable release v1.13.13 published 2026-12-22 with SHA256SUMS, GPG signatures, and Cosign attestations."
+        }
+      ]
+    }
+  },
+  "extensions": {}
+}

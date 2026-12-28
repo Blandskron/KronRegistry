@@ -1,0 +1,41 @@
+{
+  "$schema": "../schemas/v1/federation.schema.json",
+  "schemaVersion": "1.0.0",
+  "federationId": "cl.blandskron/reference-federation",
+  "description": "Runnable reference federation configuration combining the local KronRegistry catalog with explicit namespace fencing and a disabled third-party static partner template.",
+  "registries": [
+    {
+      "id": "cl.blandskron/kronregistry-local",
+      "name": "KronRegistry Local Verified Catalog",
+      "trustTier": "official",
+      "priority": 1,
+      "localPath": "..",
+      "allowedNamespaces": [
+        "cl.blandskron",
+        "com.ollama",
+        "io.github.aquasecurity",
+        "io.github.sigstore",
+        "io.milvus",
+        "io.opentelemetry",
+        "io.prometheus",
+        "io.valkey",
+        "org.keycloak",
+        "org.openbao",
+        "org.openpolicyagent",
+        "org.opentofu",
+        "tech.qdrant"
+      ]
+    },
+    {
+      "id": "org.example/partner-registry",
+      "name": "Third-Party Partner Static Catalog (Template)",
+      "trustTier": "third-party",
+      "priority": 50,
+      "enabled": false,
+      "discoveryUrl": "https://registry.example.org/.well-known/kronregistry.json",
+      "allowedNamespaces": [
+        "org.example"
+      ]
+    }
+  ]
+}

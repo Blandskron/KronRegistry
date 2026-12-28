@@ -1,8 +1,8 @@
 {
   "$schema": "../../schemas/v1/search-index.schema.json",
   "schemaVersion": "1.0.0",
-  "taxonomyVersion": "1.2.0",
-  "documentCount": 14,
+  "taxonomyVersion": "1.3.0",
+  "documentCount": 18,
   "facets": {
     "categories": [
       {
@@ -11,7 +11,7 @@
       },
       {
         "value": "data-storage",
-        "count": 2
+        "count": 3
       },
       {
         "value": "design-system",
@@ -19,7 +19,7 @@
       },
       {
         "value": "developer-tools",
-        "count": 1
+        "count": 2
       },
       {
         "value": "identity-access",
@@ -39,14 +39,18 @@
       },
       {
         "value": "observability",
-        "count": 1
+        "count": 2
       },
       {
         "value": "security",
-        "count": 2
+        "count": 3
       }
     ],
     "capabilities": [
+      {
+        "value": "devtools.iac.provisioning",
+        "count": 1
+      },
       {
         "value": "identity.authentication.methods",
         "count": 2
@@ -89,7 +93,11 @@
       },
       {
         "value": "observability.telemetry.hooks",
-        "count": 6
+        "count": 8
+      },
+      {
+        "value": "observability.telemetry.pipeline",
+        "count": 1
       },
       {
         "value": "operations.backup-restore",
@@ -113,7 +121,7 @@
       },
       {
         "value": "rag.retrieval.hybrid",
-        "count": 2
+        "count": 3
       },
       {
         "value": "runtime.adapter.a2a",
@@ -156,6 +164,10 @@
         "count": 1
       },
       {
+        "value": "security.vulnerability.scanning",
+        "count": 1
+      },
+      {
         "value": "storage.cache.key-value",
         "count": 1
       },
@@ -165,7 +177,7 @@
       },
       {
         "value": "storage.vector.search",
-        "count": 1
+        "count": 2
       },
       {
         "value": "ui.components.framework-agnostic",
@@ -187,7 +199,7 @@
       },
       {
         "value": "beta",
-        "count": 2
+        "count": 4
       },
       {
         "value": "in-development",
@@ -195,13 +207,13 @@
       },
       {
         "value": "stable",
-        "count": 9
+        "count": 11
       }
     ],
     "licenses": [
       {
         "value": "Apache-2.0",
-        "count": 10
+        "count": 13
       },
       {
         "value": "BSD-3-Clause",
@@ -213,7 +225,7 @@
       },
       {
         "value": "MPL-2.0",
-        "count": 1
+        "count": 2
       }
     ],
     "protocols": [
@@ -230,16 +242,20 @@
         "count": 1
       },
       {
+        "value": "CycloneDX",
+        "count": 1
+      },
+      {
         "value": "Google Gemini",
         "count": 1
       },
       {
         "value": "gRPC",
-        "count": 1
+        "count": 4
       },
       {
         "value": "HTTP/1.1",
-        "count": 6
+        "count": 8
       },
       {
         "value": "HTTP/ASGI",
@@ -251,7 +267,7 @@
       },
       {
         "value": "HTTPS",
-        "count": 1
+        "count": 3
       },
       {
         "value": "JSON",
@@ -287,7 +303,7 @@
       },
       {
         "value": "OCI Distribution",
-        "count": 1
+        "count": 2
       },
       {
         "value": "OIDC prompt=create 1.0",
@@ -331,7 +347,7 @@
       },
       {
         "value": "OpenTelemetry OTLP",
-        "count": 2
+        "count": 3
       },
       {
         "value": "PKCE",
@@ -343,7 +359,7 @@
       },
       {
         "value": "Prometheus",
-        "count": 5
+        "count": 7
       },
       {
         "value": "PromQL",
@@ -366,11 +382,19 @@
         "count": 1
       },
       {
+        "value": "SARIF",
+        "count": 1
+      },
+      {
         "value": "Server-Sent Events (SSE)",
         "count": 1
       },
       {
         "value": "Sigstore Bundle",
+        "count": 1
+      },
+      {
+        "value": "SPDX",
         "count": 1
       },
       {
@@ -397,7 +421,7 @@
       },
       {
         "value": "docker",
-        "count": 11
+        "count": 14
       },
       {
         "value": "java",
@@ -409,7 +433,7 @@
       },
       {
         "value": "os-binary",
-        "count": 1
+        "count": 2
       },
       {
         "value": "python",
@@ -427,7 +451,7 @@
       },
       {
         "value": "github-release",
-        "count": 3
+        "count": 4
       },
       {
         "value": "npm",
@@ -435,7 +459,7 @@
       },
       {
         "value": "oci",
-        "count": 9
+        "count": 12
       },
       {
         "value": "pypi",
@@ -445,35 +469,39 @@
     "platforms": [
       {
         "value": "darwin/amd64",
-        "count": 1
+        "count": 2
       },
       {
         "value": "darwin/arm64",
+        "count": 2
+      },
+      {
+        "value": "linux/386",
         "count": 1
       },
       {
         "value": "linux/amd64",
-        "count": 12
+        "count": 16
       },
       {
         "value": "linux/arm",
-        "count": 3
-      },
-      {
-        "value": "linux/arm64",
-        "count": 12
-      },
-      {
-        "value": "linux/ppc64le",
         "count": 4
       },
       {
+        "value": "linux/arm64",
+        "count": 16
+      },
+      {
+        "value": "linux/ppc64le",
+        "count": 6
+      },
+      {
         "value": "linux/riscv64",
-        "count": 2
+        "count": 3
       },
       {
         "value": "linux/s390x",
-        "count": 2
+        "count": 4
       },
       {
         "value": "os-independent (py3-none-any)",
@@ -485,7 +513,7 @@
       },
       {
         "value": "windows/amd64",
-        "count": 1
+        "count": 2
       }
     ]
   },
@@ -1886,6 +1914,148 @@
       "manifestUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/components/com.ollama/ollama/manifest.json"
     },
     {
+      "id": "io.github.aquasecurity/trivy",
+      "namespace": "io.github.aquasecurity",
+      "name": "trivy",
+      "displayName": "Trivy",
+      "summary": "Open-source security scanner CLI and container for vulnerabilities (CVEs), IaC misconfigurations, exposed secrets, licenses, and SBOM generation.",
+      "category": "security",
+      "componentType": "cli",
+      "lifecycle": "beta",
+      "installable": true,
+      "standalone": true,
+      "ecosystemIndependent": true,
+      "latest": "0.77.0",
+      "latestStable": null,
+      "license": "Apache-2.0",
+      "validationStatus": "verified",
+      "validationLevel": "community",
+      "capabilities": [
+        "security.vulnerability.scanning"
+      ],
+      "protocols": [
+        "CycloneDX",
+        "HTTPS",
+        "OCI Distribution",
+        "SARIF",
+        "SPDX"
+      ],
+      "standards": [
+        "CycloneDX",
+        "OCI Image",
+        "SARIF 2.1.0",
+        "SPDX"
+      ],
+      "runtimes": [
+        "docker"
+      ],
+      "platforms": [
+        "linux/amd64",
+        "linux/arm64",
+        "linux/ppc64le",
+        "linux/s390x"
+      ],
+      "distributionTypes": [
+        "oci"
+      ],
+      "tags": [
+        "cli",
+        "devsecops",
+        "iac-security",
+        "sarif",
+        "sbom",
+        "security",
+        "supply-chain",
+        "vulnerability-scanner"
+      ],
+      "tokens": [
+        "2.1.0",
+        "all",
+        "all-in-one",
+        "an",
+        "and",
+        "apache",
+        "apache-2.0",
+        "aquasecurity",
+        "as",
+        "beta",
+        "chain",
+        "cli",
+        "clusters",
+        "code",
+        "coded",
+        "container",
+        "cves",
+        "cyclonedx",
+        "detects",
+        "devsecops",
+        "distribution",
+        "docker",
+        "dockerfile",
+        "exposed",
+        "filesystems",
+        "for",
+        "generates",
+        "generation",
+        "git",
+        "github",
+        "hard",
+        "hard-coded",
+        "helm",
+        "https",
+        "iac",
+        "iac-security",
+        "image",
+        "images",
+        "in",
+        "infrastructure",
+        "infrastructure-as-code",
+        "io",
+        "io.github.aquasecurity",
+        "is",
+        "it",
+        "kubernetes",
+        "language",
+        "license",
+        "licenses",
+        "manifests",
+        "misconfigurations",
+        "oci",
+        "one",
+        "open",
+        "open-source",
+        "opentofu",
+        "os",
+        "outputs",
+        "package",
+        "reports",
+        "repos",
+        "repositories",
+        "risks",
+        "sarif",
+        "sbom",
+        "sboms",
+        "scanner",
+        "scanning",
+        "scans",
+        "secrets",
+        "security",
+        "security.vulnerability.scanning",
+        "source",
+        "spdx",
+        "supply",
+        "supply-chain",
+        "templates",
+        "terraform",
+        "trivy",
+        "vulnerabilities",
+        "vulnerability",
+        "vulnerability-scanner"
+      ],
+      "manifestPath": "catalog/v1/components/io.github.aquasecurity/trivy/manifest.json",
+      "manifestUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/components/io.github.aquasecurity/trivy/manifest.json"
+    },
+    {
       "id": "io.github.sigstore/cosign",
       "namespace": "io.github.sigstore",
       "name": "cosign",
@@ -2033,6 +2203,315 @@
       ],
       "manifestPath": "catalog/v1/components/io.github.sigstore/cosign/manifest.json",
       "manifestUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/components/io.github.sigstore/cosign/manifest.json"
+    },
+    {
+      "id": "io.milvus/milvus",
+      "namespace": "io.milvus",
+      "name": "milvus",
+      "displayName": "Milvus",
+      "summary": "LF AI & Data graduated open-source distributed vector database supporting dense, sparse/BM25 hybrid search, filtering, and gRPC/REST APIs.",
+      "category": "data-storage",
+      "componentType": "service",
+      "lifecycle": "stable",
+      "installable": true,
+      "standalone": true,
+      "ecosystemIndependent": true,
+      "latest": "3.0.8",
+      "latestStable": "3.0.8",
+      "license": "Apache-2.0",
+      "validationStatus": "verified",
+      "validationLevel": "community",
+      "capabilities": [
+        "observability.telemetry.hooks",
+        "rag.retrieval.hybrid",
+        "storage.vector.search"
+      ],
+      "protocols": [
+        "HTTP/1.1",
+        "Prometheus",
+        "gRPC"
+      ],
+      "standards": [
+        "OCI Image",
+        "Protocol Buffers"
+      ],
+      "runtimes": [
+        "docker"
+      ],
+      "platforms": [
+        "linux/amd64",
+        "linux/arm64"
+      ],
+      "distributionTypes": [
+        "oci"
+      ],
+      "tags": [
+        "bm25",
+        "grpc",
+        "hnsw",
+        "hybrid-search",
+        "rag",
+        "self-hosted",
+        "vector-database",
+        "vector-search"
+      ],
+      "tokens": [
+        "1.1",
+        "access",
+        "ai",
+        "and",
+        "ann",
+        "apache",
+        "apache-2.0",
+        "apis",
+        "based",
+        "bm25",
+        "buffers",
+        "configurable",
+        "control",
+        "data",
+        "data-storage",
+        "database",
+        "dense",
+        "dense+bm25",
+        "designed",
+        "diskann",
+        "distributed",
+        "docker",
+        "embedding",
+        "endpoints",
+        "exposes",
+        "filtering",
+        "for",
+        "foundation",
+        "full",
+        "full-text",
+        "fusion",
+        "graduated",
+        "grpc",
+        "health",
+        "high",
+        "high-scale",
+        "hnsw",
+        "hooks",
+        "hosted",
+        "http",
+        "hybrid",
+        "hybrid-search",
+        "image",
+        "index",
+        "indexing",
+        "io",
+        "io.milvus",
+        "is",
+        "it",
+        "ivf",
+        "large",
+        "large-scale",
+        "latency",
+        "lf",
+        "linux",
+        "metadata",
+        "metrics",
+        "milvus",
+        "multi",
+        "multi-tenancy",
+        "multi-tenant",
+        "multi-vector",
+        "multiple",
+        "observability",
+        "observability.telemetry.hooks",
+        "oci",
+        "open",
+        "open-source",
+        "partitioning",
+        "predicates",
+        "prometheus",
+        "protocol",
+        "query",
+        "rag",
+        "rag.retrieval.hybrid",
+        "rank",
+        "rest",
+        "retrieval",
+        "role",
+        "role-based",
+        "rrf",
+        "scalar",
+        "scale",
+        "search",
+        "self",
+        "self-hosted",
+        "service",
+        "similarity",
+        "source",
+        "sparse",
+        "stable",
+        "storage",
+        "storage.vector.search",
+        "supporting",
+        "supports",
+        "telemetry",
+        "tenancy",
+        "tenant",
+        "text",
+        "throughput",
+        "types",
+        "vector",
+        "vector-database",
+        "vector-search",
+        "weighted",
+        "with",
+        "workloads"
+      ],
+      "manifestPath": "catalog/v1/components/io.milvus/milvus/manifest.json",
+      "manifestUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/components/io.milvus/milvus/manifest.json"
+    },
+    {
+      "id": "io.opentelemetry/opentelemetry-collector",
+      "namespace": "io.opentelemetry",
+      "name": "opentelemetry-collector",
+      "displayName": "OpenTelemetry Collector",
+      "summary": "CNCF vendor-neutral telemetry pipeline receiving, processing, and exporting OpenTelemetry traces, metrics, and logs.",
+      "category": "observability",
+      "componentType": "service",
+      "lifecycle": "beta",
+      "installable": true,
+      "standalone": true,
+      "ecosystemIndependent": true,
+      "latest": "0.167.0",
+      "latestStable": null,
+      "license": "Apache-2.0",
+      "validationStatus": "verified",
+      "validationLevel": "community",
+      "capabilities": [
+        "observability.telemetry.hooks",
+        "observability.telemetry.pipeline"
+      ],
+      "protocols": [
+        "HTTP/1.1",
+        "OpenTelemetry OTLP",
+        "Prometheus",
+        "gRPC"
+      ],
+      "standards": [
+        "OCI Image",
+        "OpenMetrics 1.0",
+        "OpenTelemetry OTLP 1.x"
+      ],
+      "runtimes": [
+        "docker"
+      ],
+      "platforms": [
+        "linux/386",
+        "linux/amd64",
+        "linux/arm",
+        "linux/arm64",
+        "linux/ppc64le",
+        "linux/riscv64",
+        "linux/s390x"
+      ],
+      "distributionTypes": [
+        "oci"
+      ],
+      "tags": [
+        "cncf",
+        "logs",
+        "metrics",
+        "observability",
+        "opentelemetry",
+        "otlp",
+        "self-hosted",
+        "tracing"
+      ],
+      "tokens": [
+        "1.0",
+        "1.1",
+        "1.x",
+        "agent",
+        "alongside",
+        "and",
+        "apache",
+        "apache-2.0",
+        "applies",
+        "attribute",
+        "backends",
+        "batches",
+        "batching",
+        "beta",
+        "bridging",
+        "cncf",
+        "collector",
+        "community",
+        "configurable",
+        "connectors",
+        "contrib",
+        "data",
+        "distribution",
+        "docker",
+        "endpoints",
+        "enrichment",
+        "exporters",
+        "exporting",
+        "exports",
+        "exposes",
+        "filters",
+        "for",
+        "gateway",
+        "grpc",
+        "health",
+        "hooks",
+        "hosted",
+        "http",
+        "image",
+        "ingests",
+        "internal",
+        "io",
+        "io.opentelemetry",
+        "is",
+        "it",
+        "logging",
+        "logs",
+        "metrics",
+        "neutral",
+        "observability",
+        "observability.telemetry.hooks",
+        "observability.telemetry.pipeline",
+        "oci",
+        "open",
+        "open-source",
+        "openmetrics",
+        "opentelemetry",
+        "opentelemetry-collector",
+        "otlp",
+        "over",
+        "pipeline",
+        "processing",
+        "processors",
+        "prometheus",
+        "receivers",
+        "receives",
+        "receiving",
+        "redaction",
+        "redacts",
+        "routes",
+        "sampling",
+        "self",
+        "self-hosted",
+        "service",
+        "sinks",
+        "source",
+        "telemetry",
+        "the",
+        "to",
+        "traces",
+        "tracing",
+        "vendor",
+        "vendor-neutral",
+        "via"
+      ],
+      "manifestPath": "catalog/v1/components/io.opentelemetry/opentelemetry-collector/manifest.json",
+      "manifestUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/components/io.opentelemetry/opentelemetry-collector/manifest.json"
     },
     {
       "id": "io.prometheus/prometheus",
@@ -2887,6 +3366,137 @@
       ],
       "manifestPath": "catalog/v1/components/org.openpolicyagent/opa/manifest.json",
       "manifestUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/components/org.openpolicyagent/opa/manifest.json"
+    },
+    {
+      "id": "org.opentofu/opentofu",
+      "namespace": "org.opentofu",
+      "name": "opentofu",
+      "displayName": "OpenTofu",
+      "summary": "Linux Foundation open-source declarative Infrastructure-as-Code CLI for planning, validating, and provisioning infrastructure under MPL-2.0.",
+      "category": "developer-tools",
+      "componentType": "cli",
+      "lifecycle": "stable",
+      "installable": true,
+      "standalone": true,
+      "ecosystemIndependent": true,
+      "latest": "1.13.13",
+      "latestStable": "1.13.13",
+      "license": "MPL-2.0",
+      "validationStatus": "verified",
+      "validationLevel": "community",
+      "capabilities": [
+        "devtools.iac.provisioning"
+      ],
+      "protocols": [
+        "HTTPS",
+        "gRPC"
+      ],
+      "standards": [
+        "HCL",
+        "JSON"
+      ],
+      "runtimes": [
+        "os-binary"
+      ],
+      "platforms": [
+        "darwin/amd64",
+        "darwin/arm64",
+        "linux/amd64",
+        "linux/arm64",
+        "windows/amd64"
+      ],
+      "distributionTypes": [
+        "github-release"
+      ],
+      "tags": [
+        "cli",
+        "cncf",
+        "devops",
+        "hcl",
+        "iac",
+        "infrastructure-as-code",
+        "linux-foundation",
+        "provisioning"
+      ],
+      "tokens": [
+        "across",
+        "and",
+        "as",
+        "automation",
+        "binary",
+        "ci",
+        "cli",
+        "cloud",
+        "cncf",
+        "code",
+        "configurations",
+        "declarative",
+        "declaratively",
+        "defines",
+        "developer",
+        "developer-tools",
+        "devops",
+        "devtools",
+        "devtools.iac.provisioning",
+        "ecosystems",
+        "encryption",
+        "encrypts",
+        "end",
+        "end-to-end",
+        "for",
+        "foundation",
+        "github",
+        "github-release",
+        "grpc",
+        "hcl",
+        "hosted",
+        "https",
+        "iac",
+        "infrastructure",
+        "infrastructure-as-code",
+        "is",
+        "it",
+        "json",
+        "licensed",
+        "linux",
+        "linux-foundation",
+        "mpl",
+        "mpl-2.0",
+        "open",
+        "open-source",
+        "opentofu",
+        "org",
+        "org.opentofu",
+        "os",
+        "os-binary",
+        "plan",
+        "planning",
+        "plans",
+        "pluggable",
+        "provider",
+        "provisioning",
+        "provisions",
+        "reconciles",
+        "registries",
+        "release",
+        "reproducible",
+        "resources",
+        "self",
+        "self-hosted",
+        "source",
+        "stable",
+        "state",
+        "supporting",
+        "to",
+        "tool",
+        "tools",
+        "under",
+        "using",
+        "validates",
+        "validating"
+      ],
+      "manifestPath": "catalog/v1/components/org.opentofu/opentofu/manifest.json",
+      "manifestUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/components/org.opentofu/opentofu/manifest.json"
     },
     {
       "id": "tech.qdrant/qdrant",

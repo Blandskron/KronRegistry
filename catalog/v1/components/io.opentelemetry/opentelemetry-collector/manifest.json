@@ -1,0 +1,203 @@
+{
+  "$schema": "../../../../../schemas/v1/component.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "io.opentelemetry/opentelemetry-collector",
+  "namespace": "io.opentelemetry",
+  "name": "opentelemetry-collector",
+  "displayName": "OpenTelemetry Collector",
+  "summary": "CNCF vendor-neutral telemetry pipeline receiving, processing, and exporting OpenTelemetry traces, metrics, and logs.",
+  "description": "The OpenTelemetry Collector (contrib distribution) is a CNCF open-source vendor-neutral agent and gateway for telemetry data. It ingests traces, metrics, and logs over OTLP (gRPC/HTTP), Prometheus, and community receivers, applies batching, sampling, redaction, and attribute enrichment processors, and exports to Prometheus, OTLP backends, and logging sinks.",
+  "category": "observability",
+  "tags": [
+    "observability",
+    "opentelemetry",
+    "otlp",
+    "tracing",
+    "metrics",
+    "logs",
+    "cncf",
+    "self-hosted"
+  ],
+  "componentType": "service",
+  "lifecycle": "beta",
+  "vendor": {
+    "name": "OpenTelemetry (CNCF)",
+    "url": "https://opentelemetry.io",
+    "repository": "https://github.com/open-telemetry/opentelemetry-collector-releases",
+    "maintainers": [
+      {
+        "name": "OpenTelemetry Collector Maintainers",
+        "url": "https://github.com/open-telemetry"
+      }
+    ]
+  },
+  "capabilities": [
+    {
+      "id": "observability.telemetry.pipeline",
+      "summary": "Receives, filters, redacts, batches, and routes traces, metrics, and logs via configurable receivers, processors, connectors, and exporters.",
+      "maturity": "beta",
+      "protocols": ["OpenTelemetry OTLP", "gRPC", "HTTP/1.1", "Prometheus"],
+      "evidence": "https://opentelemetry.io/docs/collector/"
+    },
+    {
+      "id": "observability.telemetry.hooks",
+      "summary": "Exposes internal collector health and Prometheus metrics endpoints alongside OTLP/Prometheus pipeline bridging.",
+      "maturity": "beta",
+      "protocols": ["OpenTelemetry OTLP", "Prometheus"],
+      "evidence": "https://opentelemetry.io/docs/collector/"
+    }
+  ],
+  "versioning": {
+    "scheme": "semver",
+    "latest": "0.167.0",
+    "latestStable": null,
+    "versions": [
+      {
+        "version": "0.167.0",
+        "channel": "beta",
+        "releasedAt": "2026-12-11",
+        "sourceTag": "v0.167.0",
+        "releaseUrl": "https://github.com/open-telemetry/opentelemetry-collector-releases/releases/tag/v0.167.0",
+        "notes": "Verified pre-1.0 Collector Contrib release v0.167.0 published on GitHub Releases and Docker Hub."
+      },
+      {
+        "version": "0.166.0",
+        "channel": "beta",
+        "releasedAt": "2026-11-24",
+        "sourceTag": "v0.166.0",
+        "releaseUrl": "https://github.com/open-telemetry/opentelemetry-collector-releases/releases/tag/v0.166.0",
+        "notes": "Previous verified pre-1.0 Collector Contrib release."
+      }
+    ],
+    "policy": "Pre-1.0 Collector Contrib distribution releases (0.x); individual receivers/exporters carry independent stability levels."
+  },
+  "requirements": {
+    "runtimes": [
+      {
+        "name": "docker",
+        "required": false,
+        "notes": "Official multi-arch OCI container image on Docker Hub; Linux/macOS/Windows binaries and packages are also published on GitHub Releases."
+      }
+    ],
+    "platforms": [
+      "linux/amd64",
+      "linux/arm64",
+      "linux/arm",
+      "linux/386",
+      "linux/ppc64le",
+      "linux/riscv64",
+      "linux/s390x"
+    ],
+    "storage": [],
+    "resources": {
+      "recommendedMemoryMb": 256,
+      "notes": "Configure the memory_limiter processor in production pipelines to bound memory under telemetry spikes."
+    }
+  },
+  "dependencies": {
+    "required": [],
+    "optional": [],
+    "runtimeServices": []
+  },
+  "compatibility": {
+    "standalone": true,
+    "ecosystemIndependent": true,
+    "protocols": [
+      "OpenTelemetry OTLP",
+      "gRPC",
+      "HTTP/1.1",
+      "Prometheus"
+    ],
+    "standards": [
+      "OpenTelemetry OTLP 1.x",
+      "OpenMetrics 1.0",
+      "OCI Image"
+    ],
+    "integratesWith": [],
+    "incompatibleWith": []
+  },
+  "distribution": {
+    "primary": "oci",
+    "installable": true,
+    "packages": [
+      {
+        "registryType": "oci",
+        "identifier": "docker.io/otel/opentelemetry-collector-contrib",
+        "version": "0.167.0",
+        "registryUrl": "https://hub.docker.com/r/otel/opentelemetry-collector-contrib",
+        "tags": ["0.167.0", "latest"],
+        "platforms": [
+          "linux/amd64",
+          "linux/arm64",
+          "linux/arm",
+          "linux/386",
+          "linux/ppc64le",
+          "linux/riscv64",
+          "linux/s390x"
+        ],
+        "runtimeHint": "docker",
+        "installCommand": "docker pull docker.io/otel/opentelemetry-collector-contrib:0.167.0",
+        "role": "primary",
+        "digest": "sha256:f563e1c93442c64c14b6922c9ec92ef611b74af509987e17014e685d64f2b8d0",
+        "notes": "Official OpenTelemetry Collector Contrib multi-arch image (OTLP gRPC 4317, OTLP HTTP 4318)."
+      }
+    ],
+    "remotes": []
+  },
+  "interfaces": {
+    "documentation": {
+      "homepage": "https://opentelemetry.io",
+      "readme": "https://github.com/open-telemetry/opentelemetry-collector-releases/blob/main/README.md",
+      "llmsTxt": null,
+      "agentGuide": null,
+      "changelog": "https://github.com/open-telemetry/opentelemetry-collector-releases/releases",
+      "guides": [
+        {
+          "title": "OpenTelemetry Collector Documentation",
+          "url": "https://opentelemetry.io/docs/collector/"
+        }
+      ]
+    },
+    "apiContracts": [],
+    "skills": []
+  },
+  "governance": {
+    "license": "Apache-2.0",
+    "licenseUrl": "https://github.com/open-telemetry/opentelemetry-collector-releases/blob/main/LICENSE",
+    "noticeUrl": null,
+    "security": {
+      "policyUrl": "https://github.com/open-telemetry/opentelemetry-collector-releases/security/policy",
+      "advisoriesUrl": "https://github.com/open-telemetry/opentelemetry-collector-releases/security/advisories",
+      "threatModelUrl": null,
+      "externalAudit": false,
+      "knownLimitations": [
+        "Pre-1.0 contrib distribution (0.x): verify the individual stability level of each enabled contrib receiver, processor, and exporter before production use.",
+        "Bind OTLP receiver endpoints to loopback or private networks with TLS and authentication extensions; KronRegistry has not independently verified a third-party security audit for 0.167.0."
+      ]
+    },
+    "validation": {
+      "status": "verified",
+      "level": "community",
+      "verifiedAt": "2026-12-28",
+      "verifiedBy": "cl.blandskron/kronregistry-maintainers",
+      "evidence": [
+        {
+          "kind": "repository",
+          "url": "https://github.com/open-telemetry/opentelemetry-collector-releases",
+          "summary": "Verified Apache-2.0 license and official CNCF OpenTelemetry Collector distribution repository."
+        },
+        {
+          "kind": "release",
+          "url": "https://github.com/open-telemetry/opentelemetry-collector-releases/releases/tag/v0.167.0",
+          "summary": "Verified release v0.167.0 published 2026-12-11 on GitHub Releases."
+        },
+        {
+          "kind": "registry",
+          "url": "https://hub.docker.com/r/otel/opentelemetry-collector-contrib",
+          "summary": "Verified Docker Hub multi-arch OCI tag otel/opentelemetry-collector-contrib:0.167.0 with SHA-256 manifest-list digest."
+        }
+      ]
+    }
+  },
+  "extensions": {}
+}

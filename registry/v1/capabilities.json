@@ -1,8 +1,25 @@
 {
   "schemaVersion": "1.0.0",
-  "taxonomyVersion": "1.2.0",
-  "capabilityCount": 33,
+  "taxonomyVersion": "1.3.0",
+  "capabilityCount": 36,
   "capabilities": [
+    {
+      "id": "devtools.iac.provisioning",
+      "domain": "developer-tools",
+      "title": "Declarative Infrastructure-as-Code Provisioning",
+      "description": "Plans, validates, and reconciles cloud and self-hosted infrastructure resources from declarative configuration files.",
+      "components": [
+        {
+          "id": "org.opentofu/opentofu",
+          "displayName": "OpenTofu",
+          "maturity": "stable",
+          "lifecycle": "stable",
+          "installable": true,
+          "manifestPath": "catalog/v1/components/org.opentofu/opentofu/manifest.json",
+          "manifestUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/components/org.opentofu/opentofu/manifest.json"
+        }
+      ]
+    },
     {
       "id": "identity.authentication.methods",
       "domain": "identity-access",
@@ -270,6 +287,24 @@
           "manifestUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/components/cl.blandskron/kronrag/manifest.json"
         },
         {
+          "id": "io.milvus/milvus",
+          "displayName": "Milvus",
+          "maturity": "stable",
+          "lifecycle": "stable",
+          "installable": true,
+          "manifestPath": "catalog/v1/components/io.milvus/milvus/manifest.json",
+          "manifestUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/components/io.milvus/milvus/manifest.json"
+        },
+        {
+          "id": "io.opentelemetry/opentelemetry-collector",
+          "displayName": "OpenTelemetry Collector",
+          "maturity": "beta",
+          "lifecycle": "beta",
+          "installable": true,
+          "manifestPath": "catalog/v1/components/io.opentelemetry/opentelemetry-collector/manifest.json",
+          "manifestUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/components/io.opentelemetry/opentelemetry-collector/manifest.json"
+        },
+        {
           "id": "io.prometheus/prometheus",
           "displayName": "Prometheus",
           "maturity": "stable",
@@ -304,6 +339,23 @@
           "installable": true,
           "manifestPath": "catalog/v1/components/tech.qdrant/qdrant/manifest.json",
           "manifestUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/components/tech.qdrant/qdrant/manifest.json"
+        }
+      ]
+    },
+    {
+      "id": "observability.telemetry.pipeline",
+      "domain": "observability",
+      "title": "Vendor-Neutral Telemetry Collection & Routing Pipeline",
+      "description": "Receives, transforms, filters, and exports OpenTelemetry traces, metrics, and logs across heterogeneous backends.",
+      "components": [
+        {
+          "id": "io.opentelemetry/opentelemetry-collector",
+          "displayName": "OpenTelemetry Collector",
+          "maturity": "beta",
+          "lifecycle": "beta",
+          "installable": true,
+          "manifestPath": "catalog/v1/components/io.opentelemetry/opentelemetry-collector/manifest.json",
+          "manifestUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/components/io.opentelemetry/opentelemetry-collector/manifest.json"
         }
       ]
     },
@@ -406,6 +458,15 @@
           "installable": true,
           "manifestPath": "catalog/v1/components/cl.blandskron/kronrag/manifest.json",
           "manifestUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/components/cl.blandskron/kronrag/manifest.json"
+        },
+        {
+          "id": "io.milvus/milvus",
+          "displayName": "Milvus",
+          "maturity": "stable",
+          "lifecycle": "stable",
+          "installable": true,
+          "manifestPath": "catalog/v1/components/io.milvus/milvus/manifest.json",
+          "manifestUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/components/io.milvus/milvus/manifest.json"
         },
         {
           "id": "tech.qdrant/qdrant",
@@ -589,6 +650,23 @@
       ]
     },
     {
+      "id": "security.vulnerability.scanning",
+      "domain": "security",
+      "title": "Vulnerability, SBOM & Misconfiguration Scanning",
+      "description": "Scans container images, dependencies, repositories, and infrastructure-as-code definitions for CVEs, secrets, and misconfigurations.",
+      "components": [
+        {
+          "id": "io.github.aquasecurity/trivy",
+          "displayName": "Trivy",
+          "maturity": "beta",
+          "lifecycle": "beta",
+          "installable": true,
+          "manifestPath": "catalog/v1/components/io.github.aquasecurity/trivy/manifest.json",
+          "manifestUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/components/io.github.aquasecurity/trivy/manifest.json"
+        }
+      ]
+    },
+    {
       "id": "storage.cache.key-value",
       "domain": "data-storage",
       "title": "In-Memory Key-Value Data Store & Cache",
@@ -628,6 +706,15 @@
       "title": "Vector Similarity Indexing & Filtered Search",
       "description": "Stores high-dimensional dense and sparse vectors with approximate nearest-neighbor indexing and payload filtering.",
       "components": [
+        {
+          "id": "io.milvus/milvus",
+          "displayName": "Milvus",
+          "maturity": "stable",
+          "lifecycle": "stable",
+          "installable": true,
+          "manifestPath": "catalog/v1/components/io.milvus/milvus/manifest.json",
+          "manifestUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/components/io.milvus/milvus/manifest.json"
+        },
         {
           "id": "tech.qdrant/qdrant",
           "displayName": "Qdrant",

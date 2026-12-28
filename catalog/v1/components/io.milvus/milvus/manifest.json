@@ -1,0 +1,221 @@
+{
+  "$schema": "../../../../../schemas/v1/component.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "io.milvus/milvus",
+  "namespace": "io.milvus",
+  "name": "milvus",
+  "displayName": "Milvus",
+  "summary": "LF AI & Data graduated open-source distributed vector database supporting dense, sparse/BM25 hybrid search, filtering, and gRPC/REST APIs.",
+  "description": "Milvus is a Linux Foundation AI & Data graduated open-source vector database designed for large-scale embedding similarity search and AI retrieval workloads. It supports dense, sparse, and full-text BM25 hybrid search with metadata filtering, multiple ANN index types (HNSW, IVF, DiskANN), multi-tenancy, role-based access control, Prometheus telemetry, and REST/gRPC APIs.",
+  "category": "data-storage",
+  "tags": [
+    "vector-database",
+    "vector-search",
+    "hybrid-search",
+    "bm25",
+    "hnsw",
+    "rag",
+    "grpc",
+    "self-hosted"
+  ],
+  "componentType": "service",
+  "lifecycle": "stable",
+  "vendor": {
+    "name": "Milvus (LF AI & Data)",
+    "url": "https://milvus.io",
+    "repository": "https://github.com/milvus-io/milvus",
+    "maintainers": [
+      {
+        "name": "Milvus Community",
+        "url": "https://github.com/milvus-io"
+      }
+    ]
+  },
+  "capabilities": [
+    {
+      "id": "storage.vector.search",
+      "summary": "High-scale dense and sparse vector similarity indexing (HNSW, IVF, DiskANN) with scalar metadata filtering and multi-tenant partitioning.",
+      "maturity": "stable",
+      "protocols": ["HTTP/1.1", "gRPC"],
+      "evidence": "https://milvus.io/docs"
+    },
+    {
+      "id": "rag.retrieval.hybrid",
+      "summary": "Multi-vector and dense+BM25 sparse hybrid retrieval with configurable rank fusion (RRF/weighted) and metadata predicates.",
+      "maturity": "stable",
+      "protocols": ["HTTP/1.1", "gRPC"],
+      "evidence": "https://milvus.io/docs"
+    },
+    {
+      "id": "observability.telemetry.hooks",
+      "summary": "Exposes Prometheus /metrics telemetry endpoints for query latency, indexing throughput, and storage health.",
+      "maturity": "stable",
+      "protocols": ["Prometheus"],
+      "evidence": "https://milvus.io/docs"
+    }
+  ],
+  "versioning": {
+    "scheme": "semver",
+    "latest": "3.0.8",
+    "latestStable": "3.0.8",
+    "versions": [
+      {
+        "version": "3.0.8",
+        "channel": "stable",
+        "releasedAt": "2026-12-16",
+        "sourceTag": "v3.0.8",
+        "releaseUrl": "https://github.com/milvus-io/milvus/releases/tag/v3.0.8",
+        "notes": "Verified latest stable 3.0 release published on GitHub Releases and Docker Hub (milvusdb/milvus:v3.0.8)."
+      },
+      {
+        "version": "3.0.7",
+        "channel": "stable",
+        "releasedAt": "2026-11-30",
+        "sourceTag": "v3.0.7",
+        "releaseUrl": "https://github.com/milvus-io/milvus/releases/tag/v3.0.7",
+        "notes": "Previous verified stable patch release in the 3.0 series."
+      },
+      {
+        "version": "2.6.28",
+        "channel": "stable",
+        "releasedAt": "2026-12-09",
+        "sourceTag": "v2.6.28",
+        "releaseUrl": "https://github.com/milvus-io/milvus/releases/tag/v2.6.28",
+        "notes": "Verified maintenance release in the 2.6 line."
+      }
+    ],
+    "policy": "Semantic Versioning with leading v tags on GitHub Releases and Docker Hub."
+  },
+  "requirements": {
+    "runtimes": [
+      {
+        "name": "docker",
+        "required": false,
+        "notes": "Official multi-arch OCI container image on Docker Hub for standalone or distributed Kubernetes deployments."
+      }
+    ],
+    "platforms": [
+      "linux/amd64",
+      "linux/arm64"
+    ],
+    "storage": [
+      "local-ssd",
+      "s3-compatible"
+    ],
+    "resources": {
+      "recommendedMemoryMb": 4096,
+      "notes": "Standalone deployments recommend at least 4 GB RAM; distributed mode pairs with etcd and S3-compatible object storage."
+    }
+  },
+  "dependencies": {
+    "required": [],
+    "optional": [],
+    "runtimeServices": [
+      {
+        "name": "etcd",
+        "required": false,
+        "purpose": "Metadata store (embedded in standalone mode; external cluster required for distributed deployments)."
+      },
+      {
+        "name": "S3-compatible Object Storage",
+        "required": false,
+        "purpose": "Persistent segment storage for distributed deployments (local filesystem supported in standalone mode)."
+      }
+    ]
+  },
+  "compatibility": {
+    "standalone": true,
+    "ecosystemIndependent": true,
+    "protocols": [
+      "HTTP/1.1",
+      "gRPC",
+      "Prometheus"
+    ],
+    "standards": [
+      "Protocol Buffers",
+      "OCI Image"
+    ],
+    "integratesWith": [],
+    "incompatibleWith": []
+  },
+  "distribution": {
+    "primary": "oci",
+    "installable": true,
+    "packages": [
+      {
+        "registryType": "oci",
+        "identifier": "docker.io/milvusdb/milvus",
+        "version": "3.0.8",
+        "registryUrl": "https://hub.docker.com/r/milvusdb/milvus",
+        "tags": ["v3.0.8", "v2.6.28", "latest"],
+        "platforms": ["linux/amd64", "linux/arm64"],
+        "runtimeHint": "docker",
+        "installCommand": "docker pull docker.io/milvusdb/milvus:v3.0.8",
+        "role": "primary",
+        "digest": "sha256:39abb1ad0b8672e97c2ed9befad7cae08bbc02e78c5e78bbd20f2d192dbad470",
+        "notes": "Official multi-arch Milvus image exposing gRPC (19530) and metrics/health (9091)."
+      }
+    ],
+    "remotes": []
+  },
+  "interfaces": {
+    "documentation": {
+      "homepage": "https://milvus.io",
+      "readme": "https://github.com/milvus-io/milvus/blob/master/README.md",
+      "llmsTxt": null,
+      "agentGuide": null,
+      "changelog": "https://github.com/milvus-io/milvus/releases",
+      "guides": [
+        {
+          "title": "Milvus Official Documentation",
+          "url": "https://milvus.io/docs"
+        },
+        {
+          "title": "Milvus RESTful API Reference",
+          "url": "https://milvus.io/api-reference/restful/v2.6.x/About.md"
+        }
+      ]
+    },
+    "apiContracts": [],
+    "skills": []
+  },
+  "governance": {
+    "license": "Apache-2.0",
+    "licenseUrl": "https://github.com/milvus-io/milvus/blob/master/LICENSE",
+    "noticeUrl": null,
+    "security": {
+      "policyUrl": "https://github.com/milvus-io/milvus/security/policy",
+      "advisoriesUrl": "https://github.com/milvus-io/milvus/security/advisories",
+      "threatModelUrl": null,
+      "externalAudit": false,
+      "knownLimitations": [
+        "Enable RBAC authentication, TLS, and network isolation before exposing Milvus ports (19530/9091) outside private networks.",
+        "KronRegistry has not independently verified a third-party security audit report for release 3.0.8; review upstream Milvus security advisories before deployment."
+      ]
+    },
+    "validation": {
+      "status": "verified",
+      "level": "community",
+      "verifiedAt": "2026-12-28",
+      "verifiedBy": "cl.blandskron/kronregistry-maintainers",
+      "evidence": [
+        {
+          "kind": "repository",
+          "url": "https://github.com/milvus-io/milvus",
+          "summary": "Verified Apache-2.0 license, LF AI & Data Milvus repository, and hybrid vector/BM25 search documentation."
+        },
+        {
+          "kind": "release",
+          "url": "https://github.com/milvus-io/milvus/releases/tag/v3.0.8",
+          "summary": "Verified stable release v3.0.8 published 2026-12-16 on GitHub Releases."
+        },
+        {
+          "kind": "registry",
+          "url": "https://hub.docker.com/r/milvusdb/milvus",
+          "summary": "Verified Docker Hub multi-arch OCI tag milvusdb/milvus:v3.0.8 (linux/amd64, linux/arm64) with SHA-256 manifest-list digest."
+        }
+      ]
+    }
+  },
+  "extensions": {}
+}

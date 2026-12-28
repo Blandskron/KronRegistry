@@ -1,0 +1,197 @@
+{
+  "$schema": "../../../../../schemas/v1/blueprint.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "cl.blandskron/supply-chain-hardened-delivery",
+  "namespace": "cl.blandskron",
+  "name": "supply-chain-hardened-delivery",
+  "displayName": "Supply-Chain Hardened Delivery & IaC Pipeline",
+  "summary": "Provider-neutral DevSecOps blueprint combining declarative OpenTofu provisioning, Trivy CVE/SBOM/IaC scanning, OPA Rego policy gates, Cosign artifact signing, and optional OpenBao secrets.",
+  "description": "Composes five independent open-source CNCF and Linux Foundation infrastructure components declared purely by functional capability slots to harden build, infrastructure-as-code, and release pipelines: declarative IaC provisioning, vulnerability and SBOM scanning, Rego policy compliance gates, cryptographic OCI/release signing, and optional short-lived secrets leasing.",
+  "version": "1.0.0",
+  "maturity": "beta",
+  "architecturePattern": "supply-chain-hardened-delivery",
+  "tags": [
+    "devsecops",
+    "supply-chain",
+    "iac",
+    "sbom",
+    "policy-as-code",
+    "signing",
+    "ci-cd",
+    "provider-neutral"
+  ],
+  "useCases": [
+    "CI/CD release pipelines enforcing CVE/SBOM scans, Rego compliance checks, and keyless/KMS Sigstore signatures before publishing artifacts.",
+    "Infrastructure teams combining OpenTofu state encryption, Trivy IaC misconfiguration scans, OPA plan checks, and OpenBao dynamic credentials."
+  ],
+  "slots": [
+    {
+      "id": "iac-provisioner",
+      "title": "Declarative IaC Provisioner",
+      "description": "Generates deterministic infrastructure plans and reconciles resources from versioned HCL configurations.",
+      "required": true,
+      "requiredCapabilities": [
+        "devtools.iac.provisioning"
+      ],
+      "acceptedComponentTypes": ["cli"],
+      "defaultBinding": {
+        "componentId": "org.opentofu/opentofu",
+        "versionRange": ">=1.12.0,<2.0.0",
+        "notes": "Stable Linux Foundation MPL-2.0 IaC CLI (1.13.13)."
+      }
+    },
+    {
+      "id": "vulnerability-scanner",
+      "title": "Vulnerability, SBOM & IaC Scanner",
+      "description": "Scans OCI images, repositories, and IaC configurations for CVEs, secrets, and misconfigurations while producing SPDX/CycloneDX SBOMs.",
+      "required": true,
+      "requiredCapabilities": [
+        "security.vulnerability.scanning"
+      ],
+      "acceptedComponentTypes": ["cli"],
+      "defaultBinding": {
+        "componentId": "io.github.aquasecurity/trivy",
+        "versionRange": ">=0.76.0,<1.0.0",
+        "notes": "Pre-1.0 Apache-2.0 scanner CLI container (0.77.0); pin exact digest in CI."
+      }
+    },
+    {
+      "id": "policy-gate",
+      "title": "Policy-as-Code Compliance Gate",
+      "description": "Evaluates Rego compliance rules against OpenTofu JSON plans, SBOMs, and release metadata before promotion.",
+      "required": true,
+      "requiredCapabilities": [
+        "security.policy.enforcement"
+      ],
+      "optionalCapabilities": [
+        "observability.audit-log"
+      ],
+      "acceptedComponentTypes": ["service", "cli"],
+      "defaultBinding": {
+        "componentId": "org.openpolicyagent/opa",
+        "versionRange": ">=1.20.0,<2.0.0",
+        "notes": "Stable CNCF Apache-2.0 policy engine (1.23.3)."
+      }
+    },
+    {
+      "id": "artifact-signer",
+      "title": "Supply-Chain Artifact Signer & Verifier",
+      "description": "Cryptographically signs OCI container digests, release binaries, and SBOM attestations and verifies signatures at deploy time.",
+      "required": true,
+      "requiredCapabilities": [
+        "security.artifact.signing"
+      ],
+      "acceptedComponentTypes": ["cli"],
+      "defaultBinding": {
+        "componentId": "io.github.sigstore/cosign",
+        "versionRange": ">=3.0.0,<4.0.0",
+        "notes": "Stable OpenSSF Apache-2.0 signing CLI (3.1.7)."
+      }
+    },
+    {
+      "id": "secrets-manager",
+      "title": "Optional Short-Lived CI Secrets Manager",
+      "description": "Issues short-lived dynamic cloud/KMS credentials to CI runners instead of static long-lived secrets.",
+      "required": false,
+      "requiredCapabilities": [
+        "security.secrets.management"
+      ],
+      "optionalCapabilities": [
+        "observability.audit-log"
+      ],
+      "acceptedComponentTypes": ["service"],
+      "defaultBinding": {
+        "componentId": "org.openbao/openbao",
+        "versionRange": ">=2.6.0,<3.0.0",
+        "notes": "Stable Linux Foundation MPL-2.0 secrets management server (2.7.4)."
+      }
+    }
+  ],
+  "wiring": [
+    {
+      "fromSlot": "vulnerability-scanner",
+      "toSlot": "iac-provisioner",
+      "protocol": "Filesystem / IaC Plan Inspection",
+      "description": "Trivy scans HCL modules, Dockerfiles, and built OCI artifacts for misconfigurations, exposed secrets, and CVEs prior to apply/release.",
+      "verified": false
+    },
+    {
+      "fromSlot": "policy-gate",
+      "toSlot": "iac-provisioner",
+      "protocol": "JSON Plan Evaluation (Rego)",
+      "description": "OPA evaluates exported OpenTofu JSON plans and scan reports against organizational security and compliance guardrails.",
+      "verified": false
+    },
+    {
+      "fromSlot": "artifact-signer",
+      "toSlot": "vulnerability-scanner",
+      "protocol": "SPDX / CycloneDX SBOM Attestation",
+      "description": "Cosign signs built OCI digests and attaches Trivy-generated SBOMs as verifiable in-toto supply-chain attestations.",
+      "verified": false
+    },
+    {
+      "fromSlot": "iac-provisioner",
+      "toSlot": "secrets-manager",
+      "protocol": "HTTPS Dynamic Credential Leasing",
+      "description": "Optional OpenBao server mints ephemeral provider credentials and state-encryption keys for CI execution.",
+      "verified": false
+    }
+  ],
+  "securityPrerequisites": [
+    "Pin every CLI binary, OCI image, and GitHub Action to immutable SHA-256 digests or full commit SHAs rather than mutable floating tags.",
+    "Enable OpenTofu state encryption and enforce strict Cosign --certificate-identity and --certificate-oidc-issuer flags during verification.",
+    "Fail CI promotion when critical CVEs or Rego policy denials occur, and review knownLimitations across every bound component."
+  ],
+  "deploymentNotes": {
+    "targetEnvironments": ["ci-runner", "docker", "linux/amd64", "linux/arm64"],
+    "estimatedResources": "Minimum 2 GB RAM on ephemeral CI runners (2.5 GB+ when pairing with an external OpenBao server).",
+    "quickstartSteps": [
+      "Verify SHA-256 checksums and install OpenTofu (v1.13.13) and Cosign (v3.1.7) on your CI runner.",
+      "Scan IaC configurations and container images with Trivy (docker.io/aquasec/trivy:0.77.0) and export CycloneDX/SPDX SBOMs.",
+      "Evaluate OpenTofu JSON plans and scan findings against Rego policies using OPA (docker.io/openpolicyagent/opa:1.23.3).",
+      "Sign approved release digests and attach SBOM attestations using Cosign; optionally lease dynamic CI credentials from OpenBao (2.7.4)."
+    ]
+  },
+  "governance": {
+    "license": "Apache-2.0",
+    "maintainers": [
+      {
+        "name": "BLANDSKRON",
+        "url": "https://github.com/Blandskron"
+      }
+    ],
+    "validation": {
+      "status": "verified",
+      "verifiedAt": "2026-12-28",
+      "verifiedBy": "cl.blandskron/kronregistry-maintainers",
+      "evidence": [
+        {
+          "kind": "repository",
+          "url": "https://github.com/opentofu/opentofu",
+          "summary": "Verified stable OpenTofu 1.13.13 IaC provisioning and state encryption capabilities."
+        },
+        {
+          "kind": "repository",
+          "url": "https://github.com/aquasecurity/trivy",
+          "summary": "Verified Trivy 0.77.0 CVE, IaC misconfiguration, secret scanning, and SBOM export."
+        },
+        {
+          "kind": "repository",
+          "url": "https://github.com/open-policy-agent/opa",
+          "summary": "Verified stable OPA 1.23.3 Rego policy-as-code evaluation."
+        },
+        {
+          "kind": "repository",
+          "url": "https://github.com/sigstore/cosign",
+          "summary": "Verified stable Cosign 3.1.7 OCI and release signing and SBOM attestation verification."
+        },
+        {
+          "kind": "repository",
+          "url": "https://github.com/openbao/openbao",
+          "summary": "Verified stable OpenBao 2.7.4 optional dynamic credential management."
+        }
+      ]
+    }
+  },
+  "extensions": {}
+}

@@ -19,7 +19,7 @@ test('Cycle 1 live catalog passes strict validation with zero errors and zero wa
   });
   assert.equal(report.ok, true, JSON.stringify(report.errors, null, 2));
   assert.deepEqual(report.warnings, []);
-  assert.equal(report.stats.components, 14);
+  assert.equal(report.stats.components, 18);
 });
 
 test('catalog accurately represents all first-party and community components without fabricated releases', async () => {
@@ -36,12 +36,16 @@ test('catalog accurately represents all first-party and community components wit
       'cl.blandskron/kronmcp',
       'cl.blandskron/kronrag',
       'com.ollama/ollama',
+      'io.github.aquasecurity/trivy',
       'io.github.sigstore/cosign',
+      'io.milvus/milvus',
+      'io.opentelemetry/opentelemetry-collector',
       'io.prometheus/prometheus',
       'io.valkey/valkey',
       'org.keycloak/keycloak',
       'org.openbao/openbao',
       'org.openpolicyagent/opa',
+      'org.opentofu/opentofu',
       'tech.qdrant/qdrant',
     ],
   );
@@ -82,6 +86,24 @@ test('catalog accurately represents all first-party and community components wit
   assert.equal(byId.get('io.github.sigstore/cosign').lifecycle, 'stable');
   assert.equal(byId.get('io.github.sigstore/cosign').latestStable, '3.1.7');
   assert.equal(byId.get('io.github.sigstore/cosign').installable, true);
+
+  assert.equal(byId.get('io.milvus/milvus').lifecycle, 'stable');
+  assert.equal(byId.get('io.milvus/milvus').latestStable, '3.0.8');
+  assert.equal(byId.get('io.milvus/milvus').installable, true);
+
+  assert.equal(byId.get('org.opentofu/opentofu').lifecycle, 'stable');
+  assert.equal(byId.get('org.opentofu/opentofu').latestStable, '1.13.13');
+  assert.equal(byId.get('org.opentofu/opentofu').installable, true);
+
+  assert.equal(byId.get('io.opentelemetry/opentelemetry-collector').lifecycle, 'beta');
+  assert.equal(byId.get('io.opentelemetry/opentelemetry-collector').latest, '0.167.0');
+  assert.equal(byId.get('io.opentelemetry/opentelemetry-collector').latestStable, null);
+  assert.equal(byId.get('io.opentelemetry/opentelemetry-collector').installable, true);
+
+  assert.equal(byId.get('io.github.aquasecurity/trivy').lifecycle, 'beta');
+  assert.equal(byId.get('io.github.aquasecurity/trivy').latest, '0.77.0');
+  assert.equal(byId.get('io.github.aquasecurity/trivy').latestStable, null);
+  assert.equal(byId.get('io.github.aquasecurity/trivy').installable, true);
 
   // Every taxonomy category is populated
   const categories = await readJson(path.join(repoRoot, 'registry', 'v1', 'categories.json'));
@@ -153,7 +175,7 @@ test('CLI validate script succeeds in --json --strict mode', async () => {
   );
   const parsed = JSON.parse(stdout);
   assert.equal(parsed.ok, true);
-  assert.equal(parsed.stats.components, 14);
+  assert.equal(parsed.stats.components, 18);
   assert.deepEqual(parsed.errors, []);
   assert.deepEqual(parsed.warnings, []);
 });

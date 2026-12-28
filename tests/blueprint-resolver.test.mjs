@@ -160,6 +160,24 @@ test('swapping KronIAM for real catalog third-party org.keycloak/keycloak in aut
     ['com.ollama/ollama', 'io.valkey/valkey', 'tech.qdrant/qdrant'],
   );
 
+  // Swap Qdrant -> Milvus in local-ai-rag-stack vector-store slot
+  const localAiMilvus = await resolveRegistryBlueprint(repoRoot, 'cl.blandskron/local-ai-rag-stack', {
+    includeOptional: true,
+    strictInstallable: true,
+    slotOverrides: {
+      'vector-store': 'io.milvus/milvus@>=3.0.0',
+    },
+  });
+  assert.equal(localAiMilvus.ok, true, JSON.stringify(localAiMilvus.conflicts));
+  assert.deepEqual(
+    localAiMilvus.resolution.installOrder.map((i) => i.id).sort(),
+    ['com.ollama/ollama', 'io.milvus/milvus', 'io.valkey/valkey'],
+  );
+  assert.deepEqual(localAiMilvus.resolution.platformCompatibility.commonContainerPlatforms, [
+    'linux/amd64',
+    'linux/arm64',
+  ]);
+
   // Verify authenticated-web-application swapping KronIAM -> Keycloak + optional Valkey & KDS
   const webApp = await resolveRegistryBlueprint(repoRoot, 'cl.blandskron/authenticated-web-application', {
     includeOptional: true,
@@ -203,6 +221,31 @@ test('swapping KronIAM for real catalog third-party org.keycloak/keycloak in aut
     ],
   );
   assert.deepEqual(governed.resolution.platformCompatibility.commonContainerPlatforms, [
+    'linux/amd64',
+    'linux/arm64',
+  ]);
+
+  // Verify supply-chain-hardened-delivery blueprint (100% third-party DevSecOps stack)
+  const supplyChain = await resolveRegistryBlueprint(
+    repoRoot,
+    'cl.blandskron/supply-chain-hardened-delivery',
+    {
+      includeOptional: true,
+      strictInstallable: true,
+    },
+  );
+  assert.equal(supplyChain.ok, true, JSON.stringify(supplyChain.conflicts));
+  assert.deepEqual(
+    supplyChain.resolution.installOrder.map((i) => i.id).sort(),
+    [
+      'io.github.aquasecurity/trivy',
+      'io.github.sigstore/cosign',
+      'org.openbao/openbao',
+      'org.openpolicyagent/opa',
+      'org.opentofu/opentofu',
+    ],
+  );
+  assert.deepEqual(supplyChain.resolution.platformCompatibility.commonContainerPlatforms, [
     'linux/amd64',
     'linux/arm64',
   ]);
@@ -251,7 +294,7 @@ test('blueprint CLI lists blueprints, evaluates JSON output, and exits non-zero 
     { cwd: repoRoot },
   );
   const listDoc = JSON.parse(listOut);
-  assert.equal(listDoc.blueprintCount, 5);
+  assert.equal(listDoc.blueprintCount, 6);
 
   const { stdout: evalOut } = await execFileAsync(
     process.execPath,

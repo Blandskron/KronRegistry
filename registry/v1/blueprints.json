@@ -1,7 +1,7 @@
 {
   "$schema": "../../schemas/v1/blueprints.schema.json",
   "schemaVersion": "1.0.0",
-  "blueprintCount": 5,
+  "blueprintCount": 6,
   "blueprints": [
     {
       "id": "cl.blandskron/authenticated-rag-service",
@@ -314,6 +314,80 @@
       "verifiedAt": "2026-12-27",
       "blueprintPath": "catalog/v1/blueprints/cl.blandskron/local-ai-rag-stack/blueprint.json",
       "blueprintUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/blueprints/cl.blandskron/local-ai-rag-stack/blueprint.json"
+    },
+    {
+      "id": "cl.blandskron/supply-chain-hardened-delivery",
+      "namespace": "cl.blandskron",
+      "name": "supply-chain-hardened-delivery",
+      "displayName": "Supply-Chain Hardened Delivery & IaC Pipeline",
+      "summary": "Provider-neutral DevSecOps blueprint combining declarative OpenTofu provisioning, Trivy CVE/SBOM/IaC scanning, OPA Rego policy gates, Cosign artifact signing, and optional OpenBao secrets.",
+      "version": "1.0.0",
+      "maturity": "beta",
+      "architecturePattern": "supply-chain-hardened-delivery",
+      "requiredCapabilities": [
+        "devtools.iac.provisioning",
+        "security.artifact.signing",
+        "security.policy.enforcement",
+        "security.vulnerability.scanning"
+      ],
+      "slots": [
+        {
+          "id": "iac-provisioner",
+          "required": true,
+          "requiredCapabilities": [
+            "devtools.iac.provisioning"
+          ],
+          "defaultComponentId": "org.opentofu/opentofu",
+          "defaultVersionRange": ">=1.12.0,<2.0.0"
+        },
+        {
+          "id": "vulnerability-scanner",
+          "required": true,
+          "requiredCapabilities": [
+            "security.vulnerability.scanning"
+          ],
+          "defaultComponentId": "io.github.aquasecurity/trivy",
+          "defaultVersionRange": ">=0.76.0,<1.0.0"
+        },
+        {
+          "id": "policy-gate",
+          "required": true,
+          "requiredCapabilities": [
+            "security.policy.enforcement"
+          ],
+          "defaultComponentId": "org.openpolicyagent/opa",
+          "defaultVersionRange": ">=1.20.0,<2.0.0"
+        },
+        {
+          "id": "artifact-signer",
+          "required": true,
+          "requiredCapabilities": [
+            "security.artifact.signing"
+          ],
+          "defaultComponentId": "io.github.sigstore/cosign",
+          "defaultVersionRange": ">=3.0.0,<4.0.0"
+        },
+        {
+          "id": "secrets-manager",
+          "required": false,
+          "requiredCapabilities": [
+            "security.secrets.management"
+          ],
+          "defaultComponentId": "org.openbao/openbao",
+          "defaultVersionRange": ">=2.6.0,<3.0.0"
+        }
+      ],
+      "defaultComponents": [
+        "io.github.aquasecurity/trivy",
+        "io.github.sigstore/cosign",
+        "org.openbao/openbao",
+        "org.openpolicyagent/opa",
+        "org.opentofu/opentofu"
+      ],
+      "validationStatus": "verified",
+      "verifiedAt": "2026-12-28",
+      "blueprintPath": "catalog/v1/blueprints/cl.blandskron/supply-chain-hardened-delivery/blueprint.json",
+      "blueprintUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/blueprints/cl.blandskron/supply-chain-hardened-delivery/blueprint.json"
     }
   ]
 }

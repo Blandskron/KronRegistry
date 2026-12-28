@@ -318,3 +318,16 @@ test('federates remote static registries hosted under a URL subpath (e.g. GitHub
     await subpathSrv.close();
   }
 });
+
+test('shipped examples/federation.example.json loads cleanly with zero quarantined entries', async () => {
+  const { stdout } = await execFileAsync(
+    process.execPath,
+    [path.join(repoRoot, 'scripts', 'federate.mjs'), path.join(repoRoot, 'examples', 'federation.example.json'), '--json'],
+    { cwd: repoRoot },
+  );
+  const report = JSON.parse(stdout);
+  assert.equal(report.ok, true);
+  assert.equal(report.federationId, 'cl.blandskron/reference-federation');
+  assert.equal(report.componentCount, 18);
+  assert.deepEqual(report.quarantined, []);
+});
