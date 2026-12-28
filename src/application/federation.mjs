@@ -37,6 +37,17 @@ async function fetchJsonChecked(url, fetchImpl) {
   return response.json();
 }
 
+function deriveSiteBasePrefix(discoveryUrlObj) {
+  const pathname = discoveryUrlObj.pathname;
+  const wellKnownIdx = pathname.indexOf('/.well-known/');
+  if (wellKnownIdx !== -1) {
+    return `${discoveryUrlObj.origin}${pathname.slice(0, wellKnownIdx + 1)}`;
+  }
+  const lastSlash = pathname.lastIndexOf('/');
+  const dirPath = lastSlash >= 0 ? pathname.slice(0, lastSlash + 1) : '/';
+  return `${discoveryUrlObj.origin}${dirPath}`;
+}
+
 async function loadSourceDiscoveryAndManifests(registryDef, schemas, options) {
   const fetchImpl = options.fetch ?? globalThis.fetch;
 
@@ -69,31 +80,34 @@ async function loadSourceDiscoveryAndManifests(registryDef, schemas, options) {
   }
 
   const discoveryUrlObj = new URL(registryDef.discoveryUrl);
-  const originPrefix = `${discoveryUrlObj.origin}/`;
+  const siteBasePrefix = deriveSiteBasePrefix(discoveryUrlObj);
   const discovery = await fetchJsonChecked(registryDef.discoveryUrl, fetchImpl);
   const discErrors = validateJsonSchema(discovery, schemas.discoverySchema);
   if (discErrors.length > 0) {
     throw new Error(`Invalid discovery document: ${discErrors.join('; ')}`);
   }
 
-  // Derive fetchable URLs inside the discovery origin (supports mirror/local-port testing)
-  const declaredBase = discovery.registry.baseUrl;
-  function resolveInOrigin(canonicalUrl, fallbackRelative) {
-    const rel =
+  // Derive fetchable URLs strictly inside the discovery base prefix (supports root mirrors and GitHub Pages subpaths)
+  const declaredBase = discovery.registry.baseUrl.endsWith('/')
+    ? discovery.registry.baseUrl
+    : `${discovery.registry.baseUrl}/`;
+  function resolveInSitePrefix(canonicalUrl, fallbackRelative) {
+    const rawRel =
       typeof canonicalUrl === 'string' && canonicalUrl.startsWith(declaredBase)
         ? canonicalUrl.slice(declaredBase.length)
         : fallbackRelative;
-    if (rel.includes('..')) {
-      throw new Error(`Unsafe relative path "${rel}"`);
+    const rel = String(rawRel).replace(/^\/+/, '');
+    if (rel.includes('..') || rel.includes('://')) {
+      throw new Error(`Unsafe relative path "${rawRel}"`);
     }
-    const resolved = new URL(rel, originPrefix).toString();
-    if (!resolved.startsWith(originPrefix)) {
-      throw new Error(`Cross-origin redirect/path "${resolved}" outside "${originPrefix}"`);
+    const resolved = new URL(rel, siteBasePrefix).toString();
+    if (!resolved.startsWith(siteBasePrefix)) {
+      throw new Error(`Cross-origin or out-of-prefix path "${resolved}" outside "${siteBasePrefix}"`);
     }
     return resolved;
   }
 
-  const indexUrl = resolveInOrigin(discovery.endpoints.index, 'registry/v1/index.json');
+  const indexUrl = resolveInSitePrefix(discovery.endpoints.index, 'registry/v1/index.json');
   const index = await fetchJsonChecked(indexUrl, fetchImpl);
   const idxErrors = validateJsonSchema(index, schemas.indexSchema);
   if (idxErrors.length > 0) {
@@ -102,7 +116,7 @@ async function loadSourceDiscoveryAndManifests(registryDef, schemas, options) {
 
   const manifests = [];
   for (const summary of index.components ?? []) {
-    const manifestUrl = resolveInOrigin(summary.manifestUrl, summary.manifestPath);
+    const manifestUrl = resolveInSitePrefix(summary.manifestUrl, summary.manifestPath);
     const manifest = await fetchJsonChecked(manifestUrl, fetchImpl);
     manifests.push({ summary, manifest });
   }

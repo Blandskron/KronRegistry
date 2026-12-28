@@ -15,9 +15,16 @@ const execFileAsync = promisify(execFile);
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(__dirname, '..');
 
-async function startStaticDirServer(dir) {
+async function startStaticDirServer(dir, mountPrefix = '') {
+  const normalizedPrefix = mountPrefix ? `/${mountPrefix.replace(/^\/+|\/+$/g, '')}/` : '/';
   const server = http.createServer(async (req, res) => {
-    const rel = new URL(req.url ?? '/', 'http://127.0.0.1').pathname.replace(/^\/+/, '');
+    const pathname = new URL(req.url ?? '/', 'http://127.0.0.1').pathname;
+    if (!pathname.startsWith(normalizedPrefix)) {
+      res.writeHead(404);
+      res.end('Not Found');
+      return;
+    }
+    const rel = pathname.slice(normalizedPrefix.length);
     try {
       const content = await fs.readFile(path.join(dir, rel));
       res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
@@ -31,6 +38,7 @@ async function startStaticDirServer(dir) {
   return {
     server,
     origin: `http://127.0.0.1:${server.address().port}`,
+    baseUrl: `http://127.0.0.1:${server.address().port}${normalizedPrefix}`,
     close: () => new Promise((resolve) => server.close(resolve)),
   };
 }
@@ -282,5 +290,31 @@ test('federates primary official catalog with an independent remote third-party 
   } finally {
     for (const s of servers) await s.close();
     await fs.rm(tmpParent, { recursive: true, force: true });
+  }
+});
+
+test('federates remote static registries hosted under a URL subpath (e.g. GitHub Pages /KronRegistry/)', async () => {
+  const subpathSrv = await startStaticDirServer(repoRoot, 'KronRegistry');
+  try {
+    const result = await loadFederatedCatalog(repoRoot, {
+      $schema: 'https://blandskron.github.io/KronRegistry/schemas/v1/federation.schema.json',
+      schemaVersion: '1.0.0',
+      federationId: 'cl.blandskron/subpath-test',
+      registries: [
+        {
+          id: 'cl.blandskron/kronregistry',
+          name: 'Subpath Hosted Registry',
+          trustTier: 'official',
+          priority: 1,
+          discoveryUrl: `${subpathSrv.baseUrl}.well-known/kronregistry.json`,
+          allowedNamespaces: ['cl.blandskron'],
+        },
+      ],
+    });
+    assert.equal(result.ok, true);
+    assert.equal(result.componentCount, 6);
+    assert.equal(result.registryReports[0].status, 'active');
+  } finally {
+    await subpathSrv.close();
   }
 });
