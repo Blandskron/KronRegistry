@@ -29,6 +29,37 @@ function parseGitHubRepoSlug(repoUrl) {
   }
 }
 
+function isGitHubApiUrl(rawUrl) {
+  try {
+    const parsed = new URL(rawUrl);
+    return parsed.protocol === 'https:' && parsed.hostname.toLowerCase() === 'api.github.com';
+  } catch {
+    return false;
+  }
+}
+
+function resolveGitHubToken(options = {}) {
+  const candidate =
+    options.githubToken !== undefined
+      ? options.githubToken
+      : (process.env.GITHUB_TOKEN ?? process.env.GH_TOKEN ?? null);
+  if (typeof candidate !== 'string') return null;
+  const trimmed = candidate.trim();
+  return trimmed.length > 0 ? trimmed : null;
+}
+
+function buildGitHubHeaders(url, githubToken) {
+  if (!isGitHubApiUrl(url)) return {};
+  const headers = {
+    Accept: 'application/vnd.github+json',
+    'X-GitHub-Api-Version': '2022-11-28',
+  };
+  if (githubToken) {
+    headers.Authorization = `Bearer ${githubToken}`;
+  }
+  return headers;
+}
+
 async function fetchJson(url, fetchImpl, headers = {}) {
   const response = await fetchImpl(url, {
     method: 'GET',
@@ -97,11 +128,13 @@ export async function probePrimaryUpstream(manifest, options = {}) {
   const slug = parseGitHubRepoSlug(manifest.vendor.repository);
   if (slug) {
     const url = `https://api.github.com/repos/${slug}/releases?per_page=10`;
-    const releases = await fetchJson(url, fetchImpl);
-    const versions = (Array.isArray(releases) ? releases : [])
-      .filter((rel) => !rel.draft)
-      .map((rel) => String(rel.tag_name ?? '').replace(/^v/, ''));
-    return { source: 'github-releases', url, upstreamLatest: pickHighestSemver(versions) };
+    const githubToken = resolveGitHubToken(options);
+    const releases = await fetchJson(url, fetchImpl, buildGitHubHeaders(url, githubToken));
+    const published = (Array.isArray(releases) ? releases : []).filter((rel) => !rel.draft);
+    const nonPrerelease = published.filter((rel) => !rel.prerelease);
+    const pool = nonPrerelease.length > 0 ? nonPrerelease : published;
+    const versions = pool.map((rel) => String(rel.tag_name ?? '').replace(/^v/, ''));
+    return { source: 'github-releases', url, upstreamLatest: pickHighestReleaseSemver(versions) };
   }
 
   return { source: 'unsupported', url: manifest.vendor.repository, upstreamLatest: null };

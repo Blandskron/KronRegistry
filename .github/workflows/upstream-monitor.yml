@@ -29,4 +29,6 @@ jobs:
           node-version: 24
 
       - name: Generate advisory release drift summary (never auto-merges)
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: npm run upstream -- --markdown | tee -a "$GITHUB_STEP_SUMMARY"

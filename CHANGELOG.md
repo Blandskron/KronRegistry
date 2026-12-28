@@ -17,6 +17,7 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) an
 
 ### Changed
 
+- **Upstream release monitor hardening (`src/application/release-monitor.mjs`, `.github/workflows/upstream-monitor.yml`):** Supports optional `GITHUB_TOKEN` / `GH_TOKEN` scoped strictly to `https://api.github.com` (never sent to Docker Hub, PyPI, or npm) with `X-GitHub-Api-Version: 2022-11-28`, and prefers stable non-prerelease GitHub Releases over release candidates.
 - **Catalog sync (`cl.blandskron/kronrag` -> `0.3.0`):** Verified and updated `cl.blandskron/kronrag` to published upstream release `0.3.0` (`2026-12-28`, multi-arch Docker Hub OCI image `blandskron/kronrag:0.3.0` with SHA-256 manifest-list digest, bundled `kronrag init` setup kit export, API-backed `kronrag load` folder synchronization, OpenAPI `3.1.0` v`0.3.0`), and regenerated deterministic static projections.
 
 ## [1.0.0] - 2026-12-27 (First Stable Release — Multi-Provider Catalog, Blueprints & MCP Packaging)
