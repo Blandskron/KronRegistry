@@ -18,7 +18,7 @@ KronRegistry separates **canonical source definitions** from **generated static 
 ```mermaid
 flowchart TD
   subgraph Canonical["Canonical Sources (Git-Versioned Single Source of Truth)"]
-    SCH["schemas/v1/*.schema.json\n(10 JSON Schema Draft 2020-12 Contracts)"]
+    SCH["schemas/v1/*.schema.json\n(16 JSON Schema Draft 2020-12 Contracts)"]
     TAX["catalog/v1/taxonomy.json\n(Categories & Capabilities)"]
     MAN["catalog/v1/components/<ns>/<name>/manifest.json\n(Component Manifests)"]
     BLP["catalog/v1/blueprints/<ns>/<name>/blueprint.json\n(Capability-Slot Blueprints)"]
@@ -35,7 +35,7 @@ flowchart TD
   subgraph Surface["Static Public Surface (GitHub Pages / Any Static CDN)"]
     WEB["index.html & portal/\n(Static-First Accessible Explorer)"]
     WK[".well-known/kronregistry.json & llms.txt"]
-    PROJ["registry/v1/{index,search-index,compatibility,blueprints,capabilities,categories}.json"]
+    PROJ["registry/v1/{index,search-index,compatibility,blueprints,graph,snapshot,revocations,capabilities,categories}.json"]
     OAPI["api/v1/openapi.json"]
   end
 
@@ -90,10 +90,12 @@ When hosted on GitHub Pages (with `.nojekyll` and `include-hidden-files: true` o
 | Static search index | `/registry/v1/search-index.json` | Normalized lexical tokens and multi-facet discovery counts |
 | Compatibility matrix | `/registry/v1/compatibility.json` | Precomputed dependency, integration, incompatibility, and platform matrix |
 | Application blueprints index | `/registry/v1/blueprints.json` | Reusable capability-slot reference architectures |
+| Static knowledge graph | `/registry/v1/graph.json` | 10 typed directed relations with explicit epistemic provenance (`declared`/`verified`/`inferred`/`unknown`) |
+| TUF-lite integrity snapshot & revocations | `/registry/v1/{snapshot,revocations}.json` | Deterministic SHA-256 target hashes (optionally Ed25519-signed) and component quarantine list |
 | Capabilities & categories | `/registry/v1/{capabilities,categories}.json` | Inverted capability and category-grouped indexes |
-| Controlled taxonomy | `/catalog/v1/taxonomy.json` | Canonical category and capability vocabulary |
+| Controlled taxonomy | `/catalog/v1/taxonomy.json` | Canonical category and capability vocabulary with controlled aliases |
 | Canonical manifests & blueprints | `/catalog/v1/{components,blueprints}/{ns}/{name}/{manifest,blueprint}.json` | Full normative component and blueprint contracts |
-| JSON Schemas | `/schemas/v1/*.schema.json` | 10 Draft 2020-12 contract schemas |
+| JSON Schemas | `/schemas/v1/*.schema.json` | 16 Draft 2020-12 contract schemas |
 
 ---
 
@@ -111,11 +113,23 @@ All runtime tooling uses standard **Node.js >= 24 ESM** with **zero third-party 
 | `src/domain/rules.mjs` | Domain | Composable component semantic rules (path parity, taxonomy, versioning honesty, range syntax, freshness, cycle detection) | `semver`, `semver-range` |
 | `src/domain/blueprint-rules.mjs` | Domain | Blueprint semantic rules (path parity, slot capabilities, installability/maturity honesty, wiring, freshness) | `semver-range` |
 | `src/domain/skill-validator.mjs` | Domain | Open Agent Skills front matter, line budget, least-privilege `allowed-tools`, and OWASP remote-script validator | `node:path` |
-| `src/domain/verification-rules.mjs` | Domain | Namespace ownership, OSI SPDX license allowlist, and SHA-256/SHA-512 provenance digest verification | None (pure JS) |
-| `src/application/query-engine.mjs` | Application | Deterministic lexical tokenization, multi-facet filtering, and ranked search over `search-index.json` | `config`, `io` |
-| `src/application/resolver.mjs` | Application | Transitive topological dependency resolution, conflict detection, and platform/service aggregation | `config`, `domain`, `builder` |
-| `src/application/blueprint-resolver.mjs` | Application | Evaluates blueprints and custom/third-party slot overrides against capabilities and resolver | `config`, `builder`, `resolver` |
-| `src/application/federation.mjs` | Application | Fault-isolated multi-registry static federation loader with subpath-safe SSRF fencing and namespace isolation | `config`, `io`, `schema`, `domain` |
+| `src/domain/verification-rules.mjs` | Domain | Namespace ownership (`ownershipProof`), parenthesized OSI SPDX allowlist + `WITH` exceptions, and SHA-256/SHA-512 provenance digests | `config` |
+| `src/domain/security-linter.mjs` | Domain | Objective Trust Ladder (`L0–L3`), Trojan Source Unicode & anti-prompt-injection scanner, OWASP `installCommand` linter, cross-namespace typosquatting guard | `verification-rules` |
+| `src/domain/purl.mjs` | Domain | Deterministic ECMA-427 Package URL (`pkg:...`) generator across OCI, PyPI, npm, GitHub, Cargo, and Maven | None (pure JS) |
+| `src/application/component-view.mjs` | Application | Progressive disclosure projections (`full`, `compact`, `install`, `security`) cutting agent token usage by `>95%` | None (pure JS) |
+| `src/application/query-engine.mjs` | Application | Exact-boundary BM25 + light stemming + controlled taxonomic synonyms + provider-neutral Evidence Score ranking | `config`, `io`, `node:crypto` |
+| `src/application/knowledge-graph.mjs` | Application | Deterministic static typed Knowledge Graph compiler (10 relation types + epistemic provenance) | `config`, `purl` |
+| `src/application/lockfile.mjs` | Application | Deterministic SHA-256 composition lockfile generator (`kronregistry-lock.json`) with ECMA-427 PURLs | `node:crypto`, `purl` |
+| `src/application/capability-solver.mjs` | Application | Provider-neutral architecture synthesis from functional capabilities and constraints | `query-engine`, `resolver`, `lockfile` |
+| `src/application/resolver.mjs` | Application | Transitive topological dependency resolution, bounded PubGrub-lite version-scoped backtracking, conflict detection, and version-matched commands | `config`, `domain`, `builder` |
+| `src/application/blueprint-resolver.mjs` | Application | Evaluates blueprints, third-party slot overrides, `compatibleSubstitutes[]`, wiring protocol checks, and lockfiles | `config`, `builder`, `resolver`, `lockfile` |
+| `src/application/trust-snapshot.mjs` | Application | Deterministic TUF-lite `snapshot.json` / `revocations.json` generator and native Node.js Ed25519 sign/verify with optional `expiresAt` | `node:crypto`, `config` |
+| `src/application/federation.mjs` | Application | Fault-isolated TUF-lite multi-registry loader (timeouts, byte caps, bounded concurrency, `ETag`/`304`, snapshot/signature/revocation/security quarantine, federated blueprints) | `config`, `io`, `schema`, `domain`, `trust-snapshot` |
+| `src/application/mirror.mjs` | Application | Air-gapped offline static mirror bundler (`kronregistry mirror`) | `federation`, `builder`, `trust-snapshot` |
+| `src/application/osv-auditor.mjs` | Application | Read-only advisory OSV.dev PURL vulnerability scanner (`autoMergeAllowed: false`) | `purl`, `builder` |
+| `src/application/shard-builder.mjs` | Application | Tier 1 static sharding compiler & selective $O(1)$ shard query client (`SHARDING_AUTO_THRESHOLD = 500`) | `config`, `io`, `query-engine` |
+| `src/application/conformance.mjs` | Application | Vendor-neutral Open Registry Specification v1.0 conformance suite (local + HTTPS) | `config`, `io`, `schema`, `domain`, `trust-snapshot` |
+| `src/application/scaffolder.mjs` | Application | Read-only GitHub primary metadata draft manifest scaffolder (`kronregistry scaffold`) | `domain` |
 | `src/application/freshness-auditor.mjs` | Application | Verification freshness age classification and optional live HTTPS reachability auditor | `builder` |
 | `src/application/release-monitor.mjs` | Application | Advisory read-only upstream release drift detector (Docker Hub/OCI, PyPI, npm, GitHub Releases) | `semver`, `builder` |
 | `src/application/smoke-checker.mjs` | Application | Loopback HTTP static server verifier mirroring GitHub Pages public paths (portal, OpenAPI, JSON) | `node:http`, `node:fs/promises`, `config` |
@@ -135,7 +149,24 @@ All runtime tooling uses standard **Node.js >= 24 ESM** with **zero third-party 
 
 ---
 
-## 4. Independence Boundaries
+## 4. Provider-Neutral Search & Evidence-Based Ranking Formula
+
+`src/application/query-engine.mjs` ranks search results using a deterministic, zero-dependency, vendor-blind formula designed to be **100% invariant to component namespaces** (verified by namespace-permutation invariance tests):
+
+1. **Exact-Boundary Lexical + Taxonomic Synonym BM25 (`bm25Score`):**
+   - Queries are tokenized, stopword-filtered, lightly stemmed (`stemToken`), and expanded exclusively via curated capability `aliases[]` projected from `catalog/v1/taxonomy.json` (never arbitrary substring matching: `"rag"` never matches `"storage"`).
+   - Field weights reward exact ID/display-name/capability matches over body tokens using standard BM25 saturation ($k_1 = 1.2$, $b = 0.75$).
+2. **Objective Evidence Score (`evidenceScore` $\in [0, 100]$, `computeDocumentEvidenceScore`):**
+   - `installable` (+30), `lifecycle` maturity (`stable` +20, `beta` +12, `alpha`/`experimental` +6), `validationStatus === "verified"` (+15), cryptographic package `hasDigest` (+15), independent `externalAudit` (+10), `hasAdvisories` (+4), `hasApiContract` (+3), and primary `evidenceCount` (up to +3).
+   - Zero points are awarded for namespace, organization, or first-party status.
+3. **Combined Ranking & Unbiased Tie-Breaking:**
+   - For text queries: $\text{combinedScore} = \text{bm25Score} \times 10 + \text{evidenceScore} \times 0.35$.
+   - For pure facet queries: ranked directly by `evidenceScore`.
+   - Exact ties break deterministically by SHA-256 hash of the component slug (`name`) rather than alphabetical `id`, eliminating systematic `cl.*` vs `org.*`/`tech.*` ordering bias.
+
+---
+
+## 5. Independence Boundaries
 
 - **Independent of KronForge:** Zero build-time, runtime, or schema references to KronForge exist under `src/` or `scripts/` (verified automatically by `tests/blueprint-resolver.test.mjs`). Interoperability is strictly declarative over static HTTPS URLs (see [docs/AGENT_GUIDE.md](AGENT_GUIDE.md#5-external-orchestrator-interoperability-non-normative)).
 - **Independent of the Kron Ecosystem:** Third-party catalogs with zero `cl.blandskron/*` entries build, validate, and federate identically (verified in `tests/registry-builder.test.mjs` and `tests/federation.test.mjs`).

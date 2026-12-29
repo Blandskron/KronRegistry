@@ -35,7 +35,7 @@ export function generateRevocationsProjection(canonicalRevocations, metadata = R
 /**
  * Builds the canonical signing payload for a TUF-lite snapshot (excluding any signature field).
  */
-export function buildSnapshotSigningPayload(snapshot) {
+export function buildSnapshotSigningPayload(snapshot, expiresAt = snapshot?.signature?.expiresAt ?? null) {
   const canonical = {
     schemaVersion: snapshot.schemaVersion,
     spec: snapshot.spec,
@@ -43,6 +43,7 @@ export function buildSnapshotSigningPayload(snapshot) {
     catalogDigest: snapshot.catalogDigest,
     targetCount: snapshot.targetCount,
     targets: snapshot.targets,
+    ...(expiresAt ? { expiresAt } : {}),
   };
   return Buffer.from(JSON.stringify(canonical), 'utf8');
 }
@@ -78,9 +79,12 @@ export function generateSnapshotProjection(targetContentsMap, metadata = REGISTR
 
 /**
  * Signs a TUF-lite snapshot using an Ed25519 PEM private key (Node.js native node:crypto).
+ * Optional `options.expiresAt` (ISO-8601 date-time) binds an expiration bound into the signed payload
+ * to protect federated consumers against rollback/freeze attacks.
  */
-export function signSnapshot(snapshot, privateKeyPem, keyId = 'default') {
-  const payload = buildSnapshotSigningPayload(snapshot);
+export function signSnapshot(snapshot, privateKeyPem, keyId = 'default', options = {}) {
+  const expiresAt = options.expiresAt ?? null;
+  const payload = buildSnapshotSigningPayload(snapshot, expiresAt);
   const sig = crypto.sign(null, payload, privateKeyPem);
   return {
     ...snapshot,
@@ -88,14 +92,15 @@ export function signSnapshot(snapshot, privateKeyPem, keyId = 'default') {
       algorithm: 'ed25519',
       keyId,
       value: sig.toString('base64'),
+      ...(expiresAt ? { expiresAt } : {}),
     },
   };
 }
 
 /**
- * Verifies an Ed25519 signature and catalogDigest integrity on a TUF-lite snapshot.
+ * Verifies an Ed25519 signature, optional expiration bound, and catalogDigest integrity on a TUF-lite snapshot.
  */
-export function verifySnapshotSignature(snapshot, publicKeyPem) {
+export function verifySnapshotSignature(snapshot, publicKeyPem, options = {}) {
   if (!snapshot || typeof snapshot !== 'object') {
     return { ok: false, error: 'Snapshot must be a JSON object' };
   }
@@ -115,12 +120,27 @@ export function verifySnapshotSignature(snapshot, publicKeyPem) {
     return { ok: false, error: `Unsupported snapshot signature algorithm "${snapshot.signature.algorithm}"` };
   }
 
+  if (snapshot.signature.expiresAt) {
+    const expiresMs = Date.parse(snapshot.signature.expiresAt);
+    const referenceMs = (options.referenceDate ?? new Date()).getTime();
+    if (Number.isNaN(expiresMs)) {
+      return { ok: false, error: `Invalid snapshot signature expiresAt "${snapshot.signature.expiresAt}"` };
+    }
+    if (expiresMs < referenceMs) {
+      return {
+        ok: false,
+        code: 'SNAPSHOT_EXPIRED',
+        error: `Snapshot signature expired at ${snapshot.signature.expiresAt}`,
+      };
+    }
+  }
+
   try {
-    const payload = buildSnapshotSigningPayload(snapshot);
+    const payload = buildSnapshotSigningPayload(snapshot, snapshot.signature.expiresAt ?? null);
     const sigBytes = Buffer.from(snapshot.signature.value, 'base64');
     const verified = crypto.verify(null, payload, publicKeyPem, sigBytes);
     return verified
-      ? { ok: true, keyId: snapshot.signature.keyId, error: null }
+      ? { ok: true, keyId: snapshot.signature.keyId, expiresAt: snapshot.signature.expiresAt ?? null, error: null }
       : { ok: false, error: 'Ed25519 signature verification failed' };
   } catch (error) {
     return { ok: false, error: `Signature verification error: ${error.message}` };

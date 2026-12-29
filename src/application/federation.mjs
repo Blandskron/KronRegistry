@@ -171,7 +171,9 @@ async function loadSourceDiscoveryAndManifests(registryDef, schemas, options) {
       if (!registryDef.publicKeyPem) {
         throw new Error('requireSignature is true but publicKeyPem was not configured');
       }
-      const sigRes = verifySnapshotSignature(snapshot, registryDef.publicKeyPem);
+      const sigRes = verifySnapshotSignature(snapshot, registryDef.publicKeyPem, {
+      referenceDate: options.referenceDate ?? new Date(),
+    });
       if (!sigRes.ok) {
         throw new Error(`Snapshot signature invalid: ${sigRes.error}`);
       }
@@ -295,7 +297,9 @@ async function loadSourceDiscoveryAndManifests(registryDef, schemas, options) {
     if (!registryDef.publicKeyPem) {
       throw new Error('requireSignature is true but publicKeyPem was not configured');
     }
-    const sigRes = verifySnapshotSignature(snapshot, registryDef.publicKeyPem);
+    const sigRes = verifySnapshotSignature(snapshot, registryDef.publicKeyPem, {
+      referenceDate: options.referenceDate ?? new Date(),
+    });
     if (!sigRes.ok) {
       throw new Error(`Snapshot signature invalid: ${sigRes.error}`);
     }

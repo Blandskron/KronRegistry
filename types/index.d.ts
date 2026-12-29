@@ -453,11 +453,13 @@ export function signSnapshot(
   snapshot: Record<string, unknown>,
   privateKeyPem: string,
   keyId?: string,
+  options?: { expiresAt?: string | null },
 ): Record<string, unknown>;
 export function verifySnapshotSignature(
   snapshot: Record<string, unknown>,
   publicKeyPem: string,
-): { ok: boolean; keyId?: string; error: string | null };
+  options?: { referenceDate?: Date },
+): { ok: boolean; keyId?: string; expiresAt?: string | null; code?: string; error: string | null };
 export function verifySnapshotTarget(
   snapshot: Record<string, unknown>,
   relPath: string,

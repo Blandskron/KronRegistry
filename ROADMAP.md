@@ -24,7 +24,7 @@ All foundational architecture cycles (Cycles 1–7), 10/10 installable category 
 
 ### Track A — Catalog Maintenance & Evidence-Gated Expansion
 
-- Complete SHA-256 provenance digests across all `20/20` installable components (`14/22` currently carry digests; close the gap on `kroniam`, `agnara`, `krondesignsystem`, `ollama`, `valkey`, and `qdrant`).
+- **Completed on `develop`:** Verified SHA-256/SHA-512 provenance digests across all `20/20` installable components (`kroniam`, `agnara`, `krondesignsystem`, `ollama`, `valkey`, and `qdrant` closed in M1.3).
 - Promote `cl.blandskron/kronllm` and `cl.blandskron/kronmcp` from `in-development` to installable entries only once their upstream repositories publish verifiable tagged releases and packages (surfaced by `.github/workflows/upstream-monitor.yml`, always human-reviewed).
 - Onboard additional Kron ecosystem repositories (`KronDocs`, `KronFlow`, `KronLearn`, `KronPlan`, `KronCode`, `KronAstro`) and third-party OSI-licensed components/blueprints strictly upon primary-source verification per [docs/GOVERNANCE.md](docs/GOVERNANCE.md) — never fabricate entries or versions.
 - Maintain verification freshness within the 90-day target window via `.github/workflows/freshness-audit.yml` and review weekly upstream drift and advisory OSV vulnerability checks.
@@ -49,6 +49,8 @@ Synthetic architectural benchmarks (`100` to `1,000,000` components, Node.js 24)
 ---
 
 ## Stage 2 Strategic Evolution — Series `1.x` (`v1.3.0` – `v1.8.0`)
+
+> **Implementation Status (`2026-12-29`):** Milestones **M1 through M6** are **implemented and verified on branch `develop`** (`npm run quality` 100% green, Open Registry Specification conformance `FULL 14/14`, Python stdlib client `3/3` green, `20/20` installable SHA-256 digests complete). Release version bumps, merges to `main`, Git tags, and multi-channel publications remain strictly gated on explicit maintainer authorization.
 
 All planned contract evolutions remain **additive and backward-compatible within `schemas/v1/`** (no forced breaking `v2.0.0` release). Every milestone follows Blandskron Git flow (`develop` → PR + 3-OS CI → `main` → explicit release approval → `v1.x.0` tag → OIDC multi-channel publish).
 

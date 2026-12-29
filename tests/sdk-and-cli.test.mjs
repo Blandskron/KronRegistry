@@ -102,6 +102,21 @@ test('package.json entry points, bins, exports, and TypeScript declarations all 
     assert.ok(typeof rel === 'string' && rel.length > 0, `Missing package path entry`);
     await fs.access(path.resolve(repoRoot, rel));
   }
+
+  // Enforce 1:1 runtime ESM export parity with types/index.d.ts declarations
+  const sdkNamespace = await import('../src/index.mjs');
+  const dtsContent = await fs.readFile(path.join(repoRoot, 'types', 'index.d.ts'), 'utf8');
+  const declaredExports = new Set(
+    [...dtsContent.matchAll(/export\s+(?:declare\s+)?(?:function|const|let|var|class)\s+([A-Za-z0-9_]+)/g)].map(
+      (m) => m[1],
+    ),
+  );
+  const missingInDts = Object.keys(sdkNamespace).filter((name) => !declaredExports.has(name));
+  assert.deepEqual(
+    missingInDts,
+    [],
+    `Runtime ESM exports missing from types/index.d.ts: ${missingInDts.join(', ')}`,
+  );
 });
 
 test('unified kronregistry CLI handles --version, --help, search, blueprint, and rejects unknown subcommands', async () => {

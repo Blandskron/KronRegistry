@@ -305,6 +305,20 @@ test('TUF-lite Ed25519 snapshot signing, tamper detection, revocations quarantin
   const tamperedSnap = { ...signed, targetCount: 999 };
   assert.equal(verifySnapshotSignature(tamperedSnap, publicKeyPem).ok, false);
 
+  // TUF-lite freeze/rollback protection: expired signature is rejected cleanly
+  const expSigned = signSnapshot(snap, privateKeyPem, 'key-2026', {
+    expiresAt: '2026-12-01T00:00:00Z',
+  });
+  assert.equal(
+    verifySnapshotSignature(expSigned, publicKeyPem, { referenceDate: new Date('2026-11-15T00:00:00Z') }).ok,
+    true,
+  );
+  const expiredRes = verifySnapshotSignature(expSigned, publicKeyPem, {
+    referenceDate: new Date('2026-12-28T00:00:00Z'),
+  });
+  assert.equal(expiredRes.ok, false);
+  assert.equal(expiredRes.code, 'SNAPSHOT_EXPIRED');
+
   // Build signed partner registry with a revoked component and serve with ETag + 304
   const tmpParent = await fs.mkdtemp(path.join(os.tmpdir(), 'kronregistry-tuf-'));
   let server;

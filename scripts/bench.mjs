@@ -6,6 +6,7 @@ import { performance } from 'node:perf_hooks';
 import { fileURLToPath } from 'node:url';
 import { resolveRegistryBlueprint } from '../src/application/blueprint-resolver.mjs';
 import { resolveRegistryCapabilities } from '../src/application/capability-solver.mjs';
+import { projectComponentView } from '../src/application/component-view.mjs';
 import { querySearchIndex, searchRegistry } from '../src/application/query-engine.mjs';
 import {
   buildRegistryProjections,
@@ -103,7 +104,25 @@ export async function runBenchCli(argv = []) {
 
   const jsonMode = argv.includes('--json');
   const scales = parseScales(argv);
-  const { taxonomy } = await loadCanonicalCatalog(rootDir);
+  const { taxonomy, manifestRecords } = await loadCanonicalCatalog(rootDir);
+
+  // Agentic UX token-reduction audit (progressive disclosure vs raw full payloads)
+  const kroniamRecord = manifestRecords.find((r) => r.manifest.id === 'cl.blandskron/kroniam') ?? manifestRecords[0];
+  const fullTokens = Math.ceil(JSON.stringify(kroniamRecord.manifest).length / 4);
+  const installTokens = Math.ceil(
+    JSON.stringify(projectComponentView(kroniamRecord.manifest, 'install')).length / 4,
+  );
+  const compactTokens = Math.ceil(
+    JSON.stringify(projectComponentView(kroniamRecord.manifest, 'compact')).length / 4,
+  );
+  const agenticUx = {
+    componentId: kroniamRecord.manifest.id,
+    fullManifestTokens: fullTokens,
+    compactViewTokens: compactTokens,
+    installViewTokens: installTokens,
+    installReductionPct: Number((((fullTokens - installTokens) / fullTokens) * 100).toFixed(1)),
+    compactReductionPct: Number((((fullTokens - compactTokens) / fullTokens) * 100).toFixed(1)),
+  };
 
   // 1. Live catalog measurements
   const tBuild0 = performance.now();
@@ -208,6 +227,7 @@ export async function runBenchCli(argv = []) {
       blueprintWithLockfileMs: blueprintMs,
       composeCapabilitiesMs: composeMs,
     },
+    agenticUx,
     syntheticScales,
   };
 
