@@ -164,6 +164,27 @@ export function generateCategoriesProjection(manifestRecords, taxonomy, metadata
 export function generateSearchIndexProjection(manifestRecords, taxonomy, metadata = REGISTRY_METADATA) {
   const sortedRecords = [...manifestRecords].sort((a, b) => a.manifest.id.localeCompare(b.manifest.id));
 
+  // Build deterministic controlled synonym table from taxonomy capability aliases
+  const synonymSets = new Map();
+  for (const def of taxonomy.capabilities ?? []) {
+    const capId = def.id.toLowerCase();
+    for (const rawAlias of def.aliases ?? []) {
+      const alias = rawAlias.toLowerCase();
+      if (!synonymSets.has(alias)) synonymSets.set(alias, new Set());
+      synonymSets.get(alias).add(capId);
+      for (const part of alias.split(/[-.]+/)) {
+        if (part.length >= 2 && part !== alias) {
+          if (!synonymSets.has(part)) synonymSets.set(part, new Set());
+          synonymSets.get(part).add(capId);
+        }
+      }
+    }
+  }
+  const synonyms = {};
+  for (const key of [...synonymSets.keys()].sort()) {
+    synonyms[key] = [...synonymSets.get(key)].sort();
+  }
+
   const categoryValues = [];
   const capabilityValues = [];
   const lifecycleValues = [];
@@ -237,6 +258,12 @@ export function generateSearchIndexProjection(manifestRecords, taxonomy, metadat
       license: manifest.governance.license,
       validationStatus: manifest.governance.validation.status,
       validationLevel: manifest.governance.validation.level,
+      externalAudit: Boolean(manifest.governance.security?.externalAudit),
+      hasDigest: (manifest.distribution.packages ?? []).some((pkg) => Boolean(pkg.digest)),
+      hasAdvisories: Boolean(manifest.governance.security?.advisoriesUrl),
+      hasApiContract: (manifest.interfaces.apiContracts ?? []).length > 0,
+      evidenceCount: (manifest.governance.validation.evidence ?? []).length,
+      verifiedAt: manifest.governance.validation.verifiedAt,
       capabilities,
       protocols,
       standards,
@@ -265,6 +292,7 @@ export function generateSearchIndexProjection(manifestRecords, taxonomy, metadat
       distributionTypes: buildFacetList(distributionValues),
       platforms: buildFacetList(platformValues),
     },
+    synonyms,
     documents,
   };
 }

@@ -34,10 +34,28 @@ export interface SearchQuery {
   distribution?: string | string[];
   platform?: string | string[];
   validationStatus?: string | string[];
+  tag?: string | string[];
+  standard?: string | string[];
+  componentType?: string | string[];
+  namespace?: string | string[];
   installable?: boolean;
   standalone?: boolean;
   ecosystemIndependent?: boolean;
+  externalAudit?: boolean;
+  hasDigest?: boolean;
   limit?: number;
+}
+
+export interface EvidenceBreakdown {
+  installable: number;
+  lifecycle: number;
+  provenanceDigest: number;
+  externalAudit: number;
+  evidenceBreadth: number;
+  securityTransparency: number;
+  apiContract: number;
+  verificationStatus: number;
+  platformBreadth: number;
 }
 
 export interface SearchMatch {
@@ -60,7 +78,10 @@ export interface SearchMatch {
   distributionTypes: string[];
   manifestPath: string;
   manifestUrl: string;
+  evidenceScore: number;
+  evidenceBreakdown: EvidenceBreakdown;
   score?: number;
+  matchReasons?: string[];
 }
 
 export interface SearchResult {
@@ -78,9 +99,15 @@ export interface SearchResult {
     distribution: string[];
     platform: string[];
     validationStatus: string[];
+    tag: string[];
+    standard: string[];
+    componentType: string[];
+    namespace: string[];
     installable: boolean | null;
     standalone: boolean | null;
     ecosystemIndependent: boolean | null;
+    externalAudit: boolean | null;
+    hasDigest: boolean | null;
   };
   matches: SearchMatch[];
 }
@@ -200,6 +227,11 @@ export function projectComponentView(
   view?: ComponentView,
 ): Record<string, unknown>;
 export function tokenizeText(text: string): string[];
+export function stemToken(token: string): string;
+export function computeDocumentEvidenceScore(doc: Record<string, unknown>): {
+  total: number;
+  breakdown: EvidenceBreakdown;
+};
 export function querySearchIndex(searchIndex: Record<string, unknown>, query?: SearchQuery): SearchResult;
 export function searchRegistry(rootDir: string, query?: SearchQuery): Promise<SearchResult>;
 export function searchCatalog(query?: SearchQuery, options?: RootDirOption): Promise<SearchResult>;

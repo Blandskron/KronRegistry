@@ -55,10 +55,29 @@ export function createMcpToolDefinitions(dataSource) {
           runtime: { type: 'string', description: 'Runtime filter (e.g., docker, python, browser).' },
           distribution: { type: 'string', description: 'Distribution type (e.g., oci, pypi, npm, git-source).' },
           platform: { type: 'string', description: 'Platform filter (e.g., linux/arm64).' },
+          tag: { type: 'string', description: 'Tag filter (e.g., rag, oidc, cncf).' },
+          standard: { type: 'string', description: 'Standard filter (e.g., OpenAPI, OCI).' },
+          componentType: {
+            enum: ['service', 'library', 'framework', 'cli', 'gateway', 'runtime', 'protocol-adapter', 'sdk'],
+          },
+          namespace: { type: 'string', description: 'Reverse-DNS namespace filter.' },
           installable: { type: 'boolean', description: 'Filter by whether a published release is installable.' },
           standalone: { type: 'boolean', description: 'Filter by standalone operation.' },
           ecosystemIndependent: { type: 'boolean', description: 'Filter by ecosystem independence.' },
+          externalAudit: { type: 'boolean', description: 'Filter by verified external security audit.' },
+          hasDigest: { type: 'boolean', description: 'Filter by presence of verified cryptographic digest.' },
           limit: { type: 'integer', minimum: 1, maximum: 100 },
+        },
+      },
+      outputSchema: {
+        type: 'object',
+        required: ['schemaVersion', 'total', 'returned', 'query', 'matches'],
+        properties: {
+          schemaVersion: { type: 'string' },
+          total: { type: 'integer' },
+          returned: { type: 'integer' },
+          query: { type: 'object' },
+          matches: { type: 'array', items: { type: 'object' } },
         },
       },
       async execute(args) {
@@ -86,6 +105,14 @@ export function createMcpToolDefinitions(dataSource) {
             description:
               'Progressive projection view: "compact" (overview), "install" (pinned coordinates, digest & security notice), "security" (audit, license & provenance), or "full" (complete canonical manifest, default).',
           },
+        },
+      },
+      outputSchema: {
+        type: 'object',
+        required: ['id'],
+        properties: {
+          id: { type: 'string' },
+          lifecycle: { type: 'string' },
         },
       },
       async execute(args) {
@@ -121,6 +148,16 @@ export function createMcpToolDefinitions(dataSource) {
             enum: ['full', 'compact'],
             description: 'Use "compact" to return concise capability summaries and provider IDs.',
           },
+        },
+      },
+      outputSchema: {
+        type: 'object',
+        required: ['schemaVersion', 'taxonomyVersion', 'count', 'capabilities'],
+        properties: {
+          schemaVersion: { type: 'string' },
+          taxonomyVersion: { type: 'string' },
+          count: { type: 'integer' },
+          capabilities: { type: 'array', items: { type: 'object' } },
         },
       },
       async execute(args) {
@@ -194,6 +231,17 @@ export function createMcpToolDefinitions(dataSource) {
           },
         },
       },
+      outputSchema: {
+        type: 'object',
+        required: ['schemaVersion', 'ok', 'installOrder', 'conflicts', 'warnings'],
+        properties: {
+          schemaVersion: { type: 'string' },
+          ok: { type: 'boolean' },
+          installOrder: { type: 'array', items: { type: 'object' } },
+          conflicts: { type: 'array', items: { type: 'object' } },
+          warnings: { type: 'array', items: { type: 'object' } },
+        },
+      },
       async execute(args) {
         const includeOptional = args.includeOptional === true;
         const manifestRecords =
@@ -237,6 +285,17 @@ export function createMcpToolDefinitions(dataSource) {
             additionalProperties: { type: 'string', minLength: 1 },
             description: 'Map of slotId -> componentId[@semver-range] overrides.',
           },
+        },
+      },
+      outputSchema: {
+        type: 'object',
+        properties: {
+          schemaVersion: { type: 'string' },
+          blueprintCount: { type: 'integer' },
+          blueprints: { type: 'array', items: { type: 'object' } },
+          ok: { type: 'boolean' },
+          blueprintId: { type: 'string' },
+          slotBindings: { type: 'array', items: { type: 'object' } },
         },
       },
       async execute(args) {

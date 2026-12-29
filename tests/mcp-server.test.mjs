@@ -24,6 +24,7 @@ test('MCP server enforces protocol lifecycle, read-only annotations, and all 5 t
   });
   assert.equal(initRes.result.protocolVersion, '2025-11-25');
   assert.equal(initRes.result.serverInfo.name, 'kronregistry-mcp');
+  assert.ok(initRes.result.capabilities.resources);
 
   assert.equal(
     await server.handleMessage({ jsonrpc: '2.0', method: 'notifications/initialized' }),
@@ -32,6 +33,40 @@ test('MCP server enforces protocol lifecycle, read-only annotations, and all 5 t
 
   const pingRes = await server.handleMessage({ jsonrpc: '2.0', id: 2, method: 'ping' });
   assert.deepEqual(pingRes.result, {});
+
+  // MCP Resources (list, templates/list, read static & template URIs)
+  const resList = await server.handleMessage({ jsonrpc: '2.0', id: 201, method: 'resources/list' });
+  assert.equal(resList.result.resources.length, 4);
+  const resTemplates = await server.handleMessage({
+    jsonrpc: '2.0',
+    id: 202,
+    method: 'resources/templates/list',
+  });
+  assert.equal(resTemplates.result.resourceTemplates.length, 2);
+
+  const readDisc = await server.handleMessage({
+    jsonrpc: '2.0',
+    id: 203,
+    method: 'resources/read',
+    params: { uri: 'kronregistry://discovery' },
+  });
+  assert.equal(JSON.parse(readDisc.result.contents[0].text).registry.id, 'cl.blandskron/kronregistry');
+
+  const readComp = await server.handleMessage({
+    jsonrpc: '2.0',
+    id: 204,
+    method: 'resources/read',
+    params: { uri: 'kronregistry://components/cl.blandskron/kroniam' },
+  });
+  assert.equal(JSON.parse(readComp.result.contents[0].text).versioning.latestStable, '1.1.0');
+
+  const readMissing = await server.handleMessage({
+    jsonrpc: '2.0',
+    id: 205,
+    method: 'resources/read',
+    params: { uri: 'kronregistry://components/org.example/missing' },
+  });
+  assert.equal(readMissing.error.code, -32002);
 
   const listRes = await server.handleMessage({ jsonrpc: '2.0', id: 3, method: 'tools/list' });
   const toolNames = listRes.result.tools.map((t) => t.name);
@@ -47,6 +82,7 @@ test('MCP server enforces protocol lifecycle, read-only annotations, and all 5 t
     assert.equal(tool.annotations.destructiveHint, false);
     assert.equal(tool.annotations.idempotentHint, true);
     assert.equal(tool.annotations.openWorldHint, false);
+    assert.ok(tool.outputSchema, `Expected outputSchema on MCP tool ${tool.name} under 2025-11-25`);
   }
 
   // 1. search_components
@@ -196,6 +232,8 @@ test('MCP server enforces protocol lifecycle, read-only annotations, and all 5 t
   });
   assert.equal(legacyCall.result.structuredContent, undefined);
   assert.equal(JSON.parse(legacyCall.result.content[0].text).id, 'cl.blandskron/kroniam');
+  const legacyTools = await legacyServer.handleMessage({ jsonrpc: '2.0', id: 3, method: 'tools/list' });
+  assert.equal(legacyTools.result.tools[0].outputSchema, undefined);
 });
 
 test('MCP stdio server process handles newline-delimited JSON-RPC over stdin/stdout', async () => {

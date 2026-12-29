@@ -89,9 +89,15 @@
           { "name": "distribution", "in": "query", "schema": { "type": "string" }, "description": "Distribution type filter" },
           { "name": "platform", "in": "query", "schema": { "type": "string" }, "description": "Platform filter" },
           { "name": "validationStatus", "in": "query", "schema": { "type": "string" }, "description": "Validation status filter (verified, provisional, unverified, deprecated); also accepts alias 'validation'" },
+          { "name": "tag", "in": "query", "schema": { "type": "string" }, "description": "Tag filter (comma-separated, AND semantics)" },
+          { "name": "standard", "in": "query", "schema": { "type": "string" }, "description": "Standard filter (e.g., OpenAPI, OCI)" },
+          { "name": "componentType", "in": "query", "schema": { "type": "string" }, "description": "Component type filter (service, library, framework, cli, gateway, runtime, protocol-adapter, sdk)" },
+          { "name": "namespace", "in": "query", "schema": { "type": "string" }, "description": "Reverse-DNS namespace filter" },
           { "name": "installable", "in": "query", "schema": { "type": "boolean" }, "description": "Require installable true or false" },
           { "name": "standalone", "in": "query", "schema": { "type": "boolean" }, "description": "Filter by standalone capability" },
           { "name": "ecosystemIndependent", "in": "query", "schema": { "type": "boolean" }, "description": "Filter by ecosystem independence" },
+          { "name": "externalAudit", "in": "query", "schema": { "type": "boolean" }, "description": "Filter by verified independent external security audit" },
+          { "name": "hasDigest", "in": "query", "schema": { "type": "boolean" }, "description": "Filter by presence of verified cryptographic artifact digest" },
           { "name": "limit", "in": "query", "schema": { "type": "integer", "minimum": 1, "maximum": 100 }, "description": "Maximum results to return" }
         ],
         "responses": {

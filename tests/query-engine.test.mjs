@@ -44,7 +44,7 @@ test('querySearchIndex filters by multiple facets with deterministic ranking', a
   // Non-installable components filter cleanly
   const unreleased = querySearchIndex(searchIndex, { installable: false });
   assert.deepEqual(
-    unreleased.matches.map((m) => m.id),
+    unreleased.matches.map((m) => m.id).sort(),
     ['cl.blandskron/kronllm', 'cl.blandskron/kronmcp'],
   );
 
@@ -96,6 +96,65 @@ test('querySearchIndex filters by multiple facets with deterministic ranking', a
   });
   assert.equal(none.total, 0);
   assert.deepEqual(none.matches, []);
+
+  // Natural-language queries work via BM25 + taxonomy synonyms + light stemming
+  const localRag = querySearchIndex(searchIndex, { q: 'local RAG system', installable: true });
+  assert.ok(localRag.total >= 3, `Expected >= 3 hits for "local RAG system", got ${localRag.total}`);
+  assert.ok(
+    localRag.matches.slice(0, 3).some((m) => m.id === 'cl.blandskron/kronrag'),
+    'KronRAG should rank in top 3 for "local RAG system"',
+  );
+  assert.ok(Array.isArray(localRag.matches[0].matchReasons) && localRag.matches[0].matchReasons.length > 0);
+  assert.equal(typeof localRag.matches[0].evidenceScore, 'number');
+
+  const secretsMgr = querySearchIndex(searchIndex, { q: 'secrets manager', installable: true });
+  assert.ok(secretsMgr.total >= 1);
+  assert.equal(secretsMgr.matches[0].id, 'org.openbao/openbao');
+
+  const multiAgent = querySearchIndex(searchIndex, {
+    q: 'multi-agent authentication observability',
+    installable: true,
+  });
+  assert.ok(multiAgent.total >= 2);
+  assert.equal(multiAgent.matches[0].id, 'dev.agentgateway/agentgateway');
+
+  // Exact-boundary matching prevents substring false positives ("rag" must NOT match "storage" -> nats-server)
+  const ragExact = querySearchIndex(searchIndex, { q: 'rag', installable: true });
+  assert.equal(
+    ragExact.matches.some((m) => m.id === 'io.nats/nats-server'),
+    false,
+    '"rag" must not match "storage" substring on io.nats/nats-server',
+  );
+
+  // Provider-neutral ranking invariance: permuting component namespaces must NOT change ranking order
+  const syntheticDocs = [
+    { ...searchIndex.documents.find((d) => d.id === 'cl.blandskron/kroniam') },
+    { ...searchIndex.documents.find((d) => d.id === 'org.keycloak/keycloak') },
+  ];
+  const baseOrder = querySearchIndex(
+    { ...searchIndex, documents: syntheticDocs },
+    { capability: 'identity.oidc.provider', installable: true },
+  ).matches.map((m) => m.name);
+
+  const renamedDocs = syntheticDocs.map((doc) => ({
+    ...doc,
+    namespace: doc.namespace === 'cl.blandskron' ? 'zz.renamed' : 'aa.renamed',
+    id: `${doc.namespace === 'cl.blandskron' ? 'zz.renamed' : 'aa.renamed'}/${doc.name}`,
+  }));
+  const permutedOrder = querySearchIndex(
+    { ...searchIndex, documents: renamedDocs },
+    { capability: 'identity.oidc.provider', installable: true },
+  ).matches.map((m) => m.name);
+
+  assert.deepEqual(
+    permutedOrder,
+    baseOrder,
+    'Ranking order must be strictly invariant to vendor/namespace alphabetical renaming',
+  );
+
+  // New M2.1 facet filters: tag, componentType, hasDigest
+  const gatewayFilter = querySearchIndex(searchIndex, { componentType: 'gateway', hasDigest: true });
+  assert.deepEqual(gatewayFilter.matches.map((m) => m.id), ['dev.agentgateway/agentgateway']);
 });
 
 test('search CLI supports multi-facet JSON queries', async () => {

@@ -117,12 +117,13 @@ Optional Docker Hub mirroring (`blandskron/kronregistry`) activates automaticall
 
 ## 3. Portable Agent Skills
 
-Three portable [Agent Skills](https://agentskills.io) under `skills/` are validated automatically by `npm run validate -- --strict` (`src/domain/skill-validator.mjs`):
+Four portable [Agent Skills](https://agentskills.io) under `skills/` (with on-demand `references/` for 3-tier progressive disclosure) are validated automatically by `npm run validate -- --strict` (`src/domain/skill-validator.mjs`):
 
 | Skill | File | Mode | Purpose |
 |---|---|---|---|
-| `discover-components` | [`skills/discover-components/SKILL.md`](../skills/discover-components/SKILL.md) | Read-only | Filter components by capability, license, runtime, and installability |
+| `discover-components` | [`skills/discover-components/SKILL.md`](../skills/discover-components/SKILL.md) | Read-only | Filter components by BM25 query, capability, license, runtime, evidence score, and installability |
 | `evaluate-stack` | [`skills/evaluate-stack/SKILL.md`](../skills/evaluate-stack/SKILL.md) | Read-only | Evaluate blueprints, slot substitutions, transitive dependencies, platforms, and security limits |
+| `compose-architecture` | [`skills/compose-architecture/SKILL.md`](../skills/compose-architecture/SKILL.md) | Read-only | Translate natural-language functional requirements and constraints into verified provider-neutral stacks |
 | `author-manifest` | [`skills/author-manifest/SKILL.md`](../skills/author-manifest/SKILL.md) | Authoring + local validation | Author, verify against upstream primary sources, and validate a new manifest or blueprint |
 
 ---

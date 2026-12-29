@@ -14,6 +14,7 @@ test('all shipped KronRegistry Agent Skills pass strict conformance and OWASP st
     skillFiles.map((f) => f.relativePath),
     [
       'skills/author-manifest/SKILL.md',
+      'skills/compose-architecture/SKILL.md',
       'skills/discover-components/SKILL.md',
       'skills/evaluate-stack/SKILL.md',
     ],

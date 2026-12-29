@@ -7,7 +7,7 @@
     "baseUrl": "https://blandskron.github.io/KronRegistry/",
     "repository": "https://github.com/Blandskron/KronRegistry"
   },
-  "taxonomyVersion": "1.4.0",
+  "taxonomyVersion": "1.5.0",
   "componentCount": 22,
   "components": [
     {

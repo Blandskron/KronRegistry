@@ -5,7 +5,13 @@ import { evaluateBlueprint, resolveRegistryBlueprint } from './application/bluep
 import { projectComponentView } from './application/component-view.mjs';
 import { loadFederatedCatalog } from './application/federation.mjs';
 import { auditCatalogFreshness } from './application/freshness-auditor.mjs';
-import { querySearchIndex, searchRegistry, tokenizeText } from './application/query-engine.mjs';
+import {
+  computeDocumentEvidenceScore,
+  querySearchIndex,
+  searchRegistry,
+  stemToken,
+  tokenizeText,
+} from './application/query-engine.mjs';
 import { buildRegistryProjections, loadCanonicalCatalog } from './application/registry-builder.mjs';
 import { validateRegistry } from './application/registry-validator.mjs';
 import { checkUpstreamReleases } from './application/release-monitor.mjs';
@@ -90,6 +96,7 @@ export {
   auditCatalogFreshness,
   buildRegistryProjections,
   checkUpstreamReleases,
+  computeDocumentEvidenceScore,
   createKronRegistryHttpServer,
   createLocalDataSource,
   createMcpServer,
@@ -105,6 +112,7 @@ export {
   resolveRegistryBlueprint,
   resolveRegistryStack,
   searchRegistry,
+  stemToken,
   tokenizeText,
   validateRegistry,
 };

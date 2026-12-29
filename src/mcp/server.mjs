@@ -10,6 +10,56 @@ export const SUPPORTED_MCP_PROTOCOL_VERSIONS = Object.freeze([
 
 const STRUCTURED_CONTENT_VERSIONS = new Set(['2025-11-25', '2025-06-18']);
 
+const STATIC_RESOURCES = Object.freeze([
+  {
+    uri: 'kronregistry://discovery',
+    name: 'discovery',
+    title: 'KronRegistry RFC 8615 Discovery Document',
+    description: 'Static registry entry point listing all machine endpoints and JSON Schema URLs.',
+    mimeType: 'application/json',
+  },
+  {
+    uri: 'kronregistry://index',
+    name: 'catalog-index',
+    title: 'KronRegistry Compact Component Index',
+    description: 'Abbreviated catalog cards for all registered infrastructure components.',
+    mimeType: 'application/json',
+  },
+  {
+    uri: 'kronregistry://blueprints',
+    name: 'blueprints-index',
+    title: 'KronRegistry Reusable Application Blueprints Index',
+    description: 'Provider-neutral capability-slot reference architectures.',
+    mimeType: 'application/json',
+  },
+  {
+    uri: 'kronregistry://taxonomy',
+    name: 'taxonomy',
+    title: 'KronRegistry Controlled Capability Taxonomy',
+    description: 'Canonical categories, functional capability IDs, and controlled search aliases.',
+    mimeType: 'application/json',
+  },
+]);
+
+const RESOURCE_TEMPLATES = Object.freeze([
+  {
+    uriTemplate: 'kronregistry://components/{namespace}/{name}',
+    name: 'component-manifest',
+    title: 'Canonical Component Manifest',
+    description: 'Read-only canonical component manifest by reverse-DNS namespace and component slug.',
+    mimeType: 'application/json',
+  },
+  {
+    uriTemplate: 'kronregistry://blueprints/{namespace}/{name}',
+    name: 'blueprint-manifest',
+    title: 'Canonical Application Blueprint',
+    description: 'Read-only canonical capability-slot blueprint by reverse-DNS namespace and slug.',
+    mimeType: 'application/json',
+  },
+]);
+
+const REVERSE_DNS_ID_REGEX = /^[a-z0-9]+(?:-[a-z0-9]+)*(?:\.[a-z0-9]+(?:-[a-z0-9]+)*)+\/[a-z0-9]+(?:-[a-z0-9]+)*$/;
+
 function jsonRpcResult(id, result) {
   return { jsonrpc: '2.0', id, result };
 }
@@ -59,6 +109,7 @@ export function createMcpServer({ dataSource, serverInfo }) {
         protocolVersion,
         capabilities: {
           tools: { listChanged: false },
+          resources: { listChanged: false },
         },
         serverInfo: info,
         instructions:
@@ -70,12 +121,76 @@ export function createMcpServer({ dataSource, serverInfo }) {
       return jsonRpcResult(id, {});
     }
 
+    if (method === 'resources/list') {
+      return jsonRpcResult(id, { resources: STATIC_RESOURCES });
+    }
+
+    if (method === 'resources/templates/list') {
+      return jsonRpcResult(id, { resourceTemplates: RESOURCE_TEMPLATES });
+    }
+
+    if (method === 'resources/read') {
+      const uri = params?.uri;
+      if (typeof uri !== 'string' || !uri.startsWith('kronregistry://')) {
+        return jsonRpcError(id, -32602, `Invalid resource URI "${String(uri)}"`);
+      }
+
+      try {
+        let payload = null;
+        if (uri === 'kronregistry://discovery' && typeof dataSource.getDiscoveryDocument === 'function') {
+          payload = await dataSource.getDiscoveryDocument();
+        } else if (uri === 'kronregistry://index' && typeof dataSource.getIndexDocument === 'function') {
+          payload = await dataSource.getIndexDocument();
+        } else if (uri === 'kronregistry://blueprints') {
+          payload = await dataSource.getBlueprintsIndex();
+        } else if (uri === 'kronregistry://taxonomy') {
+          payload = await dataSource.getTaxonomy();
+        } else if (uri.startsWith('kronregistry://components/')) {
+          const compId = uri.slice('kronregistry://components/'.length);
+          if (!REVERSE_DNS_ID_REGEX.test(compId)) {
+            return jsonRpcError(id, -32602, `Invalid component resource URI "${uri}"`);
+          }
+          payload = await dataSource.getComponentManifest(compId);
+        } else if (uri.startsWith('kronregistry://blueprints/')) {
+          const bpId = uri.slice('kronregistry://blueprints/'.length);
+          if (!REVERSE_DNS_ID_REGEX.test(bpId)) {
+            return jsonRpcError(id, -32602, `Invalid blueprint resource URI "${uri}"`);
+          }
+          const bpRecord =
+            typeof dataSource.getBlueprintRecord === 'function'
+              ? await dataSource.getBlueprintRecord(bpId)
+              : (await dataSource.getAllBlueprintRecords()).find((r) => r.blueprint.id === bpId);
+          payload = bpRecord ? bpRecord.blueprint : null;
+        } else {
+          return jsonRpcError(id, -32002, `Resource not found: ${uri}`);
+        }
+
+        if (!payload) {
+          return jsonRpcError(id, -32002, `Resource not found: ${uri}`);
+        }
+
+        return jsonRpcResult(id, {
+          contents: [
+            {
+              uri,
+              mimeType: 'application/json',
+              text: JSON.stringify(payload),
+            },
+          ],
+        });
+      } catch (error) {
+        return jsonRpcError(id, -32603, `Failed to read resource "${uri}": ${error.message}`);
+      }
+    }
+
     if (method === 'tools/list') {
+      const includeOutputSchema = STRUCTURED_CONTENT_VERSIONS.has(negotiatedProtocolVersion);
       return jsonRpcResult(id, {
         tools: tools.map((tool) => ({
           name: tool.name,
           description: tool.description,
           inputSchema: tool.inputSchema,
+          ...(includeOutputSchema && tool.outputSchema ? { outputSchema: tool.outputSchema } : {}),
           annotations: tool.annotations,
         })),
       });

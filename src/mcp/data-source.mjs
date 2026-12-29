@@ -105,6 +105,15 @@ export function createLocalDataSource(rootDir) {
       return readJson(paths.searchIndexFile);
     },
 
+    async getDiscoveryDocument() {
+      return readJson(paths.wellKnownFile);
+    },
+
+    async getIndexDocument() {
+      const { index } = await getIndexAndMap();
+      return index;
+    },
+
     async getCapabilitiesIndex() {
       return readJson(paths.capabilitiesFile);
     },
@@ -215,6 +224,14 @@ export function createRemoteDataSource(baseUrl, options = {}) {
 
     async getSearchIndex() {
       return fetchRelativeJson('registry/v1/search-index.json');
+    },
+
+    async getDiscoveryDocument() {
+      return fetchRelativeJson('.well-known/kronregistry.json');
+    },
+
+    async getIndexDocument() {
+      return fetchRelativeJson('registry/v1/index.json');
     },
 
     async getCapabilitiesIndex() {

@@ -230,9 +230,15 @@ export async function createKronRegistryHttpServer(rootDir = DEFAULT_PACKAGE_ROO
           ...params.getAll('validationStatus'),
           ...params.getAll('validation'),
         ],
+        tag: params.getAll('tag'),
+        standard: params.getAll('standard'),
+        componentType: params.getAll('componentType'),
+        namespace: params.getAll('namespace'),
         installable: parseBooleanParam(params.get('installable')),
         standalone: parseBooleanParam(params.get('standalone')),
         ecosystemIndependent: parseBooleanParam(params.get('ecosystemIndependent')),
+        externalAudit: parseBooleanParam(params.get('externalAudit')),
+        hasDigest: parseBooleanParam(params.get('hasDigest')),
         ...(Number.isInteger(limit) && limit > 0 ? { limit } : {}),
       });
       sendJson(req, res, 200, result);

@@ -15,7 +15,7 @@ This file is generated deterministically from canonical component manifests and 
 - [Application Blueprints Index](https://blandskron.github.io/KronRegistry/registry/v1/blueprints.json): Reusable capability-slot application architectures (8 total).
 - [Capabilities Index](https://blandskron.github.io/KronRegistry/registry/v1/capabilities.json): Inverted capability-to-component lookup.
 - [Categories Index](https://blandskron.github.io/KronRegistry/registry/v1/categories.json): Category-grouped catalog view.
-- [Taxonomy](https://blandskron.github.io/KronRegistry/catalog/v1/taxonomy.json): Controlled categories and capability identifiers (v1.4.0).
+- [Taxonomy](https://blandskron.github.io/KronRegistry/catalog/v1/taxonomy.json): Controlled categories and capability identifiers (v1.5.0).
 
 ## JSON Schemas (Draft 2020-12)
 
