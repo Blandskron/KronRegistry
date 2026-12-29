@@ -162,10 +162,10 @@ KronRegistry publishes a multi-arch (`linux/amd64`, `linux/arm64`) non-root OCI 
 
 ```bash
 # Run read-only MCP stdio server via container
-docker run -i --rm ghcr.io/blandskron/kronregistry:1.2.0
+docker run -i --rm ghcr.io/blandskron/kronregistry:1.3.0
 
 # Optional: run stateless OpenAPI 3.1.0 read-only HTTP API via the same image
-docker run --rm -p 8787:8787 --entrypoint node ghcr.io/blandskron/kronregistry:1.2.0 scripts/api-server.mjs --host 0.0.0.0
+docker run --rm -p 8787:8787 --entrypoint node ghcr.io/blandskron/kronregistry:1.3.0 scripts/api-server.mjs --host 0.0.0.0
 ```
 
 Optional Docker Hub mirroring (`blandskron/kronregistry`) activates automatically when `DOCKERHUB_TOKEN` is configured.

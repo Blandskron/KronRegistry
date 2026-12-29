@@ -65,7 +65,7 @@ async function fetchJson(url, fetchImpl, headers = {}, timeoutMs = 10000) {
     method: 'GET',
     headers: {
       Accept: 'application/json',
-      'User-Agent': 'KronRegistry-ReleaseMonitor/1.2.0',
+      'User-Agent': 'KronRegistry-ReleaseMonitor/1.3.0',
       ...headers,
     },
     signal: AbortSignal.timeout(timeoutMs),

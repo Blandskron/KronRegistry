@@ -6,6 +6,8 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) an
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-12-29 (Universal Agent-First Infrastructure, Knowledge Graph, TUF-Lite Federation, Conformance Kit & Wave 4 Catalog)
+
 ### Added
 
 - **Wave 4 Track A Catalog & Multi-Domain Blueprint Expansion (`taxonomyVersion: 1.6.0`, `41` active capabilities, `26` verified components across `21` namespaces, `24/24` installable with SHA-256 digests, `11` blueprints):**

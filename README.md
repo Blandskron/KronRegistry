@@ -6,7 +6,7 @@
 [![Zero Runtime Dependencies](https://img.shields.io/badge/dependencies-0-brightgreen.svg)](https://github.com/Blandskron/KronRegistry/blob/main/package.json)
 [![CI](https://github.com/Blandskron/KronRegistry/actions/workflows/ci.yml/badge.svg)](https://github.com/Blandskron/KronRegistry/actions/workflows/ci.yml)
 [![Live Static Registry](https://img.shields.io/badge/Web%20Explorer-GitHub%20Pages-0969da.svg)](https://blandskron.github.io/KronRegistry/)
-[![Official MCP Registry](https://img.shields.io/badge/MCP%20Registry-io.github.Blandskron%2Fkronregistry-6d28d9.svg)](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.Blandskron/kronregistry)
+[![Official MCP Registry](https://img.shields.io/badge/MCP%20Registry-io.github.Blandskron%2Fkronregistry-6d28d9.svg)](https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.Blandskron/kronregistry)
 
 **An open-source, provider-neutral, machine-readable infrastructure component registry, zero-dependency Node.js/TypeScript SDK, CLI, OpenAPI 3.1.0 server, and read-only MCP server for developers and AI agents.**
 
@@ -14,9 +14,9 @@ KronRegistry provides a standardized, statically hosted catalog that enables dev
 
 - **Organization:** [BLANDSKRON](https://github.com/Blandskron) · [blandskron.cl](https://blandskron.cl)
 - **Live Static Registry & Web Explorer:** [blandskron.github.io/KronRegistry](https://blandskron.github.io/KronRegistry/) · [`.well-known/kronregistry.json`](https://blandskron.github.io/KronRegistry/.well-known/kronregistry.json) · [`llms.txt`](https://blandskron.github.io/KronRegistry/llms.txt)
-- **Packages & Registries:** [npm (`@blandskron/kronregistry`)](https://www.npmjs.com/package/@blandskron/kronregistry) · [GHCR (`ghcr.io/blandskron/kronregistry`)](https://github.com/Blandskron/KronRegistry/pkgs/container/kronregistry) · [Official MCP Registry (`io.github.Blandskron/kronregistry`)](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.Blandskron/kronregistry)
+- **Packages & Registries:** [npm (`@blandskron/kronregistry`)](https://www.npmjs.com/package/@blandskron/kronregistry) · [GHCR (`ghcr.io/blandskron/kronregistry`)](https://github.com/Blandskron/KronRegistry/pkgs/container/kronregistry) · [Official MCP Registry (`io.github.Blandskron/kronregistry`)](https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.Blandskron/kronregistry)
 - **License:** [Apache-2.0](https://github.com/Blandskron/KronRegistry/blob/main/LICENSE) (trademarks excluded per [NOTICE](https://github.com/Blandskron/KronRegistry/blob/main/NOTICE))
-- **Current Release:** **`v1.2.0` (Stable)** — `22` Verified Components (`17` namespaces, `20` installable across all `10/10` categories) · `8` Multi-Provider Blueprints · `38` Capabilities · Zero-Dependency ESM SDK + TypeScript Types · Unified CLI (`kronregistry`) · Read-Only MCP Server (`kronregistry-mcp`) & OpenAPI 3.1.0 API (`kronregistry-api`)
+- **Current Release:** **`v1.3.0` (Stable)** — `26` Verified Components (`21` namespaces, `24` installable across all `10/10` categories with `24/24` SHA-256 digests) · `11` Multi-Provider Blueprints · `41` Capabilities · Static Knowledge Graph & PURL Lockfiles · TUF-Lite Snapshots & Trust Ladder `L0–L3` · Open Spec Conformance Kit · Zero-Dependency ESM/TS + Python/Go Clients · Unified CLI (`kronregistry`) · Read-Only MCP (`kronregistry-mcp`) & OpenAPI 3.1.0 API (`kronregistry-api`)
 
 ---
 
@@ -98,7 +98,7 @@ Full TypeScript declarations (`types/index.d.ts`) are bundled automatically. Sub
 **Via multi-arch OCI container (GHCR):**
 
 ```bash
-docker run -i --rm ghcr.io/blandskron/kronregistry:1.2.0
+docker run -i --rm ghcr.io/blandskron/kronregistry:1.3.0
 ```
 
 Exposes six strictly read-only, idempotent MCP tools (`search_components`, `get_component`, `list_capabilities`, `resolve_stack`, `list_blueprints`, `resolve_capabilities`) and `kronregistry://` MCP resources/templates.

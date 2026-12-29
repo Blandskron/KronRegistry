@@ -50,7 +50,7 @@ Synthetic architectural benchmarks (`100` to `1,000,000` components, Node.js 24)
 
 ## Stage 2 Strategic Evolution — Series `1.x` (`v1.3.0` – `v1.8.0`)
 
-> **Implementation Status (`2026-12-29`):** Milestones **M1 through M6** are **implemented and verified on branch `develop`** (`npm run quality` 100% green, Open Registry Specification conformance `FULL 14/14`, Python stdlib client `3/3` green, `20/20` installable SHA-256 digests complete). Release version bumps, merges to `main`, Git tags, and multi-channel publications remain strictly gated on explicit maintainer authorization.
+> **Release Status (`2026-12-29`):** All Stage 2 capabilities (**M1 through M6**) plus Track A Wave 4 (`26` verified components across `21` namespaces, `24/24` installable SHA-256 digests, `11` multi-provider blueprints, `41` active capabilities, Open Registry Specification v1.0 conformance `FULL 14/14`, Python/Go stdlib clients) are consolidated and released as **`v1.3.0`** (100% additive within `schemas/v1/`).
 
 All planned contract evolutions remain **additive and backward-compatible within `schemas/v1/`** (no forced breaking `v2.0.0` release). Every milestone follows Blandskron Git flow (`develop` → PR + 3-OS CI → `main` → explicit release approval → `v1.x.0` tag → OIDC multi-channel publish).
 

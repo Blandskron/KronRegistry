@@ -558,7 +558,7 @@ export function generateLlmsTxt(indexProjection, blueprintsProjection, metadata 
     `- [Architecture](${metadata.repository}/blob/main/docs/ARCHITECTURE.md): Static JSON + GitHub Pages registry design and zero-dependency SOLID modules.`,
     `- [Governance, Federation & Operations](${metadata.repository}/blob/main/docs/GOVERNANCE.md): Trust Ladder L0-L3, namespace ownership, OSI SPDX allowlist, TUF-lite federation, and operational posture.`,
     `- [Architectural Decisions (ADRs)](${metadata.repository}/blob/main/docs/DECISIONS.md): Consolidated ADR ledger (ADR-0001 through ADR-0013).`,
-    `- [Roadmap](${metadata.repository}/blob/main/ROADMAP.md): Completed v1.2.0 Stage 1 baseline, ongoing maintenance tracks, and adoption-gated scaling thresholds.`,
+    `- [Roadmap](${metadata.repository}/blob/main/ROADMAP.md): Completed v1.3.0 baseline, ongoing Track A/B operations, and adoption-gated Track C scaling thresholds.`,
     '',
   );
 

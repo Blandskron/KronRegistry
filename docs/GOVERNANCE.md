@@ -91,7 +91,7 @@ All third-party submission, anti-hijacking, and multi-registry federation scenar
 |---|---|---|---|
 | **Static GitHub Pages (Default)** | GitHub Pages ([`.github/workflows/pages.yml`](../.github/workflows/pages.yml)) | **$0 / month** | Web Catalog Explorer (`index.html`, `portal/`), OpenAPI 3.1.0 spec, `/.well-known/kronregistry.json`, `llms.txt`, `schemas/v1/*`, `registry/v1/*`, `catalog/v1/*` |
 | **Optional Stateless Read-Only HTTP API** | Node.js >= 24 (`npm run api [-- --host 0.0.0.0 --port 8080]`) | Minimal single-process compute (0 database) | All static assets plus dynamic `/api/v1/{health,components,resolve,blueprints,capabilities,categories,compatibility,discovery,openapi.json}` |
-| **Local / Air-Gapped SDK, CLI & Agent Mode** | Node.js >= 24 (`npx @blandskron/kronregistry`, ESM SDK, `npm run mcp`) or GHCR OCI (`ghcr.io/blandskron/kronregistry:1.2.0`) | **$0** | Offline discovery, resolution, blueprints, typed SDK imports, and MCP `stdio` tools |
+| **Local / Air-Gapped SDK, CLI & Agent Mode** | Node.js >= 24 (`npx @blandskron/kronregistry`, ESM SDK, `npm run mcp`) or GHCR OCI (`ghcr.io/blandskron/kronregistry:1.3.0`) | **$0** | Offline discovery, resolution, blueprints, typed SDK imports, and MCP `stdio` tools |
 
 ### HTTP API Caching & Security Headers
 
