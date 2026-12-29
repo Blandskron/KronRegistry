@@ -5,6 +5,8 @@ import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
 import { auditCatalogFreshness } from '../src/application/freshness-auditor.mjs';
+import { loadCanonicalCatalog } from '../src/application/registry-builder.mjs';
+import { validateManifestPathParity } from '../src/domain/rules.mjs';
 import {
   validateContributionSubmission,
   validateNamespaceOwnership,
@@ -173,4 +175,71 @@ test('auditCatalogFreshness and CLIs report accurate freshness and verify real s
     { cwd: repoRoot },
   );
   assert.equal(JSON.parse(verifyGhCli).ok, true);
+});
+
+test('registryPolicy injection enables 100% provider-neutral third-party official namespaces and every installable catalog entry carries a verified digest', async () => {
+  const thirdPartyPolicy = {
+    officialNamespaces: new Map([
+      ['org.acme', { allowedRepoOwners: ['acme-inc'], expectedDomain: 'acme.org' }],
+    ]),
+    canonicalBaseUrl: 'https://registry.acme.org/',
+  };
+
+  const acmeOfficial = makeManifest({
+    $schema: 'https://registry.acme.org/schemas/v1/component.schema.json',
+    id: 'org.acme/engine',
+    namespace: 'org.acme',
+    name: 'engine',
+    vendor: {
+      name: 'Acme Inc',
+      url: 'https://acme.org',
+      repository: 'https://github.com/acme-inc/engine',
+      maintainers: [{ name: 'Acme Team' }],
+    },
+    governance: {
+      license: 'Apache-2.0',
+      validation: {
+        status: 'verified',
+        level: 'official',
+        verifiedAt: '2026-12-28',
+        verifiedBy: 'org.acme/maintainers',
+        evidence: [{ kind: 'repository', url: 'https://github.com/acme-inc/engine', summary: 'Verified repo.' }],
+      },
+    },
+  });
+
+  assert.deepEqual(
+    validateNamespaceOwnership(acmeOfficial, 'acme', { registryPolicy: thirdPartyPolicy }).errors,
+    [],
+  );
+  assert.deepEqual(
+    validateManifestPathParity(acmeOfficial, 'catalog/v1/components/org.acme/engine/manifest.json', {
+      registryPolicy: thirdPartyPolicy,
+    }).errors,
+    [],
+  );
+
+  // Under thirdPartyPolicy, cl.blandskron is NOT official
+  const blandskronUnderAcme = makeManifest({
+    id: 'cl.blandskron/tool',
+    namespace: 'cl.blandskron',
+    vendor: { name: 'Blandskron', repository: 'https://github.com/Blandskron/tool' },
+    governance: { license: 'Apache-2.0', validation: { status: 'verified', level: 'official' } },
+  });
+  assert.ok(
+    validateNamespaceOwnership(blandskronUnderAcme, 'b', { registryPolicy: thirdPartyPolicy }).errors.some(
+      (e) => e.includes('reserved for official registry namespaces'),
+    ),
+  );
+
+  // All 20 installable components in canonical catalog must declare a valid primary SHA-256 or SHA-512 digest
+  const { manifestRecords } = await loadCanonicalCatalog(repoRoot);
+  const installable = manifestRecords.filter((r) => r.manifest.distribution.installable);
+  assert.equal(installable.length, 20);
+  for (const { manifest } of installable) {
+    assert.ok(
+      manifest.distribution.packages.some((p) => typeof p.digest === 'string' && p.digest.length >= 71),
+      `Installable component "${manifest.id}" is missing a verified SHA-256/SHA-512 digest`,
+    );
+  }
 });

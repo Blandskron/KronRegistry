@@ -229,7 +229,11 @@ export async function loadFederatedCatalog(rootDir, federationConfig, options = 
         continue;
       }
 
-      const submissionCheck = validateContributionSubmission(manifest, `${reg.id}:${manifest.id}`);
+      const submissionCheck = validateContributionSubmission(
+        manifest,
+        `${reg.id}:${manifest.id}`,
+        { ...(options.registryPolicy ? { registryPolicy: options.registryPolicy } : {}) },
+      );
       if (!submissionCheck.ok) {
         rejected += 1;
         quarantined.push({

@@ -47,8 +47,8 @@ Every tool declares `annotations: { readOnlyHint: true, destructiveHint: false, 
 | Tool | Purpose | Key Arguments |
 |---|---|---|
 | `search_components` | Multi-facet search over `search-index.json` | `q`, `category`, `capability`, `lifecycle`, `license`, `protocol`, `runtime`, `distribution`, `platform`, `installable`, `standalone`, `limit` |
-| `get_component` | Fetch full canonical component `manifest.json` | `id` (`<namespace>/<name>`) |
-| `list_capabilities` | List active (or all taxonomy) functional capability IDs | `domain`, `includeUnused` |
+| `get_component` | Fetch component manifest with progressive token-saving views | `id` (`<namespace>/<name>`), `view` (`"compact" \| "install" \| "security" \| "full"`) |
+| `list_capabilities` | List active (or all taxonomy) functional capability IDs | `domain`, `includeUnused`, `view` (`"compact" \| "full"`) |
 | `resolve_stack` | Transitive dependency, SemVer range, platform & conflict resolution | `components[]`, `includeOptional`, `strictInstallable` |
 | `list_blueprints` | List blueprints or evaluate one with optional slot substitution | `blueprintId`, `includeOptional`, `strictInstallable`, `slotOverrides` |
 
@@ -60,7 +60,7 @@ Node.js >= 24 and TypeScript applications can consume the packaged verified cata
 |---|---|---|
 | `searchCatalog(query?, options?)` | `kronregistry search [filters] --json` | Multi-facet search over `search-index.json` |
 | `listComponents(options?)` | _(static `registry/v1/index.json`)_ | Compact catalog cards for all registered components |
-| `getComponent(id, options?)` | _(static `manifest.json` / MCP `get_component`)_ | Full canonical component manifest by `<namespace>/<name>` |
+| `getComponent(id, options?)` | `kronregistry get <id> [--view install\|compact\|security\|full] --json` | Full or progressive-view component manifest by `<namespace>/<name>` |
 | `listCapabilities(options?)` | _(static `registry/v1/capabilities.json`)_ | Inverted capability-to-component lookup |
 | `listBlueprints(options?)` | `kronregistry blueprint --list --json` | All reusable capability-slot application blueprints |
 | `resolveStack(requests, options?)` | `kronregistry resolve <id...> --json` | Transitive dependency, SemVer range & platform resolution |

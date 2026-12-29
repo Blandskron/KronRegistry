@@ -11,6 +11,19 @@ export const REGISTRY_METADATA = Object.freeze({
   schemaVersion: '1.0.0',
 });
 
+export const DEFAULT_REGISTRY_POLICY = Object.freeze({
+  officialNamespaces: new Map([
+    [
+      'cl.blandskron',
+      Object.freeze({
+        allowedRepoOwners: Object.freeze(['blandskron']),
+        expectedDomain: 'blandskron.cl',
+      }),
+    ],
+  ]),
+  canonicalBaseUrl: REGISTRY_METADATA.baseUrl,
+});
+
 export function createRegistryPaths(rootDir) {
   const root = path.resolve(rootDir);
   return Object.freeze({
@@ -41,6 +54,7 @@ export function createRegistryPaths(rootDir) {
     llmsTxtFile: path.join(root, 'llms.txt'),
     skillsDir: path.join(root, 'skills'),
     mcpServerManifest: path.join(root, 'server.json'),
+    federationExampleFile: path.join(root, 'examples', 'federation.example.json'),
     openApiFile: path.join(root, 'api', 'v1', 'openapi.json'),
     portalIndexFile: path.join(root, 'index.html'),
     portalDir: path.join(root, 'portal'),

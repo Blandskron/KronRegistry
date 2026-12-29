@@ -32,7 +32,14 @@ function createStaticHandler(rootDir) {
     }
 
     const parsedUrl = new URL(req.url ?? '/', 'http://127.0.0.1');
-    const relPosix = decodeURIComponent(parsedUrl.pathname).replace(/^\/+/, '');
+    let relPosix;
+    try {
+      relPosix = decodeURIComponent(parsedUrl.pathname).replace(/^\/+/, '');
+    } catch {
+      res.writeHead(400, { 'Content-Type': 'text/plain; charset=utf-8' });
+      res.end('Bad Request');
+      return;
+    }
 
     if (!isAllowedPublicPath(relPosix)) {
       res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
@@ -41,7 +48,8 @@ function createStaticHandler(rootDir) {
     }
 
     const absolutePath = path.resolve(resolvedRoot, relPosix);
-    if (!absolutePath.startsWith(resolvedRoot)) {
+    const relCheck = path.relative(resolvedRoot, absolutePath);
+    if (relCheck === '' || relCheck.startsWith('..') || path.isAbsolute(relCheck)) {
       res.writeHead(403, { 'Content-Type': 'text/plain; charset=utf-8' });
       res.end('Forbidden');
       return;

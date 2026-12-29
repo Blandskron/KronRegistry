@@ -2,6 +2,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createKronRegistryHttpServer } from './api/http-server.mjs';
 import { evaluateBlueprint, resolveRegistryBlueprint } from './application/blueprint-resolver.mjs';
+import { projectComponentView } from './application/component-view.mjs';
 import { loadFederatedCatalog } from './application/federation.mjs';
 import { auditCatalogFreshness } from './application/freshness-auditor.mjs';
 import { querySearchIndex, searchRegistry, tokenizeText } from './application/query-engine.mjs';
@@ -9,7 +10,7 @@ import { buildRegistryProjections, loadCanonicalCatalog } from './application/re
 import { validateRegistry } from './application/registry-validator.mjs';
 import { checkUpstreamReleases } from './application/release-monitor.mjs';
 import { parseComponentRequest, resolveComponentStack, resolveRegistryStack } from './application/resolver.mjs';
-import { createRegistryPaths, REGISTRY_METADATA } from './config/paths.mjs';
+import { createRegistryPaths, DEFAULT_REGISTRY_POLICY, REGISTRY_METADATA } from './config/paths.mjs';
 import { readJson } from './io/json-store.mjs';
 import { createLocalDataSource, createRemoteDataSource } from './mcp/data-source.mjs';
 import { attachStdioTransport, createMcpServer } from './mcp/server.mjs';
@@ -46,7 +47,8 @@ export async function getComponent(componentId, options = {}) {
   const entry = (index.components ?? []).find((item) => item.id === componentId);
   if (!entry) return null;
   const rootDir = path.resolve(options.rootDir ?? PACKAGE_ROOT);
-  return readJson(path.join(rootDir, entry.manifestPath));
+  const manifest = await readJson(path.join(rootDir, entry.manifestPath));
+  return projectComponentView(manifest, options.view ?? 'full');
 }
 
 /**
@@ -82,6 +84,7 @@ export async function resolveBlueprint(blueprintId, options = {}) {
 }
 
 export {
+  DEFAULT_REGISTRY_POLICY,
   REGISTRY_METADATA,
   attachStdioTransport,
   auditCatalogFreshness,
@@ -96,6 +99,7 @@ export {
   loadCanonicalCatalog,
   loadFederatedCatalog,
   parseComponentRequest,
+  projectComponentView,
   querySearchIndex,
   resolveComponentStack,
   resolveRegistryBlueprint,

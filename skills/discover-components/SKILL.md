@@ -29,15 +29,14 @@ Use this skill when a developer asks to find, compare, or choose an infrastructu
 
 ## Workflow (MCP Mode — Preferred)
 
-1. Call `list_capabilities` (optionally filtered by `domain`) to confirm exact capability identifiers (e.g., `identity.oidc.provider`, `rag.retrieval.hybrid`, `runtime.adapter.mcp`).
-2. Call `search_components` with explicit filters:
+1. Call `search_components` directly with explicit filters (or call `list_capabilities` with a `domain` filter and `view: "compact"` only when you need exact capability IDs):
    - `capability`: array of required capability IDs (AND semantics).
    - `installable`: `true` when searching for ready-to-install components.
    - Optional filters: `license`, `runtime`, `distribution`, `protocol`, `platform`, `lifecycle`.
-3. Call `get_component` with the candidate `id` (`<namespace>/<name>`) to inspect the full canonical manifest:
+2. Call `get_component` with `id` (`<namespace>/<name>`) and `view: "install"` (or `view: "compact"` / `view: "security"`) first to minimize context tokens, and fetch `view: "full"` only when deep contract URLs or full version history are needed:
    - `versioning.latest` and `versioning.latestStable` (always prefer pinned SemVer tags over `latest`).
    - `requirements` (runtime versions, container platforms, storage, memory).
-   - `distribution.packages` (exact artifact coordinates and install commands).
+   - `distribution.packages` (exact artifact coordinates, cryptographic digests, and install commands).
    - `interfaces.documentation` (`llmsTxt`, `agentGuide`), `interfaces.apiContracts`, and `interfaces.skills`.
    - `governance.security.externalAudit` and `governance.security.knownLimitations`.
 
@@ -46,7 +45,7 @@ Use this skill when a developer asks to find, compare, or choose an infrastructu
 If MCP tools are unavailable, inspect the static JSON files directly:
 
 1. Read `.well-known/kronregistry.json` or `llms.txt`.
-2. Query `registry/v1/capabilities.json` or `registry/v1/search-index.json` (or run `npx -y @blandskron/kronregistry search --capability <id> --installable --json`, or `npm run search -- ...` in a local checkout).
+2. Query `registry/v1/capabilities.json` or `registry/v1/search-index.json` (or run `npx -y @blandskron/kronregistry search --capability <id> --installable --json`, or `npx -y @blandskron/kronregistry get <id> --view install --json`).
 3. Read `catalog/v1/components/<namespace>/<name>/manifest.json` for shortlisted components.
 
 ## Output Checklist

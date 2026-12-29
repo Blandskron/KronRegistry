@@ -137,6 +137,8 @@
         "runtimeHint": "docker",
         "installCommand": "docker pull docker.io/valkey/valkey:9.2.2",
         "role": "primary",
+        "digest": "sha256:4f4df4329a2987d49cc51196136f523cbba2f8bd331cca23a7d85ca058e2d28d",
+        "provenance": "Verified multi-arch OCI manifest-list SHA-256 digest via Docker Hub API for valkey/valkey:9.2.2.",
         "notes": "Official Valkey multi-arch container image (port 6379)."
       }
     ],

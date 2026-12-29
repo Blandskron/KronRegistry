@@ -6,11 +6,13 @@ import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
 import {
+  DEFAULT_REGISTRY_POLICY,
   PACKAGE_ROOT,
   getComponent,
   listBlueprints,
   listCapabilities,
   listComponents,
+  projectComponentView,
   resolveBlueprint,
   resolveStack,
   searchCatalog,
@@ -34,6 +36,9 @@ test('ESM SDK exports query, inspect, and resolve the bundled catalog with zero 
   assert.equal(bps.blueprintCount, 8);
 
   const oidc = await searchCatalog({ capability: 'identity.oidc.provider', installable: true });
+  assert.equal(oidc.schemaVersion, '1.0.0');
+  assert.equal(oidc.returned, 2);
+  assert.ok(oidc.query && typeof oidc.query === 'object');
   assert.deepEqual(
     oidc.matches.map((m) => m.id).sort(),
     ['cl.blandskron/kroniam', 'org.keycloak/keycloak'],
@@ -41,6 +46,11 @@ test('ESM SDK exports query, inspect, and resolve the bundled catalog with zero 
 
   const kronrag = await getComponent('cl.blandskron/kronrag');
   assert.equal(kronrag.versioning.latest, '0.3.0');
+  const kronragInstall = await getComponent('cl.blandskron/kronrag', { view: 'install' });
+  assert.equal(kronragInstall.id, 'cl.blandskron/kronrag');
+  assert.match(kronragInstall.primaryPackage.digest, /^sha256:[a-f0-9]{64}$/);
+  assert.equal(projectComponentView(kronrag, 'compact').hasDigest, true);
+  assert.equal(DEFAULT_REGISTRY_POLICY.officialNamespaces.has('cl.blandskron'), true);
   assert.equal(await getComponent('org.example/does-not-exist'), null);
   await assert.rejects(() => getComponent('not-an-id'));
 
@@ -50,6 +60,10 @@ test('ESM SDK exports query, inspect, and resolve the bundled catalog with zero 
   });
   assert.equal(stack.ok, true);
   assert.equal(stack.installOrder.length, 2);
+  assert.equal(stack.platformCompatibility.compatible, true);
+  assert.ok(Array.isArray(stack.platformCompatibility.allPlatforms));
+  assert.ok(Array.isArray(stack.runtimeRequirements));
+  assert.ok(stack.installOrder.every((item) => typeof item.digest === 'string'));
 
   const bp = await resolveBlueprint('cl.blandskron/governed-mcp-agent-gateway', {
     includeOptional: true,
@@ -57,6 +71,8 @@ test('ESM SDK exports query, inspect, and resolve the bundled catalog with zero 
     slotOverrides: { 'identity-provider': 'org.keycloak/keycloak' },
   });
   assert.equal(bp.ok, true);
+  assert.ok(Array.isArray(bp.activeWiring));
+  assert.ok(Array.isArray(bp.securityPrerequisites));
   assert.ok(bp.resolution.installOrder.some((item) => item.id === 'org.keycloak/keycloak'));
 });
 
@@ -108,6 +124,19 @@ test('unified kronregistry CLI handles --version, --help, search, blueprint, and
   assert.deepEqual(
     parsed.matches.map((m) => m.id),
     ['dev.agentgateway/agentgateway'],
+  );
+
+  const { stdout: getOut } = await execFileAsync(
+    process.execPath,
+    [cliPath, 'get', 'cl.blandskron/kroniam', '--view', 'install', '--json'],
+    { cwd: repoRoot },
+  );
+  const parsedGet = JSON.parse(getOut);
+  assert.equal(parsedGet.id, 'cl.blandskron/kroniam');
+  assert.match(parsedGet.primaryPackage.digest, /^sha256:[a-f0-9]{64}$/);
+
+  await assert.rejects(
+    execFileAsync(process.execPath, [cliPath, 'get', 'org.example/does-not-exist'], { cwd: repoRoot }),
   );
 
   await assert.rejects(

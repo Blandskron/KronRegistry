@@ -11,6 +11,18 @@ export interface RegistryMetadata {
   readonly schemaVersion: string;
 }
 
+export interface OfficialNamespaceRule {
+  readonly allowedRepoOwners: readonly string[];
+  readonly expectedDomain: string;
+}
+
+export interface RegistryPolicy {
+  readonly officialNamespaces: ReadonlyMap<string, OfficialNamespaceRule>;
+  readonly canonicalBaseUrl: string;
+}
+
+export type ComponentView = 'full' | 'compact' | 'install' | 'security';
+
 export interface SearchQuery {
   q?: string;
   category?: string | string[];
@@ -33,21 +45,44 @@ export interface SearchMatch {
   displayName: string;
   summary: string;
   category: string;
+  componentType: string;
   lifecycle: string;
-  license: string;
   installable: boolean;
+  standalone: boolean;
+  ecosystemIndependent: boolean;
   latest: string | null;
   latestStable: string | null;
+  license: string;
+  validationStatus: string;
   capabilities: string[];
+  protocols: string[];
+  runtimes: string[];
+  distributionTypes: string[];
   manifestPath: string;
   manifestUrl: string;
-  score: number;
+  score?: number;
 }
 
 export interface SearchResult {
+  schemaVersion: string;
   total: number;
+  returned: number;
+  query: {
+    q: string | null;
+    category: string[];
+    capability: string[];
+    lifecycle: string[];
+    license: string[];
+    protocol: string[];
+    runtime: string[];
+    distribution: string[];
+    platform: string[];
+    validationStatus: string[];
+    installable: boolean | null;
+    standalone: boolean | null;
+    ecosystemIndependent: boolean | null;
+  };
   matches: SearchMatch[];
-  facets: Record<string, Array<{ value: string; count: number }>>;
 }
 
 export interface StackResolverOptions {
@@ -64,53 +99,116 @@ export interface ResolutionPlan {
   schemaVersion: string;
   ok: boolean;
   requested: Array<{ id: string; constraint: string | null }>;
+  options: {
+    includeOptional: boolean;
+    strictInstallable: boolean;
+  };
   installOrder: Array<{
     id: string;
     displayName: string;
     resolvedVersion: string | null;
     lifecycle: string;
     installable: boolean;
+    reason: 'requested' | 'required-dependency' | 'optional-dependency';
+    requiredBy: string[];
+    satisfiedConstraints: string[];
     primaryDistribution: string;
+    installCommand: string | null;
+    digest: string | null;
+    manifestPath: string;
   }>;
-  conflicts: Array<{ code: string; message: string; components?: string[] }>;
-  warnings: Array<{ code: string; message: string; components?: string[] }>;
-  optionalSuggestions: Array<Record<string, unknown>>;
-  runtimeServices: Array<{ name: string; required: boolean; purpose?: string }>;
+  optionalSuggestions: Array<{
+    from: string;
+    componentId: string;
+    versionRange: string | null;
+    purpose: string;
+    verified: boolean;
+  }>;
+  runtimeRequirements: Array<{
+    name: string;
+    requiredBy: string[];
+    constraints: string[];
+    required: boolean;
+  }>;
+  runtimeServices: Array<{
+    name: string;
+    required: boolean;
+    usedBy: string[];
+    constraints: string[];
+    purposes: string[];
+  }>;
   platformCompatibility: {
     commonContainerPlatforms: string[];
-    perComponent: Record<string, string[]>;
+    allPlatforms: string[];
+    compatible: boolean;
   };
+  conflicts: Array<{ code: string; message: string; components: string[] }>;
+  warnings: Array<{ code: string; message: string; components: string[] }>;
 }
 
 export interface BlueprintEvaluationResult {
+  schemaVersion: string;
   ok: boolean;
   blueprintId: string;
+  displayName: string;
+  version: string;
+  maturity: string;
+  options: {
+    includeOptional: boolean;
+    strictInstallable: boolean;
+    slotOverrides: Record<string, string>;
+  };
   slotBindings: Array<{
     slotId: string;
-    componentId: string;
+    title: string;
+    required: boolean;
     source: 'default' | 'override';
+    componentId: string;
+    constraint: string | null;
+    requiredCapabilities: string[];
     satisfied: boolean;
+    missingCapabilities: string[];
   }>;
-  conflicts: Array<{ code: string; message: string; components?: string[] }>;
-  warnings: Array<{ code: string; message: string; components?: string[] }>;
+  activeWiring: Array<{
+    fromSlot: string;
+    toSlot: string;
+    protocol: string;
+    description: string;
+    verified: boolean;
+  }>;
+  securityPrerequisites: string[];
   resolution: ResolutionPlan;
+  conflicts: Array<{ code: string; message: string; components: string[] }>;
+  warnings: Array<{ code: string; message: string; components: string[] }>;
 }
 
 export interface RootDirOption {
   rootDir?: string;
 }
 
+export interface GetComponentOptions extends RootDirOption {
+  view?: ComponentView;
+}
+
 export const PACKAGE_ROOT: string;
 export const REGISTRY_METADATA: RegistryMetadata;
+export const DEFAULT_REGISTRY_POLICY: RegistryPolicy;
 
 export function createRegistryPaths(rootDir: string): Readonly<Record<string, string>>;
+export function projectComponentView(
+  manifest: Record<string, unknown>,
+  view?: ComponentView,
+): Record<string, unknown>;
 export function tokenizeText(text: string): string[];
 export function querySearchIndex(searchIndex: Record<string, unknown>, query?: SearchQuery): SearchResult;
 export function searchRegistry(rootDir: string, query?: SearchQuery): Promise<SearchResult>;
 export function searchCatalog(query?: SearchQuery, options?: RootDirOption): Promise<SearchResult>;
 
 export function listComponents(options?: RootDirOption): Promise<Record<string, unknown>>;
-export function getComponent(componentId: string, options?: RootDirOption): Promise<Record<string, unknown> | null>;
+export function getComponent(
+  componentId: string,
+  options?: GetComponentOptions,
+): Promise<Record<string, unknown> | null>;
 export function listCapabilities(options?: RootDirOption): Promise<Record<string, unknown>>;
 export function listBlueprints(options?: RootDirOption): Promise<Record<string, unknown>>;
 
@@ -145,11 +243,16 @@ export function resolveBlueprint(
 export function loadCanonicalCatalog(rootDir: string): Promise<Record<string, unknown>>;
 export function buildRegistryProjections(
   rootDir: string,
-  options?: { write?: boolean },
+  options?: { write?: boolean; metadata?: RegistryMetadata },
 ): Promise<Record<string, unknown>>;
 export function validateRegistry(
   rootDir: string,
-  options?: { checkParity?: boolean; referenceDate?: Date },
+  options?: {
+    checkParity?: boolean;
+    referenceDate?: Date;
+    metadata?: RegistryMetadata;
+    registryPolicy?: RegistryPolicy;
+  },
 ): Promise<{
   ok: boolean;
   errors: string[];
@@ -159,7 +262,7 @@ export function validateRegistry(
 export function loadFederatedCatalog(
   rootDir: string,
   federationConfig: Record<string, unknown>,
-  options?: { baseDir?: string; fetch?: typeof fetch },
+  options?: { baseDir?: string; fetch?: typeof fetch; registryPolicy?: RegistryPolicy },
 ): Promise<Record<string, unknown>>;
 export function auditCatalogFreshness(
   rootDir: string,
@@ -171,7 +274,10 @@ export function checkUpstreamReleases(
 ): Promise<Record<string, unknown>>;
 
 export function createLocalDataSource(rootDir: string): Record<string, unknown>;
-export function createRemoteDataSource(baseUrl: string, options?: { fetch?: typeof fetch }): Record<string, unknown>;
+export function createRemoteDataSource(
+  baseUrl: string,
+  options?: { fetch?: typeof fetch; timeoutMs?: number },
+): Record<string, unknown>;
 export function createMcpServer(options: {
   dataSource: Record<string, unknown>;
   serverInfo?: { name?: string; version?: string };

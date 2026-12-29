@@ -133,6 +133,8 @@
         "runtimeHint": "docker",
         "installCommand": "docker pull docker.io/qdrant/qdrant:v1.21.0",
         "role": "primary",
+        "digest": "sha256:2cbc4543e574deb7df55e41eea0acfe577765ed5c3eebd850e9b6000466aeb23",
+        "provenance": "Verified multi-arch OCI manifest-list SHA-256 digest via Docker Hub API for qdrant/qdrant:v1.21.0.",
         "notes": "Official multi-arch container image exposing REST (6333) and gRPC (6334) ports."
       }
     ],

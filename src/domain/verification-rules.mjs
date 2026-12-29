@@ -1,3 +1,5 @@
+import { DEFAULT_REGISTRY_POLICY } from '../config/paths.mjs';
+
 export const APPROVED_OSI_SPDX_LICENSES = new Set([
   '0BSD',
   'AGPL-3.0-only',
@@ -22,15 +24,11 @@ export const APPROVED_OSI_SPDX_LICENSES = new Set([
   'Zlib',
 ]);
 
-const OFFICIAL_NAMESPACES = new Map([
-  [
-    'cl.blandskron',
-    {
-      allowedRepoOwners: ['blandskron'],
-      expectedDomain: 'blandskron.cl',
-    },
-  ],
-]);
+function normalizeOfficialNamespaces(registryPolicy) {
+  const raw = registryPolicy?.officialNamespaces ?? DEFAULT_REGISTRY_POLICY.officialNamespaces;
+  if (raw instanceof Map) return raw;
+  return new Map(Object.entries(raw ?? {}));
+}
 
 function parseUrlHost(rawUrl) {
   if (!rawUrl || typeof rawUrl !== 'string') return null;
@@ -84,16 +82,17 @@ export function validateSpdxLicenseAllowlist(licenseExpr, label) {
  * Verifies namespace ownership and trust-tier alignment to prevent namespace hijacking
  * in first-party, community, and third-party submissions.
  */
-export function validateNamespaceOwnership(manifest, label) {
+export function validateNamespaceOwnership(manifest, label, options = {}) {
   const errors = [];
   const warnings = [];
   const ns = manifest.namespace;
   const level = manifest.governance?.validation?.level;
   const repoUrl = manifest.vendor?.repository;
   const vendorUrl = manifest.vendor?.url ?? null;
+  const officialNamespaces = normalizeOfficialNamespaces(options.registryPolicy);
 
-  if (OFFICIAL_NAMESPACES.has(ns)) {
-    const rule = OFFICIAL_NAMESPACES.get(ns);
+  if (officialNamespaces.has(ns)) {
+    const rule = officialNamespaces.get(ns);
     if (level !== 'official') {
       errors.push(
         `${label}: namespace "${ns}" is reserved for official entries (got validation.level "${level}")`,
@@ -164,10 +163,10 @@ export function validateProvenanceDigests(manifest, label) {
   return { errors, warnings: [] };
 }
 
-export function validateContributionSubmission(manifest, label) {
+export function validateContributionSubmission(manifest, label, options = {}) {
   const results = [
     validateSpdxLicenseAllowlist(manifest.governance?.license, label),
-    validateNamespaceOwnership(manifest, label),
+    validateNamespaceOwnership(manifest, label, options),
     validateProvenanceDigests(manifest, label),
   ];
 

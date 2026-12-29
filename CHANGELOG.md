@@ -6,12 +6,24 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) an
 
 ## [Unreleased]
 
+### Added
+
+- **Milestone M1 (`v1.3.0` prep) — Progressive Views, Lazy MCP Resolution, In-Process CLI & Supply-Chain Hardening:**
+  - Added progressive disclosure views (`compact`, `install`, `security`, `full`) via `projectComponentView` (`src/application/component-view.mjs`), `getComponent(id, { view })`, MCP `get_component` (`view`), MCP `list_capabilities` (`view: "compact"`), and new unified CLI subcommand `kronregistry get <id> --view <view>` (`scripts/get.mjs`), cutting `get_component` payloads by `>95%` in `install`/`compact` modes.
+  - Added `DEFAULT_REGISTRY_POLICY` and injectable `registryPolicy` options across `src/domain/verification-rules.mjs`, `src/domain/rules.mjs`, `src/domain/blueprint-rules.mjs`, `src/application/registry-validator.mjs`, and `src/application/federation.mjs` so third-party forks run with zero hardcoded BLANDSKRON defaults.
+  - Added live-verified cryptographic digests (`sha256:` / `sha512:`) to the remaining 6 installable components (`cl.blandskron/kroniam`, `cl.blandskron/agnara`, `cl.blandskron/krondesignsystem`, `com.ollama/ollama`, `io.valkey/valkey`, `tech.qdrant/qdrant`), reaching `20/20` installable digest coverage.
+  - Added `npm` package distribution entry alongside `oci` in `server.json`, pinned `Dockerfile` `node:24-alpine` by verified multi-arch SHA-256 digest, enabled GHCR OCI `provenance: mode=max`, `sbom: true`, and keyless Cosign signing in `.github/workflows/publish-mcp.yml`, and migrated MCP Registry checks to `/v0.1/servers`.
+  - Consolidated Stage 2 Series `1.x` strategic roadmap (`v1.3.0`–`v1.8.0`) and empirically revalidated two-tier Track C scaling thresholds in [`ROADMAP.md`](ROADMAP.md).
+
 ### Changed
 
 - **Stage 1 Documentation Consolidation & Closure:** Merged all 11 individual files under `docs/adr/` into a single canonical ledger ([`docs/DECISIONS.md`](docs/DECISIONS.md), ADR-0001 through ADR-0011), unified component manifest and capability-slot blueprint normative rules in [`docs/MANIFEST_SPEC.md`](docs/MANIFEST_SPEC.md), documented blueprint contribution steps in [`CONTRIBUTING.md`](CONTRIBUTING.md), added the complete ESM SDK & unified CLI reference table in [`docs/AGENT_GUIDE.md`](docs/AGENT_GUIDE.md), aligned the exact 21-license OSI SPDX allowlist in [`docs/GOVERNANCE.md`](docs/GOVERNANCE.md), and synchronized [`ROADMAP.md`](ROADMAP.md), [`AGENTS.md`](AGENTS.md), [`SECURITY.md`](SECURITY.md), [`README.md`](README.md), `skills/*/SKILL.md`, and generated [`llms.txt`](llms.txt) to the live `v1.2.0` multi-channel release (15 single-purpose canonical Markdown documents).
+- **MCP Efficiency & Protocol Conformance (`src/mcp/`):** Minified MCP JSON text responses, gated `structuredContent` strictly to negotiated protocol versions `>= 2025-06-18`, upgraded local manifest lookups to $O(1)$ index-backed reads, upgraded remote stack/blueprint resolution to timeout-bounded, size-capped lazy BFS (eliminating $N+1$ HTTP catalog fetches), and switched fast unified CLI subcommands (`search`, `get`, `resolve`, `blueprint`) to in-process dispatch.
 
 ### Fixed
 
+- **Version-Matched Resolution Commands & Digests (`src/application/resolver.mjs`, `schemas/v1/resolution-plan.schema.json`):** Resolving historical version constraints (e.g., `cl.blandskron/kroniam@<1.1.0`) now emits version-matched `installCommand`, clears unverified digests (`digest: null`), and surfaces `VERSION_COMMAND_SYNTHESIZED` warning instead of returning the latest tag's install command.
+- **HTTP API Range Parsing, URI Safety & OpenAPI/TypeScript Parity (`src/api/http-server.mjs`, `src/application/smoke-checker.mjs`, `api/v1/openapi.json`, `types/index.d.ts`, `src/application/registry-validator.mjs`):** Fixed comma-bearing PEP 440 SemVer ranges in `/api/v1/resolve` and blueprint `bind`, wrapped `decodeURIComponent` in `try/catch` (`400 INVALID_URI`), hardened path-containment checks with `path.relative`, defaulted `createKronRegistryHttpServer()` to `PACKAGE_ROOT`, synchronized `types/index.d.ts` and `api/v1/openapi.json` (`validationStatus`, `strictInstallable`), and enabled `federation.example.json` / `server.json` / `resolution-plan.schema.json` checks in `validateRegistry`.
 - **npm README ingestion (`package.json`, `tests/sdk-and-cli.test.mjs`):** Removed literal `"readme": "README.md"` from `package.json` (which caused npm's packument metadata to store the 9-character string `"README.md"` instead of reading `README.md` from disk) and added a regression test ensuring `pkg.readme === undefined`.
 
 ## [1.2.0] - 2026-12-28 (Zero-Dependency ESM SDK, TypeScript Types, Unified CLI & npmjs.com Polish)

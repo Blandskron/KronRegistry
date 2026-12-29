@@ -45,7 +45,12 @@ export async function validateRegistry(rootDir, options = {}) {
     checkParity = true,
     referenceDate = new Date(),
     metadata = REGISTRY_METADATA,
+    registryPolicy,
   } = options;
+  const policyOptions = {
+    baseUrl: metadata.baseUrl,
+    ...(registryPolicy ? { registryPolicy } : {}),
+  };
 
   const paths = createRegistryPaths(rootDir);
   const errors = [];
@@ -60,6 +65,8 @@ export async function validateRegistry(rootDir, options = {}) {
   let compatibilitySchema;
   let blueprintSchema;
   let blueprintsSchema;
+  let federationSchema;
+  let resolutionPlanSchema;
 
   try {
     [
@@ -71,6 +78,8 @@ export async function validateRegistry(rootDir, options = {}) {
       compatibilitySchema,
       blueprintSchema,
       blueprintsSchema,
+      federationSchema,
+      resolutionPlanSchema,
     ] = await Promise.all([
       readJson(paths.componentSchema),
       readJson(paths.taxonomySchema),
@@ -138,11 +147,11 @@ export async function validateRegistry(rootDir, options = {}) {
       manifestRecords.push({ ...file, manifest });
 
       const ruleResults = [
-        validateManifestPathParity(manifest, file.relativePath),
+        validateManifestPathParity(manifest, file.relativePath, policyOptions),
         validateTaxonomyAlignment(manifest, file.relativePath, taxonomyIndex),
         validateVersioningAndDistribution(manifest, file.relativePath),
         validateInterfacesAndFreshness(manifest, file.relativePath, { referenceDate }),
-        validateContributionSubmission(manifest, file.relativePath),
+        validateContributionSubmission(manifest, file.relativePath, policyOptions),
       ];
 
       for (const result of ruleResults) {
@@ -187,7 +196,7 @@ export async function validateRegistry(rootDir, options = {}) {
       blueprintRecords.push(bpRecord);
 
       const bpRuleResults = [
-        validateBlueprintPathParity(blueprint, file.relativePath),
+        validateBlueprintPathParity(blueprint, file.relativePath, policyOptions),
         validateBlueprintTaxonomyAndSlots(blueprint, file.relativePath, taxonomyIndex),
         validateBlueprintBindings(blueprint, file.relativePath, manifestById),
         validateBlueprintFreshness(blueprint, file.relativePath, { referenceDate }),
@@ -221,6 +230,9 @@ export async function validateRegistry(rootDir, options = {}) {
             `${file.relativePath}: full blueprint resolution conflict [${conflict.code}]: ${conflict.message}`,
           );
         }
+        for (const planErr of validateJsonSchema(fullEval.resolution, resolutionPlanSchema)) {
+          errors.push(`${file.relativePath}: resolution plan schema mismatch ${planErr}`);
+        }
       }
     }
   }
@@ -243,6 +255,36 @@ export async function validateRegistry(rootDir, options = {}) {
       }
     } catch (error) {
       errors.push(`api/v1/openapi.json: ${error.message}`);
+    }
+  }
+
+  // 6c. Validate reference federation example against federation.schema.json when present
+  if (paths.federationExampleFile && (await fileExists(paths.federationExampleFile))) {
+    try {
+      const fedExample = await readJson(paths.federationExampleFile);
+      for (const err of validateJsonSchema(fedExample, federationSchema)) {
+        errors.push(`examples/federation.example.json ${err}`);
+      }
+    } catch (error) {
+      errors.push(`examples/federation.example.json: ${error.message}`);
+    }
+  }
+
+  // 6d. Validate MCP Registry server.json metadata basics when present
+  if (await fileExists(paths.mcpServerManifest)) {
+    try {
+      const serverJson = await readJson(paths.mcpServerManifest);
+      if (typeof serverJson.name !== 'string' || !serverJson.name.includes('/')) {
+        errors.push('server.json: must declare reverse-DNS "name"');
+      }
+      if (typeof serverJson.description !== 'string' || serverJson.description.length > 100) {
+        errors.push('server.json: description must be a string of at most 100 characters');
+      }
+      if (!Array.isArray(serverJson.packages) || serverJson.packages.length === 0) {
+        errors.push('server.json: must declare at least one package entry');
+      }
+    } catch (error) {
+      errors.push(`server.json: ${error.message}`);
     }
   }
 

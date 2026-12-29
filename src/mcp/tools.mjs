@@ -1,6 +1,7 @@
 import { evaluateBlueprint } from '../application/blueprint-resolver.mjs';
+import { projectComponentView, VALID_COMPONENT_VIEWS } from '../application/component-view.mjs';
 import { querySearchIndex } from '../application/query-engine.mjs';
-import { resolveComponentStack } from '../application/resolver.mjs';
+import { parseComponentRequest, resolveComponentStack } from '../application/resolver.mjs';
 import { validateJsonSchema } from '../schema/validator.mjs';
 
 function makeAnnotations(openWorld) {
@@ -10,6 +11,18 @@ function makeAnnotations(openWorld) {
     idempotentHint: true,
     openWorldHint: Boolean(openWorld),
   };
+}
+
+function extractSeedComponentIds(rawSpecs) {
+  const ids = [];
+  for (const spec of rawSpecs ?? []) {
+    try {
+      ids.push(parseComponentRequest(spec).id);
+    } catch {
+      // Let resolveComponentStack report malformed requests cleanly
+    }
+  }
+  return ids;
 }
 
 export function createMcpToolDefinitions(dataSource) {
@@ -56,7 +69,7 @@ export function createMcpToolDefinitions(dataSource) {
     {
       name: 'get_component',
       description:
-        'Retrieve the full canonical KronRegistry manifest for a single component by reverse-DNS ID (e.g., cl.blandskron/kroniam), including versions, requirements, dependencies, distribution commands, API contracts, skills, and security limitations. Read-only.',
+        'Retrieve a KronRegistry component manifest by reverse-DNS ID (e.g., cl.blandskron/kroniam). Supports progressive views ("compact", "install", "security", or "full" default) to minimize token consumption. Read-only.',
       annotations,
       inputSchema: {
         type: 'object',
@@ -68,6 +81,11 @@ export function createMcpToolDefinitions(dataSource) {
             pattern: '^[a-z0-9]+(?:-[a-z0-9]+)*(?:\\.[a-z0-9]+(?:-[a-z0-9]+)*)+/[a-z0-9]+(?:-[a-z0-9]+)*$',
             description: 'Reverse-DNS component identifier (<namespace>/<name>).',
           },
+          view: {
+            enum: [...VALID_COMPONENT_VIEWS],
+            description:
+              'Progressive projection view: "compact" (overview), "install" (pinned coordinates, digest & security notice), "security" (audit, license & provenance), or "full" (complete canonical manifest, default).',
+          },
         },
       },
       async execute(args) {
@@ -78,13 +96,13 @@ export function createMcpToolDefinitions(dataSource) {
             payload: { error: `Component "${args.id}" not found in KronRegistry.` },
           };
         }
-        return manifest;
+        return projectComponentView(manifest, args.view ?? 'full');
       },
     },
     {
       name: 'list_capabilities',
       description:
-        'List controlled functional capability identifiers and registered providers from KronRegistry, optionally filtered by category domain. Read-only.',
+        'List controlled functional capability identifiers and registered providers from KronRegistry, optionally filtered by category domain or compact view. Read-only.',
       annotations,
       inputSchema: {
         type: 'object',
@@ -98,6 +116,10 @@ export function createMcpToolDefinitions(dataSource) {
           includeUnused: {
             type: 'boolean',
             description: 'Include taxonomy capabilities that currently have zero registered providers.',
+          },
+          view: {
+            enum: ['full', 'compact'],
+            description: 'Use "compact" to return concise capability summaries and provider IDs.',
           },
         },
       },
@@ -125,6 +147,17 @@ export function createMcpToolDefinitions(dataSource) {
         if (args.domain) {
           const wanted = args.domain.toLowerCase();
           items = items.filter((item) => item.domain.toLowerCase() === wanted);
+        }
+
+        if (args.view === 'compact') {
+          items = items.map((item) => ({
+            id: item.id,
+            domain: item.domain,
+            title: item.title,
+            componentCount: (item.components ?? []).length,
+            installableCount: (item.components ?? []).filter((c) => c.installable).length,
+            components: (item.components ?? []).map((c) => c.id),
+          }));
         }
 
         return {
@@ -162,9 +195,17 @@ export function createMcpToolDefinitions(dataSource) {
         },
       },
       async execute(args) {
-        const manifestRecords = await dataSource.getAllManifestRecords();
+        const includeOptional = args.includeOptional === true;
+        const manifestRecords =
+          typeof dataSource.getManifestRecordsForIds === 'function'
+            ? await dataSource.getManifestRecordsForIds(
+                extractSeedComponentIds(args.components),
+                { includeOptional },
+              )
+            : await dataSource.getAllManifestRecords();
+
         return resolveComponentStack(manifestRecords, args.components, {
-          includeOptional: args.includeOptional === true,
+          includeOptional,
           strictInstallable: args.strictInstallable === true,
         });
       },
@@ -202,21 +243,44 @@ export function createMcpToolDefinitions(dataSource) {
         if (!args.blueprintId) {
           return dataSource.getBlueprintsIndex();
         }
-        const [manifestRecords, blueprintRecords] = await Promise.all([
-          dataSource.getAllManifestRecords(),
-          dataSource.getAllBlueprintRecords(),
-        ]);
-        const bpRecord = blueprintRecords.find((entry) => entry.blueprint.id === args.blueprintId);
+
+        const slotOverrides = args.slotOverrides ?? {};
+        const includeOptional = args.includeOptional === true;
+
+        const bpRecord =
+          typeof dataSource.getBlueprintRecord === 'function'
+            ? await dataSource.getBlueprintRecord(args.blueprintId)
+            : (await dataSource.getAllBlueprintRecords()).find(
+                (entry) => entry.blueprint.id === args.blueprintId,
+              );
+
         if (!bpRecord) {
           return {
             isError: true,
             payload: { error: `Blueprint "${args.blueprintId}" not found in KronRegistry.` },
           };
         }
+
+        const seedIds = [];
+        for (const slot of bpRecord.blueprint.slots ?? []) {
+          const hasOverride = Object.hasOwn(slotOverrides, slot.id);
+          if (!slot.required && !includeOptional && !hasOverride) continue;
+          if (hasOverride) {
+            seedIds.push(...extractSeedComponentIds([slotOverrides[slot.id]]));
+          } else if (slot.defaultBinding?.componentId) {
+            seedIds.push(slot.defaultBinding.componentId);
+          }
+        }
+
+        const manifestRecords =
+          typeof dataSource.getManifestRecordsForIds === 'function'
+            ? await dataSource.getManifestRecordsForIds(seedIds, { includeOptional: false })
+            : await dataSource.getAllManifestRecords();
+
         return evaluateBlueprint(bpRecord, manifestRecords, {
-          includeOptional: args.includeOptional === true,
+          includeOptional,
           strictInstallable: args.strictInstallable !== false,
-          slotOverrides: args.slotOverrides ?? {},
+          slotOverrides,
         });
       },
     },

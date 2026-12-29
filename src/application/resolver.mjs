@@ -21,15 +21,61 @@ export function parseComponentRequest(spec) {
   return { id, constraint: constraint.length > 0 ? constraint : null };
 }
 
-function getPrimaryInstallCommand(manifest) {
-  const primaryMatch = manifest.distribution.packages.find(
+function resolvePrimaryPackageInstall(manifest, resolvedVersion) {
+  const packages = manifest.distribution.packages ?? [];
+  const exactVersionMatch = resolvedVersion
+    ? packages.find(
+        (pkg) =>
+          pkg.registryType === manifest.distribution.primary &&
+          pkg.role === 'primary' &&
+          pkg.version === resolvedVersion,
+      ) ??
+      packages.find(
+        (pkg) => pkg.registryType === manifest.distribution.primary && pkg.version === resolvedVersion,
+      )
+    : null;
+
+  if (exactVersionMatch) {
+    return {
+      installCommand: exactVersionMatch.installCommand ?? null,
+      digest: exactVersionMatch.digest ?? null,
+      synthesized: false,
+    };
+  }
+
+  const primaryMatch = packages.find(
     (pkg) => pkg.registryType === manifest.distribution.primary && pkg.role === 'primary',
   );
-  const fallbackMatch = manifest.distribution.packages.find(
-    (pkg) => pkg.registryType === manifest.distribution.primary,
-  );
-  const selected = primaryMatch ?? fallbackMatch ?? manifest.distribution.packages[0];
-  return selected ? selected.installCommand : null;
+  const fallbackMatch = packages.find((pkg) => pkg.registryType === manifest.distribution.primary);
+  const selected = primaryMatch ?? fallbackMatch ?? packages[0];
+  if (!selected) {
+    return { installCommand: null, digest: null, synthesized: false };
+  }
+
+  const baseCommand = selected.installCommand ?? null;
+  if (
+    resolvedVersion &&
+    selected.version &&
+    selected.version !== 'unreleased' &&
+    selected.version !== resolvedVersion
+  ) {
+    const rewritten =
+      baseCommand && baseCommand.includes(selected.version)
+        ? baseCommand.replaceAll(selected.version, resolvedVersion)
+        : baseCommand;
+    return {
+      installCommand: rewritten,
+      digest: null,
+      synthesized: true,
+      declaredVersion: selected.version,
+    };
+  }
+
+  return {
+    installCommand: baseCommand,
+    digest: selected.digest ?? null,
+    synthesized: false,
+  };
 }
 
 function detectCycleAndSort(activeIds, edgesById) {
@@ -271,6 +317,15 @@ export function resolveComponentStack(manifestRecords, requestSpecs, options = {
       });
     }
 
+    const primaryInstall = resolvePrimaryPackageInstall(manifest, resolvedVersion);
+    if (primaryInstall.synthesized) {
+      warnings.push({
+        code: 'VERSION_COMMAND_SYNTHESIZED',
+        message: `Install command for "${id}@${resolvedVersion}" was rewritten from latest package version "${primaryInstall.declaredVersion}"; digest for "${resolvedVersion}" is not recorded in manifest.`,
+        components: [id],
+      });
+    }
+
     installOrder.push({
       id: manifest.id,
       displayName: manifest.displayName,
@@ -281,7 +336,8 @@ export function resolveComponentStack(manifestRecords, requestSpecs, options = {
       requiredBy: [...node.requiredBy].sort(),
       satisfiedConstraints: [...new Set(constraintRanges)].sort(),
       primaryDistribution: manifest.distribution.primary,
-      installCommand: getPrimaryInstallCommand(manifest),
+      installCommand: primaryInstall.installCommand,
+      digest: primaryInstall.digest,
       manifestPath: relativePath,
     });
   }

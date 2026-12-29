@@ -181,7 +181,8 @@
         "runtimeHint": "docker",
         "installCommand": "docker pull blandskron/kroniam:1.1.0",
         "role": "primary",
-        "provenance": "Published from GitHub Actions with OIDC provenance attestation and attached SBOM."
+        "digest": "sha256:e330b80cc0d1c13a98dff80e30de6b070529bd4e477794b6deb729dfccbbfbbb",
+        "provenance": "Published from GitHub Actions with OIDC provenance attestation and attached SBOM; multi-arch manifest-list SHA-256 verified against Docker Hub."
       },
       {
         "registryType": "docker-compose",

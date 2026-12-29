@@ -16,6 +16,23 @@
       "transport": {
         "type": "stdio"
       }
+    },
+    {
+      "registryType": "npm",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "identifier": "@blandskron/kronregistry",
+      "version": "1.2.0",
+      "runtimeHint": "npx",
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "mcp",
+          "description": "Start the read-only KronRegistry MCP stdio server."
+        }
+      ],
+      "transport": {
+        "type": "stdio"
+      }
     }
   ],
   "_meta": {

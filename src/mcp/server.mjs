@@ -8,6 +8,8 @@ export const SUPPORTED_MCP_PROTOCOL_VERSIONS = Object.freeze([
   '2024-11-05',
 ]);
 
+const STRUCTURED_CONTENT_VERSIONS = new Set(['2025-11-25', '2025-06-18']);
+
 function jsonRpcResult(id, result) {
   return { jsonrpc: '2.0', id, result };
 }
@@ -28,6 +30,7 @@ export function createMcpServer({ dataSource, serverInfo }) {
   };
   const tools = createMcpToolDefinitions(dataSource);
   const toolsByName = new Map(tools.map((tool) => [tool.name, tool]));
+  let negotiatedProtocolVersion = SUPPORTED_MCP_PROTOCOL_VERSIONS[0];
 
   async function handleMessage(message) {
     if (message === null || typeof message !== 'object' || Array.isArray(message)) {
@@ -50,6 +53,7 @@ export function createMcpServer({ dataSource, serverInfo }) {
       const protocolVersion = SUPPORTED_MCP_PROTOCOL_VERSIONS.includes(requestedVersion)
         ? requestedVersion
         : SUPPORTED_MCP_PROTOCOL_VERSIONS[0];
+      negotiatedProtocolVersion = protocolVersion;
 
       return jsonRpcResult(id, {
         protocolVersion,
@@ -97,17 +101,20 @@ export function createMcpServer({ dataSource, serverInfo }) {
         if (output && typeof output === 'object' && output.isError === true) {
           return jsonRpcResult(id, {
             isError: true,
-            content: [{ type: 'text', text: JSON.stringify(output.payload, null, 2) }],
+            content: [{ type: 'text', text: JSON.stringify(output.payload) }],
           });
         }
-        return jsonRpcResult(id, {
-          content: [{ type: 'text', text: JSON.stringify(output, null, 2) }],
-          structuredContent: output,
-        });
+        const toolResult = {
+          content: [{ type: 'text', text: JSON.stringify(output) }],
+        };
+        if (STRUCTURED_CONTENT_VERSIONS.has(negotiatedProtocolVersion)) {
+          toolResult.structuredContent = output;
+        }
+        return jsonRpcResult(id, toolResult);
       } catch (error) {
         return jsonRpcResult(id, {
           isError: true,
-          content: [{ type: 'text', text: JSON.stringify({ error: error.message }, null, 2) }],
+          content: [{ type: 'text', text: JSON.stringify({ error: error.message }) }],
         });
       }
     }

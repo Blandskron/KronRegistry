@@ -88,6 +88,7 @@
           { "name": "runtime", "in": "query", "schema": { "type": "string" }, "description": "Runtime filter" },
           { "name": "distribution", "in": "query", "schema": { "type": "string" }, "description": "Distribution type filter" },
           { "name": "platform", "in": "query", "schema": { "type": "string" }, "description": "Platform filter" },
+          { "name": "validationStatus", "in": "query", "schema": { "type": "string" }, "description": "Validation status filter (verified, provisional, unverified, deprecated); also accepts alias 'validation'" },
           { "name": "installable", "in": "query", "schema": { "type": "boolean" }, "description": "Require installable true or false" },
           { "name": "standalone", "in": "query", "schema": { "type": "boolean" }, "description": "Filter by standalone capability" },
           { "name": "ecosystemIndependent", "in": "query", "schema": { "type": "boolean" }, "description": "Filter by ecosystem independence" },
@@ -238,7 +239,8 @@
           { "name": "name", "in": "path", "required": true, "schema": { "type": "string" } },
           { "name": "evaluate", "in": "query", "schema": { "type": "boolean" }, "description": "When true, evaluates slot bindings and resolves dependencies" },
           { "name": "includeOptional", "in": "query", "schema": { "type": "boolean" }, "description": "Include optional slots during evaluation" },
-          { "name": "bind", "in": "query", "schema": { "type": "string" }, "description": "Comma-separated slotId=componentId[@range] overrides" }
+          { "name": "strictInstallable", "in": "query", "schema": { "type": "boolean" }, "description": "Treat non-installable bindings as conflicts (defaults to true)" },
+          { "name": "bind", "in": "query", "schema": { "type": "string" }, "description": "Comma-separated or repeated slotId=componentId[@range] overrides (supports comma-bearing PEP 440 ranges)" }
         ],
         "responses": {
           "200": {

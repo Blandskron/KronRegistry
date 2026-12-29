@@ -30,6 +30,9 @@ Requires **Node.js >= 24** (`0` third-party runtime dependencies).
 # Search installable OIDC identity providers
 npx -y @blandskron/kronregistry search --capability identity.oidc.provider --installable --json
 
+# Inspect a component using the token-efficient install view (coordinates, digest, security notice)
+npx -y @blandskron/kronregistry get cl.blandskron/kroniam --view install --json
+
 # Resolve transitive dependencies, SemVer constraints, and common platforms
 npx -y @blandskron/kronregistry resolve cl.blandskron/kronrag --include-optional --json
 

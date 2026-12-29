@@ -34,10 +34,8 @@ Options:
   --json                  Machine-readable JSON output conforming to resolution-plan.schema.json`);
 }
 
-async function main() {
-  const { specs, includeOptional, strictInstallable, jsonMode, help } = parseArgs(
-    process.argv.slice(2),
-  );
+export async function runResolveCli(argv) {
+  const { specs, includeOptional, strictInstallable, jsonMode, help } = parseArgs(argv);
   if (help) {
     printHelp();
     return;
@@ -90,7 +88,10 @@ async function main() {
   }
 }
 
-main().catch((error) => {
-  console.error(`Resolution failed: ${error.message}`);
-  process.exitCode = 1;
-});
+const isMain = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+if (isMain) {
+  runResolveCli(process.argv.slice(2)).catch((error) => {
+    console.error(`Resolution failed: ${error.message}`);
+    process.exitCode = 1;
+  });
+}

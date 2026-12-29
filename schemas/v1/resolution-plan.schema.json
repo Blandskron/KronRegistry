@@ -81,6 +81,7 @@
           },
           "primaryDistribution": { "type": "string", "minLength": 1 },
           "installCommand": { "type": ["string", "null"] },
+          "digest": { "type": ["string", "null"] },
           "manifestPath": { "type": "string", "minLength": 1 }
         }
       }
@@ -198,7 +199,8 @@
               "NOT_INSTALLABLE",
               "PRERELEASE_COMPONENT",
               "UNVERIFIED_SECURITY_AUDIT",
-              "EMPTY_REQUEST"
+              "EMPTY_REQUEST",
+              "VERSION_COMMAND_SYNTHESIZED"
             ]
           },
           "message": { "type": "string", "minLength": 1 },

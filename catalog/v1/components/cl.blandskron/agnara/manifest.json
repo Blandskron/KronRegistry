@@ -200,6 +200,8 @@
         "runtimeHint": "pip",
         "installCommand": "pip install agnara==1.0.4",
         "role": "primary",
+        "digest": "sha256:b4cd1b864b80a163096b432b6e9142541e410c52c56515d7ebb00bbdfebf6f8b",
+        "provenance": "Verified SHA-256 digest of agnara-1.0.4-py3-none-any.whl via PyPI JSON API.",
         "notes": "Core transport-neutral capability kernel (stdlib only)."
       },
       {

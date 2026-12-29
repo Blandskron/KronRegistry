@@ -1,3 +1,4 @@
+import { REGISTRY_METADATA } from '../config/paths.mjs';
 import { isValidSemverRange } from './semver-range.mjs';
 
 const CUSTOM_CAPABILITY_PATTERN = /^x\.[a-z0-9]+(?:-[a-z0-9]+)*(?:\.[a-z0-9]+(?:-[a-z0-9]+)*){1,3}$/;
@@ -14,7 +15,7 @@ function daysBetween(isoDate, referenceDate) {
   return Math.floor((refMs - verifiedMs) / (1000 * 60 * 60 * 24));
 }
 
-export function validateBlueprintPathParity(blueprint, relativePath) {
+export function validateBlueprintPathParity(blueprint, relativePath, options = {}) {
   const errors = [];
   const expectedId = `${blueprint.namespace}/${blueprint.name}`;
   if (blueprint.id !== expectedId) {
@@ -26,13 +27,16 @@ export function validateBlueprintPathParity(blueprint, relativePath) {
     errors.push(`${relativePath}: blueprint path must match "${expectedPath}"`);
   }
 
+  const rawBase = options.baseUrl ?? options.registryPolicy?.canonicalBaseUrl ?? REGISTRY_METADATA.baseUrl;
+  const baseUrl = rawBase.endsWith('/') ? rawBase : `${rawBase}/`;
+  const canonicalSchemaUrl = `${baseUrl}schemas/v1/blueprint.schema.json`;
   const validSchemas = new Set([
     '../../../../../schemas/v1/blueprint.schema.json',
-    'https://blandskron.github.io/KronRegistry/schemas/v1/blueprint.schema.json',
+    canonicalSchemaUrl,
   ]);
   if (!validSchemas.has(blueprint.$schema)) {
     errors.push(
-      `${relativePath}: $schema must reference "../../../../../schemas/v1/blueprint.schema.json" or its canonical HTTPS URL`,
+      `${relativePath}: $schema must reference "../../../../../schemas/v1/blueprint.schema.json" or "${canonicalSchemaUrl}"`,
     );
   }
 

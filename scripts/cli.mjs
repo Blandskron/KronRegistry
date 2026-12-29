@@ -7,10 +7,14 @@ import { fileURLToPath } from 'node:url';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, '..');
 
+const IN_PROCESS_COMMANDS = Object.freeze({
+  search: async (args) => (await import('./search.mjs')).runSearchCli(args),
+  get: async (args) => (await import('./get.mjs')).runGetCli(args),
+  resolve: async (args) => (await import('./resolve.mjs')).runResolveCli(args),
+  blueprint: async (args) => (await import('./blueprint.mjs')).runBlueprintCli(args),
+});
+
 const SUBCOMMANDS = Object.freeze({
-  search: 'search.mjs',
-  resolve: 'resolve.mjs',
-  blueprint: 'blueprint.mjs',
   mcp: 'mcp-server.mjs',
   api: 'api-server.mjs',
   federate: 'federate.mjs',
@@ -34,6 +38,7 @@ Usage:
 
 Commands:
   search      Query components with multi-facet filters (--capability, --installable, --json)
+  get         Inspect a single component manifest (--view compact|install|security|full, --json)
   resolve     Resolve transitive dependencies, SemVer constraints, and platforms
   blueprint   List or evaluate capability-slot blueprints (--list, --bind slot=id, --json)
   mcp         Start the read-only Model Context Protocol (MCP) server over stdio
@@ -50,11 +55,12 @@ Options:
 
 Examples:
   npx -y @blandskron/kronregistry search --capability identity.oidc.provider --installable --json
+  npx -y @blandskron/kronregistry get cl.blandskron/kroniam --view install --json
   npx -y @blandskron/kronregistry blueprint cl.blandskron/local-ai-rag-stack --json
   npx -y -p @blandskron/kronregistry kronregistry-mcp`);
 }
 
-function main() {
+async function main() {
   const [command, ...rest] = process.argv.slice(2);
 
   if (!command || command === '-h' || command === '--help') {
@@ -64,6 +70,12 @@ function main() {
 
   if (command === '-v' || command === '--version') {
     console.log(readPackageVersion());
+    return;
+  }
+
+  const inProcessRunner = IN_PROCESS_COMMANDS[command];
+  if (inProcessRunner) {
+    await inProcessRunner(rest);
     return;
   }
 
@@ -87,4 +99,7 @@ function main() {
   process.exitCode = result.status ?? 0;
 }
 
-main();
+main().catch((error) => {
+  console.error(`Command failed: ${error.message}`);
+  process.exitCode = 1;
+});
