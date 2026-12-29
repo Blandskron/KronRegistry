@@ -8,7 +8,7 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) an
 
 ### Changed
 
-- **Stage 1 Documentation Consolidation:** Merged all 11 individual files under `docs/adr/` into a single canonical ledger ([`docs/DECISIONS.md`](docs/DECISIONS.md), ADR-0001 through ADR-0011), aligned `ROADMAP.md`, `AGENTS.md`, `CONTRIBUTING.md`, `SECURITY.md`, `docs/*.md`, `skills/*/SKILL.md`, and generated `llms.txt` to the live `v1.2.0` multi-channel release (including npm OIDC Trusted Publishing with Sigstore provenance), leaving exactly one canonical Markdown document per purpose.
+- **Stage 1 Documentation Consolidation & Closure:** Merged all 11 individual files under `docs/adr/` into a single canonical ledger ([`docs/DECISIONS.md`](docs/DECISIONS.md), ADR-0001 through ADR-0011), unified component manifest and capability-slot blueprint normative rules in [`docs/MANIFEST_SPEC.md`](docs/MANIFEST_SPEC.md), documented blueprint contribution steps in [`CONTRIBUTING.md`](CONTRIBUTING.md), added the complete ESM SDK & unified CLI reference table in [`docs/AGENT_GUIDE.md`](docs/AGENT_GUIDE.md), aligned the exact 21-license OSI SPDX allowlist in [`docs/GOVERNANCE.md`](docs/GOVERNANCE.md), and synchronized [`ROADMAP.md`](ROADMAP.md), [`AGENTS.md`](AGENTS.md), [`SECURITY.md`](SECURITY.md), [`README.md`](README.md), `skills/*/SKILL.md`, and generated [`llms.txt`](llms.txt) to the live `v1.2.0` multi-channel release (15 single-purpose canonical Markdown documents).
 
 ### Fixed
 

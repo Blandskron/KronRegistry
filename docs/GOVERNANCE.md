@@ -23,7 +23,7 @@ Enforced in `src/domain/verification-rules.mjs` (`npm run validate -- --strict` 
 1. **Reserved official namespaces (`cl.blandskron`):** Restricted to `validation.level: "official"` with repositories under `https://github.com/Blandskron/`.
 2. **GitHub namespaces (`io.github.<owner>`):** `vendor.repository` must match `https://github.com/<owner>/...` (case-insensitive owner match).
 3. **Domain reverse-DNS namespaces (e.g., `org.example`):** `vendor.url` or a cited `governance.validation.evidence[]` URL must match the reversed domain (`example.org` or `*.example.org`).
-4. **OSI SPDX allowlist:** Every `governance.license` expression (including `OR` / `AND` compounds) must contain only OSI-approved open-source licenses (`Apache-2.0`, `MIT`, `BSD-2-Clause`, `BSD-3-Clause`, `ISC`, `MPL-2.0`, `GPL-*`, `LGPL-*`, `AGPL-*`, `EUPL-1.2`, `Unlicense`, `CC0-1.0`, `0BSD`, `Zlib`, `PostgreSQL`).
+4. **OSI SPDX allowlist:** Every `governance.license` expression (including `OR`, `AND`, and `WITH` compounds) must contain only approved OSI open-source identifiers (`0BSD`, `AGPL-3.0-only`, `AGPL-3.0-or-later`, `Apache-2.0`, `BSD-2-Clause`, `BSD-3-Clause`, `CC0-1.0`, `EUPL-1.2`, `GPL-2.0-only`, `GPL-2.0-or-later`, `GPL-3.0-only`, `GPL-3.0-or-later`, `ISC`, `LGPL-2.1-only`, `LGPL-3.0-only`, `LGPL-3.0-or-later`, `MIT`, `MPL-2.0`, `PostgreSQL`, `Unlicense`, `Zlib`).
 5. **Cryptographic digests:** Any declared `digest` must provide an exact 64-hex `sha256:` or 128-hex `sha512:` value.
 
 ---
@@ -88,7 +88,7 @@ All third-party submission, anti-hijacking, and multi-registry federation scenar
 |---|---|---|---|
 | **Static GitHub Pages (Default)** | GitHub Pages ([`.github/workflows/pages.yml`](../.github/workflows/pages.yml)) | **$0 / month** | Web Catalog Explorer (`index.html`, `portal/`), OpenAPI 3.1.0 spec, `/.well-known/kronregistry.json`, `llms.txt`, `schemas/v1/*`, `registry/v1/*`, `catalog/v1/*` |
 | **Optional Stateless Read-Only HTTP API** | Node.js >= 24 (`npm run api [-- --host 0.0.0.0 --port 8080]`) | Minimal single-process compute (0 database) | All static assets plus dynamic `/api/v1/{health,components,resolve,blueprints,capabilities,categories,compatibility,discovery,openapi.json}` |
-| **Local / Air-Gapped Agent Mode** | Node.js >= 24 (`npm run mcp`, `search`, `resolve`, `blueprint`) | **$0** | Offline discovery, resolution, blueprints, and MCP `stdio` tools |
+| **Local / Air-Gapped SDK, CLI & Agent Mode** | Node.js >= 24 (`npx @blandskron/kronregistry`, ESM SDK, `npm run mcp`) or GHCR OCI (`ghcr.io/blandskron/kronregistry:1.2.0`) | **$0** | Offline discovery, resolution, blueprints, typed SDK imports, and MCP `stdio` tools |
 
 ### HTTP API Caching & Security Headers
 

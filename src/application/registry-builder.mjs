@@ -500,7 +500,7 @@ export function generateLlmsTxt(indexProjection, blueprintsProjection, metadata 
     '## Documentation',
     '',
     `- [Agent Integration Guide](${metadata.repository}/blob/main/docs/AGENT_GUIDE.md): Step-by-step discovery, search, MCP server, SDK/CLI, blueprint evaluation, and dependency resolution workflow for AI agents.`,
-    `- [Manifest Specification v1](${metadata.repository}/blob/main/docs/MANIFEST_SPEC.md): Normative manifest contract and validation rules.`,
+    `- [Manifest & Blueprint Specification v1](${metadata.repository}/blob/main/docs/MANIFEST_SPEC.md): Normative component manifest and capability-slot blueprint contracts and validation rules.`,
     `- [Architecture](${metadata.repository}/blob/main/docs/ARCHITECTURE.md): Static JSON + GitHub Pages registry design and zero-dependency SOLID modules.`,
     `- [Governance, Federation & Operations](${metadata.repository}/blob/main/docs/GOVERNANCE.md): Trust tiers, namespace ownership, OSI SPDX allowlist, static federation, and operational posture.`,
     `- [Architectural Decisions (ADRs)](${metadata.repository}/blob/main/docs/DECISIONS.md): Consolidated ADR ledger (ADR-0001 through ADR-0011).`,

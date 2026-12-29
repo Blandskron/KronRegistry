@@ -197,7 +197,7 @@ npm run quality
 | Document | Purpose |
 |---|---|
 | [Architecture](https://github.com/Blandskron/KronRegistry/blob/main/docs/ARCHITECTURE.md) | Static JSON + GitHub Pages design, standards alignment, SOLID modules, URL contracts, and independence boundaries |
-| [Manifest Specification v1](https://github.com/Blandskron/KronRegistry/blob/main/docs/MANIFEST_SPEC.md) | Normative schema reference, semantic rules, versioning honesty, freshness, and extension slots |
+| [Manifest & Blueprint Specification v1](https://github.com/Blandskron/KronRegistry/blob/main/docs/MANIFEST_SPEC.md) | Normative component manifest & capability-slot blueprint contracts, semantic rules, versioning honesty, freshness, and extension slots |
 | [Agent, MCP & Interoperability Guide](https://github.com/Blandskron/KronRegistry/blob/main/docs/AGENT_GUIDE.md) | Discovery workflow, read-only MCP server setup, portable Agent Skills, OWASP guardrails, and external orchestrator read-only HTTP contract |
 | [Governance, Federation & Operations](https://github.com/Blandskron/KronRegistry/blob/main/docs/GOVERNANCE.md) | Trust tiers, namespace ownership, OSI SPDX allowlist, multi-registry federation, hosting cost envelope, OpenAPI HTTP API, and scheduled workflows |
 | [Architectural Decisions (ADRs)](https://github.com/Blandskron/KronRegistry/blob/main/docs/DECISIONS.md) | Single consolidated record of technical decisions (ADR-0001 through ADR-0011) |

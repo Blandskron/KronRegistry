@@ -25,9 +25,9 @@ Do **not** scan the repository tree blindly or guess versions from training memo
 
 ---
 
-## 2. Read-Only MCP Server (`stdio`)
+## 2. Read-Only MCP Server, ESM SDK & Unified CLI
 
-KronRegistry ships a zero-dependency Node.js >= 24 JSON-RPC 2.0 MCP server (`src/mcp/`, `scripts/mcp-server.mjs`, `server.json`) backed by either local static projections or a remote HTTPS mirror:
+KronRegistry ships a zero-dependency Node.js >= 24 JSON-RPC 2.0 MCP server (`src/mcp/`, `scripts/mcp-server.mjs`, `server.json`), a unified CLI (`scripts/cli.mjs`), and a typed programmatic ESM SDK (`src/index.mjs`, `types/index.d.ts`) backed by either local static projections or a remote HTTPS mirror:
 
 ```bash
 # Offline / local mirror mode
@@ -40,7 +40,7 @@ node scripts/mcp-server.mjs --root /path/to/KronRegistry
 node scripts/mcp-server.mjs --remote https://blandskron.github.io/KronRegistry/
 ```
 
-### Exposed Tools (All Read-Only & Idempotent)
+### Exposed MCP Tools (All Read-Only & Idempotent)
 
 Every tool declares `annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true }` and validates inputs against JSON Schema (`-32602` on malformed arguments):
 
@@ -51,6 +51,21 @@ Every tool declares `annotations: { readOnlyHint: true, destructiveHint: false, 
 | `list_capabilities` | List active (or all taxonomy) functional capability IDs | `domain`, `includeUnused` |
 | `resolve_stack` | Transitive dependency, SemVer range, platform & conflict resolution | `components[]`, `includeOptional`, `strictInstallable` |
 | `list_blueprints` | List blueprints or evaluate one with optional slot substitution | `blueprintId`, `includeOptional`, `strictInstallable`, `slotOverrides` |
+
+### Programmatic ESM SDK & Unified CLI (`@blandskron/kronregistry`)
+
+Node.js >= 24 and TypeScript applications can consume the packaged verified catalog offline with zero runtime dependencies (bundled with `types/index.d.ts` and subpath exports `./mcp` and `./api`; see [ADR-0011](DECISIONS.md#adr-0011)):
+
+| SDK Export (`@blandskron/kronregistry`) | Unified CLI (`npx @blandskron/kronregistry ...`) | Purpose |
+|---|---|---|
+| `searchCatalog(query?, options?)` | `kronregistry search [filters] --json` | Multi-facet search over `search-index.json` |
+| `listComponents(options?)` | _(static `registry/v1/index.json`)_ | Compact catalog cards for all registered components |
+| `getComponent(id, options?)` | _(static `manifest.json` / MCP `get_component`)_ | Full canonical component manifest by `<namespace>/<name>` |
+| `listCapabilities(options?)` | _(static `registry/v1/capabilities.json`)_ | Inverted capability-to-component lookup |
+| `listBlueprints(options?)` | `kronregistry blueprint --list --json` | All reusable capability-slot application blueprints |
+| `resolveStack(requests, options?)` | `kronregistry resolve <id...> --json` | Transitive dependency, SemVer range & platform resolution |
+| `resolveBlueprint(id, options?)` | `kronregistry blueprint <id> [--bind slot=id] --json` | Evaluate blueprint with optional third-party slot swaps |
+| `loadFederatedCatalog`, `validateRegistry`, `auditCatalogFreshness`, `checkUpstreamReleases` | `kronregistry <federate\|validate\|freshness\|upstream\|verify\|mcp\|api>` | Federation, strict validation, freshness/upstream audits, and servers |
 
 ### Client Configuration Examples (Claude Code / Cursor / Generic MCP)
 
@@ -96,7 +111,7 @@ docker run -i --rm ghcr.io/blandskron/kronregistry:1.2.0
 docker run --rm -p 8787:8787 --entrypoint node ghcr.io/blandskron/kronregistry:1.2.0 scripts/api-server.mjs --host 0.0.0.0
 ```
 
-Node.js >= 24 and TypeScript applications can also consume the catalog directly via the zero-dependency ESM SDK (`import { searchCatalog, resolveBlueprint, getComponent } from '@blandskron/kronregistry'`, bundled with `types/index.d.ts` and subpaths `./mcp` and `./api`; see [ADR-0011](DECISIONS.md#adr-0011)). Optional Docker Hub mirroring (`blandskron/kronregistry`) activates automatically when `DOCKERHUB_TOKEN` is configured.
+Optional Docker Hub mirroring (`blandskron/kronregistry`) activates automatically when `DOCKERHUB_TOKEN` is configured.
 
 ---
 
