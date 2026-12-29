@@ -67,10 +67,23 @@ test('validateSpdxLicenseAllowlist accepts OSI licenses and compound expressions
   assert.deepEqual(validateSpdxLicenseAllowlist('Apache-2.0', 'm').errors, []);
   assert.deepEqual(validateSpdxLicenseAllowlist('MIT OR Apache-2.0', 'm').errors, []);
   assert.deepEqual(validateSpdxLicenseAllowlist('BSD-3-Clause AND MIT', 'm').errors, []);
+  assert.deepEqual(validateSpdxLicenseAllowlist('(Apache-2.0 OR MIT)', 'm').errors, []);
+  assert.deepEqual(
+    validateSpdxLicenseAllowlist('(Apache-2.0 WITH LLVM-exception) OR MIT', 'm').errors,
+    [],
+  );
 
   const proprietary = validateSpdxLicenseAllowlist('BUSL-1.1', 'm');
   assert.equal(proprietary.errors.length, 1);
   assert.match(proprietary.errors[0], /SPDX allowlist/);
+
+  const badException = validateSpdxLicenseAllowlist('Apache-2.0 WITH Fake-Exception', 'm');
+  assert.equal(badException.errors.length, 1);
+  assert.match(badException.errors[0], /SPDX exception allowlist/);
+
+  const unbalanced = validateSpdxLicenseAllowlist('(Apache-2.0 OR MIT', 'm');
+  assert.equal(unbalanced.errors.length, 1);
+  assert.match(unbalanced.errors[0], /unbalanced parentheses/);
 });
 
 test('validateNamespaceOwnership accepts verified namespaces and blocks hijacking attempts', () => {

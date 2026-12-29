@@ -153,6 +153,7 @@ export async function runStaticSmokeCheck(rootDir, options = {}) {
       discovery.endpoints?.searchIndex,
       discovery.endpoints?.compatibility,
       discovery.endpoints?.blueprints,
+      discovery.endpoints?.graph,
       discovery.endpoints?.taxonomy,
       ...Object.values(discovery.schemas ?? {}),
     ];

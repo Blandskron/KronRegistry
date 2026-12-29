@@ -2,9 +2,15 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createKronRegistryHttpServer } from './api/http-server.mjs';
 import { evaluateBlueprint, resolveRegistryBlueprint } from './application/blueprint-resolver.mjs';
+import {
+  resolveByCapabilities,
+  resolveRegistryCapabilities,
+} from './application/capability-solver.mjs';
 import { projectComponentView } from './application/component-view.mjs';
 import { loadFederatedCatalog } from './application/federation.mjs';
 import { auditCatalogFreshness } from './application/freshness-auditor.mjs';
+import { generateKnowledgeGraphProjection } from './application/knowledge-graph.mjs';
+import { generateLockfile } from './application/lockfile.mjs';
 import {
   computeDocumentEvidenceScore,
   querySearchIndex,
@@ -17,6 +23,7 @@ import { validateRegistry } from './application/registry-validator.mjs';
 import { checkUpstreamReleases } from './application/release-monitor.mjs';
 import { parseComponentRequest, resolveComponentStack, resolveRegistryStack } from './application/resolver.mjs';
 import { createRegistryPaths, DEFAULT_REGISTRY_POLICY, REGISTRY_METADATA } from './config/paths.mjs';
+import { buildPackageUrl } from './domain/purl.mjs';
 import { readJson } from './io/json-store.mjs';
 import { createLocalDataSource, createRemoteDataSource } from './mcp/data-source.mjs';
 import { attachStdioTransport, createMcpServer } from './mcp/server.mjs';
@@ -89,11 +96,28 @@ export async function resolveBlueprint(blueprintId, options = {}) {
   return resolveRegistryBlueprint(rootDir, blueprintId, blueprintOptions);
 }
 
+/**
+ * Returns the static typed Knowledge Graph projection (registry/v1/graph.json).
+ */
+export async function getKnowledgeGraph(options = {}) {
+  const paths = createRegistryPaths(options.rootDir ?? PACKAGE_ROOT);
+  return readJson(paths.graphFile);
+}
+
+/**
+ * Synthesizes a provider-neutral stack and lockfile directly from functional capability requirements.
+ */
+export async function resolveCapabilities(requiredCapabilities, options = {}) {
+  const { rootDir = PACKAGE_ROOT, ...solverOptions } = options;
+  return resolveRegistryCapabilities(rootDir, requiredCapabilities, solverOptions);
+}
+
 export {
   DEFAULT_REGISTRY_POLICY,
   REGISTRY_METADATA,
   attachStdioTransport,
   auditCatalogFreshness,
+  buildPackageUrl,
   buildRegistryProjections,
   checkUpstreamReleases,
   computeDocumentEvidenceScore,
@@ -103,13 +127,17 @@ export {
   createRegistryPaths,
   createRemoteDataSource,
   evaluateBlueprint,
+  generateKnowledgeGraphProjection,
+  generateLockfile,
   loadCanonicalCatalog,
   loadFederatedCatalog,
   parseComponentRequest,
   projectComponentView,
   querySearchIndex,
+  resolveByCapabilities,
   resolveComponentStack,
   resolveRegistryBlueprint,
+  resolveRegistryCapabilities,
   resolveRegistryStack,
   searchRegistry,
   stemToken,

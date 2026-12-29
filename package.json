@@ -90,6 +90,7 @@
     "search": "node scripts/search.mjs",
     "resolve": "node scripts/resolve.mjs",
     "blueprint": "node scripts/blueprint.mjs",
+    "compose": "node scripts/compose.mjs",
     "mcp": "node scripts/mcp-server.mjs",
     "api": "node scripts/api-server.mjs",
     "federate": "node scripts/federate.mjs",

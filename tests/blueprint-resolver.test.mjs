@@ -171,6 +171,28 @@ test('swapping KronIAM for real catalog third-party org.keycloak/keycloak in aut
     },
   });
   assert.equal(localAiFullSwap.ok, true, JSON.stringify(localAiFullSwap.conflicts));
+  // Valkey -> NATS surfaces WIRING_PROTOCOL_MISMATCH warning by default (RESP3 not declared by NATS)
+  assert.ok(
+    localAiFullSwap.warnings.some((w) => w.code === 'WIRING_PROTOCOL_MISMATCH'),
+    'Expected WIRING_PROTOCOL_MISMATCH warning when swapping Valkey for NATS on RESP3 edge',
+  );
+  // Under strictWiring=true, protocol mismatch becomes a hard conflict
+  const localAiStrictWiring = await resolveRegistryBlueprint(repoRoot, 'cl.blandskron/local-ai-rag-stack', {
+    includeOptional: true,
+    strictInstallable: true,
+    strictWiring: true,
+    includeLockfile: true,
+    slotOverrides: {
+      'response-cache': 'io.nats/nats-server@>=2.14.0',
+    },
+  });
+  assert.equal(localAiStrictWiring.ok, false);
+  assert.ok(localAiStrictWiring.conflicts.some((c) => c.code === 'WIRING_PROTOCOL_MISMATCH'));
+  assert.match(localAiStrictWiring.lockfile.integrity, /^sha256:[a-f0-9]{64}$/);
+  assert.ok(
+    localAiStrictWiring.slotBindings[0].compatibleSubstitutes.length >= 2,
+    'Expected automatic discovery of compatibleSubstitutes per slot',
+  );
   assert.deepEqual(
     localAiFullSwap.resolution.installOrder.map((i) => i.id).sort(),
     ['ai.vllm/vllm', 'io.milvus/milvus', 'io.nats/nats-server'],

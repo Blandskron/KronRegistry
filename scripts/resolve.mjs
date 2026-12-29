@@ -1,7 +1,9 @@
 #!/usr/bin/env node
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { resolveRegistryStack } from '../src/application/resolver.mjs';
+import { generateLockfile } from '../src/application/lockfile.mjs';
+import { loadCanonicalCatalog } from '../src/application/registry-builder.mjs';
+import { resolveComponentStack } from '../src/application/resolver.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, '..');
@@ -10,6 +12,7 @@ function parseArgs(argv) {
   const specs = [];
   let includeOptional = false;
   let strictInstallable = false;
+  let includeLockfile = false;
   let jsonMode = false;
   let help = false;
 
@@ -17,12 +20,13 @@ function parseArgs(argv) {
     if (arg === '--help' || arg === '-h') help = true;
     else if (arg === '--include-optional') includeOptional = true;
     else if (arg === '--strict-installable') strictInstallable = true;
+    else if (arg === '--lock') includeLockfile = true;
     else if (arg === '--json') jsonMode = true;
     else if (arg.startsWith('--')) throw new Error(`Unknown option: ${arg}`);
     else specs.push(arg);
   }
 
-  return { specs, includeOptional, strictInstallable, jsonMode, help };
+  return { specs, includeOptional, strictInstallable, includeLockfile, jsonMode, help };
 }
 
 function printHelp() {
@@ -35,19 +39,23 @@ Options:
 }
 
 export async function runResolveCli(argv) {
-  const { specs, includeOptional, strictInstallable, jsonMode, help } = parseArgs(argv);
+  const { specs, includeOptional, strictInstallable, includeLockfile, jsonMode, help } = parseArgs(argv);
   if (help) {
     printHelp();
     return;
   }
 
-  const plan = await resolveRegistryStack(rootDir, specs, {
+  const { manifestRecords } = await loadCanonicalCatalog(rootDir);
+  const plan = resolveComponentStack(manifestRecords, specs, {
     includeOptional,
     strictInstallable,
   });
+  const output = includeLockfile
+    ? { ...plan, lockfile: generateLockfile(plan, manifestRecords, { kind: 'stack' }) }
+    : plan;
 
   if (jsonMode) {
-    console.log(JSON.stringify(plan, null, 2));
+    console.log(JSON.stringify(output, null, 2));
   } else {
     console.log(
       `KronRegistry resolution: ${plan.ok ? 'OK' : 'CONFLICT'} (${plan.installOrder.length} component(s), ${plan.conflicts.length} conflict(s), ${plan.warnings.length} warning(s))`,

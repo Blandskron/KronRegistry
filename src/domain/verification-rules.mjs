@@ -24,6 +24,19 @@ export const APPROVED_OSI_SPDX_LICENSES = new Set([
   'Zlib',
 ]);
 
+export const APPROVED_SPDX_EXCEPTIONS = new Set([
+  'Autoconf-exception-2.0',
+  'Autoconf-exception-3.0',
+  'Bison-exception-2.2',
+  'Classpath-exception-2.0',
+  'Font-exception-2.0',
+  'GCC-exception-3.1',
+  'LLVM-exception',
+  'Libtool-exception',
+  'Swift-exception',
+  'Universal-FOSS-exception-1.0',
+]);
+
 function normalizeOfficialNamespaces(registryPolicy) {
   const raw = registryPolicy?.officialNamespaces ?? DEFAULT_REGISTRY_POLICY.officialNamespaces;
   if (raw instanceof Map) return raw;
@@ -65,13 +78,46 @@ export function validateSpdxLicenseAllowlist(licenseExpr, label) {
     return { errors: [`${label}: missing SPDX license expression`], warnings: [] };
   }
 
-  const parts = licenseExpr.split(/\s+(?:OR|AND)\s+/);
+  // Validate balanced parentheses
+  let depth = 0;
+  for (const ch of licenseExpr) {
+    if (ch === '(') depth += 1;
+    else if (ch === ')') depth -= 1;
+    if (depth < 0) {
+      return {
+        errors: [`${label}: unbalanced parentheses in SPDX license expression "${licenseExpr}"`],
+        warnings: [],
+      };
+    }
+  }
+  if (depth !== 0) {
+    return {
+      errors: [`${label}: unbalanced parentheses in SPDX license expression "${licenseExpr}"`],
+      warnings: [],
+    };
+  }
+
+  const stripped = licenseExpr.replace(/[()]/g, ' ').replace(/\s+/g, ' ').trim();
+  const parts = stripped.split(/\s+(?:OR|AND)\s+/);
   for (const part of parts) {
-    const baseLicense = part.split(/\s+WITH\s+/)[0].trim();
+    const withSegments = part.split(/\s+WITH\s+/);
+    if (withSegments.length > 2) {
+      errors.push(`${label}: malformed WITH clause in "${licenseExpr}"`);
+      continue;
+    }
+    const baseLicense = withSegments[0].trim();
     if (!APPROVED_OSI_SPDX_LICENSES.has(baseLicense)) {
       errors.push(
         `${label}: license "${baseLicense}" in "${licenseExpr}" is not in the approved open-source SPDX allowlist`,
       );
+    }
+    if (withSegments.length === 2) {
+      const exceptionId = withSegments[1].trim();
+      if (!APPROVED_SPDX_EXCEPTIONS.has(exceptionId)) {
+        errors.push(
+          `${label}: license exception "${exceptionId}" in "${licenseExpr}" is not in the approved SPDX exception allowlist`,
+        );
+      }
     }
   }
 

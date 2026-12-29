@@ -36,7 +36,14 @@ test('MCP server enforces protocol lifecycle, read-only annotations, and all 5 t
 
   // MCP Resources (list, templates/list, read static & template URIs)
   const resList = await server.handleMessage({ jsonrpc: '2.0', id: 201, method: 'resources/list' });
-  assert.equal(resList.result.resources.length, 4);
+  assert.equal(resList.result.resources.length, 5);
+  const readGraph = await server.handleMessage({
+    jsonrpc: '2.0',
+    id: 206,
+    method: 'resources/read',
+    params: { uri: 'kronregistry://graph' },
+  });
+  assert.ok(JSON.parse(readGraph.result.contents[0].text).edgeCount >= 200);
   const resTemplates = await server.handleMessage({
     jsonrpc: '2.0',
     id: 202,
@@ -76,6 +83,7 @@ test('MCP server enforces protocol lifecycle, read-only annotations, and all 5 t
     'list_capabilities',
     'resolve_stack',
     'list_blueprints',
+    'resolve_capabilities',
   ]);
   for (const tool of listRes.result.tools) {
     assert.equal(tool.annotations.readOnlyHint, true);
@@ -195,10 +203,28 @@ test('MCP server enforces protocol lifecycle, read-only annotations, and all 5 t
     method: 'tools/call',
     params: {
       name: 'list_blueprints',
-      arguments: { blueprintId: 'cl.blandskron/authenticated-rag-service' },
+      arguments: { blueprintId: 'cl.blandskron/authenticated-rag-service', includeLockfile: true },
     },
   });
   assert.equal(bpEvalRes.result.structuredContent.ok, true);
+  assert.match(bpEvalRes.result.structuredContent.lockfile.integrity, /^sha256:[a-f0-9]{64}$/);
+
+  // 6. resolve_capabilities
+  const capComposeRes = await server.handleMessage({
+    jsonrpc: '2.0',
+    id: 101,
+    method: 'tools/call',
+    params: {
+      name: 'resolve_capabilities',
+      arguments: {
+        capabilities: ['identity.oidc.provider', 'storage.vector.search'],
+        license: 'Apache-2.0',
+        platform: 'linux/arm64',
+      },
+    },
+  });
+  assert.equal(capComposeRes.result.structuredContent.ok, true);
+  assert.match(capComposeRes.result.structuredContent.lockfile.integrity, /^sha256:[a-f0-9]{64}$/);
 
   // Protocol error handling
   const parseErr = await server.handleRawLine('{invalid json');

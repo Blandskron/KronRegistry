@@ -92,10 +92,13 @@ test('read-only HTTP API conforms to OpenAPI 3.1.0, caching (ETag/304), security
     assert.equal(bpEval.ok, true);
     assert.equal(bpEval.slotBindings.length, 2);
 
-    // 6. Capabilities, categories, compatibility, discovery
+    // 6. Capabilities, categories, compatibility, graph, discovery
     assert.equal((await fetch(`${origin}/api/v1/capabilities?domain=identity-access`)).status, 200);
     assert.equal((await fetch(`${origin}/api/v1/categories`)).status, 200);
     assert.equal((await fetch(`${origin}/api/v1/compatibility`)).status, 200);
+    const graphRes = await fetch(`${origin}/api/v1/graph`);
+    assert.equal(graphRes.status, 200);
+    assert.ok((await graphRes.json()).edgeCount >= 200);
     assert.equal((await fetch(`${origin}/api/v1/discovery`)).status, 200);
 
     // 7. Read-only enforcement: POST must return 405

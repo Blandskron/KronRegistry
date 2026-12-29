@@ -66,6 +66,13 @@
     "architecturePattern": {
       "$ref": "#/$defs/slug"
     },
+    "deploymentModes": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "enum": ["local", "self-hosted", "cloud-native", "hybrid", "air-gapped"]
+      }
+    },
     "tags": {
       "type": "array",
       "minItems": 1,
@@ -308,6 +315,15 @@
         },
         "defaultBinding": {
           "$ref": "#/$defs/slotBinding"
+        },
+        "constraints": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "licenses": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/$defs/nonEmptyString" } },
+            "requiredProtocols": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/$defs/nonEmptyString" } },
+            "airGapCapable": { "type": "boolean" }
+          }
         }
       }
     },
@@ -319,6 +335,11 @@
         "fromSlot": { "$ref": "#/$defs/slug" },
         "toSlot": { "$ref": "#/$defs/slug" },
         "protocol": { "$ref": "#/$defs/nonEmptyString" },
+        "protocolIds": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/nonEmptyString" }
+        },
         "description": {
           "type": "string",
           "minLength": 10,

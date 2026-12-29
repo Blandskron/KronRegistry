@@ -129,6 +129,10 @@ export function createLocalDataSource(rootDir) {
       return cachedBlueprintsIndex;
     },
 
+    async getKnowledgeGraph() {
+      return readJson(paths.graphFile);
+    },
+
     async getAllManifestRecords() {
       const { manifestRecords } = await loadCanonicalCatalog(resolvedRoot);
       return manifestRecords;
@@ -244,6 +248,10 @@ export function createRemoteDataSource(baseUrl, options = {}) {
 
     async getBlueprintsIndex() {
       return fetchRelativeJson('registry/v1/blueprints.json');
+    },
+
+    async getKnowledgeGraph() {
+      return fetchRelativeJson('registry/v1/graph.json');
     },
 
     async getAllManifestRecords() {

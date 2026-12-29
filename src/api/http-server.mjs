@@ -129,6 +129,7 @@ export async function createKronRegistryHttpServer(rootDir = DEFAULT_PACKAGE_ROO
     categoriesIndex,
     compatibilityIndex,
     blueprintsIndex,
+    graphIndex,
     discoveryDoc,
     openApiDoc,
   ] = await Promise.all([
@@ -138,6 +139,7 @@ export async function createKronRegistryHttpServer(rootDir = DEFAULT_PACKAGE_ROO
     readJson(paths.categoriesFile),
     readJson(paths.compatibilityFile),
     readJson(paths.blueprintsFile),
+    readJson(paths.graphFile),
     readJson(paths.wellKnownFile),
     readJson(paths.openApiFile),
   ]);
@@ -285,6 +287,11 @@ export async function createKronRegistryHttpServer(rootDir = DEFAULT_PACKAGE_ROO
       return;
     }
 
+    if (pathname === '/api/v1/graph') {
+      sendJson(req, res, 200, graphIndex);
+      return;
+    }
+
     if (pathname === '/api/v1/resolve') {
       const rawComponents = splitComponentQueryList(params.getAll('components'));
 
@@ -343,6 +350,8 @@ export async function createKronRegistryHttpServer(rootDir = DEFAULT_PACKAGE_ROO
         const evalReport = evaluateBlueprint(record, manifestRecords, {
           includeOptional: parseBooleanParam(params.get('includeOptional')) === true,
           strictInstallable: parseBooleanParam(params.get('strictInstallable')) !== false,
+          strictWiring: parseBooleanParam(params.get('strictWiring')) === true,
+          includeLockfile: parseBooleanParam(params.get('lockfile')) === true,
           slotOverrides,
         });
         sendJson(req, res, 200, evalReport);

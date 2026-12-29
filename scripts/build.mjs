@@ -14,6 +14,8 @@ async function main() {
     blueprints: result.blueprints.blueprintCount,
     activeCapabilities: result.capabilities.capabilityCount,
     categories: result.categories.categoryCount,
+    graphNodes: result.graph.nodeCount,
+    graphEdges: result.graph.edgeCount,
     outputs: [
       'registry/v1/index.json',
       'registry/v1/capabilities.json',
@@ -21,6 +23,7 @@ async function main() {
       'registry/v1/search-index.json',
       'registry/v1/compatibility.json',
       'registry/v1/blueprints.json',
+      'registry/v1/graph.json',
       '.well-known/kronregistry.json',
       'llms.txt',
     ],

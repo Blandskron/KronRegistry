@@ -12,6 +12,7 @@ const IN_PROCESS_COMMANDS = Object.freeze({
   get: async (args) => (await import('./get.mjs')).runGetCli(args),
   resolve: async (args) => (await import('./resolve.mjs')).runResolveCli(args),
   blueprint: async (args) => (await import('./blueprint.mjs')).runBlueprintCli(args),
+  compose: async (args) => (await import('./compose.mjs')).runComposeCli(args),
 });
 
 const SUBCOMMANDS = Object.freeze({
@@ -39,8 +40,9 @@ Usage:
 Commands:
   search      Query components with multi-facet filters (--capability, --installable, --json)
   get         Inspect a single component manifest (--view compact|install|security|full, --json)
-  resolve     Resolve transitive dependencies, SemVer constraints, and platforms
-  blueprint   List or evaluate capability-slot blueprints (--list, --bind slot=id, --json)
+  resolve     Resolve transitive dependencies, SemVer constraints, and platforms (--lock)
+  blueprint   List or evaluate capability-slot blueprints (--list, --bind slot=id, --lock, --json)
+  compose     Synthesize a provider-neutral stack & lockfile directly from capability needs
   mcp         Start the read-only Model Context Protocol (MCP) server over stdio
   api         Start the stateless read-only OpenAPI 3.1.0 HTTP API & Web Explorer
   federate    Load and verify a multi-registry federated catalog config

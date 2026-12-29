@@ -25,6 +25,7 @@ import { validateSkillDocument } from '../domain/skill-validator.mjs';
 import { validateContributionSubmission } from '../domain/verification-rules.mjs';
 import { validateJsonSchema } from '../schema/validator.mjs';
 import { evaluateBlueprint } from './blueprint-resolver.mjs';
+import { generateKnowledgeGraphProjection } from './knowledge-graph.mjs';
 import {
   generateBlueprintsProjection,
   generateCapabilitiesProjection,
@@ -67,6 +68,9 @@ export async function validateRegistry(rootDir, options = {}) {
   let blueprintsSchema;
   let federationSchema;
   let resolutionPlanSchema;
+  let capabilitiesSchema;
+  let categoriesSchema;
+  let graphSchema;
 
   try {
     [
@@ -80,6 +84,9 @@ export async function validateRegistry(rootDir, options = {}) {
       blueprintsSchema,
       federationSchema,
       resolutionPlanSchema,
+      capabilitiesSchema,
+      categoriesSchema,
+      graphSchema,
     ] = await Promise.all([
       readJson(paths.componentSchema),
       readJson(paths.taxonomySchema),
@@ -91,6 +98,9 @@ export async function validateRegistry(rootDir, options = {}) {
       readJson(paths.blueprintsSchema),
       readJson(paths.federationSchema),
       readJson(paths.resolutionPlanSchema),
+      readJson(paths.capabilitiesSchema),
+      readJson(paths.categoriesSchema),
+      readJson(paths.graphSchema),
     ]);
   } catch (error) {
     return {
@@ -296,11 +306,18 @@ export async function validateRegistry(rootDir, options = {}) {
     const expectedSearchIndex = generateSearchIndexProjection(manifestRecords, taxonomy, metadata);
     const expectedCompatibility = generateCompatibilityProjection(manifestRecords, metadata);
     const expectedBlueprints = generateBlueprintsProjection(blueprintRecords, metadata);
+    const expectedGraph = generateKnowledgeGraphProjection(manifestRecords, blueprintRecords, metadata);
     const expectedDiscovery = generateDiscoveryDocument(metadata);
     const expectedLlmsTxt = generateLlmsTxt(expectedIndex, expectedBlueprints, metadata);
 
     for (const err of validateJsonSchema(expectedIndex, indexSchema)) {
       errors.push(`registry/v1/index.json (generated) ${err}`);
+    }
+    for (const err of validateJsonSchema(expectedCapabilities, capabilitiesSchema)) {
+      errors.push(`registry/v1/capabilities.json (generated) ${err}`);
+    }
+    for (const err of validateJsonSchema(expectedCategories, categoriesSchema)) {
+      errors.push(`registry/v1/categories.json (generated) ${err}`);
     }
     for (const err of validateJsonSchema(expectedSearchIndex, searchIndexSchema)) {
       errors.push(`registry/v1/search-index.json (generated) ${err}`);
@@ -310,6 +327,9 @@ export async function validateRegistry(rootDir, options = {}) {
     }
     for (const err of validateJsonSchema(expectedBlueprints, blueprintsSchema)) {
       errors.push(`registry/v1/blueprints.json (generated) ${err}`);
+    }
+    for (const err of validateJsonSchema(expectedGraph, graphSchema)) {
+      errors.push(`registry/v1/graph.json (generated) ${err}`);
     }
     for (const err of validateJsonSchema(expectedDiscovery, discoverySchema)) {
       errors.push(`.well-known/kronregistry.json (generated) ${err}`);
@@ -345,6 +365,11 @@ export async function validateRegistry(rootDir, options = {}) {
         label: 'registry/v1/blueprints.json',
         filePath: paths.blueprintsFile,
         content: `${JSON.stringify(expectedBlueprints, null, 2)}\n`,
+      },
+      {
+        label: 'registry/v1/graph.json',
+        filePath: paths.graphFile,
+        content: `${JSON.stringify(expectedGraph, null, 2)}\n`,
       },
       {
         label: '.well-known/kronregistry.json',

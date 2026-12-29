@@ -191,6 +191,22 @@
         }
       }
     },
+    "/api/v1/graph": {
+      "get": {
+        "operationId": "getKnowledgeGraph",
+        "summary": "Retrieve the deterministic static typed Knowledge Graph across components, capabilities, standards, artifacts, and blueprints",
+        "responses": {
+          "200": {
+            "description": "Knowledge graph conforming to graph.schema.json",
+            "content": {
+              "application/json": {
+                "schema": { "type": "object" }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/resolve": {
       "get": {
         "operationId": "resolveComponentStack",
@@ -246,6 +262,8 @@
           { "name": "evaluate", "in": "query", "schema": { "type": "boolean" }, "description": "When true, evaluates slot bindings and resolves dependencies" },
           { "name": "includeOptional", "in": "query", "schema": { "type": "boolean" }, "description": "Include optional slots during evaluation" },
           { "name": "strictInstallable", "in": "query", "schema": { "type": "boolean" }, "description": "Treat non-installable bindings as conflicts (defaults to true)" },
+          { "name": "strictWiring", "in": "query", "schema": { "type": "boolean" }, "description": "Treat wiring protocol mismatches as hard conflicts instead of warnings" },
+          { "name": "lockfile", "in": "query", "schema": { "type": "boolean" }, "description": "Include deterministic PURL/SHA-256 lockfile in evaluation output" },
           { "name": "bind", "in": "query", "schema": { "type": "string" }, "description": "Comma-separated or repeated slotId=componentId[@range] overrides (supports comma-bearing PEP 440 ranges)" }
         ],
         "responses": {

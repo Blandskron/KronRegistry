@@ -6,6 +6,7 @@ import {
   writeJson,
   writeText,
 } from '../io/json-store.mjs';
+import { generateKnowledgeGraphProjection } from './knowledge-graph.mjs';
 import { tokenizeText } from './query-engine.mjs';
 
 function buildFacetList(values) {
@@ -446,6 +447,7 @@ export function generateDiscoveryDocument(metadata = REGISTRY_METADATA) {
       searchIndex: `${base}registry/v1/search-index.json`,
       compatibility: `${base}registry/v1/compatibility.json`,
       blueprints: `${base}registry/v1/blueprints.json`,
+      graph: `${base}registry/v1/graph.json`,
       taxonomy: `${base}catalog/v1/taxonomy.json`,
       llmsTxt: `${base}llms.txt`,
       componentManifestTemplate: `${base}catalog/v1/components/{namespace}/{name}/manifest.json`,
@@ -462,6 +464,10 @@ export function generateDiscoveryDocument(metadata = REGISTRY_METADATA) {
       blueprint: `${base}schemas/v1/blueprint.schema.json`,
       blueprints: `${base}schemas/v1/blueprints.schema.json`,
       federation: `${base}schemas/v1/federation.schema.json`,
+      capabilities: `${base}schemas/v1/capabilities.schema.json`,
+      categories: `${base}schemas/v1/categories.schema.json`,
+      graph: `${base}schemas/v1/graph.schema.json`,
+      lockfile: `${base}schemas/v1/lockfile.schema.json`,
     },
   };
 }
@@ -485,6 +491,7 @@ export function generateLlmsTxt(indexProjection, blueprintsProjection, metadata 
     `- [Static Search Index](${base}registry/v1/search-index.json): Normalized search tokens and multi-facet discovery counts.`,
     `- [Compatibility Matrix](${base}registry/v1/compatibility.json): Precomputed dependency, integration, incompatibility, and platform matrix.`,
     `- [Application Blueprints Index](${base}registry/v1/blueprints.json): Reusable capability-slot application architectures (${blueprintCount} total).`,
+    `- [Static Knowledge Graph](${base}registry/v1/graph.json): Typed relations across components, capabilities, standards, artifacts, and blueprints.`,
     `- [Capabilities Index](${base}registry/v1/capabilities.json): Inverted capability-to-component lookup.`,
     `- [Categories Index](${base}registry/v1/categories.json): Category-grouped catalog view.`,
     `- [Taxonomy](${base}catalog/v1/taxonomy.json): Controlled categories and capability identifiers (v${indexProjection.taxonomyVersion}).`,
@@ -499,6 +506,10 @@ export function generateLlmsTxt(indexProjection, blueprintsProjection, metadata 
     `- [Blueprint Schema v1](${base}schemas/v1/blueprint.schema.json)`,
     `- [Blueprints Index Schema v1](${base}schemas/v1/blueprints.schema.json)`,
     `- [Federation Schema v1](${base}schemas/v1/federation.schema.json)`,
+    `- [Knowledge Graph Schema v1](${base}schemas/v1/graph.schema.json)`,
+    `- [Composition Lockfile Schema v1](${base}schemas/v1/lockfile.schema.json)`,
+    `- [Capabilities Index Schema v1](${base}schemas/v1/capabilities.schema.json)`,
+    `- [Categories Index Schema v1](${base}schemas/v1/categories.schema.json)`,
     `- [Taxonomy Schema v1](${base}schemas/v1/taxonomy.schema.json)`,
     `- [Discovery Schema v1](${base}schemas/v1/discovery.schema.json)`,
     '',
@@ -578,6 +589,7 @@ export async function buildRegistryProjections(rootDir, options = {}) {
   const searchIndex = generateSearchIndexProjection(manifestRecords, taxonomy, metadata);
   const compatibility = generateCompatibilityProjection(manifestRecords, metadata);
   const blueprints = generateBlueprintsProjection(blueprintRecords, metadata);
+  const graph = generateKnowledgeGraphProjection(manifestRecords, blueprintRecords, metadata);
   const discovery = generateDiscoveryDocument(metadata);
   const llmsTxt = generateLlmsTxt(index, blueprints, metadata);
 
@@ -589,6 +601,7 @@ export async function buildRegistryProjections(rootDir, options = {}) {
       writeJson(paths.searchIndexFile, searchIndex),
       writeJson(paths.compatibilityFile, compatibility),
       writeJson(paths.blueprintsFile, blueprints),
+      writeJson(paths.graphFile, graph),
       writeJson(paths.wellKnownFile, discovery),
       writeText(paths.llmsTxtFile, llmsTxt),
     ]);
@@ -602,6 +615,7 @@ export async function buildRegistryProjections(rootDir, options = {}) {
     searchIndex,
     compatibility,
     blueprints,
+    graph,
     discovery,
     llmsTxt,
   };

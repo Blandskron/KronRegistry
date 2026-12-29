@@ -18,6 +18,7 @@
     "searchIndex": "https://blandskron.github.io/KronRegistry/registry/v1/search-index.json",
     "compatibility": "https://blandskron.github.io/KronRegistry/registry/v1/compatibility.json",
     "blueprints": "https://blandskron.github.io/KronRegistry/registry/v1/blueprints.json",
+    "graph": "https://blandskron.github.io/KronRegistry/registry/v1/graph.json",
     "taxonomy": "https://blandskron.github.io/KronRegistry/catalog/v1/taxonomy.json",
     "llmsTxt": "https://blandskron.github.io/KronRegistry/llms.txt",
     "componentManifestTemplate": "https://blandskron.github.io/KronRegistry/catalog/v1/components/{namespace}/{name}/manifest.json",
@@ -33,6 +34,10 @@
     "resolutionPlan": "https://blandskron.github.io/KronRegistry/schemas/v1/resolution-plan.schema.json",
     "blueprint": "https://blandskron.github.io/KronRegistry/schemas/v1/blueprint.schema.json",
     "blueprints": "https://blandskron.github.io/KronRegistry/schemas/v1/blueprints.schema.json",
-    "federation": "https://blandskron.github.io/KronRegistry/schemas/v1/federation.schema.json"
+    "federation": "https://blandskron.github.io/KronRegistry/schemas/v1/federation.schema.json",
+    "capabilities": "https://blandskron.github.io/KronRegistry/schemas/v1/capabilities.schema.json",
+    "categories": "https://blandskron.github.io/KronRegistry/schemas/v1/categories.schema.json",
+    "graph": "https://blandskron.github.io/KronRegistry/schemas/v1/graph.schema.json",
+    "lockfile": "https://blandskron.github.io/KronRegistry/schemas/v1/lockfile.schema.json"
   }
 }

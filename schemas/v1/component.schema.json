@@ -173,7 +173,7 @@
     },
     "spdxLicense": {
       "type": "string",
-      "pattern": "^[A-Za-z0-9.+-]+(?: (?:OR|AND|WITH) [A-Za-z0-9.+-]+)*$"
+      "pattern": "^[()A-Za-z0-9.+-]+(?: (?:OR|AND|WITH) [()A-Za-z0-9.+-]+)*$"
     },
     "vendor": {
       "type": "object",
@@ -287,6 +287,21 @@
         "notes": {
           "type": "string",
           "maxLength": 500
+        },
+        "artifacts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["registryType", "identifier"],
+            "properties": {
+              "registryType": { "$ref": "#/$defs/nonEmptyString" },
+              "identifier": { "$ref": "#/$defs/nonEmptyString" },
+              "purl": { "type": "string", "pattern": "^pkg:[a-z0-9.+-]+/.+$" },
+              "digest": { "type": "string", "pattern": "^sha(256|512):[a-f0-9]+$" },
+              "installCommand": { "$ref": "#/$defs/nonEmptyString" }
+            }
+          }
         }
       }
     },
@@ -327,6 +342,15 @@
         "policy": {
           "type": "string",
           "maxLength": 400
+        },
+        "upgradePolicy": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "breakingChangeGuideUrl": { "$ref": "#/$defs/httpsUrl" },
+            "zeroDowntimeSupported": { "type": "boolean" },
+            "dataMigrationRequiredOnMinor": { "type": "boolean" }
+          }
         }
       }
     },
@@ -387,9 +411,19 @@
           "type": "object",
           "additionalProperties": false,
           "properties": {
+            "minMemoryMb": {
+              "type": ["integer", "null"],
+              "minimum": 1
+            },
             "recommendedMemoryMb": {
               "type": ["integer", "null"],
               "minimum": 1
+            },
+            "gpuRequired": {
+              "type": "boolean"
+            },
+            "airGapCapable": {
+              "type": "boolean"
             },
             "notes": {
               "type": "string",
@@ -478,6 +512,16 @@
           "items": {
             "$ref": "#/$defs/runtimeServiceDependency"
           }
+        },
+        "requiredCapabilities": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/capabilityId" }
+        },
+        "optionalCapabilities": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/capabilityId" }
         }
       }
     },
@@ -593,11 +637,19 @@
             "github-release",
             "docker-compose",
             "git-source",
-            "mcpb"
+            "mcpb",
+            "helm-oci",
+            "cargo",
+            "maven",
+            "opentofu-module"
           ]
         },
         "identifier": {
           "$ref": "#/$defs/nonEmptyString"
+        },
+        "purl": {
+          "type": "string",
+          "pattern": "^pkg:[a-z0-9.+-]+/.+$"
         },
         "version": {
           "oneOf": [
@@ -641,6 +693,12 @@
         "provenance": {
           "type": "string",
           "maxLength": 300
+        },
+        "sbomUrl": {
+          "$ref": "#/$defs/httpsUrl"
+        },
+        "sigstoreBundleUrl": {
+          "$ref": "#/$defs/httpsUrl"
         },
         "notes": {
           "type": "string",
@@ -721,9 +779,14 @@
         "type": {
           "enum": [
             "openapi",
+            "asyncapi",
+            "graphql",
+            "grpc-proto",
             "oidc-discovery",
             "mcp",
+            "mcp-server-json",
             "a2a",
+            "a2a-agent-card",
             "json-schema",
             "public-api-manifest",
             "css-tokens",
@@ -908,6 +971,29 @@
               "type": "array",
               "items": {
                 "$ref": "#/$defs/nonEmptyString"
+              }
+            },
+            "securityPosture": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "auditStatus": { "enum": ["verified", "none", "unknown"] },
+                "slsaLevel": { "type": "integer", "minimum": 0, "maximum": 3 },
+                "sbomFormat": { "enum": ["spdx", "cyclonedx", null] },
+                "audits": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": ["auditor", "date", "reportUrl"],
+                    "properties": {
+                      "auditor": { "$ref": "#/$defs/nonEmptyString" },
+                      "date": { "$ref": "#/$defs/isoDate" },
+                      "auditedVersion": { "$ref": "#/$defs/semver" },
+                      "reportUrl": { "$ref": "#/$defs/httpsUrl" }
+                    }
+                  }
+                }
               }
             }
           }

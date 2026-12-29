@@ -15,6 +15,7 @@ Single consolidated ledger of durable architectural decisions for **KronRegistry
 | [ADR-0009](#adr-0009) | Federated Static Registries, Namespace Ownership, and Automated Verification | Accepted | 2026-12-27 |
 | [ADR-0010](#adr-0010) | Adoption Gate, Static-First Web Portal, Stateless Read-Only API, and Release Monitor | Accepted | 2026-12-27 |
 | [ADR-0011](#adr-0011) | Zero-Dependency Programmatic ESM SDK, Unified CLI, and OIDC Multi-Channel Publishing | Accepted | 2026-12-28 |
+| [ADR-0012](#adr-0012) | Static Typed Knowledge Graph, Capability-Constraint Composition, Wiring Protocol Verification, and Reproducible PURL Lockfiles | Accepted | 2026-12-29 |
 
 ---
 
@@ -186,3 +187,22 @@ Single consolidated ledger of durable architectural decisions for **KronRegistry
 **Alternatives considered:** Long-lived classic npm tokens (rejected: deprecated/restricted by npm and unnecessary security risk); publishing only a container image without an npm SDK/CLI (rejected: higher friction for Node.js/TypeScript developers and `npx`-based MCP clients).
 
 **Consequences:** Consumers gain zero-install `npx` tooling and typed programmatic access with verifiable Sigstore provenance (`search.sigstore.dev`) and zero static npm credentials in GitHub Secrets.
+
+---
+
+<a id="adr-0012"></a>
+## ADR-0012: Static Typed Knowledge Graph, Capability-Constraint Composition, Wiring Protocol Verification, and Reproducible PURL Lockfiles
+
+- **Status:** Accepted · **Date:** 2026-12-29 · **Owners:** KronRegistry Maintainers
+
+**Context:** Agents need relational discovery (substitutability, standards, artifacts, blueprint membership), functional capability-driven stack synthesis, wiring protocol checks during slot swaps, and reproducible lockfiles pinning versions, ECMA-427 PURLs, and SHA-256/512 digests—without introducing a graph database or coupling KronRegistry to infrastructure execution engines.
+
+**Decision:**
+1. Deterministically generate a static typed Knowledge Graph projection (`registry/v1/graph.json`, `schemas/v1/graph.schema.json`) capturing 10 relation types (`PROVIDES_CAPABILITY`, `REQUIRES_CAPABILITY`, `DEPENDS_ON`, `COMPATIBLE_WITH`, `INCOMPATIBLE_WITH`, `CAN_SUBSTITUTE`, `INTEGRATES_WITH`, `IMPLEMENTS_STANDARD`, `DISTRIBUTES_ARTIFACT`, `BELONGS_TO_BLUEPRINT`) with explicit epistemic provenance (`declared | verified | inferred | unknown`).
+2. Add capability-constraint composition (`src/application/capability-solver.mjs`, MCP `resolve_capabilities`, CLI `kronregistry compose`) backed by provider-neutral Evidence-Based Ranking.
+3. Enrich blueprint evaluation with `compatibleSubstitutes[]` and wiring protocol verification (`WIRING_PROTOCOL_MISMATCH` warning by default, hard conflict under `strictWiring: true`).
+4. Introduce a read-only reproducible composition lockfile contract (`schemas/v1/lockfile.schema.json`, `src/application/lockfile.mjs`) emitting ECMA-427 PURLs, verified digests (or explicit `"unknown"` / `"unverified-for-resolved-version"` status), and a deterministic SHA-256 `integrity` hash—strictly separating planning from external provisioning.
+
+**Alternatives considered:** Hosting Neo4j/Memgraph/FalkorDB for component relations (rejected: benchmark proved static JSON is ~52 KB today and sharded static adjacency scales to 1M nodes in 0.004 ms p50 at $0 DB cost); bundling execution hooks inside KronRegistry (rejected: violates read-only discovery boundary).
+
+**Consequences:** Full relational discovery, wiring safety, and reproducible lockfiles operate 100% offline/statically with zero runtime dependencies and zero database infrastructure.

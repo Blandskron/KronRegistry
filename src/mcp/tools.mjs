@@ -1,5 +1,7 @@
 import { evaluateBlueprint } from '../application/blueprint-resolver.mjs';
+import { resolveByCapabilities } from '../application/capability-solver.mjs';
 import { projectComponentView, VALID_COMPONENT_VIEWS } from '../application/component-view.mjs';
+import { generateLockfile } from '../application/lockfile.mjs';
 import { querySearchIndex } from '../application/query-engine.mjs';
 import { parseComponentRequest, resolveComponentStack } from '../application/resolver.mjs';
 import { validateJsonSchema } from '../schema/validator.mjs';
@@ -229,6 +231,10 @@ export function createMcpToolDefinitions(dataSource) {
             type: 'boolean',
             description: 'Treat non-installable/in-development components as hard conflicts.',
           },
+          includeLockfile: {
+            type: 'boolean',
+            description: 'Include a deterministic PURL/SHA-256 composition lockfile in the result.',
+          },
         },
       },
       outputSchema: {
@@ -238,6 +244,7 @@ export function createMcpToolDefinitions(dataSource) {
           schemaVersion: { type: 'string' },
           ok: { type: 'boolean' },
           installOrder: { type: 'array', items: { type: 'object' } },
+          lockfile: { type: 'object' },
           conflicts: { type: 'array', items: { type: 'object' } },
           warnings: { type: 'array', items: { type: 'object' } },
         },
@@ -252,10 +259,17 @@ export function createMcpToolDefinitions(dataSource) {
               )
             : await dataSource.getAllManifestRecords();
 
-        return resolveComponentStack(manifestRecords, args.components, {
+        const plan = resolveComponentStack(manifestRecords, args.components, {
           includeOptional,
           strictInstallable: args.strictInstallable === true,
         });
+        if (args.includeLockfile === true) {
+          return {
+            ...plan,
+            lockfile: generateLockfile(plan, manifestRecords, { kind: 'stack' }),
+          };
+        }
+        return plan;
       },
     },
     {
@@ -280,6 +294,14 @@ export function createMcpToolDefinitions(dataSource) {
             type: 'boolean',
             description: 'Enforce installable bindings (defaults to true).',
           },
+          strictWiring: {
+            type: 'boolean',
+            description: 'Treat wiring protocol mismatches as conflicts instead of warnings.',
+          },
+          includeLockfile: {
+            type: 'boolean',
+            description: 'Include a deterministic PURL/SHA-256 composition lockfile in evaluation output.',
+          },
           slotOverrides: {
             type: 'object',
             additionalProperties: { type: 'string', minLength: 1 },
@@ -296,6 +318,7 @@ export function createMcpToolDefinitions(dataSource) {
           ok: { type: 'boolean' },
           blueprintId: { type: 'string' },
           slotBindings: { type: 'array', items: { type: 'object' } },
+          lockfile: { type: 'object' },
         },
       },
       async execute(args) {
@@ -339,7 +362,85 @@ export function createMcpToolDefinitions(dataSource) {
         return evaluateBlueprint(bpRecord, manifestRecords, {
           includeOptional,
           strictInstallable: args.strictInstallable !== false,
+          strictWiring: args.strictWiring === true,
+          includeLockfile: args.includeLockfile === true,
           slotOverrides,
+        });
+      },
+    },
+    {
+      name: 'resolve_capabilities',
+      description:
+        'Synthesize a verified, provider-neutral component stack and reproducible PURL/SHA-256 lockfile directly from functional capability requirements and technical constraints. Read-only.',
+      annotations,
+      inputSchema: {
+        type: 'object',
+        additionalProperties: false,
+        required: ['capabilities'],
+        properties: {
+          capabilities: {
+            type: 'array',
+            minItems: 1,
+            items: { type: 'string', minLength: 1 },
+            description: 'Required functional capability IDs (e.g., ["identity.oidc.provider", "rag.retrieval.hybrid"]).',
+          },
+          license: { type: 'string', description: 'SPDX license constraint (e.g., Apache-2.0).' },
+          platform: { type: 'string', description: 'Target platform constraint (e.g., linux/arm64).' },
+          protocol: { type: 'string', description: 'Required protocol filter.' },
+          runtime: { type: 'string', description: 'Required runtime filter.' },
+          installable: { type: 'boolean', description: 'Require installable releases (defaults to true).' },
+          hasDigest: { type: 'boolean', description: 'Require verified cryptographic artifact digest.' },
+          externalAudit: { type: 'boolean', description: 'Require verified independent external security audit.' },
+          maxMemoryMb: { type: 'integer', minimum: 1, description: 'Maximum recommended memory in MB.' },
+          includeLockfile: { type: 'boolean', description: 'Include deterministic PURL/SHA-256 lockfile (defaults to true).' },
+        },
+      },
+      outputSchema: {
+        type: 'object',
+        required: ['schemaVersion', 'ok', 'requiredCapabilities', 'slotPlan', 'resolution', 'conflicts'],
+        properties: {
+          schemaVersion: { type: 'string' },
+          ok: { type: 'boolean' },
+          requiredCapabilities: { type: 'array', items: { type: 'string' } },
+          slotPlan: { type: 'array', items: { type: 'object' } },
+          resolution: { type: 'object' },
+          lockfile: { type: 'object' },
+          conflicts: { type: 'array', items: { type: 'object' } },
+        },
+      },
+      async execute(args) {
+        const searchIndex = await dataSource.getSearchIndex();
+        const candidateIds = new Set();
+        for (const capId of args.capabilities) {
+          const hits = querySearchIndex(searchIndex, {
+            capability: capId,
+            installable: args.installable !== false,
+            ...(args.license ? { license: args.license } : {}),
+            ...(args.platform ? { platform: args.platform } : {}),
+            ...(args.protocol ? { protocol: args.protocol } : {}),
+            ...(args.runtime ? { runtime: args.runtime } : {}),
+            ...(typeof args.hasDigest === 'boolean' ? { hasDigest: args.hasDigest } : {}),
+            ...(typeof args.externalAudit === 'boolean' ? { externalAudit: args.externalAudit } : {}),
+          }).matches;
+          for (const m of hits.slice(0, 5)) candidateIds.add(m.id);
+        }
+
+        const manifestRecords =
+          typeof dataSource.getManifestRecordsForIds === 'function'
+            ? await dataSource.getManifestRecordsForIds([...candidateIds], { includeOptional: false })
+            : await dataSource.getAllManifestRecords();
+
+        return resolveByCapabilities(manifestRecords, searchIndex, args.capabilities, {
+          installable: args.installable !== false,
+          strictInstallable: args.installable !== false,
+          license: args.license,
+          platform: args.platform,
+          protocol: args.protocol,
+          runtime: args.runtime,
+          hasDigest: args.hasDigest,
+          externalAudit: args.externalAudit,
+          maxMemoryMb: args.maxMemoryMb,
+          includeLockfile: args.includeLockfile !== false,
         });
       },
     },

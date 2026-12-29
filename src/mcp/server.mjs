@@ -39,6 +39,13 @@ const STATIC_RESOURCES = Object.freeze([
     description: 'Canonical categories, functional capability IDs, and controlled search aliases.',
     mimeType: 'application/json',
   },
+  {
+    uri: 'kronregistry://graph',
+    name: 'knowledge-graph',
+    title: 'KronRegistry Static Typed Knowledge Graph',
+    description: 'Deterministic typed relations across components, capabilities, standards, artifacts, and blueprints.',
+    mimeType: 'application/json',
+  },
 ]);
 
 const RESOURCE_TEMPLATES = Object.freeze([
@@ -145,6 +152,8 @@ export function createMcpServer({ dataSource, serverInfo }) {
           payload = await dataSource.getBlueprintsIndex();
         } else if (uri === 'kronregistry://taxonomy') {
           payload = await dataSource.getTaxonomy();
+        } else if (uri === 'kronregistry://graph' && typeof dataSource.getKnowledgeGraph === 'function') {
+          payload = await dataSource.getKnowledgeGraph();
         } else if (uri.startsWith('kronregistry://components/')) {
           const compId = uri.slice('kronregistry://components/'.length);
           if (!REVERSE_DNS_ID_REGEX.test(compId)) {

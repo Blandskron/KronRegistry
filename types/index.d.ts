@@ -120,6 +120,34 @@ export interface StackResolverOptions {
 
 export interface BlueprintEvaluationOptions extends StackResolverOptions {
   slotOverrides?: Record<string, string>;
+  strictWiring?: boolean;
+  includeLockfile?: boolean;
+}
+
+export interface CompositionLockfile {
+  schemaVersion: string;
+  lockfileVersion: string;
+  source: {
+    kind: 'stack' | 'blueprint' | 'capabilities';
+    blueprintId: string | null;
+    blueprintVersion: string | null;
+  };
+  integrity: string;
+  commonContainerPlatforms: string[];
+  components: Array<{
+    id: string;
+    version: string | null;
+    lifecycle: string;
+    installable: boolean;
+    license: string | null;
+    registryType: string | null;
+    identifier: string | null;
+    purl: string | null;
+    digest: string | null;
+    digestStatus: 'verified' | 'unknown' | 'unverified-for-resolved-version';
+    installCommand: string | null;
+    verifiedAt: string | null;
+  }>;
 }
 
 export interface ResolutionPlan {
@@ -243,6 +271,33 @@ export function getComponent(
 ): Promise<Record<string, unknown> | null>;
 export function listCapabilities(options?: RootDirOption): Promise<Record<string, unknown>>;
 export function listBlueprints(options?: RootDirOption): Promise<Record<string, unknown>>;
+export function getKnowledgeGraph(options?: RootDirOption): Promise<Record<string, unknown>>;
+export function buildPackageUrl(pkg: Record<string, unknown>, resolvedVersion?: string | null): string | null;
+export function generateKnowledgeGraphProjection(
+  manifestRecords: Array<Record<string, unknown>>,
+  blueprintRecords: Array<Record<string, unknown>>,
+  metadata?: RegistryMetadata,
+): Record<string, unknown>;
+export function generateLockfile(
+  resolutionPlan: ResolutionPlan,
+  manifestRecords: Array<Record<string, unknown>>,
+  sourceMeta?: { kind?: 'stack' | 'blueprint' | 'capabilities'; blueprintId?: string | null; blueprintVersion?: string | null },
+): CompositionLockfile;
+export function resolveByCapabilities(
+  manifestRecords: Array<Record<string, unknown>>,
+  searchIndex: Record<string, unknown>,
+  requiredCapabilities: string[],
+  options?: Record<string, unknown>,
+): Record<string, unknown>;
+export function resolveRegistryCapabilities(
+  rootDir: string,
+  requiredCapabilities: string[],
+  options?: Record<string, unknown>,
+): Promise<Record<string, unknown>>;
+export function resolveCapabilities(
+  requiredCapabilities: string[],
+  options?: Record<string, unknown>,
+): Promise<Record<string, unknown>>;
 
 export function parseComponentRequest(raw: string): { id: string; constraint: string | null };
 export function resolveComponentStack(

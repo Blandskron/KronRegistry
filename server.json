@@ -47,7 +47,8 @@
         "get_component",
         "list_capabilities",
         "resolve_stack",
-        "list_blueprints"
+        "list_blueprints",
+        "resolve_capabilities"
       ]
     }
   }
