@@ -14,3 +14,5 @@ Thumbs.db
 # Temporary test outputs
 .tmp/
 coverage/
+__pycache__/
+*.pyc

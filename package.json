@@ -97,6 +97,8 @@
     "mirror": "node scripts/mirror.mjs",
     "osv:audit": "node scripts/osv-audit.mjs",
     "bench": "node scripts/bench.mjs",
+    "conformance": "node scripts/conformance.mjs",
+    "scaffold": "node scripts/scaffold.mjs",
     "freshness": "node scripts/freshness-report.mjs",
     "upstream": "node scripts/check-upstream.mjs",
     "verify:submission": "node scripts/verify-submission.mjs",

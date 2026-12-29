@@ -16,6 +16,8 @@ const IN_PROCESS_COMMANDS = Object.freeze({
   mirror: async (args) => (await import('./mirror.mjs')).runMirrorCli(args),
   'osv-audit': async (args) => (await import('./osv-audit.mjs')).runOsvAuditCli(args),
   bench: async (args) => (await import('./bench.mjs')).runBenchCli(args),
+  conformance: async (args) => (await import('./conformance.mjs')).runConformanceCli(args),
+  scaffold: async (args) => (await import('./scaffold.mjs')).runScaffoldCli(args),
 });
 
 const SUBCOMMANDS = Object.freeze({
@@ -52,6 +54,8 @@ Commands:
   mirror      Mirror a verified federated catalog into an air-gapped static directory
   osv-audit   Run read-only advisory OSV.dev vulnerability audit across catalog PURLs
   bench       Run reproducible live + synthetic scale performance benchmarks
+  conformance Run Open Registry Specification v1.0 conformance suite (local or HTTPS)
+  scaffold    Generate an honest provisional manifest draft from GitHub repository metadata
   validate    Validate schemas, manifests, blueprints, skills, and projection parity
   freshness   Audit verification freshness across components and blueprints
   upstream    Run advisory read-only upstream release drift check

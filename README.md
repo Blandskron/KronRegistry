@@ -101,7 +101,7 @@ Full TypeScript declarations (`types/index.d.ts`) are bundled automatically. Sub
 docker run -i --rm ghcr.io/blandskron/kronregistry:1.2.0
 ```
 
-Exposes five strictly read-only, idempotent MCP tools: `search_components`, `get_component`, `list_capabilities`, `resolve_stack`, and `list_blueprints`.
+Exposes six strictly read-only, idempotent MCP tools (`search_components`, `get_component`, `list_capabilities`, `resolve_stack`, `list_blueprints`, `resolve_capabilities`) and `kronregistry://` MCP resources/templates.
 
 ---
 
@@ -183,13 +183,16 @@ npm run blueprint -- cl.blandskron/authenticated-rag-service --json
 npm run mcp
 npm run api
 
-# Verify a submission, run freshness/URL audit, upstream monitor, or federation example
+# Verify a submission, run freshness/URL audit, upstream monitor, OSV audit, federation, conformance, or benchmarks
 npm run verify:submission -- catalog/v1/components/cl.blandskron/kroniam/manifest.json --json
 npm run freshness -- --markdown
 npm run upstream -- --markdown
+npm run osv:audit -- --markdown
 npm run federate -- examples/federation.example.json --json
+npm run conformance
+npm run bench
 
-# Run full quality gate (strict validate + 64 tests + static HTTP smoke)
+# Run full quality gate (strict validate + test suite + static HTTP smoke)
 npm run quality
 ```
 
@@ -199,11 +202,12 @@ npm run quality
 
 | Document | Purpose |
 |---|---|
+| [Open Registry Specification v1.0](https://github.com/Blandskron/KronRegistry/blob/main/docs/SPECIFICATION.md) | Vendor-neutral RFC-2119 specification and Core/Security/Composition conformance levels for independent registries |
 | [Architecture](https://github.com/Blandskron/KronRegistry/blob/main/docs/ARCHITECTURE.md) | Static JSON + GitHub Pages design, standards alignment, SOLID modules, URL contracts, and independence boundaries |
 | [Manifest & Blueprint Specification v1](https://github.com/Blandskron/KronRegistry/blob/main/docs/MANIFEST_SPEC.md) | Normative component manifest & capability-slot blueprint contracts, semantic rules, versioning honesty, freshness, and extension slots |
-| [Agent, MCP & Interoperability Guide](https://github.com/Blandskron/KronRegistry/blob/main/docs/AGENT_GUIDE.md) | Discovery workflow, read-only MCP server setup, portable Agent Skills, OWASP guardrails, and external orchestrator read-only HTTP contract |
-| [Governance, Federation & Operations](https://github.com/Blandskron/KronRegistry/blob/main/docs/GOVERNANCE.md) | Trust tiers, namespace ownership, OSI SPDX allowlist, multi-registry federation, hosting cost envelope, OpenAPI HTTP API, and scheduled workflows |
-| [Architectural Decisions (ADRs)](https://github.com/Blandskron/KronRegistry/blob/main/docs/DECISIONS.md) | Single consolidated record of technical decisions (ADR-0001 through ADR-0011) |
+| [Agent, MCP & Interoperability Guide](https://github.com/Blandskron/KronRegistry/blob/main/docs/AGENT_GUIDE.md) | Discovery workflow, 1-step IDE/agent MCP setup, portable Agent Skills, Python/Go stdlib clients, and OWASP guardrails |
+| [Governance, Federation & Operations](https://github.com/Blandskron/KronRegistry/blob/main/docs/GOVERNANCE.md) | Trust Ladder L0–L3, namespace ownership, OSI SPDX allowlist, TUF-lite federation, OSV auditing, and hosting posture |
+| [Architectural Decisions (ADRs)](https://github.com/Blandskron/KronRegistry/blob/main/docs/DECISIONS.md) | Single consolidated record of technical decisions (ADR-0001 through ADR-0013) |
 | [Roadmap](https://github.com/Blandskron/KronRegistry/blob/main/ROADMAP.md) | Unified roadmap covering completed baselines, Track A/B operations, and Track C adoption gates |
 | [Contributing](https://github.com/Blandskron/KronRegistry/blob/main/CONTRIBUTING.md) | How to add or update first-party and third-party components |
 | [Security](https://github.com/Blandskron/KronRegistry/blob/main/SECURITY.md) | Vulnerability reporting, trust boundaries, and manifest verification rules |

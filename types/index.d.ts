@@ -259,6 +259,38 @@ export function queryStaticShards(
   shardsDir: string,
   query?: Record<string, unknown>,
 ): Promise<{ shardsRead: number; total: number; results: Array<Record<string, unknown>> }>;
+export function runConformanceSuite(
+  schemaRootDir: string,
+  target: { rootDir?: string; url?: string },
+  options?: { fetch?: typeof fetch; timeoutMs?: number; publicKeyPem?: string },
+): Promise<{
+  schemaVersion: string;
+  specVersion: string;
+  mode: 'local' | 'remote';
+  target: string;
+  passed: boolean;
+  conformanceLevel: 'full' | 'security' | 'core' | 'non-conformant';
+  summary: { total: number; passed: number; failed: number };
+  checks: Array<{ id: string; tier: string; passed: boolean; message: string }>;
+}>;
+export function scaffoldManifestFromGitHub(
+  repoInput: string,
+  options?: {
+    fetch?: typeof fetch;
+    timeoutMs?: number;
+    githubToken?: string | null;
+    verifiedAt?: string;
+    category?: string;
+    namespace?: string;
+    componentType?: string;
+  },
+): Promise<{
+  suggestedPath: string;
+  licenseDetected: string | null;
+  licenseApproved: boolean;
+  todos: string[];
+  manifest: Record<string, unknown>;
+}>;
 
 export function createRegistryPaths(rootDir: string): Readonly<Record<string, string>>;
 export function projectComponentView(

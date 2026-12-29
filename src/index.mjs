@@ -7,6 +7,7 @@ import {
   resolveRegistryCapabilities,
 } from './application/capability-solver.mjs';
 import { projectComponentView } from './application/component-view.mjs';
+import { runConformanceSuite } from './application/conformance.mjs';
 import { loadFederatedCatalog } from './application/federation.mjs';
 import { auditCatalogFreshness } from './application/freshness-auditor.mjs';
 import { generateKnowledgeGraphProjection } from './application/knowledge-graph.mjs';
@@ -24,6 +25,7 @@ import { buildRegistryProjections, loadCanonicalCatalog } from './application/re
 import { validateRegistry } from './application/registry-validator.mjs';
 import { checkUpstreamReleases } from './application/release-monitor.mjs';
 import { parseComponentRequest, resolveComponentStack, resolveRegistryStack } from './application/resolver.mjs';
+import { scaffoldManifestFromGitHub } from './application/scaffolder.mjs';
 import {
   SHARDING_AUTO_THRESHOLD,
   buildStaticShards,
@@ -172,6 +174,8 @@ export {
   resolveRegistryBlueprint,
   resolveRegistryCapabilities,
   resolveRegistryStack,
+  runConformanceSuite,
+  scaffoldManifestFromGitHub,
   scanIndirectPromptInjection,
   searchRegistry,
   signSnapshot,

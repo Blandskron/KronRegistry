@@ -49,8 +49,18 @@ Every tool declares `annotations: { readOnlyHint: true, destructiveHint: false, 
 | `search_components` | Multi-facet search over `search-index.json` | `q`, `category`, `capability`, `lifecycle`, `license`, `protocol`, `runtime`, `distribution`, `platform`, `installable`, `standalone`, `limit` |
 | `get_component` | Fetch component manifest with progressive token-saving views | `id` (`<namespace>/<name>`), `view` (`"compact" \| "install" \| "security" \| "full"`) |
 | `list_capabilities` | List active (or all taxonomy) functional capability IDs | `domain`, `includeUnused`, `view` (`"compact" \| "full"`) |
-| `resolve_stack` | Transitive dependency, SemVer range, platform & conflict resolution | `components[]`, `includeOptional`, `strictInstallable` |
-| `list_blueprints` | List blueprints or evaluate one with optional slot substitution | `blueprintId`, `includeOptional`, `strictInstallable`, `slotOverrides` |
+| `resolve_stack` | Transitive dependency, SemVer range, platform & conflict resolution | `components[]`, `includeOptional`, `strictInstallable`, `includeLockfile` |
+| `list_blueprints` | List blueprints or evaluate one with optional slot substitution & wiring verification | `blueprintId`, `includeOptional`, `strictInstallable`, `strictWiring`, `includeLockfile`, `slotOverrides` |
+| `resolve_capabilities` | Synthesize a provider-neutral stack & PURL lockfile from functional capabilities | `capabilities[]`, `license`, `platform`, `protocol`, `runtime`, `maxMemoryMb`, `hasDigest`, `externalAudit`, `includeLockfile` |
+
+### Exposed MCP Resources & Templates (`resources/list`, `resources/read`)
+
+- `kronregistry://discovery` — RFC 8615 static discovery document.
+- `kronregistry://index` — Compact catalog index.
+- `kronregistry://blueprints` — Application blueprints index.
+- `kronregistry://taxonomy` — Controlled capability & category taxonomy.
+- `kronregistry://graph` — Static typed Knowledge Graph (`registry/v1/graph.json`).
+- `kronregistry://components/{namespace}/{name}` & `kronregistry://blueprints/{namespace}/{name}` — Direct canonical manifest/blueprint reads.
 
 ### Programmatic ESM SDK & Unified CLI (`@blandskron/kronregistry`)
 
@@ -64,12 +74,26 @@ Node.js >= 24 and TypeScript applications can consume the packaged verified cata
 | `listCapabilities(options?)` | _(static `registry/v1/capabilities.json`)_ | Inverted capability-to-component lookup |
 | `listBlueprints(options?)` | `kronregistry blueprint --list --json` | All reusable capability-slot application blueprints |
 | `resolveStack(requests, options?)` | `kronregistry resolve <id...> --json` | Transitive dependency, SemVer range & platform resolution |
-| `resolveBlueprint(id, options?)` | `kronregistry blueprint <id> [--bind slot=id] --json` | Evaluate blueprint with optional third-party slot swaps |
+| `resolveBlueprint(id, options?)` | `kronregistry blueprint <id> [--bind slot=id] [--lock] --json` | Evaluate blueprint with optional third-party slot swaps & lockfile |
+| `resolveCapabilities(caps, options?)` | `kronregistry compose -c <cap> [--lock] --json` | Synthesize a provider-neutral architecture directly from capability requirements |
+| `runConformanceSuite`, `scaffoldManifestFromGitHub`, `mirrorFederatedCatalog`, `auditCatalogOsv` | `kronregistry <conformance\|scaffold\|mirror\|osv-audit\|bench>` | Open-spec conformance kit, GitHub manifest scaffolder, air-gapped mirror, OSV audit & benchmarks |
 | `loadFederatedCatalog`, `validateRegistry`, `auditCatalogFreshness`, `checkUpstreamReleases` | `kronregistry <federate\|validate\|freshness\|upstream\|verify\|mcp\|api>` | Federation, strict validation, freshness/upstream audits, and servers |
 
-### Client Configuration Examples (Claude Code / Cursor / Generic MCP)
+### 1-Step IDE & Agent Setup (Claude Code, Codex, Gemini CLI, Cursor, VS Code)
 
-**Zero-install via `npx` (recommended):**
+**Claude Code (`claude mcp add`):**
+
+```bash
+claude mcp add --transport stdio kronregistry -- npx -y -p @blandskron/kronregistry kronregistry-mcp
+```
+
+**OpenAI Codex CLI (`codex mcp add` or `~/.codex/config.toml`):**
+
+```bash
+codex mcp add kronregistry -- npx -y -p @blandskron/kronregistry kronregistry-mcp
+```
+
+**Gemini CLI (`~/.gemini/settings.json`):**
 
 ```json
 {
@@ -81,6 +105,39 @@ Node.js >= 24 and TypeScript applications can consume the packaged verified cata
   }
 }
 ```
+
+**VS Code (`.vscode/mcp.json`):**
+
+```json
+{
+  "servers": {
+    "kronregistry": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "-p", "@blandskron/kronregistry", "kronregistry-mcp"]
+    }
+  }
+}
+```
+
+**Cursor (`.cursor/mcp.json`):**
+
+```json
+{
+  "mcpServers": {
+    "kronregistry": {
+      "command": "npx",
+      "args": ["-y", "-p", "@blandskron/kronregistry", "kronregistry-mcp"]
+    }
+  }
+}
+```
+
+### Multi-Language Zero-Dependency Clients & Open Specification
+
+- **Open Standard Specification:** [`docs/SPECIFICATION.md`](SPECIFICATION.md) (verify any third-party registry via `kronregistry conformance`).
+- **Python 3 stdlib client (0 pip deps):** [`sdks/python/kronregistry_client.py`](../sdks/python/kronregistry_client.py).
+- **Go 1.22+ stdlib client (0 external modules):** [`sdks/go/kronregistry.go`](../sdks/go/kronregistry.go).
 
 **Local checkout targeting live static HTTPS mirror:**
 
@@ -135,7 +192,7 @@ Four portable [Agent Skills](https://agentskills.io) under `skills/` (with on-de
 - **Pin immutable SemVer versions:** Prefer exact versions (`1.1.0`, `0.3.0`, `1.0.4`, `0.1.0-alpha.1`) over mutable `latest` tags.
 - **Respect freshness:** Check `governance.validation.verifiedAt`; if older than 90 days, re-verify the upstream repository directly.
 - **Automated OWASP controls in KronRegistry:**
-  - All 5 MCP tools perform zero writes and zero shell execution (`tests/mcp-server.test.mjs`).
+  - All 6 MCP tools perform zero writes and zero shell execution (`tests/mcp-server.test.mjs`).
   - `createRemoteDataSource` allows only `https://` (or loopback in tests), blocks `..` traversal, and pins every fetch inside `baseUrl`.
   - `src/domain/skill-validator.mjs` enforces explicit `allowed-tools` (rejecting `*`), `<= 500` lines, directory-name parity, and rejects remote script execution (`curl | sh`, `wget | bash`, `iex (irm ...)`).
 

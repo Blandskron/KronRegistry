@@ -8,6 +8,12 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) an
 
 ### Added
 
+- **Milestone M6 (`v1.8.0` prep) — Open Standard Specification, Conformance Test Kit, Manifest Scaffolder, Multi-Language Stdlib Clients & 12-Scenario Validation Lab:**
+  - Published vendor-neutral RFC-2119 [`docs/SPECIFICATION.md`](docs/SPECIFICATION.md) defining Core, Security, and Composition conformance levels for independent KronRegistry-compatible static registries.
+  - Added automated Conformance Test Kit (`src/application/conformance.mjs`, `scripts/conformance.mjs`, `kronregistry conformance --root <dir> | --url <https-url>`) verifying static discovery, JSON Schemas, ID parity, SPDX allowlist, security linting, TUF-lite `snapshot.json`/Ed25519 signatures, revocations, blueprints, and Knowledge Graph compliance.
+  - Added honest read-only GitHub manifest scaffolder (`src/application/scaffolder.mjs`, `scripts/scaffold.mjs`, `kronregistry scaffold --from-github <owner/repo>`) that populates only verifiable GitHub metadata and marks unverified fields explicitly as provisional TODOs.
+  - Added zero-dependency read-only Python 3 (`sdks/python/kronregistry_client.py`) and Go 1.22+ (`sdks/go/kronregistry.go`) clients with TUF-lite snapshot SHA-256 verification.
+  - Added 1-step MCP setup instructions for Claude Code, OpenAI Codex CLI, Gemini CLI, VS Code, and Cursor in [`docs/AGENT_GUIDE.md`](docs/AGENT_GUIDE.md), plus an automated 12-scenario Kron + external validation lab (`tests/ecosystem-validation.test.mjs`).
 - **Milestone M5 (`v1.7.0` prep) — Schema Memoization, Tier 1 Static Sharding, Reproducible Benchmarks & Web Explorer v2:**
   - Memoized compiled `RegExp` patterns inside `src/schema/validator.mjs` (`MAX_REGEX_CACHE_SIZE = 2048`) to eliminate redundant regex recompilation across schemas and large catalogs.
   - Added Tier 1 Static Sharding compiler & selective shard query client (`src/application/shard-builder.mjs`, `buildStaticShards`, `queryStaticShards`, `SHARDING_AUTO_THRESHOLD = 500`, opt-in `--shards` on `scripts/build.mjs`) producing deterministic inverted capability/category shards, paginated directories, and sparse graph adjacency.
