@@ -13,6 +13,8 @@ function parseArgs(argv) {
   let listMode = false;
   let includeOptional = false;
   let strictInstallable = true;
+  let strictWiring = false;
+  let includeLockfile = false;
   let jsonMode = false;
   let help = false;
   const slotOverrides = {};
@@ -29,6 +31,8 @@ function parseArgs(argv) {
     else if (arg === '--list') listMode = true;
     else if (arg === '--include-optional') includeOptional = true;
     else if (arg === '--allow-unreleased') strictInstallable = false;
+    else if (arg === '--strict-wiring') strictWiring = true;
+    else if (arg === '--lock') includeLockfile = true;
     else if (arg === '--json') jsonMode = true;
     else if (arg === '--bind') {
       const expr = next();
@@ -52,6 +56,8 @@ function parseArgs(argv) {
     listMode,
     includeOptional,
     strictInstallable,
+    strictWiring,
+    includeLockfile,
     jsonMode,
     help,
     slotOverrides,
@@ -69,8 +75,8 @@ Options:
   --json                           Machine-readable JSON output`);
 }
 
-async function main() {
-  const args = parseArgs(process.argv.slice(2));
+export async function runBlueprintCli(argv) {
+  const args = parseArgs(argv);
   if (args.help) {
     printHelp();
     return;
@@ -95,6 +101,8 @@ async function main() {
   const evaluation = await resolveRegistryBlueprint(rootDir, args.blueprintId, {
     includeOptional: args.includeOptional,
     strictInstallable: args.strictInstallable,
+    strictWiring: args.strictWiring,
+    includeLockfile: args.includeLockfile,
     slotOverrides: args.slotOverrides,
   });
 
@@ -129,7 +137,10 @@ async function main() {
   }
 }
 
-main().catch((error) => {
-  console.error(`Blueprint evaluation failed: ${error.message}`);
-  process.exitCode = 1;
-});
+const isMain = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+if (isMain) {
+  runBlueprintCli(process.argv.slice(2)).catch((error) => {
+    console.error(`Blueprint evaluation failed: ${error.message}`);
+    process.exitCode = 1;
+  });
+}

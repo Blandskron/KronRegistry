@@ -52,6 +52,14 @@
         "platforms": { "$ref": "#/$defs/facetList" }
       }
     },
+    "synonyms": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "array",
+        "uniqueItems": true,
+        "items": { "$ref": "#/$defs/nonEmptyString" }
+      }
+    },
     "documents": {
       "type": "array",
       "items": {
@@ -146,6 +154,12 @@
         "validationLevel": {
           "enum": ["official", "community", "third-party"]
         },
+        "externalAudit": { "type": "boolean" },
+        "hasDigest": { "type": "boolean" },
+        "hasAdvisories": { "type": "boolean" },
+        "hasApiContract": { "type": "boolean" },
+        "evidenceCount": { "type": "integer", "minimum": 0 },
+        "verifiedAt": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
         "capabilities": {
           "type": "array",
           "minItems": 1,

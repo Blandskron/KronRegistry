@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "KronRegistry Read-Only HTTP API",
-    "version": "1.2.0",
+    "version": "1.3.0",
     "description": "Stateless, read-only HTTP API exposing KronRegistry component discovery, multi-facet search, transitive dependency resolution, capability-slot blueprint evaluation, and compatibility matrices while preserving 100% parity with static JSON contracts.",
     "license": {
       "name": "Apache-2.0",
@@ -88,9 +88,16 @@
           { "name": "runtime", "in": "query", "schema": { "type": "string" }, "description": "Runtime filter" },
           { "name": "distribution", "in": "query", "schema": { "type": "string" }, "description": "Distribution type filter" },
           { "name": "platform", "in": "query", "schema": { "type": "string" }, "description": "Platform filter" },
+          { "name": "validationStatus", "in": "query", "schema": { "type": "string" }, "description": "Validation status filter (verified, provisional, unverified, deprecated); also accepts alias 'validation'" },
+          { "name": "tag", "in": "query", "schema": { "type": "string" }, "description": "Tag filter (comma-separated, AND semantics)" },
+          { "name": "standard", "in": "query", "schema": { "type": "string" }, "description": "Standard filter (e.g., OpenAPI, OCI)" },
+          { "name": "componentType", "in": "query", "schema": { "type": "string" }, "description": "Component type filter (service, library, framework, cli, gateway, runtime, protocol-adapter, sdk)" },
+          { "name": "namespace", "in": "query", "schema": { "type": "string" }, "description": "Reverse-DNS namespace filter" },
           { "name": "installable", "in": "query", "schema": { "type": "boolean" }, "description": "Require installable true or false" },
           { "name": "standalone", "in": "query", "schema": { "type": "boolean" }, "description": "Filter by standalone capability" },
           { "name": "ecosystemIndependent", "in": "query", "schema": { "type": "boolean" }, "description": "Filter by ecosystem independence" },
+          { "name": "externalAudit", "in": "query", "schema": { "type": "boolean" }, "description": "Filter by verified independent external security audit" },
+          { "name": "hasDigest", "in": "query", "schema": { "type": "boolean" }, "description": "Filter by presence of verified cryptographic artifact digest" },
           { "name": "limit", "in": "query", "schema": { "type": "integer", "minimum": 1, "maximum": 100 }, "description": "Maximum results to return" }
         ],
         "responses": {
@@ -184,6 +191,22 @@
         }
       }
     },
+    "/api/v1/graph": {
+      "get": {
+        "operationId": "getKnowledgeGraph",
+        "summary": "Retrieve the deterministic static typed Knowledge Graph across components, capabilities, standards, artifacts, and blueprints",
+        "responses": {
+          "200": {
+            "description": "Knowledge graph conforming to graph.schema.json",
+            "content": {
+              "application/json": {
+                "schema": { "type": "object" }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/resolve": {
       "get": {
         "operationId": "resolveComponentStack",
@@ -238,7 +261,10 @@
           { "name": "name", "in": "path", "required": true, "schema": { "type": "string" } },
           { "name": "evaluate", "in": "query", "schema": { "type": "boolean" }, "description": "When true, evaluates slot bindings and resolves dependencies" },
           { "name": "includeOptional", "in": "query", "schema": { "type": "boolean" }, "description": "Include optional slots during evaluation" },
-          { "name": "bind", "in": "query", "schema": { "type": "string" }, "description": "Comma-separated slotId=componentId[@range] overrides" }
+          { "name": "strictInstallable", "in": "query", "schema": { "type": "boolean" }, "description": "Treat non-installable bindings as conflicts (defaults to true)" },
+          { "name": "strictWiring", "in": "query", "schema": { "type": "boolean" }, "description": "Treat wiring protocol mismatches as hard conflicts instead of warnings" },
+          { "name": "lockfile", "in": "query", "schema": { "type": "boolean" }, "description": "Include deterministic PURL/SHA-256 lockfile in evaluation output" },
+          { "name": "bind", "in": "query", "schema": { "type": "string" }, "description": "Comma-separated or repeated slotId=componentId[@range] overrides (supports comma-bearing PEP 440 ranges)" }
         ],
         "responses": {
           "200": {

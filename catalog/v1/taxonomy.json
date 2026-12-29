@@ -1,8 +1,8 @@
 {
   "$schema": "../../schemas/v1/taxonomy.schema.json",
   "schemaVersion": "1.0.0",
-  "taxonomyVersion": "1.4.0",
-  "updatedAt": "2026-12-28",
+  "taxonomyVersion": "1.6.0",
+  "updatedAt": "2026-12-29",
   "categories": [
     {
       "id": "identity-access",
@@ -60,85 +60,99 @@
       "id": "identity.oidc.provider",
       "domain": "identity-access",
       "title": "OpenID Connect Provider",
-      "description": "Issues standards-compliant OpenID Connect ID tokens with discovery metadata and JWKS key rotation."
+      "description": "Issues standards-compliant OpenID Connect ID tokens with discovery metadata and JWKS key rotation.",
+      "aliases": ["oidc", "openid", "sso", "iam", "auth", "authentication", "identity"]
     },
     {
       "id": "identity.oauth2.authorization",
       "domain": "identity-access",
       "title": "OAuth 2.0 Authorization Server",
-      "description": "Provides OAuth 2.0 authorization code with PKCE, token rotation, introspection, revocation, and client credentials."
+      "description": "Provides OAuth 2.0 authorization code with PKCE, token rotation, introspection, revocation, and client credentials.",
+      "aliases": ["oauth", "oauth2", "pkce", "authorization", "iam"]
     },
     {
       "id": "identity.authentication.methods",
       "domain": "identity-access",
       "title": "Multi-Method User Authentication",
-      "description": "Supports password, passkey/WebAuthn, email verification codes, MFA, and federated external sign-in."
+      "description": "Supports password, passkey/WebAuthn, email verification codes, MFA, and federated external sign-in.",
+      "aliases": ["auth", "authentication", "mfa", "passkey", "webauthn", "login"]
     },
     {
       "id": "identity.rbac.multi-tenant",
       "domain": "identity-access",
       "title": "Multi-Tenant Organizations & RBAC",
-      "description": "Manages users, organizations, groups, roles, invitations, and per-application access assignments."
+      "description": "Manages users, organizations, groups, roles, invitations, and per-application access assignments.",
+      "aliases": ["rbac", "multi-tenant", "iam", "access-control"]
     },
     {
       "id": "llm.protocol.translation",
       "domain": "llm-gateway",
       "title": "Canonical LLM Protocol Translation",
-      "description": "Translates between a canonical language model schema and vendor wire formats (e.g., OpenAI, Anthropic, Gemini)."
+      "description": "Translates between a canonical language model schema and vendor wire formats (e.g., OpenAI, Anthropic, Gemini).",
+      "aliases": ["llm", "llm-gateway", "openai-compatible", "model-routing"]
     },
     {
       "id": "llm.inference.local",
       "domain": "llm-gateway",
       "title": "Self-Hosted Local LLM & Embedding Inference",
-      "description": "Runs open-weight language and embedding models locally and serves inference requests over HTTP APIs."
+      "description": "Runs open-weight language and embedding models locally and serves inference requests over HTTP APIs.",
+      "aliases": ["local", "self-hosted", "offline", "llm", "inference", "open-weights", "embeddings"]
     },
     {
       "id": "rag.document.ingestion",
       "domain": "knowledge-retrieval",
       "title": "Multi-Format Document Ingestion",
-      "description": "Extracts, versions, and deduplicates documents from structured and unstructured formats."
+      "description": "Extracts, versions, and deduplicates documents from structured and unstructured formats.",
+      "aliases": ["rag", "ingestion", "documents", "knowledge-base"]
     },
     {
       "id": "rag.document.chunking",
       "domain": "knowledge-retrieval",
       "title": "Position-Preserving Chunking",
-      "description": "Splits documents into chunks while preserving page, section, and exact source offsets."
+      "description": "Splits documents into chunks while preserving page, section, and exact source offsets.",
+      "aliases": ["rag", "chunking", "documents"]
     },
     {
       "id": "rag.retrieval.hybrid",
       "domain": "knowledge-retrieval",
       "title": "Hybrid Semantic & Lexical Retrieval",
-      "description": "Combines lexical (BM25) and vector embedding search with metadata filtering and optional reranking."
+      "description": "Combines lexical (BM25) and vector embedding search with metadata filtering and optional reranking.",
+      "aliases": ["rag", "retrieval", "hybrid-search", "bm25", "semantic-search", "knowledge-base"]
     },
     {
       "id": "rag.generation.grounded",
       "domain": "knowledge-retrieval",
       "title": "Grounded Generation with Citations",
-      "description": "Produces context payloads or streamed answers anchored to verifiable source citations."
+      "description": "Produces context payloads or streamed answers anchored to verifiable source citations.",
+      "aliases": ["rag", "citations", "grounded"]
     },
     {
       "id": "rag.evaluation.metrics",
       "domain": "knowledge-retrieval",
       "title": "Retrieval & Answer Evaluation",
-      "description": "Measures retrieval accuracy (Recall, Precision, MRR, nDCG) and grounded answer fidelity."
+      "description": "Measures retrieval accuracy (Recall, Precision, MRR, nDCG) and grounded answer fidelity.",
+      "aliases": ["rag", "evaluation", "ndcg", "mrr"]
     },
     {
       "id": "mcp.upstream.inspection",
       "domain": "mcp-gateway",
       "title": "Remote MCP Server Inspection",
-      "description": "Inspects remote Model Context Protocol servers to report protocol versions and tool schemas without execution."
+      "description": "Inspects remote Model Context Protocol servers to report protocol versions and tool schemas without execution.",
+      "aliases": ["mcp", "inspection", "multi-agent", "agents"]
     },
     {
       "id": "mcp.gateway.execution-core",
       "domain": "mcp-gateway",
       "title": "Stateless MCP Gateway Execution Core",
-      "description": "Mediates remote MCP tool calls with validation, timeouts, policy checks, and SSRF-protected outbound networking."
+      "description": "Mediates remote MCP tool calls with validation, timeouts, policy checks, and SSRF-protected outbound networking.",
+      "aliases": ["mcp", "mcp-gateway", "multi-agent", "agents", "tool-governance"]
     },
     {
       "id": "mcp.gateway.proxy",
       "domain": "mcp-gateway",
       "title": "MCP & Agent Protocol Gateway Proxy",
-      "description": "Routes, authenticates, authorizes, and observes Model Context Protocol (MCP) and agent-to-agent traffic across upstream tools and models."
+      "description": "Routes, authenticates, authorizes, and observes Model Context Protocol (MCP) and agent-to-agent traffic across upstream tools and models.",
+      "aliases": ["mcp", "mcp-gateway", "a2a", "multi-agent", "agents", "agent-gateway", "proxy"]
     },
     {
       "id": "runtime.capability.kernel",
@@ -210,79 +224,113 @@
       "id": "observability.metrics.monitoring",
       "domain": "observability",
       "title": "Time-Series Metrics Collection & Alerting",
-      "description": "Scrapes, stores, and queries dimensional time-series operational metrics (e.g., PromQL / OpenMetrics) and evaluates alerting rules."
+      "description": "Scrapes, stores, and queries dimensional time-series operational metrics (e.g., PromQL / OpenMetrics) and evaluates alerting rules.",
+      "aliases": ["metrics", "monitoring", "observability", "alerting", "promql", "telemetry"]
     },
     {
       "id": "observability.telemetry.pipeline",
       "domain": "observability",
       "title": "Vendor-Neutral Telemetry Collection & Routing Pipeline",
-      "description": "Receives, transforms, filters, and exports OpenTelemetry traces, metrics, and logs across heterogeneous backends."
+      "description": "Receives, transforms, filters, and exports OpenTelemetry traces, metrics, and logs across heterogeneous backends.",
+      "aliases": ["observability", "telemetry", "opentelemetry", "otlp", "collector"]
     },
     {
       "id": "observability.tracing.distributed",
       "domain": "observability",
       "title": "Distributed Tracing Storage & Querying",
-      "description": "Ingests, indexes, stores, and visualizes distributed trace spans (e.g., OpenTelemetry OTLP) across microservices."
+      "description": "Ingests, indexes, stores, and visualizes distributed trace spans (e.g., OpenTelemetry OTLP) across microservices.",
+      "aliases": ["tracing", "distributed-tracing", "spans", "observability", "otlp"]
+    },
+    {
+      "id": "observability.dashboards.visualization",
+      "domain": "observability",
+      "title": "Operational Dashboards & Telemetry Visualization",
+      "description": "Queries, visualizes, correlates, and alerts on metrics, logs, and distributed traces across heterogeneous observability backends.",
+      "aliases": ["dashboards", "visualization", "grafana", "alerting-ui", "observability", "charts"]
+    },
+    {
+      "id": "gateway.reverse-proxy.tls",
+      "domain": "security",
+      "title": "Automatic TLS Reverse Proxy & HTTP Edge Gateway",
+      "description": "Terminates HTTPS/TLS with automated ACME certificate management, reverse proxying, load balancing, and security headers.",
+      "aliases": ["reverse-proxy", "ingress", "tls", "https", "acme", "edge-proxy", "caddy"]
+    },
+    {
+      "id": "ml.experiment.tracking",
+      "domain": "developer-tools",
+      "title": "ML & Scientific Experiment Tracking & Model Registry",
+      "description": "Logs reproducible experiment parameters, metrics, artifacts, evaluation traces, and versioned model packages.",
+      "aliases": ["mlops", "experiment-tracking", "model-registry", "scientific", "mlflow", "reproducibility"]
     },
     {
       "id": "security.privacy.redaction",
       "domain": "security",
       "title": "PII Detection, Redaction & Retention",
-      "description": "Detects, masks, or rejects sensitive personal data before indexing and enforces expiration policies."
+      "description": "Detects, masks, or rejects sensitive personal data before indexing and enforces expiration policies.",
+      "aliases": ["pii", "privacy", "redaction"]
     },
     {
       "id": "security.access.document-acl",
       "domain": "security",
       "title": "Query-Time Document Access Control",
-      "description": "Enforces tenant and principal visibility filters inside storage queries before returning fragments."
+      "description": "Enforces tenant and principal visibility filters inside storage queries before returning fragments.",
+      "aliases": ["acl", "document-acl", "authorization", "rag"]
     },
     {
       "id": "security.policy.enforcement",
       "domain": "security",
       "title": "Declarative Policy-as-Code Evaluation",
-      "description": "Evaluates structured authorization, admission, and compliance policies against JSON inputs via a decoupled policy engine."
+      "description": "Evaluates structured authorization, admission, and compliance policies against JSON inputs via a decoupled policy engine.",
+      "aliases": ["policy", "policy-engine", "rego", "authorization", "compliance"]
     },
     {
       "id": "security.secrets.management",
       "domain": "security",
       "title": "Centralized Secrets Management & Encryption",
-      "description": "Securely stores, leases, rotates, audits, and encrypts secrets, credentials, and cryptographic keys behind access policies."
+      "description": "Securely stores, leases, rotates, audits, and encrypts secrets, credentials, and cryptographic keys behind access policies.",
+      "aliases": ["secrets", "secret", "secrets-manager", "vault", "kms", "encryption"]
     },
     {
       "id": "security.artifact.signing",
       "domain": "security",
       "title": "Supply-Chain Artifact Signing & Verification",
-      "description": "Cryptographically signs and verifies OCI container images, release binaries, SBOMs, and provenance attestations."
+      "description": "Cryptographically signs and verifies OCI container images, release binaries, SBOMs, and provenance attestations.",
+      "aliases": ["signing", "sigstore", "cosign", "provenance", "supply-chain"]
     },
     {
       "id": "security.vulnerability.scanning",
       "domain": "security",
       "title": "Vulnerability, SBOM & Misconfiguration Scanning",
-      "description": "Scans container images, dependencies, repositories, and infrastructure-as-code definitions for CVEs, secrets, and misconfigurations."
+      "description": "Scans container images, dependencies, repositories, and infrastructure-as-code definitions for CVEs, secrets, and misconfigurations.",
+      "aliases": ["cve", "vulnerability", "sbom", "scanner", "supply-chain", "trivy"]
     },
     {
       "id": "operations.backup-restore",
       "domain": "data-storage",
       "title": "Encrypted Backup & Recovery",
-      "description": "Supports encrypted online backups, verification, and clean-state restoration."
+      "description": "Supports encrypted online backups, verification, and clean-state restoration.",
+      "aliases": ["backup", "recovery", "restore"]
     },
     {
       "id": "storage.vector.search",
       "domain": "data-storage",
       "title": "Vector Similarity Indexing & Filtered Search",
-      "description": "Stores high-dimensional dense and sparse vectors with approximate nearest-neighbor indexing and payload filtering."
+      "description": "Stores high-dimensional dense and sparse vectors with approximate nearest-neighbor indexing and payload filtering.",
+      "aliases": ["vector", "vector-database", "vector-db", "embeddings", "ann", "hnsw"]
     },
     {
       "id": "storage.cache.key-value",
       "domain": "data-storage",
       "title": "In-Memory Key-Value Data Store & Cache",
-      "description": "Provides low-latency in-memory key-value data structures, caching, optional persistence, replication, and clustering."
+      "description": "Provides low-latency in-memory key-value data structures, caching, optional persistence, replication, and clustering.",
+      "aliases": ["cache", "caching", "key-value", "kv", "redis-compatible"]
     },
     {
       "id": "storage.pubsub.streams",
       "domain": "data-storage",
       "title": "In-Memory Pub/Sub & Event Streams",
-      "description": "Supports publish/subscribe messaging channels and append-only ordered event streams."
+      "description": "Supports publish/subscribe messaging channels and append-only ordered event streams.",
+      "aliases": ["pubsub", "messaging", "streams", "event-streaming", "broker"]
     }
   ]
 }

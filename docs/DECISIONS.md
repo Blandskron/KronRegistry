@@ -15,6 +15,7 @@ Single consolidated ledger of durable architectural decisions for **KronRegistry
 | [ADR-0009](#adr-0009) | Federated Static Registries, Namespace Ownership, and Automated Verification | Accepted | 2026-12-27 |
 | [ADR-0010](#adr-0010) | Adoption Gate, Static-First Web Portal, Stateless Read-Only API, and Release Monitor | Accepted | 2026-12-27 |
 | [ADR-0011](#adr-0011) | Zero-Dependency Programmatic ESM SDK, Unified CLI, and OIDC Multi-Channel Publishing | Accepted | 2026-12-28 |
+| [ADR-0012](#adr-0012) | Static Typed Knowledge Graph, Capability-Constraint Composition, Wiring Protocol Verification, and Reproducible PURL Lockfiles | Accepted | 2026-12-29 |
 
 ---
 
@@ -186,3 +187,41 @@ Single consolidated ledger of durable architectural decisions for **KronRegistry
 **Alternatives considered:** Long-lived classic npm tokens (rejected: deprecated/restricted by npm and unnecessary security risk); publishing only a container image without an npm SDK/CLI (rejected: higher friction for Node.js/TypeScript developers and `npx`-based MCP clients).
 
 **Consequences:** Consumers gain zero-install `npx` tooling and typed programmatic access with verifiable Sigstore provenance (`search.sigstore.dev`) and zero static npm credentials in GitHub Secrets.
+
+---
+
+<a id="adr-0012"></a>
+## ADR-0012: Static Typed Knowledge Graph, Capability-Constraint Composition, Wiring Protocol Verification, and Reproducible PURL Lockfiles
+
+- **Status:** Accepted · **Date:** 2026-12-29 · **Owners:** KronRegistry Maintainers
+
+**Context:** Agents need relational discovery (substitutability, standards, artifacts, blueprint membership), functional capability-driven stack synthesis, wiring protocol checks during slot swaps, and reproducible lockfiles pinning versions, ECMA-427 PURLs, and SHA-256/512 digests—without introducing a graph database or coupling KronRegistry to infrastructure execution engines.
+
+**Decision:**
+1. Deterministically generate a static typed Knowledge Graph projection (`registry/v1/graph.json`, `schemas/v1/graph.schema.json`) capturing 10 relation types (`PROVIDES_CAPABILITY`, `REQUIRES_CAPABILITY`, `DEPENDS_ON`, `COMPATIBLE_WITH`, `INCOMPATIBLE_WITH`, `CAN_SUBSTITUTE`, `INTEGRATES_WITH`, `IMPLEMENTS_STANDARD`, `DISTRIBUTES_ARTIFACT`, `BELONGS_TO_BLUEPRINT`) with explicit epistemic provenance (`declared | verified | inferred | unknown`).
+2. Add capability-constraint composition (`src/application/capability-solver.mjs`, MCP `resolve_capabilities`, CLI `kronregistry compose`) backed by provider-neutral Evidence-Based Ranking.
+3. Enrich blueprint evaluation with `compatibleSubstitutes[]` and wiring protocol verification (`WIRING_PROTOCOL_MISMATCH` warning by default, hard conflict under `strictWiring: true`).
+4. Introduce a read-only reproducible composition lockfile contract (`schemas/v1/lockfile.schema.json`, `src/application/lockfile.mjs`) emitting ECMA-427 PURLs, verified digests (or explicit `"unknown"` / `"unverified-for-resolved-version"` status), and a deterministic SHA-256 `integrity` hash—strictly separating planning from external provisioning.
+
+**Alternatives considered:** Hosting Neo4j/Memgraph/FalkorDB for component relations (rejected: benchmark proved static JSON is ~52 KB today and sharded static adjacency scales to 1M nodes in 0.004 ms p50 at $0 DB cost); bundling execution hooks inside KronRegistry (rejected: violates read-only discovery boundary).
+
+**Consequences:** Full relational discovery, wiring safety, and reproducible lockfiles operate 100% offline/statically with zero runtime dependencies and zero database infrastructure.
+
+---
+
+<a id="adr-0013"></a>
+## ADR-0013: Objective Trust Ladder (L0–L3), Static Security Linting, Advisory OSV Auditing, and TUF-Lite Signed Federation
+
+- **Status:** Accepted · **Date:** 2026-12-29 · **Owners:** KronRegistry Maintainers
+
+**Context:** Registering a component does not make it trustworthy. AI agents consuming third-party or federated registries face indirect prompt injection, Trojan Source invisible/bidirectional Unicode characters, unsafe pipe-to-shell install commands, typosquatting, tampered static mirrors, and stale or revoked packages.
+
+**Decision:**
+1. Define a four-level objective Trust Ladder (`L0 Declared` -> `L1 Verified Metadata` -> `L2 Cryptographically Pinned` -> `L3 Audited & Provenance-Attested`) in `src/domain/security-linter.mjs` alongside optional `ownershipProof` declarations (`github-oidc | dns-txt | well-known | static-host`).
+2. Enforce static security lint gates inside both `validateRegistry` and `loadFederatedCatalog`: Trojan Source / invisible Unicode detection, indirect prompt-injection phrase blocking, OWASP `installCommand` safety (forbidding `curl|sh`, `irm|iex`, `base64 -d|sh`, `eval`, cleartext `http://`, and mutable `:latest` tags on `stable` components), and cross-namespace Damerau-Levenshtein typosquatting warnings.
+3. Add a read-only advisory OSV.dev PURL vulnerability auditor (`src/application/osv-auditor.mjs`, `kronregistry osv-audit`, weekly GitHub Action `.github/workflows/osv-audit.yml`) with `autoMergeAllowed: false`, and extend `release-monitor.mjs` to natively probe `quay.io` and `ghcr.io` OCI repositories with bounded timeouts.
+4. Adopt a TUF-lite static integrity protocol (`registry/v1/snapshot.json`, `registry/v1/revocations.json`, optional Node.js native Ed25519 signatures) verified in `loadFederatedCatalog` alongside bounded concurrency, byte caps, `ETag`/`304` conditional caching, `summary.id === manifest.id` parity, remote freshness checks, federated blueprints, and an air-gapped `kronregistry mirror` bundler.
+
+**Alternatives considered:** Running a centralized certificate authority or third-party TUF daemon (rejected: adds operational complexity and server state; deterministic static SHA-256 snapshots with optional Ed25519 signatures work over plain HTTPS/GitHub Pages and air-gapped directories with zero dependencies).
+
+**Consequences:** Both local catalogs and decentralized third-party federations gain tamper-evident integrity, prompt-injection defense, revocation quarantine, and offline mirroring without sacrificing static-first zero-dependency simplicity.

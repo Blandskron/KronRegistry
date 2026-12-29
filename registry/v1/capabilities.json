@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
-  "taxonomyVersion": "1.4.0",
-  "capabilityCount": 38,
+  "taxonomyVersion": "1.6.0",
+  "capabilityCount": 41,
   "capabilities": [
     {
       "id": "devtools.iac.provisioning",
@@ -17,6 +17,23 @@
           "installable": true,
           "manifestPath": "catalog/v1/components/org.opentofu/opentofu/manifest.json",
           "manifestUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/components/org.opentofu/opentofu/manifest.json"
+        }
+      ]
+    },
+    {
+      "id": "gateway.reverse-proxy.tls",
+      "domain": "security",
+      "title": "Automatic TLS Reverse Proxy & HTTP Edge Gateway",
+      "description": "Terminates HTTPS/TLS with automated ACME certificate management, reverse proxying, load balancing, and security headers.",
+      "components": [
+        {
+          "id": "com.caddyserver/caddy",
+          "displayName": "Caddy",
+          "maturity": "stable",
+          "lifecycle": "stable",
+          "installable": true,
+          "manifestPath": "catalog/v1/components/com.caddyserver/caddy/manifest.json",
+          "manifestUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/components/com.caddyserver/caddy/manifest.json"
         }
       ]
     },
@@ -237,6 +254,23 @@
       ]
     },
     {
+      "id": "ml.experiment.tracking",
+      "domain": "developer-tools",
+      "title": "ML & Scientific Experiment Tracking & Model Registry",
+      "description": "Logs reproducible experiment parameters, metrics, artifacts, evaluation traces, and versioned model packages.",
+      "components": [
+        {
+          "id": "org.mlflow/mlflow",
+          "displayName": "MLflow",
+          "maturity": "stable",
+          "lifecycle": "stable",
+          "installable": true,
+          "manifestPath": "catalog/v1/components/org.mlflow/mlflow/manifest.json",
+          "manifestUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/components/org.mlflow/mlflow/manifest.json"
+        }
+      ]
+    },
+    {
       "id": "observability.audit-log",
       "domain": "observability",
       "title": "Structured Security Audit Logging",
@@ -277,6 +311,23 @@
           "installable": true,
           "manifestPath": "catalog/v1/components/org.openpolicyagent/opa/manifest.json",
           "manifestUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/components/org.openpolicyagent/opa/manifest.json"
+        }
+      ]
+    },
+    {
+      "id": "observability.dashboards.visualization",
+      "domain": "observability",
+      "title": "Operational Dashboards & Telemetry Visualization",
+      "description": "Queries, visualizes, correlates, and alerts on metrics, logs, and distributed traces across heterogeneous observability backends.",
+      "components": [
+        {
+          "id": "com.grafana/grafana",
+          "displayName": "Grafana",
+          "maturity": "stable",
+          "lifecycle": "stable",
+          "installable": true,
+          "manifestPath": "catalog/v1/components/com.grafana/grafana/manifest.json",
+          "manifestUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/components/com.grafana/grafana/manifest.json"
         }
       ]
     },
@@ -794,6 +845,15 @@
           "installable": true,
           "manifestPath": "catalog/v1/components/io.valkey/valkey/manifest.json",
           "manifestUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/components/io.valkey/valkey/manifest.json"
+        },
+        {
+          "id": "org.apache/kafka",
+          "displayName": "Apache Kafka",
+          "maturity": "stable",
+          "lifecycle": "stable",
+          "installable": true,
+          "manifestPath": "catalog/v1/components/org.apache/kafka/manifest.json",
+          "manifestUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/components/org.apache/kafka/manifest.json"
         }
       ]
     },

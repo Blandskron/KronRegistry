@@ -1,0 +1,175 @@
+{
+  "$schema": "../../../../../schemas/v1/blueprint.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "cl.blandskron/scientific-ml-experiment-platform",
+  "namespace": "cl.blandskron",
+  "name": "scientific-ml-experiment-platform",
+  "displayName": "Scientific & ML Experiment Reproducibility Platform",
+  "summary": "Local-first scientific ML and LLM evaluation blueprint combining MLflow experiment tracking, swappable local inference (Ollama/vLLM), swappable vector search (Qdrant/Milvus), and optional Prometheus/Grafana.",
+  "description": "Provides a reproducible local or hybrid scientific research and ML evaluation architecture declared strictly by functional capabilities: MLflow tracks experiment parameters, evaluation datasets, artifacts, and model versions; a swappable local inference engine (Ollama or vLLM) executes open-weight models offline; a swappable vector store (Qdrant or Milvus) indexes corpora and embeddings; optional Prometheus and Grafana monitor GPU/inference metrics.",
+  "version": "1.0.0",
+  "maturity": "beta",
+  "architecturePattern": "scientific-ml-experimentation",
+  "deploymentModes": ["local", "hybrid", "air-gapped"],
+  "tags": [
+    "scientific",
+    "mlops",
+    "reproducibility",
+    "mlflow",
+    "ollama",
+    "vllm",
+    "qdrant",
+    "milvus",
+    "local-ai"
+  ],
+  "useCases": [
+    "Reproducible scientific benchmarks, RAG evaluation suites, and open-weight LLM ablations with full artifact provenance.",
+    "Air-gapped research labs comparing embeddings and local inference models without external SaaS telemetry."
+  ],
+  "slots": [
+    {
+      "id": "experiment-tracker",
+      "title": "Experiment Tracking & Model Registry",
+      "description": "Records experiment parameters, evaluation metrics, traces, and versioned artifacts.",
+      "required": true,
+      "requiredCapabilities": [
+        "ml.experiment.tracking"
+      ],
+      "acceptedComponentTypes": ["service"],
+      "defaultBinding": {
+        "componentId": "org.mlflow/mlflow",
+        "versionRange": ">=3.15.0,<4.0.0",
+        "notes": "Stable Linux Foundation Apache-2.0 MLflow 3.19.0 (PyPI, Python >=3.11)."
+      }
+    },
+    {
+      "id": "local-inference",
+      "title": "Local Model Inference Runtime",
+      "description": "Serves open-weight LLMs and embedding models locally over OpenAI-compatible HTTP APIs.",
+      "required": true,
+      "requiredCapabilities": [
+        "llm.inference.local"
+      ],
+      "acceptedComponentTypes": ["runtime", "service"],
+      "defaultBinding": {
+        "componentId": "com.ollama/ollama",
+        "versionRange": ">=0.38.0,<1.0.0",
+        "notes": "Pre-1.0 Ollama 0.40.26 local model runtime; swappable with ai.vllm/vllm for GPU clusters."
+      }
+    },
+    {
+      "id": "vector-store",
+      "title": "Corpus & Embedding Vector Index",
+      "description": "Stores dense/sparse document embeddings for reproducible retrieval experiments.",
+      "required": true,
+      "requiredCapabilities": [
+        "storage.vector.search"
+      ],
+      "acceptedComponentTypes": ["service"],
+      "defaultBinding": {
+        "componentId": "tech.qdrant/qdrant",
+        "versionRange": ">=1.18.0,<2.0.0",
+        "notes": "Stable Apache-2.0 Qdrant 1.21.0 vector engine; swappable with io.milvus/milvus."
+      }
+    },
+    {
+      "id": "metrics-store",
+      "title": "Inference & Evaluation Metrics Store",
+      "description": "Collects latency, throughput, and system utilization metrics during experiment runs.",
+      "required": false,
+      "requiredCapabilities": [
+        "observability.metrics.monitoring"
+      ],
+      "acceptedComponentTypes": ["service"],
+      "defaultBinding": {
+        "componentId": "io.prometheus/prometheus",
+        "versionRange": ">=3.13.0,<4.0.0",
+        "notes": "Optional Prometheus 3.17.0 server."
+      }
+    },
+    {
+      "id": "dashboards",
+      "title": "Experiment & System Dashboards",
+      "description": "Visualizes hardware utilization and evaluation trends alongside MLflow UI.",
+      "required": false,
+      "requiredCapabilities": [
+        "observability.dashboards.visualization"
+      ],
+      "acceptedComponentTypes": ["service"],
+      "defaultBinding": {
+        "componentId": "com.grafana/grafana",
+        "versionRange": ">=13.0.0,<14.0.0",
+        "notes": "Optional Grafana 13.4.1 OSS dashboarding UI."
+      }
+    }
+  ],
+  "wiring": [
+    {
+      "fromSlot": "experiment-tracker",
+      "toSlot": "local-inference",
+      "protocol": "HTTP/REST",
+      "description": "Evaluation harnesses log prompts, parameters, and latency traces from the local inference API into MLflow.",
+      "verified": false
+    },
+    {
+      "fromSlot": "experiment-tracker",
+      "toSlot": "vector-store",
+      "protocol": "HTTP/REST",
+      "description": "Retrieval evaluation runs query versioned vector collections and record recall/precision metrics in MLflow.",
+      "verified": false
+    },
+    {
+      "fromSlot": "dashboards",
+      "toSlot": "metrics-store",
+      "protocol": "PromQL / HTTP",
+      "description": "Grafana visualizes Prometheus metrics scraped from inference and vector services.",
+      "verified": false
+    }
+  ],
+  "securityPrerequisites": [
+    "Bind MLflow Tracking Server, Ollama/vLLM, and Qdrant/Milvus to localhost or authenticated TLS proxies; never expose unauthenticated model or artifact endpoints.",
+    "Avoid loading untrusted pickle-serialized ML models; verify SHA-256 checksums and prefer safetensors/GGUF/ONNX formats.",
+    "Pin exact model weights, dataset checksums, and dependency versions in MLflow runs for scientific reproducibility."
+  ],
+  "deploymentNotes": {
+    "targetEnvironments": ["local", "docker-compose", "linux/amd64", "linux/arm64"],
+    "estimatedResources": "Minimum 4 GB RAM for MLflow + Qdrant + small quantized local models (8 GB+ or GPU recommended for larger models / vLLM).",
+    "quickstartSteps": [
+      "Install MLflow 3.19.0 in an isolated Python >=3.11 virtual environment (pip install mlflow==3.19.0).",
+      "Start Qdrant 1.21.0 (or Milvus 3.0.8) and Ollama 0.40.26 (or vLLM 0.36.0) on localhost/private networks.",
+      "Launch mlflow server --host 127.0.0.1 --port 5000 and log reproducible evaluation runs with pinned digests."
+    ]
+  },
+  "governance": {
+    "license": "Apache-2.0",
+    "maintainers": [
+      {
+        "name": "BLANDSKRON",
+        "url": "https://github.com/Blandskron"
+      }
+    ],
+    "validation": {
+      "status": "verified",
+      "verifiedAt": "2026-12-29",
+      "verifiedBy": "cl.blandskron/kronregistry-maintainers",
+      "evidence": [
+        {
+          "kind": "registry",
+          "url": "https://pypi.org/project/mlflow/3.19.0/",
+          "summary": "Verified MLflow 3.19.0 wheel release and Python >=3.11 compatibility."
+        },
+        {
+          "kind": "repository",
+          "url": "https://github.com/ollama/ollama",
+          "summary": "Verified Ollama 0.40.26 local OpenAI-compatible inference API."
+        },
+        {
+          "kind": "repository",
+          "url": "https://github.com/qdrant/qdrant",
+          "summary": "Verified Qdrant 1.21.0 HTTP/gRPC vector search engine."
+        }
+      ]
+    }
+  },
+  "extensions": {}
+}

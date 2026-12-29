@@ -45,6 +45,9 @@ jobs:
       - name: Run static HTTP smoke check
         run: npm run smoke
 
+      - name: Run Open Registry Specification v1.0 conformance suite
+        run: npm run conformance
+
       - name: Verify deterministic projection rebuild produces zero diff
         run: |
           npm run build

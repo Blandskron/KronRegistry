@@ -30,7 +30,7 @@ test('Web Catalog Explorer HTML satisfies WCAG structural accessibility and prog
 
   // Every form input/select id must have a matching <label for="...">
   const controlIds = [...html.matchAll(/<(?:input|select)\b[^>]*\bid="([^"]+)"/g)].map((m) => m[1]);
-  assert.ok(controlIds.length >= 5, 'Expected filter form controls');
+  assert.ok(controlIds.length >= 10, `Expected expanded Web Explorer v2 filter controls, got ${controlIds.length}`);
   for (const id of controlIds) {
     assert.ok(
       new RegExp(`<label\\b[^>]*\\bfor="${id}"`).test(html),
@@ -42,7 +42,7 @@ test('Web Catalog Explorer HTML satisfies WCAG structural accessibility and prog
   assert.equal(/https?:\/\//i.test(html), false, 'index.html must not depend on external HTTP/HTTPS assets');
 });
 
-test('Web Catalog Explorer CSS and JS enforce reduced motion, focus visibility, dark mode, and XSS safety', async () => {
+test('Web Catalog Explorer CSS and JS enforce reduced motion, focus visibility, dark mode, lazy loading, playground, and XSS safety', async () => {
   const [css, js] = await Promise.all([
     fs.readFile(path.join(repoRoot, 'portal', 'styles.css'), 'utf8'),
     fs.readFile(path.join(repoRoot, 'portal', 'app.js'), 'utf8'),
@@ -59,4 +59,9 @@ test('Web Catalog Explorer CSS and JS enforce reduced motion, focus visibility, 
   assert.match(js, /ArrowRight/);
   assert.match(js, /ArrowLeft/);
   assert.match(js, /lastFocusedTrigger/);
+  // Web Explorer v2 lazy-loaded tabs + interactive Blueprint Playground & Lockfile download
+  assert.match(js, /ensureCompatibilityLoaded/);
+  assert.match(js, /ensureGraphLoaded/);
+  assert.match(js, /kronregistry-lock\.json/);
+  assert.match(js, /Interactive Slot Substitution Playground/);
 });

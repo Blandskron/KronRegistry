@@ -2,12 +2,18 @@ import crypto from 'node:crypto';
 import fs from 'node:fs/promises';
 import http from 'node:http';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { evaluateBlueprint } from '../application/blueprint-resolver.mjs';
 import { querySearchIndex } from '../application/query-engine.mjs';
 import { loadCanonicalCatalog } from '../application/registry-builder.mjs';
 import { resolveComponentStack } from '../application/resolver.mjs';
 import { createRegistryPaths, REGISTRY_METADATA } from '../config/paths.mjs';
 import { readJson } from '../io/json-store.mjs';
+
+const DEFAULT_PACKAGE_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
+const COMPONENT_COMMA_SPLIT_REGEX =
+  /,(?=\s*[a-z0-9]+(?:-[a-z0-9]+)*(?:\.[a-z0-9]+(?:-[a-z0-9]+)*)+\/)/i;
+const BIND_COMMA_SPLIT_REGEX = /,(?=\s*[a-z0-9]+(?:-[a-z0-9]+)*\s*=)/i;
 
 const STATIC_PUBLIC_PREFIXES = ['.well-known/', 'schemas/', 'catalog/', 'registry/', 'portal/', 'api/'];
 const STATIC_PUBLIC_FILES = new Set(['index.html', 'llms.txt', '.nojekyll']);
@@ -89,12 +95,31 @@ function sendJson(req, res, status, data, cacheControl = 'public, max-age=300') 
   res.end(req.method === 'HEAD' ? undefined : payload);
 }
 
+function isPathInsideRoot(resolvedRoot, candidatePath) {
+  const rel = path.relative(resolvedRoot, candidatePath);
+  return rel !== '' && !rel.startsWith('..') && !path.isAbsolute(rel);
+}
+
+function splitComponentQueryList(rawValues) {
+  return rawValues
+    .flatMap((v) => String(v).split(COMPONENT_COMMA_SPLIT_REGEX))
+    .map((v) => v.trim())
+    .filter(Boolean);
+}
+
+function splitBindQueryList(rawValues) {
+  return rawValues
+    .flatMap((v) => String(v).split(BIND_COMMA_SPLIT_REGEX))
+    .map((v) => v.trim())
+    .filter(Boolean);
+}
+
 /**
  * Creates a stateless, read-only Node.js HTTP server backed directly by KronRegistry's
  * static projections and canonical JSON files (zero database, zero third-party deps).
  */
-export async function createKronRegistryHttpServer(rootDir) {
-  const resolvedRoot = path.resolve(rootDir);
+export async function createKronRegistryHttpServer(rootDir = DEFAULT_PACKAGE_ROOT) {
+  const resolvedRoot = path.resolve(rootDir ?? DEFAULT_PACKAGE_ROOT);
   const paths = createRegistryPaths(resolvedRoot);
 
   const [
@@ -104,6 +129,7 @@ export async function createKronRegistryHttpServer(rootDir) {
     categoriesIndex,
     compatibilityIndex,
     blueprintsIndex,
+    graphIndex,
     discoveryDoc,
     openApiDoc,
   ] = await Promise.all([
@@ -113,6 +139,7 @@ export async function createKronRegistryHttpServer(rootDir) {
     readJson(paths.categoriesFile),
     readJson(paths.compatibilityFile),
     readJson(paths.blueprintsFile),
+    readJson(paths.graphFile),
     readJson(paths.wellKnownFile),
     readJson(paths.openApiFile),
   ]);
@@ -144,7 +171,20 @@ export async function createKronRegistryHttpServer(rootDir) {
     }
 
     const urlObj = new URL(req.url ?? '/', 'http://127.0.0.1');
-    const pathname = decodeURIComponent(urlObj.pathname);
+    let pathname;
+    try {
+      pathname = decodeURIComponent(urlObj.pathname);
+    } catch {
+      sendProblem(
+        req,
+        res,
+        400,
+        'Bad Request',
+        'Malformed percent-encoding in request URI.',
+        'INVALID_URI',
+      );
+      return;
+    }
     const params = urlObj.searchParams;
 
     // 1. Dynamic read-only /api/v1/* routes
@@ -188,10 +228,19 @@ export async function createKronRegistryHttpServer(rootDir) {
         runtime: params.getAll('runtime'),
         distribution: params.getAll('distribution'),
         platform: params.getAll('platform'),
-        validationStatus: params.getAll('validation'),
+        validationStatus: [
+          ...params.getAll('validationStatus'),
+          ...params.getAll('validation'),
+        ],
+        tag: params.getAll('tag'),
+        standard: params.getAll('standard'),
+        componentType: params.getAll('componentType'),
+        namespace: params.getAll('namespace'),
         installable: parseBooleanParam(params.get('installable')),
         standalone: parseBooleanParam(params.get('standalone')),
         ecosystemIndependent: parseBooleanParam(params.get('ecosystemIndependent')),
+        externalAudit: parseBooleanParam(params.get('externalAudit')),
+        hasDigest: parseBooleanParam(params.get('hasDigest')),
         ...(Number.isInteger(limit) && limit > 0 ? { limit } : {}),
       });
       sendJson(req, res, 200, result);
@@ -238,12 +287,13 @@ export async function createKronRegistryHttpServer(rootDir) {
       return;
     }
 
+    if (pathname === '/api/v1/graph') {
+      sendJson(req, res, 200, graphIndex);
+      return;
+    }
+
     if (pathname === '/api/v1/resolve') {
-      const rawComponents = params
-        .getAll('components')
-        .flatMap((v) => v.split(','))
-        .map((v) => v.trim())
-        .filter(Boolean);
+      const rawComponents = splitComponentQueryList(params.getAll('components'));
 
       if (rawComponents.length === 0) {
         sendProblem(
@@ -281,8 +331,7 @@ export async function createKronRegistryHttpServer(rootDir) {
 
       if (parseBooleanParam(params.get('evaluate')) === true) {
         const slotOverrides = {};
-        for (const rawBind of params.getAll('bind').flatMap((v) => v.split(','))) {
-          const trimmed = rawBind.trim();
+        for (const trimmed of splitBindQueryList(params.getAll('bind'))) {
           if (!trimmed) continue;
           const eq = trimmed.indexOf('=');
           if (eq === -1) {
@@ -301,6 +350,8 @@ export async function createKronRegistryHttpServer(rootDir) {
         const evalReport = evaluateBlueprint(record, manifestRecords, {
           includeOptional: parseBooleanParam(params.get('includeOptional')) === true,
           strictInstallable: parseBooleanParam(params.get('strictInstallable')) !== false,
+          strictWiring: parseBooleanParam(params.get('strictWiring')) === true,
+          includeLockfile: parseBooleanParam(params.get('lockfile')) === true,
           slotOverrides,
         });
         sendJson(req, res, 200, evalReport);
@@ -319,7 +370,7 @@ export async function createKronRegistryHttpServer(rootDir) {
     }
 
     const absolutePath = path.resolve(resolvedRoot, relPosix);
-    if (!absolutePath.startsWith(resolvedRoot)) {
+    if (!isPathInsideRoot(resolvedRoot, absolutePath)) {
       sendProblem(req, res, 403, 'Forbidden', 'Access denied.', 'FORBIDDEN');
       return;
     }

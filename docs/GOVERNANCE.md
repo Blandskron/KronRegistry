@@ -25,6 +25,8 @@ Enforced in `src/domain/verification-rules.mjs` (`npm run validate -- --strict` 
 3. **Domain reverse-DNS namespaces (e.g., `org.example`):** `vendor.url` or a cited `governance.validation.evidence[]` URL must match the reversed domain (`example.org` or `*.example.org`).
 4. **OSI SPDX allowlist:** Every `governance.license` expression (including `OR`, `AND`, and `WITH` compounds) must contain only approved OSI open-source identifiers (`0BSD`, `AGPL-3.0-only`, `AGPL-3.0-or-later`, `Apache-2.0`, `BSD-2-Clause`, `BSD-3-Clause`, `CC0-1.0`, `EUPL-1.2`, `GPL-2.0-only`, `GPL-2.0-or-later`, `GPL-3.0-only`, `GPL-3.0-or-later`, `ISC`, `LGPL-2.1-only`, `LGPL-3.0-only`, `LGPL-3.0-or-later`, `MIT`, `MPL-2.0`, `PostgreSQL`, `Unlicense`, `Zlib`).
 5. **Cryptographic digests:** Any declared `digest` must provide an exact 64-hex `sha256:` or 128-hex `sha512:` value.
+6. **Objective Trust Ladder (`L0–L3`):** Evaluated by `classifyTrustLevel()` in `src/domain/security-linter.mjs` (`L0 Declared` -> `L1 Verified Metadata` -> `L2 Cryptographically Pinned` -> `L3 Audited & Provenance-Attested`). Optional `governance.validation.ownershipProof` (`github-oidc | dns-txt | well-known | static-host`) records verifiable ownership targets.
+7. **Static OWASP & Agent Security Linting:** Rejects Trojan Source invisible/bidi Unicode characters, indirect prompt-injection directives, unsafe `installCommand` patterns (`curl|sh`, `irm|iex`, `base64 -d|sh`, `eval`, cleartext `http://`, `:latest` on `stable` components), and warns on cross-namespace typosquatting.
 
 ---
 
@@ -75,6 +77,7 @@ Any static origin (GitHub Pages, Cloudflare Pages, S3/R2, or internal HTTP serve
 3. **Full remote validation:** Every remote manifest passes JSON Schema, namespace ownership, SPDX allowlist, and digest checks before admission.
 4. **Fault quarantine:** Offline or malformed registries are isolated (`status: "quarantined"`, `REGISTRY_LOAD_FAILED`) without affecting healthy sources.
 5. **Subpath-safe SSRF guard:** Only `https://` (or loopback `127.0.0.1` in tests) is permitted, and all index/manifest fetches are fenced strictly inside the site prefix derived before `/.well-known/` (supporting both root origins and project subpaths like `/KronRegistry/`).
+6. **TUF-Lite Integrity, Revocations & Air-Gapped Mirroring ([ADR-0013](DECISIONS.md#adr-0013)):** Registries publish deterministic `registry/v1/snapshot.json` (SHA-256 hashes of all targets, optionally signed with Ed25519) and `registry/v1/revocations.json`. Federated clients enforce timeouts, response byte caps, bounded concurrency, `ETag`/`304` caching, `summary.id === manifest.id` parity, snapshot/signature verification, revocation quarantine (`COMPONENT_REVOKED`), and air-gapped bundling via `kronregistry mirror`.
 
 All third-party submission, anti-hijacking, and multi-registry federation scenarios are verified continuously by automated suites in [`tests/verification-rules.test.mjs`](../tests/verification-rules.test.mjs), [`tests/federation.test.mjs`](../tests/federation.test.mjs), and [`tests/registry-builder.test.mjs`](../tests/registry-builder.test.mjs).
 
@@ -88,7 +91,7 @@ All third-party submission, anti-hijacking, and multi-registry federation scenar
 |---|---|---|---|
 | **Static GitHub Pages (Default)** | GitHub Pages ([`.github/workflows/pages.yml`](../.github/workflows/pages.yml)) | **$0 / month** | Web Catalog Explorer (`index.html`, `portal/`), OpenAPI 3.1.0 spec, `/.well-known/kronregistry.json`, `llms.txt`, `schemas/v1/*`, `registry/v1/*`, `catalog/v1/*` |
 | **Optional Stateless Read-Only HTTP API** | Node.js >= 24 (`npm run api [-- --host 0.0.0.0 --port 8080]`) | Minimal single-process compute (0 database) | All static assets plus dynamic `/api/v1/{health,components,resolve,blueprints,capabilities,categories,compatibility,discovery,openapi.json}` |
-| **Local / Air-Gapped SDK, CLI & Agent Mode** | Node.js >= 24 (`npx @blandskron/kronregistry`, ESM SDK, `npm run mcp`) or GHCR OCI (`ghcr.io/blandskron/kronregistry:1.2.0`) | **$0** | Offline discovery, resolution, blueprints, typed SDK imports, and MCP `stdio` tools |
+| **Local / Air-Gapped SDK, CLI & Agent Mode** | Node.js >= 24 (`npx @blandskron/kronregistry`, ESM SDK, `npm run mcp`) or GHCR OCI (`ghcr.io/blandskron/kronregistry:1.3.0`) | **$0** | Offline discovery, resolution, blueprints, typed SDK imports, and MCP `stdio` tools |
 
 ### HTTP API Caching & Security Headers
 
@@ -106,3 +109,4 @@ All third-party submission, anti-hijacking, and multi-registry federation scenar
 | [`.github/workflows/publish-mcp.yml`](../.github/workflows/publish-mcp.yml) | Tag `v*` + manual | Runs `npm run quality`, verifies version parity, pushes multi-arch OCI to GHCR (plus optional Docker Hub), publishes `@blandskron/kronregistry` to npm via **OIDC Trusted Publishing with Sigstore provenance** (zero static `NPM_TOKEN` needed), publishes `io.github.Blandskron/kronregistry` via OIDC + Cosign to the Official MCP Registry (idempotently), and creates the GitHub Release ([ADR-0011](DECISIONS.md#adr-0011)) |
 | [`.github/workflows/freshness-audit.yml`](../.github/workflows/freshness-audit.yml) | Mondays `06:00 UTC` + manual | Audits 90/180-day verification age (with optional `check_urls=true`) |
 | [`.github/workflows/upstream-monitor.yml`](../.github/workflows/upstream-monitor.yml) | Mondays `07:00 UTC` + manual | Read-only advisory upstream release drift check (`autoMergeAllowed: false`, optional `GITHUB_TOKEN` scoped strictly to `api.github.com`); maintainers verify upstream changelogs and security notes before opening a PR |
+| [`.github/workflows/osv-audit.yml`](../.github/workflows/osv-audit.yml) | Mondays `08:00 UTC` + manual | Read-only advisory OSV.dev PURL vulnerability scan (`autoMergeAllowed: false`, `permissions: contents: read`) |

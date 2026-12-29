@@ -1,0 +1,174 @@
+{
+  "$schema": "../../../../../schemas/v1/blueprint.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "cl.blandskron/event-driven-streaming-platform",
+  "namespace": "cl.blandskron",
+  "name": "event-driven-streaming-platform",
+  "displayName": "Event-Driven Streaming & Edge Observability Platform",
+  "summary": "100% open-source event-driven architecture combining Apache Kafka (swappable with NATS JetStream), Caddy automatic TLS edge proxy, Prometheus metrics, and optional Grafana dashboards & Valkey cache.",
+  "description": "Composes a provider-neutral event-driven streaming backbone using capability slots: a durable partitioned event streaming broker (default Apache Kafka 4.x KRaft, swappable with NATS Server), an automatic HTTPS/TLS edge gateway (Caddy), dimensional metrics monitoring (Prometheus), plus optional operational dashboards (Grafana) and low-latency state caching (Valkey).",
+  "version": "1.0.0",
+  "maturity": "stable",
+  "architecturePattern": "event-driven-streaming",
+  "deploymentModes": ["local", "cloud-native", "hybrid", "air-gapped"],
+  "tags": [
+    "event-driven",
+    "streaming",
+    "kafka",
+    "nats",
+    "caddy",
+    "prometheus",
+    "grafana",
+    "valkey"
+  ],
+  "useCases": [
+    "High-throughput decoupled microservice event pipelines with durable partitioned logs and consumer groups.",
+    "Observable real-time ingestion architectures supporting seamless broker swaps between Apache Kafka and NATS JetStream."
+  ],
+  "slots": [
+    {
+      "id": "event-broker",
+      "title": "Durable Event Streaming Broker",
+      "description": "Provides durable pub/sub topics, ordered event streams, and consumer group coordination.",
+      "required": true,
+      "requiredCapabilities": [
+        "storage.pubsub.streams"
+      ],
+      "acceptedComponentTypes": ["service"],
+      "defaultBinding": {
+        "componentId": "org.apache/kafka",
+        "versionRange": ">=4.2.0,<5.0.0",
+        "notes": "Stable Apache Kafka 4.4.0 KRaft-mode broker; swappable with io.nats/nats-server."
+      }
+    },
+    {
+      "id": "edge-gateway",
+      "title": "Automatic TLS Edge Reverse Proxy",
+      "description": "Terminates HTTPS/TLS for external webhook/event producers and internal dashboards.",
+      "required": true,
+      "requiredCapabilities": [
+        "gateway.reverse-proxy.tls"
+      ],
+      "acceptedComponentTypes": ["service"],
+      "defaultBinding": {
+        "componentId": "com.caddyserver/caddy",
+        "versionRange": ">=2.11.0,<3.0.0",
+        "notes": "Stable Apache-2.0 Caddy 2.11.9 automatic HTTPS reverse proxy."
+      }
+    },
+    {
+      "id": "metrics-store",
+      "title": "Time-Series Metrics & Alerting",
+      "description": "Scrapes broker, edge proxy, and consumer lag metrics with PromQL alerting.",
+      "required": true,
+      "requiredCapabilities": [
+        "observability.metrics.monitoring"
+      ],
+      "acceptedComponentTypes": ["service"],
+      "defaultBinding": {
+        "componentId": "io.prometheus/prometheus",
+        "versionRange": ">=3.13.0,<4.0.0",
+        "notes": "Stable CNCF Graduated Prometheus 3.17.0 server."
+      }
+    },
+    {
+      "id": "dashboards",
+      "title": "Operational Dashboards & Alerting UI",
+      "description": "Visualizes streaming throughput, consumer lag, and edge TLS metrics from Prometheus.",
+      "required": false,
+      "requiredCapabilities": [
+        "observability.dashboards.visualization"
+      ],
+      "acceptedComponentTypes": ["service"],
+      "defaultBinding": {
+        "componentId": "com.grafana/grafana",
+        "versionRange": ">=13.0.0,<14.0.0",
+        "notes": "Optional Grafana 13.4.1 OSS dashboarding server (AGPL-3.0-only)."
+      }
+    },
+    {
+      "id": "state-cache",
+      "title": "Low-Latency Deduplication & State Cache",
+      "description": "Optional in-memory cache for idempotency keys, rate limiting, and hot read projections.",
+      "required": false,
+      "requiredCapabilities": [
+        "storage.cache.key-value"
+      ],
+      "acceptedComponentTypes": ["service"],
+      "defaultBinding": {
+        "componentId": "io.valkey/valkey",
+        "versionRange": ">=9.0.0,<10.0.0",
+        "notes": "Optional BSD-3-Clause Valkey 9.2.2 in-memory store (swappable with io.nats/nats-server)."
+      }
+    }
+  ],
+  "wiring": [
+    {
+      "fromSlot": "edge-gateway",
+      "toSlot": "dashboards",
+      "protocol": "HTTPS / HTTP Reverse Proxy",
+      "description": "Caddy terminates TLS and proxies authenticated operator traffic to Grafana dashboards.",
+      "verified": false
+    },
+    {
+      "fromSlot": "dashboards",
+      "toSlot": "metrics-store",
+      "protocol": "PromQL / HTTP",
+      "description": "Grafana queries broker, cache, and proxy metrics stored in Prometheus via PromQL.",
+      "verified": false
+    },
+    {
+      "fromSlot": "edge-gateway",
+      "toSlot": "event-broker",
+      "protocol": "TLS",
+      "description": "Ingress producers publish events to the streaming broker over mutually authenticated TLS on private networks.",
+      "verified": false
+    }
+  ],
+  "securityPrerequisites": [
+    "Enable TLS and SASL/mTLS client authentication on Apache Kafka (or NKey/JWT on NATS) and never expose broker ports to the public internet.",
+    "Disable or bind the Caddy Admin API (:2019) to localhost and configure explicit trusted_proxies.",
+    "Change default Grafana credentials immediately and enforce OIDC/OAuth2 SSO behind Caddy TLS."
+  ],
+  "deploymentNotes": {
+    "targetEnvironments": ["docker-compose", "linux/amd64", "linux/arm64"],
+    "estimatedResources": "Minimum 2.5 GB RAM for Kafka KRaft + Caddy + Prometheus (add 512 MB+ for Grafana and Valkey).",
+    "quickstartSteps": [
+      "Start Apache Kafka 4.4.0 in KRaft mode (or swap event-broker to io.nats/nats-server for lightweight edge messaging).",
+      "Start Prometheus 3.17.0 configured to scrape Kafka JMX/exporter and Caddy metrics endpoints.",
+      "Start Caddy 2.11.9 with TLS termination and optional Grafana 13.4.1 / Valkey 9.2.2 services on private networks."
+    ]
+  },
+  "governance": {
+    "license": "Apache-2.0",
+    "maintainers": [
+      {
+        "name": "BLANDSKRON",
+        "url": "https://github.com/Blandskron"
+      }
+    ],
+    "validation": {
+      "status": "verified",
+      "verifiedAt": "2026-12-29",
+      "verifiedBy": "cl.blandskron/kronregistry-maintainers",
+      "evidence": [
+        {
+          "kind": "repository",
+          "url": "https://github.com/apache/kafka",
+          "summary": "Verified Apache Kafka 4.4.0 KRaft OCI release and pub/sub stream capabilities."
+        },
+        {
+          "kind": "repository",
+          "url": "https://github.com/caddyserver/caddy",
+          "summary": "Verified Caddy 2.11.9 automatic HTTPS reverse proxy capabilities."
+        },
+        {
+          "kind": "repository",
+          "url": "https://github.com/grafana/grafana",
+          "summary": "Verified Grafana 13.4.1 PromQL dashboarding and Prometheus integration."
+        }
+      ]
+    }
+  },
+  "extensions": {}
+}

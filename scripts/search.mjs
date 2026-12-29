@@ -17,6 +17,10 @@ function parseArgs(argv) {
     distribution: [],
     platform: [],
     validationStatus: [],
+    tag: [],
+    standard: [],
+    componentType: [],
+    namespace: [],
   };
   let jsonMode = false;
   let help = false;
@@ -42,6 +46,12 @@ function parseArgs(argv) {
     else if (arg === '--distribution') query.distribution.push(next());
     else if (arg === '--platform') query.platform.push(next());
     else if (arg === '--validation') query.validationStatus.push(next());
+    else if (arg === '--tag') query.tag.push(next());
+    else if (arg === '--standard') query.standard.push(next());
+    else if (arg === '--type' || arg === '--component-type') query.componentType.push(next());
+    else if (arg === '--namespace') query.namespace.push(next());
+    else if (arg === '--external-audit') query.externalAudit = true;
+    else if (arg === '--has-digest') query.hasDigest = true;
     else if (arg === '--installable') query.installable = true;
     else if (arg === '--not-installable') query.installable = false;
     else if (arg === '--standalone') query.standalone = true;
@@ -79,8 +89,8 @@ Options:
   --json                     Machine-readable JSON output`);
 }
 
-async function main() {
-  const { query, jsonMode, help } = parseArgs(process.argv.slice(2));
+export async function runSearchCli(argv) {
+  const { query, jsonMode, help } = parseArgs(argv);
   if (help) {
     printHelp();
     return;
@@ -102,7 +112,10 @@ async function main() {
   }
 }
 
-main().catch((error) => {
-  console.error(`Search failed: ${error.message}`);
-  process.exitCode = 1;
-});
+const isMain = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+if (isMain) {
+  runSearchCli(process.argv.slice(2)).catch((error) => {
+    console.error(`Search failed: ${error.message}`);
+    process.exitCode = 1;
+  });
+}

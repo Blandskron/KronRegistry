@@ -4,7 +4,7 @@
 
 ## Scope and Governance
 
-- **Current status:** Release `v1.2.0` live across GitHub Pages, npm (`@blandskron/kronregistry` via OIDC Trusted Publishing + Sigstore provenance), GHCR (`ghcr.io/blandskron/kronregistry:1.2.0`), and the Official MCP Registry (`io.github.Blandskron/kronregistry`) — `22` verified components across `17` namespaces (`20` installable covering all `10/10` categories), `8` multi-provider blueprints, `38` capabilities, zero-dependency ESM SDK + TypeScript types + unified CLI (`kronregistry`); active branches are `main` and `develop`.
+- **Current status:** Release `v1.3.0` live across GitHub Pages, npm (`@blandskron/kronregistry` via OIDC Trusted Publishing + Sigstore provenance), GHCR (`ghcr.io/blandskron/kronregistry:1.3.0`), and the Official MCP Registry (`io.github.Blandskron/kronregistry`) — `26` verified components across `21` namespaces (`24` installable covering all `10/10` categories with `24/24` verified SHA-256 digests), `11` multi-provider blueprints, `41` active capabilities, static Knowledge Graph, TUF-lite `snapshot.json`/`revocations.json`, Open Registry Specification v1.0 conformance suite, zero-dependency ESM SDK + TypeScript types + Python/Go stdlib clients + unified CLI (`kronregistry`); active branches are `main` and `develop`.
 - **Maintenance rule:** Keep static JSON endpoints (`/.well-known/kronregistry.json`, `llms.txt`, `registry/v1/*`, `catalog/v1/*`) 100% functional as a zero-server fallback. Never introduce managed databases or paid cloud dependencies without crossing the adoption thresholds in [`ROADMAP.md`](ROADMAP.md) and adding a new ADR.
 - **Language:** English is the primary language for all code, schemas, manifests, tests, CI workflows, and public documentation.
 - **Independence:** KronRegistry must remain provider-neutral, independent of KronForge, and free of mandatory dependencies on the Kron ecosystem. Third-party namespaces (e.g., `org.example/component`) must always work identically to first-party entries.
@@ -31,7 +31,7 @@ Before changing schemas, manifests, or tooling:
 ### 2. Canonical Sources vs. Generated Projections
 
 - **Canonical sources** live under `schemas/v1/` and `catalog/v1/`.
-- **Generated projections** (`registry/v1/index.json`, `registry/v1/capabilities.json`, `registry/v1/categories.json`, `registry/v1/search-index.json`, `registry/v1/compatibility.json`, `registry/v1/blueprints.json`, `.well-known/kronregistry.json`, and `llms.txt`) must **never** be hand-edited. Always edit canonical sources and run `npm run build`.
+- **Generated projections** (`registry/v1/index.json`, `registry/v1/capabilities.json`, `registry/v1/categories.json`, `registry/v1/search-index.json`, `registry/v1/compatibility.json`, `registry/v1/blueprints.json`, `registry/v1/graph.json`, `registry/v1/snapshot.json`, `registry/v1/revocations.json`, `.well-known/kronregistry.json`, and `llms.txt`) must **never** be hand-edited. Always edit canonical sources and run `npm run build`.
 - Generated outputs must remain byte-for-byte deterministic (no wall-clock timestamps or unsorted iteration order).
 
 ### 3. Modularity & Zero-Dependency Quality Gate
@@ -60,11 +60,17 @@ npm run build                        # Regenerate static projections and llms.tx
 npm run validate -- --strict         # Validate schemas, semantic rules, freshness, and parity
 npm run validate:json -- --strict    # Machine-readable validation diagnostics
 npm run search -- --json             # Query static search index with multi-facet filters
-npm run resolve -- <id> --json       # Resolve dependencies, constraints, and compatibility
-npm run blueprint -- --list --json   # List or evaluate capability-slot application blueprints
+npm run resolve -- <id> --json       # Resolve dependencies, constraints, and compatibility (--lock)
+npm run blueprint -- --list --json   # List or evaluate capability-slot application blueprints (--lock)
+npm run compose -- -c <cap> --json   # Synthesize a provider-neutral stack & lockfile from capabilities
 npm run mcp                          # Start read-only stdio MCP server (local or --remote <https-url>)
 npm run api                          # Start stateless read-only HTTP API & Web Portal (127.0.0.1:8787)
 npm run federate -- <cfg.json>       # Load and verify a multi-registry federated catalog
+npm run mirror -- -c <cfg> -o <dir>  # Mirror a verified federated catalog into an air-gapped bundle
+npm run osv:audit -- --markdown      # Advisory read-only OSV.dev vulnerability audit by PURL
+npm run conformance                  # Run Open Registry Specification v1.0 conformance suite
+npm run scaffold -- --from-github <o/r> # Generate honest provisional manifest draft from GitHub
+npm run bench -- --json              # Run live + synthetic architectural scale benchmark suite
 npm run verify:submission -- <file>  # Verify namespace ownership, SPDX license, and digests
 npm run freshness -- --markdown      # Audit verification freshness across components and blueprints
 npm run upstream -- --markdown       # Advisory upstream release drift check (never auto-merges)

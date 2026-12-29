@@ -1,7 +1,7 @@
 # Component Manifest & Blueprint Specification (v1.0.0)
 
 **Primary Schemas:** [`schemas/v1/component.schema.json`](../schemas/v1/component.schema.json) · [`schemas/v1/blueprint.schema.json`](../schemas/v1/blueprint.schema.json)  
-**Sibling Contracts:** [`federation.schema.json`](../schemas/v1/federation.schema.json) · [`taxonomy.schema.json`](../schemas/v1/taxonomy.schema.json) · [`resolution-plan.schema.json`](../schemas/v1/resolution-plan.schema.json)  
+**Sibling Contracts:** [`federation.schema.json`](../schemas/v1/federation.schema.json) · [`taxonomy.schema.json`](../schemas/v1/taxonomy.schema.json) · [`resolution-plan.schema.json`](../schemas/v1/resolution-plan.schema.json) · [`graph.schema.json`](../schemas/v1/graph.schema.json) · [`lockfile.schema.json`](../schemas/v1/lockfile.schema.json) · [`snapshot.schema.json`](../schemas/v1/snapshot.schema.json) · [`revocations.schema.json`](../schemas/v1/revocations.schema.json)  
 **Meta-schema:** JSON Schema Draft 2020-12  
 **Status:** Normative (v1.x)
 
@@ -111,7 +111,18 @@ Updating `verifiedAt` without inspecting the upstream repository and package reg
 
 ---
 
-## 8. Schema Evolution Policy
+## 8. Additive `1.x` Extensions, SPDX Rules & Trust Ladder (`L0–L3`)
+
+All `1.x` extensions remain strictly optional and backward-compatible with `1.0.0` manifests:
+
+- **Component Manifest Additions:** Optional ECMA-427 `purl` on packages, version-scoped `artifacts[]` and `dependencies[]` under `versioning.versions[]`, `versioning.upgradePolicy`, `requirements.resources` (`minMemoryMb`, `recommendedMemoryMb`, `gpuRequired`, `airGapCapable`), `dependencies.requiredCapabilities[]` / `optionalCapabilities[]`, `interfaces.apiContracts[].type` (`openapi`, `asyncapi`, `graphql`, `grpc-proto`, `json-schema`, `mcp-tools`, `mcp-server-json`, `a2a-agent-card`), `governance.security.securityPosture` (`auditStatus`, `slsaLevel`, `sbomFormat`, `audits[]`), and `governance.validation.ownershipProof` (`github-oidc | dns-txt | well-known | static-host`).
+- **Blueprint Additions:** Optional `deploymentModes[]`, `slots[].constraints` (`licenses`, `platforms`, `minTrustLevel`, `maxMemoryMb`), and `wiring[].protocolIds[]` for strict protocol compatibility verification (`WIRING_PROTOCOL_MISMATCH`).
+- **SPDX License Expressions:** Supports balanced parenthesized expressions (e.g., `(Apache-2.0 OR MIT)`) and enforces approved OSI SPDX identifiers plus approved SPDX `WITH` exception IDs.
+- **Objective Trust Ladder (`L0–L3`, [ADR-0013](DECISIONS.md#adr-0013)):** Computed objectively by `classifyTrustLevel()` (`L0 Declared` → `L1 Verified Metadata` → `L2 Cryptographically Pinned` → `L3 Audited & Provenance-Attested`).
+
+---
+
+## 9. Schema Evolution Policy
 
 - Additive optional fields may be introduced within `schemas/v1/` without breaking existing manifests or blueprints (`1.x.0`).
 - Breaking changes (removing required fields, renaming identifiers, tightening incompatible enums) MUST be released under a new major directory `schemas/v2/` with an ADR entry in [`docs/DECISIONS.md`](DECISIONS.md), while keeping `schemas/v1/` intact for backward compatibility.

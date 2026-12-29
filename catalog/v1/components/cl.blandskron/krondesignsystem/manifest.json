@@ -128,6 +128,8 @@
         "runtimeHint": "npm",
         "installCommand": "npm install --save-exact @blandskron/design-system@0.1.0-alpha.1",
         "role": "primary",
+        "digest": "sha512:b437320bde4c459d7ba01042e88bf4ee3ca213c79aaad13cc136bef22406ef15fefd12c86200e1db7b143f3eb19ff9d954a29566ec8618b7603b23707dbcf98b",
+        "provenance": "Verified SHA-512 integrity digest via official npm registry metadata API for @blandskron/design-system@0.1.0-alpha.1.",
         "notes": "Exports dist/kron.css, dist/core.css, brand stylesheets, dist/tokens.js, and dist/tokens.d.ts."
       },
       {

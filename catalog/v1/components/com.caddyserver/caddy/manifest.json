@@ -1,0 +1,198 @@
+{
+  "$schema": "../../../../../schemas/v1/component.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "com.caddyserver/caddy",
+  "namespace": "com.caddyserver",
+  "name": "caddy",
+  "displayName": "Caddy",
+  "summary": "Extensible open-source HTTP/3 web server and reverse proxy with automatic HTTPS/TLS certificate provisioning via ACME.",
+  "description": "Caddy is an open-source, memory-safe Go HTTP/1.1, HTTP/2, and HTTP/3 web server and reverse proxy that automates TLS certificate issuance and renewal via ACME, provides zero-downtime dynamic JSON configuration, load balancing, health checks, and Prometheus metrics export.",
+  "category": "security",
+  "tags": [
+    "caddy",
+    "reverse-proxy",
+    "tls",
+    "https",
+    "acme",
+    "http3",
+    "ingress",
+    "self-hosted"
+  ],
+  "componentType": "service",
+  "lifecycle": "stable",
+  "vendor": {
+    "name": "Caddy (Stack Holdings)",
+    "url": "https://caddyserver.com/",
+    "repository": "https://github.com/caddyserver/caddy",
+    "maintainers": [
+      {
+        "name": "Caddy Maintainers",
+        "url": "https://github.com/caddyserver"
+      }
+    ]
+  },
+  "capabilities": [
+    {
+      "id": "gateway.reverse-proxy.tls",
+      "summary": "Automatic HTTPS/TLS reverse proxy with ACME certificate management, HTTP/2 & HTTP/3 support, upstream health checks, and security headers.",
+      "maturity": "stable",
+      "protocols": ["HTTPS", "HTTP/2", "HTTP/3", "TLS 1.3", "ACME", "WebSocket", "gRPC"],
+      "evidence": "https://caddyserver.com/docs/"
+    }
+  ],
+  "versioning": {
+    "scheme": "semver",
+    "latest": "2.11.9",
+    "latestStable": "2.11.9",
+    "versions": [
+      {
+        "version": "2.11.9",
+        "channel": "stable",
+        "releasedAt": "2026-11-05",
+        "sourceTag": "v2.11.9",
+        "releaseUrl": "https://github.com/caddyserver/caddy/releases/tag/v2.11.9",
+        "notes": "Verified latest stable 2.11 release published on GitHub Releases and Docker Hub (library/caddy:2.11.9)."
+      }
+    ],
+    "policy": "Semantic Versioning across the Caddy 2.x stable server line; pin exact container tags or SHA-256 digests."
+  },
+  "requirements": {
+    "runtimes": [
+      {
+        "name": "docker",
+        "required": false,
+        "notes": "Official Docker Hub multi-arch container image (library/caddy); static Go binary also available."
+      }
+    ],
+    "platforms": [
+      "linux/amd64",
+      "linux/arm64",
+      "linux/arm",
+      "linux/ppc64le",
+      "linux/riscv64",
+      "linux/s390x",
+      "windows/amd64"
+    ],
+    "storage": [
+      "local-disk"
+    ],
+    "resources": {
+      "minMemoryMb": 32,
+      "recommendedMemoryMb": 128,
+      "airGapCapable": true,
+      "notes": "Supports internal CA / custom certificates in air-gapped networks and persistent storage for ACME certificate state."
+    }
+  },
+  "dependencies": {
+    "required": [],
+    "optional": [],
+    "runtimeServices": []
+  },
+  "compatibility": {
+    "standalone": true,
+    "ecosystemIndependent": true,
+    "protocols": [
+      "HTTPS",
+      "HTTP/2",
+      "HTTP/3",
+      "TLS 1.3",
+      "ACME",
+      "WebSocket",
+      "gRPC"
+    ],
+    "standards": [
+      "RFC 8555 (ACME)",
+      "RFC 9114 (HTTP/3)",
+      "OCI Image"
+    ],
+    "integratesWith": [],
+    "incompatibleWith": []
+  },
+  "distribution": {
+    "primary": "oci",
+    "installable": true,
+    "packages": [
+      {
+        "registryType": "oci",
+        "identifier": "docker.io/library/caddy",
+        "version": "2.11.9",
+        "purl": "pkg:oci/caddy@2.11.9?repository_url=docker.io%2Flibrary",
+        "registryUrl": "https://hub.docker.com/_/caddy",
+        "tags": ["2.11.9", "2.11.9-alpine", "latest"],
+        "platforms": [
+          "linux/amd64",
+          "linux/arm64",
+          "linux/arm",
+          "linux/ppc64le",
+          "linux/riscv64",
+          "linux/s390x",
+          "windows/amd64"
+        ],
+        "runtimeHint": "docker",
+        "installCommand": "docker pull docker.io/library/caddy:2.11.9",
+        "role": "primary",
+        "digest": "sha256:ba5419d52b77fc3e52d78418342ed27f009d9d36dbae790d12a5dfbbde1b4ab7",
+        "provenance": "Verified Docker Hub multi-arch manifest-list SHA-256 digest for library/caddy:2.11.9.",
+        "notes": "Official Caddy 2.11.9 multi-arch OCI container image."
+      }
+    ],
+    "remotes": []
+  },
+  "interfaces": {
+    "documentation": {
+      "homepage": "https://caddyserver.com/",
+      "readme": "https://github.com/caddyserver/caddy/blob/master/README.md",
+      "llmsTxt": null,
+      "agentGuide": null,
+      "changelog": "https://github.com/caddyserver/caddy/releases",
+      "guides": [
+        {
+          "title": "Caddy Official Documentation",
+          "url": "https://caddyserver.com/docs/"
+        }
+      ]
+    },
+    "apiContracts": [],
+    "skills": []
+  },
+  "governance": {
+    "license": "Apache-2.0",
+    "licenseUrl": "https://github.com/caddyserver/caddy/blob/master/LICENSE",
+    "noticeUrl": null,
+    "security": {
+      "policyUrl": "https://github.com/caddyserver/caddy/security/policy",
+      "advisoriesUrl": "https://github.com/caddyserver/caddy/security/advisories",
+      "threatModelUrl": null,
+      "externalAudit": false,
+      "knownLimitations": [
+        "Restrict the Caddy Admin API (:2019) to localhost or disable it in immutable container deployments.",
+        "Configure trusted_proxies explicitly before forwarding X-Forwarded-For / X-Forwarded-Proto headers to backend applications.",
+        "KronRegistry has not independently verified a third-party security audit report for release 2.11.9."
+      ]
+    },
+    "validation": {
+      "status": "verified",
+      "level": "community",
+      "verifiedAt": "2026-12-29",
+      "verifiedBy": "cl.blandskron/kronregistry-maintainers",
+      "evidence": [
+        {
+          "kind": "repository",
+          "url": "https://github.com/caddyserver/caddy",
+          "summary": "Verified Apache-2.0 license, security policy, and official Caddy repository."
+        },
+        {
+          "kind": "release",
+          "url": "https://github.com/caddyserver/caddy/releases/tag/v2.11.9",
+          "summary": "Verified stable release v2.11.9 published 2026-11-05 on GitHub Releases."
+        },
+        {
+          "kind": "registry",
+          "url": "https://hub.docker.com/_/caddy",
+          "summary": "Verified Docker Hub multi-arch OCI tag library/caddy:2.11.9 with SHA-256 digest."
+        }
+      ]
+    }
+  },
+  "extensions": {}
+}

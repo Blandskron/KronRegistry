@@ -1,6 +1,10 @@
+import path from 'node:path';
 import { createRegistryPaths } from '../config/paths.mjs';
 import { readJson } from '../io/json-store.mjs';
 import { loadCanonicalCatalog } from '../application/registry-builder.mjs';
+
+const DEFAULT_REMOTE_TIMEOUT_MS = 10_000;
+const DEFAULT_REMOTE_MAX_BYTES = 10 * 1024 * 1024;
 
 function isAllowedBaseUrl(rawUrl) {
   let parsed;
@@ -28,11 +32,70 @@ function normalizeBaseUrl(rawUrl) {
   return rawUrl.endsWith('/') ? rawUrl : `${rawUrl}/`;
 }
 
+async function expandReachableManifestRecords(
+  seedIds,
+  indexSummaryById,
+  fetchManifestBySummary,
+  options = {},
+) {
+  const includeOptional = options.includeOptional === true;
+  const loaded = new Map();
+  const queue = [...new Set((seedIds ?? []).filter(Boolean))];
+
+  while (queue.length > 0) {
+    const id = queue.shift();
+    if (loaded.has(id)) continue;
+    const summary = indexSummaryById.get(id);
+    if (!summary) continue;
+
+    const manifest = await fetchManifestBySummary(summary);
+    loaded.set(id, { relativePath: summary.manifestPath, manifest });
+
+    for (const dep of manifest.dependencies?.required ?? []) {
+      if (dep.componentId && !loaded.has(dep.componentId)) {
+        queue.push(dep.componentId);
+      }
+    }
+    if (includeOptional) {
+      for (const dep of manifest.dependencies?.optional ?? []) {
+        if (dep.componentId && !loaded.has(dep.componentId)) {
+          queue.push(dep.componentId);
+        }
+      }
+    }
+  }
+
+  return [...loaded.values()];
+}
+
 /**
  * Local read-only data source reading static projections and canonical JSON directly from disk.
+ * Uses O(1) index-backed manifest lookups and lazy BFS expansion to avoid O(N) catalog scans.
  */
 export function createLocalDataSource(rootDir) {
-  const paths = createRegistryPaths(rootDir);
+  const resolvedRoot = path.resolve(rootDir);
+  const paths = createRegistryPaths(resolvedRoot);
+  let cachedIndex = null;
+  let cachedIndexMap = null;
+  let cachedBlueprintsIndex = null;
+  const manifestCache = new Map();
+
+  async function getIndexAndMap() {
+    if (!cachedIndex) {
+      cachedIndex = await readJson(paths.indexFile);
+      cachedIndexMap = new Map((cachedIndex.components ?? []).map((entry) => [entry.id, entry]));
+    }
+    return { index: cachedIndex, summaryById: cachedIndexMap };
+  }
+
+  async function readManifestBySummary(summary) {
+    if (manifestCache.has(summary.id)) {
+      return manifestCache.get(summary.id);
+    }
+    const manifest = await readJson(path.join(resolvedRoot, summary.manifestPath));
+    manifestCache.set(summary.id, manifest);
+    return manifest;
+  }
 
   return {
     mode: 'local',
@@ -40,6 +103,15 @@ export function createLocalDataSource(rootDir) {
 
     async getSearchIndex() {
       return readJson(paths.searchIndexFile);
+    },
+
+    async getDiscoveryDocument() {
+      return readJson(paths.wellKnownFile);
+    },
+
+    async getIndexDocument() {
+      const { index } = await getIndexAndMap();
+      return index;
     },
 
     async getCapabilitiesIndex() {
@@ -51,34 +123,63 @@ export function createLocalDataSource(rootDir) {
     },
 
     async getBlueprintsIndex() {
-      return readJson(paths.blueprintsFile);
+      if (!cachedBlueprintsIndex) {
+        cachedBlueprintsIndex = await readJson(paths.blueprintsFile);
+      }
+      return cachedBlueprintsIndex;
+    },
+
+    async getKnowledgeGraph() {
+      return readJson(paths.graphFile);
     },
 
     async getAllManifestRecords() {
-      const { manifestRecords } = await loadCanonicalCatalog(rootDir);
+      const { manifestRecords } = await loadCanonicalCatalog(resolvedRoot);
       return manifestRecords;
     },
 
     async getAllBlueprintRecords() {
-      const { blueprintRecords } = await loadCanonicalCatalog(rootDir);
+      const { blueprintRecords } = await loadCanonicalCatalog(resolvedRoot);
       return blueprintRecords;
     },
 
     async getComponentManifest(componentId) {
-      const { manifestRecords } = await loadCanonicalCatalog(rootDir);
-      const found = manifestRecords.find((record) => record.manifest.id === componentId);
-      return found ? found.manifest : null;
+      const { summaryById } = await getIndexAndMap();
+      const summary = summaryById.get(componentId);
+      if (!summary) return null;
+      return readManifestBySummary(summary);
+    },
+
+    async getManifestRecordsForIds(componentIds, options = {}) {
+      const { summaryById } = await getIndexAndMap();
+      return expandReachableManifestRecords(
+        componentIds,
+        summaryById,
+        readManifestBySummary,
+        options,
+      );
+    },
+
+    async getBlueprintRecord(blueprintId) {
+      const bpIndex = await this.getBlueprintsIndex();
+      const summary = (bpIndex.blueprints ?? []).find((entry) => entry.id === blueprintId);
+      if (!summary) return null;
+      const blueprint = await readJson(path.join(resolvedRoot, summary.blueprintPath));
+      return { relativePath: summary.blueprintPath, blueprint };
     },
   };
 }
 
 /**
  * Remote read-only HTTP data source consuming a static KronRegistry origin
- * (e.g., GitHub Pages) strictly within its declared origin prefix (SSRF-safe).
+ * (e.g., GitHub Pages) strictly within its declared origin prefix (SSRF-safe,
+ * timeout-bounded, size-capped, and lazy BFS for stack/blueprint resolution).
  */
 export function createRemoteDataSource(baseUrl, options = {}) {
   const normalizedBase = normalizeBaseUrl(baseUrl);
   const fetchImpl = options.fetch ?? globalThis.fetch;
+  const timeoutMs = options.timeoutMs ?? DEFAULT_REMOTE_TIMEOUT_MS;
+  const maxBytes = options.maxBytes ?? DEFAULT_REMOTE_MAX_BYTES;
   const cache = new Map();
 
   async function fetchRelativeJson(relPath) {
@@ -95,16 +196,30 @@ export function createRemoteDataSource(baseUrl, options = {}) {
       return cache.get(targetUrl);
     }
 
-    const response = await fetchImpl(targetUrl, {
+    const fetchOptions = {
       method: 'GET',
       headers: { Accept: 'application/json' },
-    });
+    };
+    if (Number.isFinite(timeoutMs) && timeoutMs > 0 && typeof AbortSignal?.timeout === 'function') {
+      fetchOptions.signal = AbortSignal.timeout(timeoutMs);
+    }
+
+    const response = await fetchImpl(targetUrl, fetchOptions);
     if (!response.ok) {
       throw new Error(`HTTP ${response.status} fetching ${targetUrl}`);
     }
-    const parsed = await response.json();
+    const text = await response.text();
+    if (Buffer.byteLength(text, 'utf8') > maxBytes) {
+      throw new Error(`Response from ${targetUrl} exceeds maximum allowed size (${maxBytes} bytes)`);
+    }
+    const parsed = JSON.parse(text);
     cache.set(targetUrl, parsed);
     return parsed;
+  }
+
+  async function getIndexSummaryMap() {
+    const index = await fetchRelativeJson('registry/v1/index.json');
+    return new Map((index.components ?? []).map((entry) => [entry.id, entry]));
   }
 
   return {
@@ -113,6 +228,14 @@ export function createRemoteDataSource(baseUrl, options = {}) {
 
     async getSearchIndex() {
       return fetchRelativeJson('registry/v1/search-index.json');
+    },
+
+    async getDiscoveryDocument() {
+      return fetchRelativeJson('.well-known/kronregistry.json');
+    },
+
+    async getIndexDocument() {
+      return fetchRelativeJson('registry/v1/index.json');
     },
 
     async getCapabilitiesIndex() {
@@ -125,6 +248,10 @@ export function createRemoteDataSource(baseUrl, options = {}) {
 
     async getBlueprintsIndex() {
       return fetchRelativeJson('registry/v1/blueprints.json');
+    },
+
+    async getKnowledgeGraph() {
+      return fetchRelativeJson('registry/v1/graph.json');
     },
 
     async getAllManifestRecords() {
@@ -148,10 +275,28 @@ export function createRemoteDataSource(baseUrl, options = {}) {
     },
 
     async getComponentManifest(componentId) {
-      const index = await fetchRelativeJson('registry/v1/index.json');
-      const summary = (index.components ?? []).find((c) => c.id === componentId);
+      const summaryById = await getIndexSummaryMap();
+      const summary = summaryById.get(componentId);
       if (!summary) return null;
       return fetchRelativeJson(summary.manifestPath);
+    },
+
+    async getManifestRecordsForIds(componentIds, options = {}) {
+      const summaryById = await getIndexSummaryMap();
+      return expandReachableManifestRecords(
+        componentIds,
+        summaryById,
+        (summary) => fetchRelativeJson(summary.manifestPath),
+        options,
+      );
+    },
+
+    async getBlueprintRecord(blueprintId) {
+      const bpIndex = await fetchRelativeJson('registry/v1/blueprints.json');
+      const summary = (bpIndex.blueprints ?? []).find((entry) => entry.id === blueprintId);
+      if (!summary) return null;
+      const blueprint = await fetchRelativeJson(summary.blueprintPath);
+      return { relativePath: summary.blueprintPath, blueprint };
     },
   };
 }

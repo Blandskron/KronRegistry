@@ -13,6 +13,8 @@
       "allowedNamespaces": [
         "ai.vllm",
         "cl.blandskron",
+        "com.caddyserver",
+        "com.grafana",
         "com.ollama",
         "dev.agentgateway",
         "io.github.aquasecurity",
@@ -23,7 +25,9 @@
         "io.opentelemetry",
         "io.prometheus",
         "io.valkey",
+        "org.apache",
         "org.keycloak",
+        "org.mlflow",
         "org.openbao",
         "org.openpolicyagent",
         "org.opentofu",

@@ -1,3 +1,5 @@
+import { DEFAULT_REGISTRY_POLICY } from '../config/paths.mjs';
+
 export const APPROVED_OSI_SPDX_LICENSES = new Set([
   '0BSD',
   'AGPL-3.0-only',
@@ -22,15 +24,24 @@ export const APPROVED_OSI_SPDX_LICENSES = new Set([
   'Zlib',
 ]);
 
-const OFFICIAL_NAMESPACES = new Map([
-  [
-    'cl.blandskron',
-    {
-      allowedRepoOwners: ['blandskron'],
-      expectedDomain: 'blandskron.cl',
-    },
-  ],
+export const APPROVED_SPDX_EXCEPTIONS = new Set([
+  'Autoconf-exception-2.0',
+  'Autoconf-exception-3.0',
+  'Bison-exception-2.2',
+  'Classpath-exception-2.0',
+  'Font-exception-2.0',
+  'GCC-exception-3.1',
+  'LLVM-exception',
+  'Libtool-exception',
+  'Swift-exception',
+  'Universal-FOSS-exception-1.0',
 ]);
+
+function normalizeOfficialNamespaces(registryPolicy) {
+  const raw = registryPolicy?.officialNamespaces ?? DEFAULT_REGISTRY_POLICY.officialNamespaces;
+  if (raw instanceof Map) return raw;
+  return new Map(Object.entries(raw ?? {}));
+}
 
 function parseUrlHost(rawUrl) {
   if (!rawUrl || typeof rawUrl !== 'string') return null;
@@ -67,13 +78,46 @@ export function validateSpdxLicenseAllowlist(licenseExpr, label) {
     return { errors: [`${label}: missing SPDX license expression`], warnings: [] };
   }
 
-  const parts = licenseExpr.split(/\s+(?:OR|AND)\s+/);
+  // Validate balanced parentheses
+  let depth = 0;
+  for (const ch of licenseExpr) {
+    if (ch === '(') depth += 1;
+    else if (ch === ')') depth -= 1;
+    if (depth < 0) {
+      return {
+        errors: [`${label}: unbalanced parentheses in SPDX license expression "${licenseExpr}"`],
+        warnings: [],
+      };
+    }
+  }
+  if (depth !== 0) {
+    return {
+      errors: [`${label}: unbalanced parentheses in SPDX license expression "${licenseExpr}"`],
+      warnings: [],
+    };
+  }
+
+  const stripped = licenseExpr.replace(/[()]/g, ' ').replace(/\s+/g, ' ').trim();
+  const parts = stripped.split(/\s+(?:OR|AND)\s+/);
   for (const part of parts) {
-    const baseLicense = part.split(/\s+WITH\s+/)[0].trim();
+    const withSegments = part.split(/\s+WITH\s+/);
+    if (withSegments.length > 2) {
+      errors.push(`${label}: malformed WITH clause in "${licenseExpr}"`);
+      continue;
+    }
+    const baseLicense = withSegments[0].trim();
     if (!APPROVED_OSI_SPDX_LICENSES.has(baseLicense)) {
       errors.push(
         `${label}: license "${baseLicense}" in "${licenseExpr}" is not in the approved open-source SPDX allowlist`,
       );
+    }
+    if (withSegments.length === 2) {
+      const exceptionId = withSegments[1].trim();
+      if (!APPROVED_SPDX_EXCEPTIONS.has(exceptionId)) {
+        errors.push(
+          `${label}: license exception "${exceptionId}" in "${licenseExpr}" is not in the approved SPDX exception allowlist`,
+        );
+      }
     }
   }
 
@@ -84,16 +128,17 @@ export function validateSpdxLicenseAllowlist(licenseExpr, label) {
  * Verifies namespace ownership and trust-tier alignment to prevent namespace hijacking
  * in first-party, community, and third-party submissions.
  */
-export function validateNamespaceOwnership(manifest, label) {
+export function validateNamespaceOwnership(manifest, label, options = {}) {
   const errors = [];
   const warnings = [];
   const ns = manifest.namespace;
   const level = manifest.governance?.validation?.level;
   const repoUrl = manifest.vendor?.repository;
   const vendorUrl = manifest.vendor?.url ?? null;
+  const officialNamespaces = normalizeOfficialNamespaces(options.registryPolicy);
 
-  if (OFFICIAL_NAMESPACES.has(ns)) {
-    const rule = OFFICIAL_NAMESPACES.get(ns);
+  if (officialNamespaces.has(ns)) {
+    const rule = officialNamespaces.get(ns);
     if (level !== 'official') {
       errors.push(
         `${label}: namespace "${ns}" is reserved for official entries (got validation.level "${level}")`,
@@ -105,42 +150,63 @@ export function validateNamespaceOwnership(manifest, label) {
         `${label}: official namespace "${ns}" requires repository under GitHub owner "${rule.allowedRepoOwners.join('|')}" (got "${repoUrl}")`,
       );
     }
-    return { errors, warnings };
-  }
-
-  if (level === 'official') {
-    errors.push(
-      `${label}: validation.level "official" is reserved for official registry namespaces, not "${ns}"`,
-    );
-  }
-
-  // GitHub OIDC-compatible namespace: io.github.<owner>
-  if (ns.startsWith('io.github.')) {
-    const expectedOwner = ns.slice('io.github.'.length).toLowerCase();
-    const ghOwner = parseGitHubOwner(repoUrl);
-    if (!ghOwner || ghOwner !== expectedOwner) {
+  } else {
+    if (level === 'official') {
       errors.push(
-        `${label}: namespace "${ns}" requires vendor.repository owned by GitHub account "${expectedOwner}" (got "${repoUrl}")`,
+        `${label}: validation.level "official" is reserved for official registry namespaces, not "${ns}"`,
       );
     }
-    return { errors, warnings };
+
+    if (ns.startsWith('io.github.')) {
+      // GitHub OIDC-compatible namespace: io.github.<owner>
+      const expectedOwner = ns.slice('io.github.'.length).toLowerCase();
+      const ghOwner = parseGitHubOwner(repoUrl);
+      if (!ghOwner || ghOwner !== expectedOwner) {
+        errors.push(
+          `${label}: namespace "${ns}" requires vendor.repository owned by GitHub account "${expectedOwner}" (got "${repoUrl}")`,
+        );
+      }
+    } else {
+      // Domain reverse-DNS namespace (e.g., org.example -> example.org)
+      const expectedDomain = ns.split('.').reverse().join('.').toLowerCase();
+      const vendorHost = parseUrlHost(vendorUrl);
+      const evidenceHosts = (manifest.governance?.validation?.evidence ?? [])
+        .map((item) => parseUrlHost(item.url))
+        .filter(Boolean);
+
+      const domainMatched =
+        hostMatchesDomain(vendorHost, expectedDomain) ||
+        evidenceHosts.some((host) => hostMatchesDomain(host, expectedDomain));
+
+      if (!domainMatched) {
+        errors.push(
+          `${label}: reverse-DNS namespace "${ns}" requires vendor.url or validation evidence matching domain "${expectedDomain}" (or use "io.github.<owner>" for GitHub-verified ownership)`,
+        );
+      }
+    }
   }
 
-  // Domain reverse-DNS namespace (e.g., org.example -> example.org)
-  const expectedDomain = ns.split('.').reverse().join('.').toLowerCase();
-  const vendorHost = parseUrlHost(vendorUrl);
-  const evidenceHosts = (manifest.governance?.validation?.evidence ?? [])
-    .map((item) => parseUrlHost(item.url))
-    .filter(Boolean);
-
-  const domainMatched =
-    hostMatchesDomain(vendorHost, expectedDomain) ||
-    evidenceHosts.some((host) => hostMatchesDomain(host, expectedDomain));
-
-  if (!domainMatched) {
-    errors.push(
-      `${label}: reverse-DNS namespace "${ns}" requires vendor.url or validation evidence matching domain "${expectedDomain}" (or use "io.github.<owner>" for GitHub-verified ownership)`,
-    );
+  // Optional explicit ownershipProof validation
+  const proof = manifest.governance?.validation?.ownershipProof;
+  if (proof) {
+    const targetLower = String(proof.verifiedTarget ?? '').toLowerCase();
+    if (proof.method === 'github-oidc') {
+      const ghOwner = parseGitHubOwner(repoUrl);
+      if (!ghOwner || !targetLower.includes(ghOwner)) {
+        errors.push(
+          `${label}: ownershipProof (github-oidc) verifiedTarget "${proof.verifiedTarget}" does not match repository owner "${ghOwner ?? 'unknown'}"`,
+        );
+      }
+    } else if (proof.method === 'dns-txt' || proof.method === 'well-known' || proof.method === 'static-host') {
+      const domainToMatch = ns.startsWith('io.github.')
+        ? 'github.com'
+        : ns.split('.').reverse().join('.').toLowerCase();
+      if (!targetLower.includes(domainToMatch)) {
+        errors.push(
+          `${label}: ownershipProof (${proof.method}) verifiedTarget "${proof.verifiedTarget}" does not match namespace domain "${domainToMatch}"`,
+        );
+      }
+    }
   }
 
   return { errors, warnings };
@@ -164,10 +230,10 @@ export function validateProvenanceDigests(manifest, label) {
   return { errors, warnings: [] };
 }
 
-export function validateContributionSubmission(manifest, label) {
+export function validateContributionSubmission(manifest, label, options = {}) {
   const results = [
     validateSpdxLicenseAllowlist(manifest.governance?.license, label),
-    validateNamespaceOwnership(manifest, label),
+    validateNamespaceOwnership(manifest, label, options),
     validateProvenanceDigests(manifest, label),
   ];
 

@@ -78,17 +78,30 @@ jobs:
           password: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Build and push multi-arch OCI image to GHCR
+        id: ghcr-push
         uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
         with:
           context: .
           platforms: linux/amd64,linux/arm64
           push: true
+          provenance: mode=max
+          sbom: true
           tags: |
             ${{ env.GHCR_IMAGE }}:${{ steps.meta.outputs.version }}
             ${{ env.GHCR_IMAGE }}:latest
           annotations: |
             index:org.opencontainers.image.source=https://github.com/Blandskron/KronRegistry
             index:io.modelcontextprotocol.server.name=io.github.Blandskron/kronregistry
+
+      - name: Install Cosign for GHCR signing and mcp-publisher verification
+        uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
+
+      - name: Sign GHCR multi-arch OCI image digest with keyless Cosign (Sigstore OIDC)
+        env:
+          DIGEST: ${{ steps.ghcr-push.outputs.digest }}
+        run: |
+          set -euo pipefail
+          cosign sign --yes "${GHCR_IMAGE}@${DIGEST}"
 
       - name: Check optional Docker Hub configuration
         id: dockerhub-check
@@ -163,17 +176,13 @@ jobs:
           set -euo pipefail
           EXISTS="$(node -e "
             const ver = process.env.VERSION;
-            const res = await fetch('https://registry.modelcontextprotocol.io/v0/servers?search=io.github.Blandskron/kronregistry');
+            const res = await fetch('https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.Blandskron/kronregistry');
             if (!res.ok) { console.log('false'); process.exit(0); }
             const data = await res.json();
             const found = (data.servers || []).some((s) => s.server?.name === 'io.github.Blandskron/kronregistry' && s.server?.version === ver);
             console.log(found ? 'true' : 'false');
           ")"
           echo "exists=${EXISTS}" >> "$GITHUB_OUTPUT"
-
-      - name: Install Cosign for mcp-publisher signature verification
-        if: steps.mcp-check.outputs.exists != 'true'
-        uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
 
       - name: Download and verify official mcp-publisher binary
         if: steps.mcp-check.outputs.exists != 'true'

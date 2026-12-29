@@ -1,5 +1,6 @@
 import { REGISTRY_METADATA } from '../config/paths.mjs';
-import { isValidSemverRange, maxSatisfying } from '../domain/semver-range.mjs';
+import { compareSemver } from '../domain/semver.mjs';
+import { isValidSemverRange, maxSatisfying, satisfiesRange } from '../domain/semver-range.mjs';
 import { loadCanonicalCatalog } from './registry-builder.mjs';
 
 const CONTAINER_PLATFORM_REGEX = /^[a-z0-9-]+\/[a-z0-9-]+$/;
@@ -21,15 +22,61 @@ export function parseComponentRequest(spec) {
   return { id, constraint: constraint.length > 0 ? constraint : null };
 }
 
-function getPrimaryInstallCommand(manifest) {
-  const primaryMatch = manifest.distribution.packages.find(
+function resolvePrimaryPackageInstall(manifest, resolvedVersion) {
+  const packages = manifest.distribution.packages ?? [];
+  const exactVersionMatch = resolvedVersion
+    ? packages.find(
+        (pkg) =>
+          pkg.registryType === manifest.distribution.primary &&
+          pkg.role === 'primary' &&
+          pkg.version === resolvedVersion,
+      ) ??
+      packages.find(
+        (pkg) => pkg.registryType === manifest.distribution.primary && pkg.version === resolvedVersion,
+      )
+    : null;
+
+  if (exactVersionMatch) {
+    return {
+      installCommand: exactVersionMatch.installCommand ?? null,
+      digest: exactVersionMatch.digest ?? null,
+      synthesized: false,
+    };
+  }
+
+  const primaryMatch = packages.find(
     (pkg) => pkg.registryType === manifest.distribution.primary && pkg.role === 'primary',
   );
-  const fallbackMatch = manifest.distribution.packages.find(
-    (pkg) => pkg.registryType === manifest.distribution.primary,
-  );
-  const selected = primaryMatch ?? fallbackMatch ?? manifest.distribution.packages[0];
-  return selected ? selected.installCommand : null;
+  const fallbackMatch = packages.find((pkg) => pkg.registryType === manifest.distribution.primary);
+  const selected = primaryMatch ?? fallbackMatch ?? packages[0];
+  if (!selected) {
+    return { installCommand: null, digest: null, synthesized: false };
+  }
+
+  const baseCommand = selected.installCommand ?? null;
+  if (
+    resolvedVersion &&
+    selected.version &&
+    selected.version !== 'unreleased' &&
+    selected.version !== resolvedVersion
+  ) {
+    const rewritten =
+      baseCommand && baseCommand.includes(selected.version)
+        ? baseCommand.replaceAll(selected.version, resolvedVersion)
+        : baseCommand;
+    return {
+      installCommand: rewritten,
+      digest: null,
+      synthesized: true,
+      declaredVersion: selected.version,
+    };
+  }
+
+  return {
+    installCommand: baseCommand,
+    digest: selected.digest ?? null,
+    synthesized: false,
+  };
 }
 
 function detectCycleAndSort(activeIds, edgesById) {
@@ -208,7 +255,101 @@ export function resolveComponentStack(manifestRecords, requestSpecs, options = {
     });
   }
 
+const MAX_BACKTRACK_STEPS = 200;
+
+/**
+ * Bounded PubGrub-lite backtracking solver for components whose `versioning.versions[]`
+ * entries declare version-scoped `dependencies` (e.g., v2 requires dep>=2, v1 requires dep^1).
+ * Returns a Map<id, version> if a mutually compatible assignment exists within the step budget,
+ * or null to fall back to standard per-node conflict diagnostics.
+ */
+function solveVersionScopedBacktracking(order, byId, stateById) {
+  const hasVersionScopedDeps = order.some((id) =>
+    (byId.get(id)?.manifest?.versioning?.versions ?? []).some(
+      (v) => Array.isArray(v.dependencies) && v.dependencies.length > 0,
+    ),
+  );
+  if (!hasVersionScopedDeps) return null;
+
+  const candidateVersions = new Map();
+  for (const id of order) {
+    const manifest = byId.get(id).manifest;
+    const node = stateById.get(id);
+    const baseRanges = node.constraints.map((c) => c.range);
+    const entries = (manifest.versioning.versions ?? [])
+      .filter((entry) => entry.yanked !== true)
+      .sort((a, b) => compareSemver(b.version, a.version));
+    const filtered = entries.filter((entry) =>
+      baseRanges.every((range) => satisfiesRange(entry.version, range, { includePrerelease: true })),
+    );
+    candidateVersions.set(id, filtered);
+  }
+
+  let steps = 0;
+  const assignment = new Map();
+  const extraConstraints = new Map(); // id -> Array<{ from, range }>
+
+  function isConsistentWith(id, version) {
+    const extras = extraConstraints.get(id) ?? [];
+    return extras.every((c) => satisfiesRange(version, c.range, { includePrerelease: true }));
+  }
+
+  function backtrack(index) {
+    steps += 1;
+    if (steps > MAX_BACKTRACK_STEPS) return false;
+    if (index >= order.length) return true;
+
+    const id = order[index];
+    const candidates = candidateVersions.get(id) ?? [];
+    if (candidates.length === 0) {
+      if ((byId.get(id).manifest.versioning.versions ?? []).length === 0) {
+        assignment.set(id, null);
+        return backtrack(index + 1);
+      }
+      return false;
+    }
+
+    for (const entry of candidates) {
+      if (!isConsistentWith(id, entry.version)) continue;
+
+      const added = [];
+      let depsOk = true;
+      for (const vDep of entry.dependencies ?? []) {
+        if (!vDep.componentId || !isValidSemverRange(vDep.versionRange)) continue;
+        if (assignment.has(vDep.componentId)) {
+          const picked = assignment.get(vDep.componentId);
+          if (!picked || !satisfiesRange(picked, vDep.versionRange, { includePrerelease: true })) {
+            depsOk = false;
+            break;
+          }
+        }
+        if (!extraConstraints.has(vDep.componentId)) extraConstraints.set(vDep.componentId, []);
+        const rec = { from: `${id}@${entry.version}`, range: vDep.versionRange };
+        extraConstraints.get(vDep.componentId).push(rec);
+        added.push([vDep.componentId, rec]);
+      }
+
+      if (depsOk) {
+        assignment.set(id, entry.version);
+        if (backtrack(index + 1)) return true;
+        assignment.delete(id);
+      }
+
+      for (const [depId, rec] of added) {
+        const list = extraConstraints.get(depId);
+        const pos = list.indexOf(rec);
+        if (pos !== -1) list.splice(pos, 1);
+      }
+    }
+
+    return false;
+  }
+
+  return backtrack(0) ? assignment : null;
+}
+
   // Resolve versions and check lifecycle/installability
+  const backtracked = solveVersionScopedBacktracking(order, byId, stateById);
   const installOrder = [];
   for (const id of order) {
     const { manifest, relativePath } = byId.get(id);
@@ -218,8 +359,10 @@ export function resolveComponentStack(manifestRecords, requestSpecs, options = {
       .map((entry) => entry.version);
     const constraintRanges = node.constraints.map((c) => c.range);
 
-    let resolvedVersion = null;
-    if (activeVersions.length === 0) {
+    let resolvedVersion = backtracked?.has(id) ? backtracked.get(id) : null;
+    if (backtracked?.has(id)) {
+      // Backtracking solver already selected a mutually compatible version
+    } else if (activeVersions.length === 0) {
       if (constraintRanges.length > 0) {
         conflicts.push({
           code: 'VERSION_CONFLICT',
@@ -271,6 +414,15 @@ export function resolveComponentStack(manifestRecords, requestSpecs, options = {
       });
     }
 
+    const primaryInstall = resolvePrimaryPackageInstall(manifest, resolvedVersion);
+    if (primaryInstall.synthesized) {
+      warnings.push({
+        code: 'VERSION_COMMAND_SYNTHESIZED',
+        message: `Install command for "${id}@${resolvedVersion}" was rewritten from latest package version "${primaryInstall.declaredVersion}"; digest for "${resolvedVersion}" is not recorded in manifest.`,
+        components: [id],
+      });
+    }
+
     installOrder.push({
       id: manifest.id,
       displayName: manifest.displayName,
@@ -281,7 +433,8 @@ export function resolveComponentStack(manifestRecords, requestSpecs, options = {
       requiredBy: [...node.requiredBy].sort(),
       satisfiedConstraints: [...new Set(constraintRanges)].sort(),
       primaryDistribution: manifest.distribution.primary,
-      installCommand: getPrimaryInstallCommand(manifest),
+      installCommand: primaryInstall.installCommand,
+      digest: primaryInstall.digest,
       manifestPath: relativePath,
     });
   }

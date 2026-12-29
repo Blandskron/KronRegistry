@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://blandskron.github.io/KronRegistry/schemas/v1/graph.schema.json",
+  "title": "KronRegistry Static Typed Knowledge Graph Schema v1",
+  "description": "Deterministically derived static typed knowledge graph capturing components, capabilities, standards, artifacts, blueprints, and their epistemic provenance.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["$schema", "schemaVersion", "nodeCount", "edgeCount", "relationCounts", "nodes", "edges"],
+  "properties": {
+    "$schema": { "type": "string", "minLength": 1 },
+    "schemaVersion": { "const": "1.0.0" },
+    "nodeCount": { "type": "integer", "minimum": 0 },
+    "edgeCount": { "type": "integer", "minimum": 0 },
+    "relationCounts": {
+      "type": "object",
+      "additionalProperties": { "type": "integer", "minimum": 0 }
+    },
+    "nodes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true,
+        "required": ["id", "type"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "type": { "enum": ["Component", "Capability", "Blueprint", "Standard", "Artifact"] }
+        }
+      }
+    },
+    "edges": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true,
+        "required": ["from", "to", "type", "provenance"],
+        "properties": {
+          "from": { "type": "string", "minLength": 1 },
+          "to": { "type": "string", "minLength": 1 },
+          "type": {
+            "enum": [
+              "PROVIDES_CAPABILITY",
+              "REQUIRES_CAPABILITY",
+              "DEPENDS_ON",
+              "COMPATIBLE_WITH",
+              "INCOMPATIBLE_WITH",
+              "CAN_SUBSTITUTE",
+              "INTEGRATES_WITH",
+              "IMPLEMENTS_STANDARD",
+              "DISTRIBUTES_ARTIFACT",
+              "BELONGS_TO_BLUEPRINT"
+            ]
+          },
+          "provenance": { "enum": ["declared", "verified", "inferred", "unknown"] }
+        }
+      }
+    }
+  }
+}

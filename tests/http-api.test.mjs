@@ -27,8 +27,8 @@ test('read-only HTTP API conforms to OpenAPI 3.1.0, caching (ETag/304), security
     assert.ok(healthRes.headers.get('content-security-policy').includes("default-src 'self'"));
     const health = await healthRes.json();
     assert.equal(health.status, 'ok');
-    assert.equal(health.components, 22);
-    assert.equal(health.blueprints, 8);
+    assert.equal(health.components, 26);
+    assert.equal(health.blueprints, 11);
 
     const openApiRes = await fetch(`${origin}/api/v1/openapi.json`);
     assert.equal(openApiRes.status, 200);
@@ -92,10 +92,13 @@ test('read-only HTTP API conforms to OpenAPI 3.1.0, caching (ETag/304), security
     assert.equal(bpEval.ok, true);
     assert.equal(bpEval.slotBindings.length, 2);
 
-    // 6. Capabilities, categories, compatibility, discovery
+    // 6. Capabilities, categories, compatibility, graph, discovery
     assert.equal((await fetch(`${origin}/api/v1/capabilities?domain=identity-access`)).status, 200);
     assert.equal((await fetch(`${origin}/api/v1/categories`)).status, 200);
     assert.equal((await fetch(`${origin}/api/v1/compatibility`)).status, 200);
+    const graphRes = await fetch(`${origin}/api/v1/graph`);
+    assert.equal(graphRes.status, 200);
+    assert.ok((await graphRes.json()).edgeCount >= 200);
     assert.equal((await fetch(`${origin}/api/v1/discovery`)).status, 200);
 
     // 7. Read-only enforcement: POST must return 405
@@ -110,7 +113,7 @@ test('read-only HTTP API conforms to OpenAPI 3.1.0, caching (ETag/304), security
 
     const staticIndexRes = await fetch(`${origin}/registry/v1/index.json`);
     assert.equal(staticIndexRes.status, 200);
-    assert.equal((await staticIndexRes.json()).componentCount, 22);
+    assert.equal((await staticIndexRes.json()).componentCount, 26);
 
     // 9. Concurrent read burst (50 parallel requests)
     const burst = await Promise.all(
@@ -119,7 +122,45 @@ test('read-only HTTP API conforms to OpenAPI 3.1.0, caching (ETag/304), security
       ),
     );
     assert.ok(burst.every((res) => res.status === 200));
+
+    // 10. PEP 440 comma SemVer ranges in /api/v1/resolve and blueprint bind + validationStatus filter
+    const pep440Resolve = await fetch(
+      `${origin}/api/v1/resolve?components=${encodeURIComponent('cl.blandskron/agnara@>=1.0.4,<1.1,cl.blandskron/kroniam@>=1.0.0,<2.0.0')}`,
+    );
+    assert.equal(pep440Resolve.status, 200);
+    const pep440Plan = await pep440Resolve.json();
+    assert.equal(pep440Plan.ok, true, JSON.stringify(pep440Plan.conflicts));
+    assert.equal(pep440Plan.installOrder.length, 2);
+
+    const pep440Bind = await fetch(
+      `${origin}/api/v1/blueprints/cl.blandskron/authenticated-rag-service?evaluate=true&bind=${encodeURIComponent('identity-provider=org.keycloak/keycloak@>=26.0.0,<27.0.0')}`,
+    );
+    assert.equal(pep440Bind.status, 200);
+    assert.equal((await pep440Bind.json()).ok, true);
+
+    const valStatusRes = await fetch(`${origin}/api/v1/components?validationStatus=verified`);
+    assert.equal(valStatusRes.status, 200);
+    assert.equal((await valStatusRes.json()).total, 24);
+
+    // 11. Malformed percent-encoding returns 400 RFC 9457 Problem Details instead of crashing
+    const badUriRes = await fetch(`${origin}/%E0%A4%A`);
+    assert.equal(badUriRes.status, 400);
+    assert.ok(badUriRes.headers.get('content-type').includes('application/problem+json'));
+    const badUriProblem = await badUriRes.json();
+    assert.equal(badUriProblem.code, 'INVALID_URI');
   } finally {
     await new Promise((resolve) => server.close(resolve));
+  }
+});
+
+test('createKronRegistryHttpServer defaults rootDir to bundled PACKAGE_ROOT when omitted', async () => {
+  const defaultServer = await createKronRegistryHttpServer();
+  await new Promise((resolve) => defaultServer.listen(0, '127.0.0.1', resolve));
+  try {
+    const res = await fetch(`http://127.0.0.1:${defaultServer.address().port}/api/v1/health`);
+    assert.equal(res.status, 200);
+    assert.equal((await res.json()).components, 26);
+  } finally {
+    await new Promise((resolve) => defaultServer.close(resolve));
   }
 });

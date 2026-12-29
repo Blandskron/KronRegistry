@@ -1,0 +1,227 @@
+{
+  "$schema": "../../../../../schemas/v1/blueprint.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "cl.blandskron/secure-multi-agent-edge-platform",
+  "namespace": "cl.blandskron",
+  "name": "secure-multi-agent-edge-platform",
+  "displayName": "Secure Multi-Agent Edge, Policy & Event Platform",
+  "summary": "Multi-agent edge blueprint unifying Caddy TLS ingress, Agentgateway MCP proxy, Keycloak OIDC (↔ KronIAM), OPA policy, NATS event bus (↔ Kafka), and optional Grafana/Jaeger.",
+  "description": "Demonstrates bidirectional zero-lock-in composition for multi-agent platforms: defaults exclusively to stable community/CNCF components (Caddy, Agentgateway, Keycloak, OPA, NATS, Grafana, Jaeger) while permitting drop-in slot swaps to KronIAM for OIDC identity or Apache Kafka for event streaming without altering architectural contracts.",
+  "version": "1.0.0",
+  "maturity": "stable",
+  "architecturePattern": "multi-agent-secure-edge",
+  "deploymentModes": ["local", "cloud-native", "hybrid"],
+  "tags": [
+    "multi-agent",
+    "mcp",
+    "security",
+    "caddy",
+    "agentgateway",
+    "keycloak",
+    "opa",
+    "nats",
+    "kafka",
+    "jaeger",
+    "grafana"
+  ],
+  "useCases": [
+    "Enterprise multi-agent MCP tool gateway protected by TLS ingress, OIDC JWT verification, and declarative Rego policy gates.",
+    "Asynchronous multi-agent coordination over an authenticated event bus with distributed tracing and operational dashboards."
+  ],
+  "slots": [
+    {
+      "id": "edge-tls-proxy",
+      "title": "Automatic HTTPS/TLS Edge Proxy",
+      "description": "Terminates external TLS and routes authenticated HTTP/2 and HTTP/3 traffic to the MCP agent gateway.",
+      "required": true,
+      "requiredCapabilities": [
+        "gateway.reverse-proxy.tls"
+      ],
+      "acceptedComponentTypes": ["service"],
+      "defaultBinding": {
+        "componentId": "com.caddyserver/caddy",
+        "versionRange": ">=2.11.0,<3.0.0",
+        "notes": "Stable Apache-2.0 Caddy 2.11.9 edge TLS proxy."
+      }
+    },
+    {
+      "id": "agent-gateway",
+      "title": "MCP & A2A Agent Gateway",
+      "description": "Mediates agent tool calls, rate limits, and routes requests across downstream MCP servers.",
+      "required": true,
+      "requiredCapabilities": [
+        "mcp.gateway.proxy"
+      ],
+      "acceptedComponentTypes": ["gateway", "service"],
+      "defaultBinding": {
+        "componentId": "dev.agentgateway/agentgateway",
+        "versionRange": ">=1.8.0,<2.0.0",
+        "notes": "Stable Apache-2.0 Linux Foundation Agentgateway 1.8.1."
+      }
+    },
+    {
+      "id": "identity-provider",
+      "title": "OIDC / OAuth 2.0 Identity Provider",
+      "description": "Authenticates human operators and agent workloads via short-lived OIDC/JWT tokens.",
+      "required": true,
+      "requiredCapabilities": [
+        "identity.oidc.provider",
+        "identity.oauth2.authorization"
+      ],
+      "acceptedComponentTypes": ["service"],
+      "defaultBinding": {
+        "componentId": "org.keycloak/keycloak",
+        "versionRange": ">=26.0.0,<27.0.0",
+        "notes": "Stable CNCF Apache-2.0 Keycloak 26.8.4; swappable bidirectionally with cl.blandskron/kroniam."
+      }
+    },
+    {
+      "id": "policy-engine",
+      "title": "Declarative Policy-as-Code Engine",
+      "description": "Enforces fine-grained tool allowlists, tenant isolation, and risk gates via Rego policies.",
+      "required": true,
+      "requiredCapabilities": [
+        "security.policy.enforcement"
+      ],
+      "acceptedComponentTypes": ["service"],
+      "defaultBinding": {
+        "componentId": "org.openpolicyagent/opa",
+        "versionRange": ">=1.20.0,<2.0.0",
+        "notes": "Stable CNCF Graduated OPA 1.23.3."
+      }
+    },
+    {
+      "id": "event-bus",
+      "title": "Multi-Agent Event & Task Bus",
+      "description": "Decouples asynchronous agent handoffs, audit events, and background tool completions.",
+      "required": true,
+      "requiredCapabilities": [
+        "storage.pubsub.streams"
+      ],
+      "acceptedComponentTypes": ["service"],
+      "defaultBinding": {
+        "componentId": "io.nats/nats-server",
+        "versionRange": ">=2.15.0,<3.0.0",
+        "notes": "Stable CNCF NATS Server 2.15.4; swappable with org.apache/kafka."
+      }
+    },
+    {
+      "id": "trace-backend",
+      "title": "Distributed Agent Trace Backend",
+      "description": "Collects and indexes end-to-end OTLP spans across gateway, policy checks, and agent workers.",
+      "required": false,
+      "requiredCapabilities": [
+        "observability.tracing.distributed"
+      ],
+      "acceptedComponentTypes": ["service"],
+      "defaultBinding": {
+        "componentId": "io.jaegertracing/jaeger",
+        "versionRange": ">=2.20.0,<3.0.0",
+        "notes": "Optional CNCF Graduated Jaeger v2 (2.23.0)."
+      }
+    },
+    {
+      "id": "dashboards",
+      "title": "Operational Dashboards",
+      "description": "Correlates agent gateway metrics and Jaeger trace views for operators.",
+      "required": false,
+      "requiredCapabilities": [
+        "observability.dashboards.visualization"
+      ],
+      "acceptedComponentTypes": ["service"],
+      "defaultBinding": {
+        "componentId": "com.grafana/grafana",
+        "versionRange": ">=13.0.0,<14.0.0",
+        "notes": "Optional Grafana 13.4.1 OSS dashboarding UI."
+      }
+    }
+  ],
+  "wiring": [
+    {
+      "fromSlot": "edge-tls-proxy",
+      "toSlot": "agent-gateway",
+      "protocol": "HTTPS / HTTP",
+      "description": "Caddy terminates external TLS and proxies verified client traffic to Agentgateway.",
+      "verified": false
+    },
+    {
+      "fromSlot": "agent-gateway",
+      "toSlot": "identity-provider",
+      "protocol": "OpenID Connect / OAuth 2.0",
+      "description": "Agentgateway validates bearer JWTs against Keycloak (or KronIAM) JWKS discovery endpoints.",
+      "verified": false
+    },
+    {
+      "fromSlot": "agent-gateway",
+      "toSlot": "policy-engine",
+      "protocol": "HTTP",
+      "description": "Agentgateway evaluates tool authorization decisions against OPA Rego policy bundles before invocation.",
+      "verified": false
+    },
+    {
+      "fromSlot": "agent-gateway",
+      "toSlot": "event-bus",
+      "protocol": "TLS",
+      "description": "Agent services exchange asynchronous handoff and audit events over authenticated TLS connections to NATS (or Kafka).",
+      "verified": false
+    },
+    {
+      "fromSlot": "dashboards",
+      "toSlot": "trace-backend",
+      "protocol": "HTTP",
+      "description": "Grafana queries distributed agent spans from Jaeger via HTTP.",
+      "verified": false
+    }
+  ],
+  "securityPrerequisites": [
+    "Enforce strict least-privilege Rego policies in OPA requiring explicit human confirmation for mutating or destructive agent tools.",
+    "Validate issuer, audience, and short token expirations against Keycloak (or KronIAM) JWKS with TLS enabled end-to-end.",
+    "Isolate NATS/Kafka, OPA, and Jaeger inside private service networks with mutual TLS and zero public port exposure."
+  ],
+  "deploymentNotes": {
+    "targetEnvironments": ["docker-compose", "linux/amd64", "linux/arm64"],
+    "estimatedResources": "Minimum 2.5 GB RAM for Caddy + Agentgateway + Keycloak + OPA + NATS (add 1 GB for Jaeger + Grafana).",
+    "quickstartSteps": [
+      "Start Keycloak 26.8.4 (or bind --bind identity-provider=cl.blandskron/kroniam) and configure OIDC client scopes.",
+      "Start OPA 1.23.3 with signed Rego tool policies and NATS 2.15.4 (or swap event-bus to org.apache/kafka) on a private network.",
+      "Start Agentgateway 1.8.1 behind Caddy 2.11.9 TLS termination, with optional Jaeger 2.23.0 and Grafana 13.4.1."
+    ]
+  },
+  "governance": {
+    "license": "Apache-2.0",
+    "maintainers": [
+      {
+        "name": "BLANDSKRON",
+        "url": "https://github.com/Blandskron"
+      }
+    ],
+    "validation": {
+      "status": "verified",
+      "verifiedAt": "2026-12-29",
+      "verifiedBy": "cl.blandskron/kronregistry-maintainers",
+      "evidence": [
+        {
+          "kind": "repository",
+          "url": "https://github.com/agentgateway/agentgateway",
+          "summary": "Verified Agentgateway 1.8.1 MCP/A2A proxy capabilities."
+        },
+        {
+          "kind": "repository",
+          "url": "https://github.com/caddyserver/caddy",
+          "summary": "Verified Caddy 2.11.9 automatic HTTPS reverse proxy capabilities."
+        },
+        {
+          "kind": "repository",
+          "url": "https://github.com/keycloak/keycloak",
+          "summary": "Verified Keycloak 26.8.4 OIDC/OAuth 2.0 provider capabilities."
+        },
+        {
+          "kind": "repository",
+          "url": "https://github.com/nats-io/nats-server",
+          "summary": "Verified NATS Server 2.15.4 event streaming capabilities."
+        }
+      ]
+    }
+  },
+  "extensions": {}
+}

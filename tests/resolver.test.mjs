@@ -216,6 +216,21 @@ test('resolves real catalog stacks (KronMCP -> Agnara and KronRAG + optional Kro
   assert.ok(
     ragWithOptional.runtimeServices.some((s) => s.name === 'PostgreSQL with pgvector' && s.required),
   );
+  const kroniamLatestItem = ragWithOptional.installOrder.find((i) => i.id === 'cl.blandskron/kroniam');
+  assert.match(kroniamLatestItem.digest, /^sha256:[a-f0-9]{64}$/);
+  assert.equal(
+    ragWithOptional.warnings.some((w) => w.code === 'VERSION_COMMAND_SYNTHESIZED'),
+    false,
+  );
+
+  // 3. Resolving historical version (<1.1.0) rewrites installCommand, clears digest, and emits explicit warning
+  const historicalPlan = await resolveRegistryStack(repoRoot, ['cl.blandskron/kroniam@<1.1.0']);
+  assert.deepEqual(validateJsonSchema(historicalPlan, resolutionSchema), []);
+  assert.equal(historicalPlan.ok, true);
+  assert.equal(historicalPlan.installOrder[0].resolvedVersion, '1.0.1');
+  assert.equal(historicalPlan.installOrder[0].installCommand, 'docker pull blandskron/kroniam:1.0.1');
+  assert.equal(historicalPlan.installOrder[0].digest, null);
+  assert.ok(historicalPlan.warnings.some((w) => w.code === 'VERSION_COMMAND_SYNTHESIZED'));
 });
 
 test('resolve CLI outputs valid JSON and exits non-zero on conflicts', async () => {
@@ -241,4 +256,36 @@ test('resolve CLI outputs valid JSON and exits non-zero on conflicts', async () 
       return true;
     },
   );
+});
+
+test('PubGrub-lite version-scoped dependency backtracking selects compatible older release when latest conflicts', () => {
+  const lib = makeFixtureRecord('org.example/lib', {
+    versions: [
+      { version: '2.0.0', channel: 'stable' },
+      { version: '1.2.0', channel: 'stable' },
+    ],
+  });
+  const app = makeFixtureRecord('org.example/app', {
+    versions: [
+      {
+        version: '2.0.0',
+        channel: 'stable',
+        dependencies: [{ componentId: 'org.example/lib', versionRange: '^2.0.0' }],
+      },
+      {
+        version: '1.0.0',
+        channel: 'stable',
+        dependencies: [{ componentId: 'org.example/lib', versionRange: '^1.0.0' }],
+      },
+    ],
+    required: [{ componentId: 'org.example/lib', name: 'lib', versionRange: '>=1.0.0', purpose: 'Core lib' }],
+  });
+
+  // Pinning lib@^1.0.0 forces backtracking from app@2.0.0 down to app@1.0.0
+  const plan = resolveComponentStack([lib, app], ['org.example/app', 'org.example/lib@^1.0.0']);
+  assert.equal(plan.ok, true, JSON.stringify(plan.conflicts));
+  const appEntry = plan.installOrder.find((i) => i.id === 'org.example/app');
+  const libEntry = plan.installOrder.find((i) => i.id === 'org.example/lib');
+  assert.equal(appEntry.resolvedVersion, '1.0.0');
+  assert.equal(libEntry.resolvedVersion, '1.2.0');
 });

@@ -7,8 +7,8 @@
     "baseUrl": "https://blandskron.github.io/KronRegistry/",
     "repository": "https://github.com/Blandskron/KronRegistry"
   },
-  "taxonomyVersion": "1.4.0",
-  "componentCount": 22,
+  "taxonomyVersion": "1.6.0",
+  "componentCount": 26,
   "components": [
     {
       "id": "ai.vllm/vllm",
@@ -246,6 +246,66 @@
       "manifestUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/components/cl.blandskron/kronrag/manifest.json",
       "repository": "https://github.com/Blandskron/KronRAG",
       "llmsTxt": "https://raw.githubusercontent.com/Blandskron/KronRAG/main/llms.txt",
+      "skillsCount": 0
+    },
+    {
+      "id": "com.caddyserver/caddy",
+      "namespace": "com.caddyserver",
+      "name": "caddy",
+      "displayName": "Caddy",
+      "summary": "Extensible open-source HTTP/3 web server and reverse proxy with automatic HTTPS/TLS certificate provisioning via ACME.",
+      "category": "security",
+      "componentType": "service",
+      "lifecycle": "stable",
+      "installable": true,
+      "standalone": true,
+      "ecosystemIndependent": true,
+      "latest": "2.11.9",
+      "latestStable": "2.11.9",
+      "capabilities": [
+        "gateway.reverse-proxy.tls"
+      ],
+      "distributionTypes": [
+        "oci"
+      ],
+      "license": "Apache-2.0",
+      "validationStatus": "verified",
+      "validationLevel": "community",
+      "verifiedAt": "2026-12-29",
+      "manifestPath": "catalog/v1/components/com.caddyserver/caddy/manifest.json",
+      "manifestUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/components/com.caddyserver/caddy/manifest.json",
+      "repository": "https://github.com/caddyserver/caddy",
+      "llmsTxt": null,
+      "skillsCount": 0
+    },
+    {
+      "id": "com.grafana/grafana",
+      "namespace": "com.grafana",
+      "name": "grafana",
+      "displayName": "Grafana",
+      "summary": "Open-source operational analytics, observability dashboarding, and unified alerting platform supporting Prometheus, Jaeger, and OTLP sources.",
+      "category": "observability",
+      "componentType": "service",
+      "lifecycle": "stable",
+      "installable": true,
+      "standalone": true,
+      "ecosystemIndependent": true,
+      "latest": "13.4.1",
+      "latestStable": "13.4.1",
+      "capabilities": [
+        "observability.dashboards.visualization"
+      ],
+      "distributionTypes": [
+        "oci"
+      ],
+      "license": "AGPL-3.0-only",
+      "validationStatus": "verified",
+      "validationLevel": "community",
+      "verifiedAt": "2026-12-29",
+      "manifestPath": "catalog/v1/components/com.grafana/grafana/manifest.json",
+      "manifestUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/components/com.grafana/grafana/manifest.json",
+      "repository": "https://github.com/grafana/grafana",
+      "llmsTxt": null,
       "skillsCount": 0
     },
     {
@@ -558,6 +618,36 @@
       "skillsCount": 0
     },
     {
+      "id": "org.apache/kafka",
+      "namespace": "org.apache",
+      "name": "kafka",
+      "displayName": "Apache Kafka",
+      "summary": "Open-source distributed event streaming platform for high-throughput pub/sub, durable partitioned logs, and stream processing.",
+      "category": "data-storage",
+      "componentType": "service",
+      "lifecycle": "stable",
+      "installable": true,
+      "standalone": true,
+      "ecosystemIndependent": true,
+      "latest": "4.4.0",
+      "latestStable": "4.4.0",
+      "capabilities": [
+        "storage.pubsub.streams"
+      ],
+      "distributionTypes": [
+        "oci"
+      ],
+      "license": "Apache-2.0",
+      "validationStatus": "verified",
+      "validationLevel": "community",
+      "verifiedAt": "2026-12-29",
+      "manifestPath": "catalog/v1/components/org.apache/kafka/manifest.json",
+      "manifestUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/components/org.apache/kafka/manifest.json",
+      "repository": "https://github.com/apache/kafka",
+      "llmsTxt": null,
+      "skillsCount": 0
+    },
+    {
       "id": "org.keycloak/keycloak",
       "namespace": "org.keycloak",
       "name": "keycloak",
@@ -588,6 +678,36 @@
       "manifestPath": "catalog/v1/components/org.keycloak/keycloak/manifest.json",
       "manifestUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/components/org.keycloak/keycloak/manifest.json",
       "repository": "https://github.com/keycloak/keycloak",
+      "llmsTxt": null,
+      "skillsCount": 0
+    },
+    {
+      "id": "org.mlflow/mlflow",
+      "namespace": "org.mlflow",
+      "name": "mlflow",
+      "displayName": "MLflow",
+      "summary": "Open-source platform for reproducible machine learning and scientific experiment tracking, LLM tracing, evaluation, and model registry.",
+      "category": "developer-tools",
+      "componentType": "service",
+      "lifecycle": "stable",
+      "installable": true,
+      "standalone": true,
+      "ecosystemIndependent": true,
+      "latest": "3.19.0",
+      "latestStable": "3.19.0",
+      "capabilities": [
+        "ml.experiment.tracking"
+      ],
+      "distributionTypes": [
+        "pypi"
+      ],
+      "license": "Apache-2.0",
+      "validationStatus": "verified",
+      "validationLevel": "community",
+      "verifiedAt": "2026-12-29",
+      "manifestPath": "catalog/v1/components/org.mlflow/mlflow/manifest.json",
+      "manifestUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/components/org.mlflow/mlflow/manifest.json",
+      "repository": "https://github.com/mlflow/mlflow",
       "llmsTxt": null,
       "skillsCount": 0
     },

@@ -1,8 +1,8 @@
 {
   "$schema": "../../schemas/v1/search-index.schema.json",
   "schemaVersion": "1.0.0",
-  "taxonomyVersion": "1.4.0",
-  "documentCount": 22,
+  "taxonomyVersion": "1.6.0",
+  "documentCount": 26,
   "facets": {
     "categories": [
       {
@@ -11,7 +11,7 @@
       },
       {
         "value": "data-storage",
-        "count": 4
+        "count": 5
       },
       {
         "value": "design-system",
@@ -19,7 +19,7 @@
       },
       {
         "value": "developer-tools",
-        "count": 2
+        "count": 3
       },
       {
         "value": "identity-access",
@@ -39,16 +39,20 @@
       },
       {
         "value": "observability",
-        "count": 3
+        "count": 4
       },
       {
         "value": "security",
-        "count": 3
+        "count": 4
       }
     ],
     "capabilities": [
       {
         "value": "devtools.iac.provisioning",
+        "count": 1
+      },
+      {
+        "value": "gateway.reverse-proxy.tls",
         "count": 1
       },
       {
@@ -88,8 +92,16 @@
         "count": 1
       },
       {
+        "value": "ml.experiment.tracking",
+        "count": 1
+      },
+      {
         "value": "observability.audit-log",
         "count": 4
+      },
+      {
+        "value": "observability.dashboards.visualization",
+        "count": 1
       },
       {
         "value": "observability.metrics.monitoring",
@@ -181,7 +193,7 @@
       },
       {
         "value": "storage.pubsub.streams",
-        "count": 2
+        "count": 3
       },
       {
         "value": "storage.vector.search",
@@ -215,13 +227,17 @@
       },
       {
         "value": "stable",
-        "count": 14
+        "count": 18
       }
     ],
     "licenses": [
       {
+        "value": "AGPL-3.0-only",
+        "count": 1
+      },
+      {
         "value": "Apache-2.0",
-        "count": 17
+        "count": 20
       },
       {
         "value": "BSD-3-Clause",
@@ -239,6 +255,10 @@
     "protocols": [
       {
         "value": "A2A",
+        "count": 1
+      },
+      {
+        "value": "ACME",
         "count": 1
       },
       {
@@ -263,7 +283,7 @@
       },
       {
         "value": "gRPC",
-        "count": 5
+        "count": 6
       },
       {
         "value": "HTTP/1.1",
@@ -271,6 +291,10 @@
       },
       {
         "value": "HTTP/2",
+        "count": 2
+      },
+      {
+        "value": "HTTP/3",
         "count": 1
       },
       {
@@ -279,11 +303,15 @@
       },
       {
         "value": "HTTP/REST",
-        "count": 2
+        "count": 4
       },
       {
         "value": "HTTPS",
-        "count": 3
+        "count": 4
+      },
+      {
+        "value": "JMX",
+        "count": 1
       },
       {
         "value": "JSON",
@@ -296,6 +324,10 @@
       {
         "value": "JWT",
         "count": 2
+      },
+      {
+        "value": "Kafka Binary Protocol",
+        "count": 1
       },
       {
         "value": "LDAP",
@@ -319,7 +351,7 @@
       },
       {
         "value": "OAuth 2.0",
-        "count": 2
+        "count": 3
       },
       {
         "value": "OAuth 2.0 (Authorization Code + PKCE S256)",
@@ -358,6 +390,10 @@
         "count": 1
       },
       {
+        "value": "OpenID Connect",
+        "count": 1
+      },
+      {
         "value": "OpenID Connect 1.0",
         "count": 4
       },
@@ -371,7 +407,7 @@
       },
       {
         "value": "OpenTelemetry OTLP",
-        "count": 5
+        "count": 6
       },
       {
         "value": "PKCE",
@@ -387,7 +423,7 @@
       },
       {
         "value": "PromQL",
-        "count": 1
+        "count": 2
       },
       {
         "value": "RESP2",
@@ -410,6 +446,10 @@
         "count": 1
       },
       {
+        "value": "SASL",
+        "count": 1
+      },
+      {
         "value": "Server-Sent Events (SSE)",
         "count": 2
       },
@@ -427,7 +467,11 @@
       },
       {
         "value": "TLS",
-        "count": 3
+        "count": 4
+      },
+      {
+        "value": "TLS 1.3",
+        "count": 1
       },
       {
         "value": "TOTP/MFA",
@@ -439,7 +483,7 @@
       },
       {
         "value": "WebSocket",
-        "count": 1
+        "count": 2
       }
     ],
     "runtimes": [
@@ -449,11 +493,11 @@
       },
       {
         "value": "docker",
-        "count": 17
+        "count": 20
       },
       {
         "value": "java",
-        "count": 1
+        "count": 2
       },
       {
         "value": "node",
@@ -465,7 +509,7 @@
       },
       {
         "value": "python",
-        "count": 5
+        "count": 6
       }
     ],
     "distributionTypes": [
@@ -487,11 +531,11 @@
       },
       {
         "value": "oci",
-        "count": 15
+        "count": 18
       },
       {
         "value": "pypi",
-        "count": 1
+        "count": 2
       }
     ],
     "platforms": [
@@ -509,31 +553,31 @@
       },
       {
         "value": "linux/amd64",
-        "count": 20
+        "count": 23
       },
       {
         "value": "linux/arm",
-        "count": 5
+        "count": 7
       },
       {
         "value": "linux/arm64",
-        "count": 20
+        "count": 23
       },
       {
         "value": "linux/ppc64le",
-        "count": 8
+        "count": 9
       },
       {
         "value": "linux/riscv64",
-        "count": 3
+        "count": 4
       },
       {
         "value": "linux/s390x",
-        "count": 6
+        "count": 7
       },
       {
         "value": "os-independent (py3-none-any)",
-        "count": 1
+        "count": 2
       },
       {
         "value": "web-browser",
@@ -541,8 +585,545 @@
       },
       {
         "value": "windows/amd64",
-        "count": 4
+        "count": 5
       }
+    ]
+  },
+  "synonyms": {
+    "a2a": [
+      "mcp.gateway.proxy"
+    ],
+    "access": [
+      "identity.rbac.multi-tenant"
+    ],
+    "access-control": [
+      "identity.rbac.multi-tenant"
+    ],
+    "acl": [
+      "security.access.document-acl"
+    ],
+    "acme": [
+      "gateway.reverse-proxy.tls"
+    ],
+    "agent": [
+      "mcp.gateway.execution-core",
+      "mcp.gateway.proxy",
+      "mcp.upstream.inspection"
+    ],
+    "agent-gateway": [
+      "mcp.gateway.proxy"
+    ],
+    "agents": [
+      "mcp.gateway.execution-core",
+      "mcp.gateway.proxy",
+      "mcp.upstream.inspection"
+    ],
+    "alerting": [
+      "observability.dashboards.visualization",
+      "observability.metrics.monitoring"
+    ],
+    "alerting-ui": [
+      "observability.dashboards.visualization"
+    ],
+    "ann": [
+      "storage.vector.search"
+    ],
+    "auth": [
+      "identity.authentication.methods",
+      "identity.oidc.provider"
+    ],
+    "authentication": [
+      "identity.authentication.methods",
+      "identity.oidc.provider"
+    ],
+    "authorization": [
+      "identity.oauth2.authorization",
+      "security.access.document-acl",
+      "security.policy.enforcement"
+    ],
+    "backup": [
+      "operations.backup-restore"
+    ],
+    "base": [
+      "rag.document.ingestion",
+      "rag.retrieval.hybrid"
+    ],
+    "bm25": [
+      "rag.retrieval.hybrid"
+    ],
+    "broker": [
+      "storage.pubsub.streams"
+    ],
+    "cache": [
+      "storage.cache.key-value"
+    ],
+    "caching": [
+      "storage.cache.key-value"
+    ],
+    "caddy": [
+      "gateway.reverse-proxy.tls"
+    ],
+    "chain": [
+      "security.artifact.signing",
+      "security.vulnerability.scanning"
+    ],
+    "charts": [
+      "observability.dashboards.visualization"
+    ],
+    "chunking": [
+      "rag.document.chunking"
+    ],
+    "citations": [
+      "rag.generation.grounded"
+    ],
+    "collector": [
+      "observability.telemetry.pipeline"
+    ],
+    "compatible": [
+      "llm.protocol.translation",
+      "storage.cache.key-value"
+    ],
+    "compliance": [
+      "security.policy.enforcement"
+    ],
+    "control": [
+      "identity.rbac.multi-tenant"
+    ],
+    "cosign": [
+      "security.artifact.signing"
+    ],
+    "cve": [
+      "security.vulnerability.scanning"
+    ],
+    "dashboards": [
+      "observability.dashboards.visualization"
+    ],
+    "database": [
+      "storage.vector.search"
+    ],
+    "db": [
+      "storage.vector.search"
+    ],
+    "distributed": [
+      "observability.tracing.distributed"
+    ],
+    "distributed-tracing": [
+      "observability.tracing.distributed"
+    ],
+    "document": [
+      "security.access.document-acl"
+    ],
+    "document-acl": [
+      "security.access.document-acl"
+    ],
+    "documents": [
+      "rag.document.chunking",
+      "rag.document.ingestion"
+    ],
+    "edge": [
+      "gateway.reverse-proxy.tls"
+    ],
+    "edge-proxy": [
+      "gateway.reverse-proxy.tls"
+    ],
+    "embeddings": [
+      "llm.inference.local",
+      "storage.vector.search"
+    ],
+    "encryption": [
+      "security.secrets.management"
+    ],
+    "engine": [
+      "security.policy.enforcement"
+    ],
+    "evaluation": [
+      "rag.evaluation.metrics"
+    ],
+    "event": [
+      "storage.pubsub.streams"
+    ],
+    "event-streaming": [
+      "storage.pubsub.streams"
+    ],
+    "experiment": [
+      "ml.experiment.tracking"
+    ],
+    "experiment-tracking": [
+      "ml.experiment.tracking"
+    ],
+    "gateway": [
+      "llm.protocol.translation",
+      "mcp.gateway.execution-core",
+      "mcp.gateway.proxy"
+    ],
+    "governance": [
+      "mcp.gateway.execution-core"
+    ],
+    "grafana": [
+      "observability.dashboards.visualization"
+    ],
+    "grounded": [
+      "rag.generation.grounded"
+    ],
+    "hnsw": [
+      "storage.vector.search"
+    ],
+    "hosted": [
+      "llm.inference.local"
+    ],
+    "https": [
+      "gateway.reverse-proxy.tls"
+    ],
+    "hybrid": [
+      "rag.retrieval.hybrid"
+    ],
+    "hybrid-search": [
+      "rag.retrieval.hybrid"
+    ],
+    "iam": [
+      "identity.oauth2.authorization",
+      "identity.oidc.provider",
+      "identity.rbac.multi-tenant"
+    ],
+    "identity": [
+      "identity.oidc.provider"
+    ],
+    "inference": [
+      "llm.inference.local"
+    ],
+    "ingestion": [
+      "rag.document.ingestion"
+    ],
+    "ingress": [
+      "gateway.reverse-proxy.tls"
+    ],
+    "inspection": [
+      "mcp.upstream.inspection"
+    ],
+    "key": [
+      "storage.cache.key-value"
+    ],
+    "key-value": [
+      "storage.cache.key-value"
+    ],
+    "kms": [
+      "security.secrets.management"
+    ],
+    "knowledge": [
+      "rag.document.ingestion",
+      "rag.retrieval.hybrid"
+    ],
+    "knowledge-base": [
+      "rag.document.ingestion",
+      "rag.retrieval.hybrid"
+    ],
+    "kv": [
+      "storage.cache.key-value"
+    ],
+    "llm": [
+      "llm.inference.local",
+      "llm.protocol.translation"
+    ],
+    "llm-gateway": [
+      "llm.protocol.translation"
+    ],
+    "local": [
+      "llm.inference.local"
+    ],
+    "login": [
+      "identity.authentication.methods"
+    ],
+    "manager": [
+      "security.secrets.management"
+    ],
+    "mcp": [
+      "mcp.gateway.execution-core",
+      "mcp.gateway.proxy",
+      "mcp.upstream.inspection"
+    ],
+    "mcp-gateway": [
+      "mcp.gateway.execution-core",
+      "mcp.gateway.proxy"
+    ],
+    "messaging": [
+      "storage.pubsub.streams"
+    ],
+    "metrics": [
+      "observability.metrics.monitoring"
+    ],
+    "mfa": [
+      "identity.authentication.methods"
+    ],
+    "mlflow": [
+      "ml.experiment.tracking"
+    ],
+    "mlops": [
+      "ml.experiment.tracking"
+    ],
+    "model": [
+      "llm.protocol.translation",
+      "ml.experiment.tracking"
+    ],
+    "model-registry": [
+      "ml.experiment.tracking"
+    ],
+    "model-routing": [
+      "llm.protocol.translation"
+    ],
+    "monitoring": [
+      "observability.metrics.monitoring"
+    ],
+    "mrr": [
+      "rag.evaluation.metrics"
+    ],
+    "multi": [
+      "identity.rbac.multi-tenant",
+      "mcp.gateway.execution-core",
+      "mcp.gateway.proxy",
+      "mcp.upstream.inspection"
+    ],
+    "multi-agent": [
+      "mcp.gateway.execution-core",
+      "mcp.gateway.proxy",
+      "mcp.upstream.inspection"
+    ],
+    "multi-tenant": [
+      "identity.rbac.multi-tenant"
+    ],
+    "ndcg": [
+      "rag.evaluation.metrics"
+    ],
+    "oauth": [
+      "identity.oauth2.authorization"
+    ],
+    "oauth2": [
+      "identity.oauth2.authorization"
+    ],
+    "observability": [
+      "observability.dashboards.visualization",
+      "observability.metrics.monitoring",
+      "observability.telemetry.pipeline",
+      "observability.tracing.distributed"
+    ],
+    "offline": [
+      "llm.inference.local"
+    ],
+    "oidc": [
+      "identity.oidc.provider"
+    ],
+    "open": [
+      "llm.inference.local"
+    ],
+    "open-weights": [
+      "llm.inference.local"
+    ],
+    "openai": [
+      "llm.protocol.translation"
+    ],
+    "openai-compatible": [
+      "llm.protocol.translation"
+    ],
+    "openid": [
+      "identity.oidc.provider"
+    ],
+    "opentelemetry": [
+      "observability.telemetry.pipeline"
+    ],
+    "otlp": [
+      "observability.telemetry.pipeline",
+      "observability.tracing.distributed"
+    ],
+    "passkey": [
+      "identity.authentication.methods"
+    ],
+    "pii": [
+      "security.privacy.redaction"
+    ],
+    "pkce": [
+      "identity.oauth2.authorization"
+    ],
+    "policy": [
+      "security.policy.enforcement"
+    ],
+    "policy-engine": [
+      "security.policy.enforcement"
+    ],
+    "privacy": [
+      "security.privacy.redaction"
+    ],
+    "promql": [
+      "observability.metrics.monitoring"
+    ],
+    "provenance": [
+      "security.artifact.signing"
+    ],
+    "proxy": [
+      "gateway.reverse-proxy.tls",
+      "mcp.gateway.proxy"
+    ],
+    "pubsub": [
+      "storage.pubsub.streams"
+    ],
+    "rag": [
+      "rag.document.chunking",
+      "rag.document.ingestion",
+      "rag.evaluation.metrics",
+      "rag.generation.grounded",
+      "rag.retrieval.hybrid",
+      "security.access.document-acl"
+    ],
+    "rbac": [
+      "identity.rbac.multi-tenant"
+    ],
+    "recovery": [
+      "operations.backup-restore"
+    ],
+    "redaction": [
+      "security.privacy.redaction"
+    ],
+    "redis": [
+      "storage.cache.key-value"
+    ],
+    "redis-compatible": [
+      "storage.cache.key-value"
+    ],
+    "registry": [
+      "ml.experiment.tracking"
+    ],
+    "rego": [
+      "security.policy.enforcement"
+    ],
+    "reproducibility": [
+      "ml.experiment.tracking"
+    ],
+    "restore": [
+      "operations.backup-restore"
+    ],
+    "retrieval": [
+      "rag.retrieval.hybrid"
+    ],
+    "reverse": [
+      "gateway.reverse-proxy.tls"
+    ],
+    "reverse-proxy": [
+      "gateway.reverse-proxy.tls"
+    ],
+    "routing": [
+      "llm.protocol.translation"
+    ],
+    "sbom": [
+      "security.vulnerability.scanning"
+    ],
+    "scanner": [
+      "security.vulnerability.scanning"
+    ],
+    "scientific": [
+      "ml.experiment.tracking"
+    ],
+    "search": [
+      "rag.retrieval.hybrid"
+    ],
+    "secret": [
+      "security.secrets.management"
+    ],
+    "secrets": [
+      "security.secrets.management"
+    ],
+    "secrets-manager": [
+      "security.secrets.management"
+    ],
+    "self": [
+      "llm.inference.local"
+    ],
+    "self-hosted": [
+      "llm.inference.local"
+    ],
+    "semantic": [
+      "rag.retrieval.hybrid"
+    ],
+    "semantic-search": [
+      "rag.retrieval.hybrid"
+    ],
+    "signing": [
+      "security.artifact.signing"
+    ],
+    "sigstore": [
+      "security.artifact.signing"
+    ],
+    "spans": [
+      "observability.tracing.distributed"
+    ],
+    "sso": [
+      "identity.oidc.provider"
+    ],
+    "streaming": [
+      "storage.pubsub.streams"
+    ],
+    "streams": [
+      "storage.pubsub.streams"
+    ],
+    "supply": [
+      "security.artifact.signing",
+      "security.vulnerability.scanning"
+    ],
+    "supply-chain": [
+      "security.artifact.signing",
+      "security.vulnerability.scanning"
+    ],
+    "telemetry": [
+      "observability.metrics.monitoring",
+      "observability.telemetry.pipeline"
+    ],
+    "tenant": [
+      "identity.rbac.multi-tenant"
+    ],
+    "tls": [
+      "gateway.reverse-proxy.tls"
+    ],
+    "tool": [
+      "mcp.gateway.execution-core"
+    ],
+    "tool-governance": [
+      "mcp.gateway.execution-core"
+    ],
+    "tracing": [
+      "observability.tracing.distributed"
+    ],
+    "tracking": [
+      "ml.experiment.tracking"
+    ],
+    "trivy": [
+      "security.vulnerability.scanning"
+    ],
+    "ui": [
+      "observability.dashboards.visualization"
+    ],
+    "value": [
+      "storage.cache.key-value"
+    ],
+    "vault": [
+      "security.secrets.management"
+    ],
+    "vector": [
+      "storage.vector.search"
+    ],
+    "vector-database": [
+      "storage.vector.search"
+    ],
+    "vector-db": [
+      "storage.vector.search"
+    ],
+    "visualization": [
+      "observability.dashboards.visualization"
+    ],
+    "vulnerability": [
+      "security.vulnerability.scanning"
+    ],
+    "webauthn": [
+      "identity.authentication.methods"
+    ],
+    "weights": [
+      "llm.inference.local"
     ]
   },
   "documents": [
@@ -563,6 +1144,12 @@
       "license": "Apache-2.0",
       "validationStatus": "verified",
       "validationLevel": "community",
+      "externalAudit": false,
+      "hasDigest": true,
+      "hasAdvisories": true,
+      "hasApiContract": true,
+      "evidenceCount": 3,
+      "verifiedAt": "2026-12-28",
       "capabilities": [
         "llm.inference.local",
         "llm.protocol.translation",
@@ -724,6 +1311,12 @@
       "license": "Apache-2.0",
       "validationStatus": "verified",
       "validationLevel": "official",
+      "externalAudit": false,
+      "hasDigest": true,
+      "hasAdvisories": true,
+      "hasApiContract": true,
+      "evidenceCount": 3,
+      "verifiedAt": "2026-12-27",
       "capabilities": [
         "observability.telemetry.hooks",
         "runtime.adapter.a2a",
@@ -960,6 +1553,12 @@
       "license": "MIT",
       "validationStatus": "verified",
       "validationLevel": "official",
+      "externalAudit": false,
+      "hasDigest": true,
+      "hasAdvisories": true,
+      "hasApiContract": true,
+      "evidenceCount": 3,
+      "verifiedAt": "2026-12-27",
       "capabilities": [
         "ui.components.framework-agnostic",
         "ui.design-tokens",
@@ -1135,6 +1734,12 @@
       "license": "Apache-2.0",
       "validationStatus": "verified",
       "validationLevel": "official",
+      "externalAudit": false,
+      "hasDigest": true,
+      "hasAdvisories": true,
+      "hasApiContract": true,
+      "evidenceCount": 3,
+      "verifiedAt": "2026-12-27",
       "capabilities": [
         "identity.authentication.methods",
         "identity.oauth2.authorization",
@@ -1370,6 +1975,12 @@
       "license": "Apache-2.0",
       "validationStatus": "provisional",
       "validationLevel": "official",
+      "externalAudit": false,
+      "hasDigest": false,
+      "hasAdvisories": true,
+      "hasApiContract": false,
+      "evidenceCount": 1,
+      "verifiedAt": "2026-12-27",
       "capabilities": [
         "llm.protocol.translation"
       ],
@@ -1530,6 +2141,12 @@
       "license": "Apache-2.0",
       "validationStatus": "provisional",
       "validationLevel": "official",
+      "externalAudit": false,
+      "hasDigest": false,
+      "hasAdvisories": true,
+      "hasApiContract": false,
+      "evidenceCount": 1,
+      "verifiedAt": "2026-12-27",
       "capabilities": [
         "mcp.gateway.execution-core",
         "mcp.upstream.inspection"
@@ -1698,6 +2315,12 @@
       "license": "Apache-2.0",
       "validationStatus": "verified",
       "validationLevel": "official",
+      "externalAudit": false,
+      "hasDigest": true,
+      "hasAdvisories": true,
+      "hasApiContract": true,
+      "evidenceCount": 2,
+      "verifiedAt": "2026-12-28",
       "capabilities": [
         "observability.telemetry.hooks",
         "rag.document.chunking",
@@ -1968,6 +2591,289 @@
       "manifestUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/components/cl.blandskron/kronrag/manifest.json"
     },
     {
+      "id": "com.caddyserver/caddy",
+      "namespace": "com.caddyserver",
+      "name": "caddy",
+      "displayName": "Caddy",
+      "summary": "Extensible open-source HTTP/3 web server and reverse proxy with automatic HTTPS/TLS certificate provisioning via ACME.",
+      "category": "security",
+      "componentType": "service",
+      "lifecycle": "stable",
+      "installable": true,
+      "standalone": true,
+      "ecosystemIndependent": true,
+      "latest": "2.11.9",
+      "latestStable": "2.11.9",
+      "license": "Apache-2.0",
+      "validationStatus": "verified",
+      "validationLevel": "community",
+      "externalAudit": false,
+      "hasDigest": true,
+      "hasAdvisories": true,
+      "hasApiContract": false,
+      "evidenceCount": 3,
+      "verifiedAt": "2026-12-29",
+      "capabilities": [
+        "gateway.reverse-proxy.tls"
+      ],
+      "protocols": [
+        "ACME",
+        "HTTP/2",
+        "HTTP/3",
+        "HTTPS",
+        "TLS 1.3",
+        "WebSocket",
+        "gRPC"
+      ],
+      "standards": [
+        "OCI Image",
+        "RFC 8555 (ACME)",
+        "RFC 9114 (HTTP/3)"
+      ],
+      "runtimes": [
+        "docker"
+      ],
+      "platforms": [
+        "linux/amd64",
+        "linux/arm",
+        "linux/arm64",
+        "linux/ppc64le",
+        "linux/riscv64",
+        "linux/s390x",
+        "windows/amd64"
+      ],
+      "distributionTypes": [
+        "oci"
+      ],
+      "tags": [
+        "acme",
+        "caddy",
+        "http3",
+        "https",
+        "ingress",
+        "reverse-proxy",
+        "self-hosted",
+        "tls"
+      ],
+      "tokens": [
+        "1.1",
+        "1.3",
+        "8555",
+        "9114",
+        "acme",
+        "an",
+        "and",
+        "apache",
+        "apache-2.0",
+        "automates",
+        "automatic",
+        "balancing",
+        "caddy",
+        "caddyserver",
+        "certificate",
+        "checks",
+        "com",
+        "com.caddyserver",
+        "configuration",
+        "docker",
+        "downtime",
+        "dynamic",
+        "export",
+        "extensible",
+        "gateway",
+        "gateway.reverse-proxy.tls",
+        "go",
+        "grpc",
+        "headers",
+        "health",
+        "hosted",
+        "http",
+        "http3",
+        "https",
+        "image",
+        "ingress",
+        "is",
+        "issuance",
+        "json",
+        "load",
+        "management",
+        "memory",
+        "memory-safe",
+        "metrics",
+        "oci",
+        "open",
+        "open-source",
+        "prometheus",
+        "provides",
+        "provisioning",
+        "proxy",
+        "renewal",
+        "reverse",
+        "reverse-proxy",
+        "rfc",
+        "safe",
+        "security",
+        "self",
+        "self-hosted",
+        "server",
+        "service",
+        "source",
+        "stable",
+        "support",
+        "that",
+        "tls",
+        "upstream",
+        "via",
+        "web",
+        "websocket",
+        "with",
+        "zero",
+        "zero-downtime"
+      ],
+      "manifestPath": "catalog/v1/components/com.caddyserver/caddy/manifest.json",
+      "manifestUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/components/com.caddyserver/caddy/manifest.json"
+    },
+    {
+      "id": "com.grafana/grafana",
+      "namespace": "com.grafana",
+      "name": "grafana",
+      "displayName": "Grafana",
+      "summary": "Open-source operational analytics, observability dashboarding, and unified alerting platform supporting Prometheus, Jaeger, and OTLP sources.",
+      "category": "observability",
+      "componentType": "service",
+      "lifecycle": "stable",
+      "installable": true,
+      "standalone": true,
+      "ecosystemIndependent": true,
+      "latest": "13.4.1",
+      "latestStable": "13.4.1",
+      "license": "AGPL-3.0-only",
+      "validationStatus": "verified",
+      "validationLevel": "community",
+      "externalAudit": false,
+      "hasDigest": true,
+      "hasAdvisories": true,
+      "hasApiContract": false,
+      "evidenceCount": 2,
+      "verifiedAt": "2026-12-29",
+      "capabilities": [
+        "observability.dashboards.visualization"
+      ],
+      "protocols": [
+        "HTTP/REST",
+        "OAuth 2.0",
+        "OpenID Connect",
+        "PromQL"
+      ],
+      "standards": [
+        "OCI Image",
+        "OpenID Connect Core 1.0",
+        "PromQL"
+      ],
+      "runtimes": [
+        "docker"
+      ],
+      "platforms": [
+        "linux/amd64",
+        "linux/arm",
+        "linux/arm64"
+      ],
+      "distributionTypes": [
+        "oci"
+      ],
+      "tags": [
+        "alerting",
+        "dashboards",
+        "grafana",
+        "jaeger",
+        "observability",
+        "prometheus",
+        "self-hosted",
+        "visualization"
+      ],
+      "tokens": [
+        "1.0",
+        "2.0",
+        "access",
+        "agpl",
+        "agpl-3.0-only",
+        "alerting",
+        "an",
+        "analytics",
+        "and",
+        "authentication",
+        "based",
+        "com",
+        "com.grafana",
+        "connect",
+        "control",
+        "core",
+        "correlates",
+        "dashboarding",
+        "dashboards",
+        "declarative",
+        "dimensional",
+        "distributed",
+        "docker",
+        "explorer",
+        "grafana",
+        "hosted",
+        "http",
+        "image",
+        "integration",
+        "interactive",
+        "is",
+        "it",
+        "jaeger",
+        "logs",
+        "metrics",
+        "oauth",
+        "oauth2",
+        "observability",
+        "observability.dashboards.visualization",
+        "oci",
+        "oidc",
+        "only",
+        "open",
+        "open-source",
+        "openid",
+        "operational",
+        "otlp",
+        "platform",
+        "prometheus",
+        "promql",
+        "provisioned",
+        "provisioning",
+        "queries",
+        "rest",
+        "role",
+        "role-based",
+        "rules",
+        "self",
+        "self-hosted",
+        "series",
+        "server",
+        "service",
+        "source",
+        "sources",
+        "sql",
+        "sso",
+        "stable",
+        "supporting",
+        "telemetry",
+        "tempo",
+        "through",
+        "time",
+        "time-series",
+        "trace",
+        "traces",
+        "unified",
+        "visualization"
+      ],
+      "manifestPath": "catalog/v1/components/com.grafana/grafana/manifest.json",
+      "manifestUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/components/com.grafana/grafana/manifest.json"
+    },
+    {
       "id": "com.ollama/ollama",
       "namespace": "com.ollama",
       "name": "ollama",
@@ -1984,6 +2890,12 @@
       "license": "MIT",
       "validationStatus": "verified",
       "validationLevel": "community",
+      "externalAudit": false,
+      "hasDigest": true,
+      "hasAdvisories": true,
+      "hasApiContract": false,
+      "evidenceCount": 3,
+      "verifiedAt": "2026-12-27",
       "capabilities": [
         "llm.inference.local",
         "llm.protocol.translation"
@@ -2119,6 +3031,12 @@
       "license": "Apache-2.0",
       "validationStatus": "verified",
       "validationLevel": "community",
+      "externalAudit": false,
+      "hasDigest": true,
+      "hasAdvisories": true,
+      "hasApiContract": false,
+      "evidenceCount": 2,
+      "verifiedAt": "2026-12-28",
       "capabilities": [
         "mcp.gateway.proxy",
         "observability.telemetry.hooks"
@@ -2283,6 +3201,12 @@
       "license": "Apache-2.0",
       "validationStatus": "verified",
       "validationLevel": "community",
+      "externalAudit": false,
+      "hasDigest": true,
+      "hasAdvisories": true,
+      "hasApiContract": false,
+      "evidenceCount": 3,
+      "verifiedAt": "2026-12-28",
       "capabilities": [
         "security.vulnerability.scanning"
       ],
@@ -2425,6 +3349,12 @@
       "license": "Apache-2.0",
       "validationStatus": "verified",
       "validationLevel": "community",
+      "externalAudit": false,
+      "hasDigest": true,
+      "hasAdvisories": true,
+      "hasApiContract": false,
+      "evidenceCount": 2,
+      "verifiedAt": "2026-12-28",
       "capabilities": [
         "security.artifact.signing"
       ],
@@ -2574,6 +3504,12 @@
       "license": "Apache-2.0",
       "validationStatus": "verified",
       "validationLevel": "community",
+      "externalAudit": false,
+      "hasDigest": true,
+      "hasAdvisories": true,
+      "hasApiContract": false,
+      "evidenceCount": 3,
+      "verifiedAt": "2026-12-28",
       "capabilities": [
         "observability.telemetry.hooks",
         "observability.tracing.distributed"
@@ -2722,6 +3658,12 @@
       "license": "Apache-2.0",
       "validationStatus": "verified",
       "validationLevel": "community",
+      "externalAudit": false,
+      "hasDigest": true,
+      "hasAdvisories": true,
+      "hasApiContract": false,
+      "evidenceCount": 3,
+      "verifiedAt": "2026-12-28",
       "capabilities": [
         "observability.telemetry.hooks",
         "rag.retrieval.hybrid",
@@ -2885,6 +3827,12 @@
       "license": "Apache-2.0",
       "validationStatus": "verified",
       "validationLevel": "community",
+      "externalAudit": false,
+      "hasDigest": true,
+      "hasAdvisories": true,
+      "hasApiContract": false,
+      "evidenceCount": 3,
+      "verifiedAt": "2026-12-28",
       "capabilities": [
         "storage.cache.key-value",
         "storage.pubsub.streams"
@@ -3046,6 +3994,12 @@
       "license": "Apache-2.0",
       "validationStatus": "verified",
       "validationLevel": "community",
+      "externalAudit": false,
+      "hasDigest": true,
+      "hasAdvisories": true,
+      "hasApiContract": false,
+      "evidenceCount": 3,
+      "verifiedAt": "2026-12-28",
       "capabilities": [
         "observability.telemetry.hooks",
         "observability.telemetry.pipeline"
@@ -3192,6 +4146,12 @@
       "license": "Apache-2.0",
       "validationStatus": "verified",
       "validationLevel": "community",
+      "externalAudit": false,
+      "hasDigest": true,
+      "hasAdvisories": true,
+      "hasApiContract": false,
+      "evidenceCount": 3,
+      "verifiedAt": "2026-12-28",
       "capabilities": [
         "observability.metrics.monitoring",
         "observability.telemetry.hooks"
@@ -3335,6 +4295,12 @@
       "license": "BSD-3-Clause",
       "validationStatus": "verified",
       "validationLevel": "community",
+      "externalAudit": false,
+      "hasDigest": true,
+      "hasAdvisories": true,
+      "hasApiContract": false,
+      "evidenceCount": 3,
+      "verifiedAt": "2026-12-27",
       "capabilities": [
         "storage.cache.key-value",
         "storage.pubsub.streams"
@@ -3474,6 +4440,153 @@
       "manifestUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/components/io.valkey/valkey/manifest.json"
     },
     {
+      "id": "org.apache/kafka",
+      "namespace": "org.apache",
+      "name": "kafka",
+      "displayName": "Apache Kafka",
+      "summary": "Open-source distributed event streaming platform for high-throughput pub/sub, durable partitioned logs, and stream processing.",
+      "category": "data-storage",
+      "componentType": "service",
+      "lifecycle": "stable",
+      "installable": true,
+      "standalone": true,
+      "ecosystemIndependent": true,
+      "latest": "4.4.0",
+      "latestStable": "4.4.0",
+      "license": "Apache-2.0",
+      "validationStatus": "verified",
+      "validationLevel": "community",
+      "externalAudit": false,
+      "hasDigest": true,
+      "hasAdvisories": true,
+      "hasApiContract": false,
+      "evidenceCount": 3,
+      "verifiedAt": "2026-12-29",
+      "capabilities": [
+        "storage.pubsub.streams"
+      ],
+      "protocols": [
+        "JMX",
+        "Kafka Binary Protocol",
+        "SASL",
+        "TLS"
+      ],
+      "standards": [
+        "OCI Image",
+        "SASL/SCRAM",
+        "TLS 1.3"
+      ],
+      "runtimes": [
+        "docker",
+        "java"
+      ],
+      "platforms": [
+        "linux/amd64",
+        "linux/arm64"
+      ],
+      "distributionTypes": [
+        "oci"
+      ],
+      "tags": [
+        "apache",
+        "event-driven",
+        "event-streaming",
+        "kafka",
+        "kraft",
+        "messaging",
+        "pubsub",
+        "self-hosted"
+      ],
+      "tokens": [
+        "1.3",
+        "4.x",
+        "an",
+        "and",
+        "apache",
+        "apache-2.0",
+        "architectures",
+        "authentication",
+        "binary",
+        "connect",
+        "consensus",
+        "consumer",
+        "data",
+        "data-storage",
+        "delivery",
+        "distributed",
+        "docker",
+        "driven",
+        "durable",
+        "event",
+        "event-driven",
+        "event-streaming",
+        "exactly",
+        "exactly-once",
+        "for",
+        "foundation",
+        "groups",
+        "high",
+        "high-throughput",
+        "hosted",
+        "image",
+        "in",
+        "integrations",
+        "is",
+        "java",
+        "jmx",
+        "kafka",
+        "kraft",
+        "log",
+        "logs",
+        "messaging",
+        "mode",
+        "natively",
+        "oci",
+        "once",
+        "open",
+        "open-source",
+        "operating",
+        "org",
+        "org.apache",
+        "partitioned",
+        "platform",
+        "processing",
+        "protocol",
+        "provides",
+        "pub",
+        "pubsub",
+        "replicated",
+        "sasl",
+        "scala",
+        "scram",
+        "self",
+        "self-hosted",
+        "semantics",
+        "series",
+        "service",
+        "software",
+        "source",
+        "stable",
+        "storage",
+        "storage.pubsub.streams",
+        "stream",
+        "streaming",
+        "streams",
+        "sub",
+        "the",
+        "throughput",
+        "tls",
+        "topics",
+        "transactional",
+        "with",
+        "without",
+        "written",
+        "zookeeper"
+      ],
+      "manifestPath": "catalog/v1/components/org.apache/kafka/manifest.json",
+      "manifestUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/components/org.apache/kafka/manifest.json"
+    },
+    {
       "id": "org.keycloak/keycloak",
       "namespace": "org.keycloak",
       "name": "keycloak",
@@ -3490,6 +4603,12 @@
       "license": "Apache-2.0",
       "validationStatus": "verified",
       "validationLevel": "community",
+      "externalAudit": false,
+      "hasDigest": true,
+      "hasAdvisories": true,
+      "hasApiContract": true,
+      "evidenceCount": 3,
+      "verifiedAt": "2026-12-27",
       "capabilities": [
         "identity.authentication.methods",
         "identity.oauth2.authorization",
@@ -3675,6 +4794,141 @@
       "manifestUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/components/org.keycloak/keycloak/manifest.json"
     },
     {
+      "id": "org.mlflow/mlflow",
+      "namespace": "org.mlflow",
+      "name": "mlflow",
+      "displayName": "MLflow",
+      "summary": "Open-source platform for reproducible machine learning and scientific experiment tracking, LLM tracing, evaluation, and model registry.",
+      "category": "developer-tools",
+      "componentType": "service",
+      "lifecycle": "stable",
+      "installable": true,
+      "standalone": true,
+      "ecosystemIndependent": true,
+      "latest": "3.19.0",
+      "latestStable": "3.19.0",
+      "license": "Apache-2.0",
+      "validationStatus": "verified",
+      "validationLevel": "community",
+      "externalAudit": false,
+      "hasDigest": true,
+      "hasAdvisories": true,
+      "hasApiContract": false,
+      "evidenceCount": 2,
+      "verifiedAt": "2026-12-29",
+      "capabilities": [
+        "ml.experiment.tracking"
+      ],
+      "protocols": [
+        "HTTP/REST",
+        "OpenTelemetry OTLP"
+      ],
+      "standards": [
+        "OpenTelemetry",
+        "PEP 427/625 Wheels & SDists"
+      ],
+      "runtimes": [
+        "python"
+      ],
+      "platforms": [
+        "os-independent (py3-none-any)"
+      ],
+      "distributionTypes": [
+        "pypi"
+      ],
+      "tags": [
+        "experiment-tracking",
+        "mlflow",
+        "mlops",
+        "model-registry",
+        "python",
+        "reproducibility",
+        "scientific",
+        "self-hosted"
+      ],
+      "tokens": [
+        "427",
+        "625",
+        "agent",
+        "ai",
+        "and",
+        "apache",
+        "apache-2.0",
+        "api",
+        "artifact",
+        "compatible",
+        "dataset",
+        "developer",
+        "developer-tools",
+        "end",
+        "end-to-end",
+        "evaluation",
+        "experiment",
+        "experiment-tracking",
+        "experimentation",
+        "for",
+        "foundation",
+        "genai",
+        "generative",
+        "hosted",
+        "http",
+        "is",
+        "it",
+        "learning",
+        "lifecycle",
+        "linux",
+        "llm",
+        "logging",
+        "machine",
+        "managing",
+        "metric",
+        "ml",
+        "ml.experiment.tracking",
+        "mlflow",
+        "mlops",
+        "model",
+        "model-registry",
+        "open",
+        "open-source",
+        "opentelemetry",
+        "opentelemetry-compatible",
+        "org",
+        "org.mlflow",
+        "otlp",
+        "packaging",
+        "parameter",
+        "pep",
+        "platform",
+        "provides",
+        "pypi",
+        "python",
+        "registry",
+        "reproducibility",
+        "reproducible",
+        "rest",
+        "scientific",
+        "sdists",
+        "self",
+        "self-hosted",
+        "server",
+        "service",
+        "source",
+        "stable",
+        "the",
+        "to",
+        "tools",
+        "trace",
+        "tracing",
+        "tracking",
+        "ui",
+        "versioned",
+        "wheels",
+        "with"
+      ],
+      "manifestPath": "catalog/v1/components/org.mlflow/mlflow/manifest.json",
+      "manifestUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/components/org.mlflow/mlflow/manifest.json"
+    },
+    {
       "id": "org.openbao/openbao",
       "namespace": "org.openbao",
       "name": "openbao",
@@ -3691,6 +4945,12 @@
       "license": "MPL-2.0",
       "validationStatus": "verified",
       "validationLevel": "community",
+      "externalAudit": false,
+      "hasDigest": true,
+      "hasAdvisories": true,
+      "hasApiContract": true,
+      "evidenceCount": 3,
+      "verifiedAt": "2026-12-28",
       "capabilities": [
         "observability.audit-log",
         "observability.telemetry.hooks",
@@ -3882,6 +5142,12 @@
       "license": "Apache-2.0",
       "validationStatus": "verified",
       "validationLevel": "community",
+      "externalAudit": false,
+      "hasDigest": true,
+      "hasAdvisories": true,
+      "hasApiContract": false,
+      "evidenceCount": 3,
+      "verifiedAt": "2026-12-28",
       "capabilities": [
         "observability.audit-log",
         "observability.telemetry.hooks",
@@ -4046,6 +5312,12 @@
       "license": "MPL-2.0",
       "validationStatus": "verified",
       "validationLevel": "community",
+      "externalAudit": false,
+      "hasDigest": true,
+      "hasAdvisories": true,
+      "hasApiContract": false,
+      "evidenceCount": 2,
+      "verifiedAt": "2026-12-28",
       "capabilities": [
         "devtools.iac.provisioning"
       ],
@@ -4177,6 +5449,12 @@
       "license": "Apache-2.0",
       "validationStatus": "verified",
       "validationLevel": "community",
+      "externalAudit": false,
+      "hasDigest": true,
+      "hasAdvisories": true,
+      "hasApiContract": true,
+      "evidenceCount": 3,
+      "verifiedAt": "2026-12-27",
       "capabilities": [
         "observability.telemetry.hooks",
         "rag.retrieval.hybrid",

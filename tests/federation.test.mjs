@@ -328,6 +328,6 @@ test('shipped examples/federation.example.json loads cleanly with zero quarantin
   const report = JSON.parse(stdout);
   assert.equal(report.ok, true);
   assert.equal(report.federationId, 'cl.blandskron/reference-federation');
-  assert.equal(report.componentCount, 22);
+  assert.equal(report.componentCount, 26);
   assert.deepEqual(report.quarantined, []);
 });

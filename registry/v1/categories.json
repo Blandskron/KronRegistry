@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "taxonomyVersion": "1.4.0",
+  "taxonomyVersion": "1.6.0",
   "categoryCount": 10,
   "categories": [
     {
@@ -56,6 +56,16 @@
           "manifestUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/components/io.valkey/valkey/manifest.json"
         },
         {
+          "id": "org.apache/kafka",
+          "displayName": "Apache Kafka",
+          "summary": "Open-source distributed event streaming platform for high-throughput pub/sub, durable partitioned logs, and stream processing.",
+          "lifecycle": "stable",
+          "installable": true,
+          "latest": "4.4.0",
+          "manifestPath": "catalog/v1/components/org.apache/kafka/manifest.json",
+          "manifestUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/components/org.apache/kafka/manifest.json"
+        },
+        {
           "id": "tech.qdrant/qdrant",
           "displayName": "Qdrant",
           "summary": "High-performance open-source vector database and hybrid vector search engine written in Rust with HTTP OpenAPI and gRPC interfaces.",
@@ -98,6 +108,16 @@
           "latest": "3.1.7",
           "manifestPath": "catalog/v1/components/io.github.sigstore/cosign/manifest.json",
           "manifestUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/components/io.github.sigstore/cosign/manifest.json"
+        },
+        {
+          "id": "org.mlflow/mlflow",
+          "displayName": "MLflow",
+          "summary": "Open-source platform for reproducible machine learning and scientific experiment tracking, LLM tracing, evaluation, and model registry.",
+          "lifecycle": "stable",
+          "installable": true,
+          "latest": "3.19.0",
+          "manifestPath": "catalog/v1/components/org.mlflow/mlflow/manifest.json",
+          "manifestUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/components/org.mlflow/mlflow/manifest.json"
         },
         {
           "id": "org.opentofu/opentofu",
@@ -225,6 +245,16 @@
       "description": "Structured logging, metrics, distributed tracing, and audit verification infrastructure.",
       "components": [
         {
+          "id": "com.grafana/grafana",
+          "displayName": "Grafana",
+          "summary": "Open-source operational analytics, observability dashboarding, and unified alerting platform supporting Prometheus, Jaeger, and OTLP sources.",
+          "lifecycle": "stable",
+          "installable": true,
+          "latest": "13.4.1",
+          "manifestPath": "catalog/v1/components/com.grafana/grafana/manifest.json",
+          "manifestUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/components/com.grafana/grafana/manifest.json"
+        },
+        {
           "id": "io.jaegertracing/jaeger",
           "displayName": "Jaeger",
           "summary": "CNCF graduated open-source distributed tracing backend built on OpenTelemetry OTLP for storing, querying, and visualizing service traces.",
@@ -261,6 +291,16 @@
       "title": "Security & Privacy Controls",
       "description": "Secrets management, policy enforcement, privacy redaction, and security scanning components.",
       "components": [
+        {
+          "id": "com.caddyserver/caddy",
+          "displayName": "Caddy",
+          "summary": "Extensible open-source HTTP/3 web server and reverse proxy with automatic HTTPS/TLS certificate provisioning via ACME.",
+          "lifecycle": "stable",
+          "installable": true,
+          "latest": "2.11.9",
+          "manifestPath": "catalog/v1/components/com.caddyserver/caddy/manifest.json",
+          "manifestUrl": "https://blandskron.github.io/KronRegistry/catalog/v1/components/com.caddyserver/caddy/manifest.json"
+        },
         {
           "id": "io.github.aquasecurity/trivy",
           "displayName": "Trivy",

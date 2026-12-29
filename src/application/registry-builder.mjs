@@ -2,11 +2,18 @@ import { REGISTRY_METADATA, createRegistryPaths } from '../config/paths.mjs';
 import {
   discoverBlueprintFiles,
   discoverManifestFiles,
+  fileExists,
   readJson,
+  readText,
   writeJson,
   writeText,
 } from '../io/json-store.mjs';
+import { generateKnowledgeGraphProjection } from './knowledge-graph.mjs';
 import { tokenizeText } from './query-engine.mjs';
+import {
+  generateRevocationsProjection,
+  generateSnapshotProjection,
+} from './trust-snapshot.mjs';
 
 function buildFacetList(values) {
   const counts = new Map();
@@ -164,6 +171,27 @@ export function generateCategoriesProjection(manifestRecords, taxonomy, metadata
 export function generateSearchIndexProjection(manifestRecords, taxonomy, metadata = REGISTRY_METADATA) {
   const sortedRecords = [...manifestRecords].sort((a, b) => a.manifest.id.localeCompare(b.manifest.id));
 
+  // Build deterministic controlled synonym table from taxonomy capability aliases
+  const synonymSets = new Map();
+  for (const def of taxonomy.capabilities ?? []) {
+    const capId = def.id.toLowerCase();
+    for (const rawAlias of def.aliases ?? []) {
+      const alias = rawAlias.toLowerCase();
+      if (!synonymSets.has(alias)) synonymSets.set(alias, new Set());
+      synonymSets.get(alias).add(capId);
+      for (const part of alias.split(/[-.]+/)) {
+        if (part.length >= 2 && part !== alias) {
+          if (!synonymSets.has(part)) synonymSets.set(part, new Set());
+          synonymSets.get(part).add(capId);
+        }
+      }
+    }
+  }
+  const synonyms = {};
+  for (const key of [...synonymSets.keys()].sort()) {
+    synonyms[key] = [...synonymSets.get(key)].sort();
+  }
+
   const categoryValues = [];
   const capabilityValues = [];
   const lifecycleValues = [];
@@ -237,6 +265,12 @@ export function generateSearchIndexProjection(manifestRecords, taxonomy, metadat
       license: manifest.governance.license,
       validationStatus: manifest.governance.validation.status,
       validationLevel: manifest.governance.validation.level,
+      externalAudit: Boolean(manifest.governance.security?.externalAudit),
+      hasDigest: (manifest.distribution.packages ?? []).some((pkg) => Boolean(pkg.digest)),
+      hasAdvisories: Boolean(manifest.governance.security?.advisoriesUrl),
+      hasApiContract: (manifest.interfaces.apiContracts ?? []).length > 0,
+      evidenceCount: (manifest.governance.validation.evidence ?? []).length,
+      verifiedAt: manifest.governance.validation.verifiedAt,
       capabilities,
       protocols,
       standards,
@@ -265,6 +299,7 @@ export function generateSearchIndexProjection(manifestRecords, taxonomy, metadat
       distributionTypes: buildFacetList(distributionValues),
       platforms: buildFacetList(platformValues),
     },
+    synonyms,
     documents,
   };
 }
@@ -418,6 +453,9 @@ export function generateDiscoveryDocument(metadata = REGISTRY_METADATA) {
       searchIndex: `${base}registry/v1/search-index.json`,
       compatibility: `${base}registry/v1/compatibility.json`,
       blueprints: `${base}registry/v1/blueprints.json`,
+      graph: `${base}registry/v1/graph.json`,
+      snapshot: `${base}registry/v1/snapshot.json`,
+      revocations: `${base}registry/v1/revocations.json`,
       taxonomy: `${base}catalog/v1/taxonomy.json`,
       llmsTxt: `${base}llms.txt`,
       componentManifestTemplate: `${base}catalog/v1/components/{namespace}/{name}/manifest.json`,
@@ -434,6 +472,12 @@ export function generateDiscoveryDocument(metadata = REGISTRY_METADATA) {
       blueprint: `${base}schemas/v1/blueprint.schema.json`,
       blueprints: `${base}schemas/v1/blueprints.schema.json`,
       federation: `${base}schemas/v1/federation.schema.json`,
+      capabilities: `${base}schemas/v1/capabilities.schema.json`,
+      categories: `${base}schemas/v1/categories.schema.json`,
+      graph: `${base}schemas/v1/graph.schema.json`,
+      lockfile: `${base}schemas/v1/lockfile.schema.json`,
+      snapshot: `${base}schemas/v1/snapshot.schema.json`,
+      revocations: `${base}schemas/v1/revocations.schema.json`,
     },
   };
 }
@@ -457,6 +501,9 @@ export function generateLlmsTxt(indexProjection, blueprintsProjection, metadata 
     `- [Static Search Index](${base}registry/v1/search-index.json): Normalized search tokens and multi-facet discovery counts.`,
     `- [Compatibility Matrix](${base}registry/v1/compatibility.json): Precomputed dependency, integration, incompatibility, and platform matrix.`,
     `- [Application Blueprints Index](${base}registry/v1/blueprints.json): Reusable capability-slot application architectures (${blueprintCount} total).`,
+    `- [Static Knowledge Graph](${base}registry/v1/graph.json): Typed relations across components, capabilities, standards, artifacts, and blueprints.`,
+    `- [TUF-Lite Integrity Snapshot](${base}registry/v1/snapshot.json): Deterministic SHA-256 hashes covering all static projections and manifests.`,
+    `- [Revocations List](${base}registry/v1/revocations.json): Quarantine and revocation feed for compromised or withdrawn entries.`,
     `- [Capabilities Index](${base}registry/v1/capabilities.json): Inverted capability-to-component lookup.`,
     `- [Categories Index](${base}registry/v1/categories.json): Category-grouped catalog view.`,
     `- [Taxonomy](${base}catalog/v1/taxonomy.json): Controlled categories and capability identifiers (v${indexProjection.taxonomyVersion}).`,
@@ -471,6 +518,12 @@ export function generateLlmsTxt(indexProjection, blueprintsProjection, metadata 
     `- [Blueprint Schema v1](${base}schemas/v1/blueprint.schema.json)`,
     `- [Blueprints Index Schema v1](${base}schemas/v1/blueprints.schema.json)`,
     `- [Federation Schema v1](${base}schemas/v1/federation.schema.json)`,
+    `- [Knowledge Graph Schema v1](${base}schemas/v1/graph.schema.json)`,
+    `- [Composition Lockfile Schema v1](${base}schemas/v1/lockfile.schema.json)`,
+    `- [TUF-Lite Snapshot Schema v1](${base}schemas/v1/snapshot.schema.json)`,
+    `- [Revocations Schema v1](${base}schemas/v1/revocations.schema.json)`,
+    `- [Capabilities Index Schema v1](${base}schemas/v1/capabilities.schema.json)`,
+    `- [Categories Index Schema v1](${base}schemas/v1/categories.schema.json)`,
     `- [Taxonomy Schema v1](${base}schemas/v1/taxonomy.schema.json)`,
     `- [Discovery Schema v1](${base}schemas/v1/discovery.schema.json)`,
     '',
@@ -499,12 +552,13 @@ export function generateLlmsTxt(indexProjection, blueprintsProjection, metadata 
     '',
     '## Documentation',
     '',
+    `- [Open Registry Specification v1.0](${metadata.repository}/blob/main/docs/SPECIFICATION.md): Vendor-neutral RFC-2119 specification and Core/Security/Composition conformance levels.`,
     `- [Agent Integration Guide](${metadata.repository}/blob/main/docs/AGENT_GUIDE.md): Step-by-step discovery, search, MCP server, SDK/CLI, blueprint evaluation, and dependency resolution workflow for AI agents.`,
     `- [Manifest & Blueprint Specification v1](${metadata.repository}/blob/main/docs/MANIFEST_SPEC.md): Normative component manifest and capability-slot blueprint contracts and validation rules.`,
     `- [Architecture](${metadata.repository}/blob/main/docs/ARCHITECTURE.md): Static JSON + GitHub Pages registry design and zero-dependency SOLID modules.`,
-    `- [Governance, Federation & Operations](${metadata.repository}/blob/main/docs/GOVERNANCE.md): Trust tiers, namespace ownership, OSI SPDX allowlist, static federation, and operational posture.`,
-    `- [Architectural Decisions (ADRs)](${metadata.repository}/blob/main/docs/DECISIONS.md): Consolidated ADR ledger (ADR-0001 through ADR-0011).`,
-    `- [Roadmap](${metadata.repository}/blob/main/ROADMAP.md): Completed v1.2.0 Stage 1 baseline, ongoing maintenance tracks, and adoption-gated scaling thresholds.`,
+    `- [Governance, Federation & Operations](${metadata.repository}/blob/main/docs/GOVERNANCE.md): Trust Ladder L0-L3, namespace ownership, OSI SPDX allowlist, TUF-lite federation, and operational posture.`,
+    `- [Architectural Decisions (ADRs)](${metadata.repository}/blob/main/docs/DECISIONS.md): Consolidated ADR ledger (ADR-0001 through ADR-0013).`,
+    `- [Roadmap](${metadata.repository}/blob/main/ROADMAP.md): Completed v1.3.0 baseline, ongoing Track A/B operations, and adoption-gated Track C scaling thresholds.`,
     '',
   );
 
@@ -514,6 +568,9 @@ export function generateLlmsTxt(indexProjection, blueprintsProjection, metadata 
 export async function loadCanonicalCatalog(rootDir) {
   const paths = createRegistryPaths(rootDir);
   const taxonomy = await readJson(paths.taxonomyFile);
+  const canonicalRevocations = (await fileExists(paths.canonicalRevocationsFile))
+    ? await readJson(paths.canonicalRevocationsFile)
+    : { revocations: [] };
   const [manifestFiles, blueprintFiles] = await Promise.all([
     discoverManifestFiles(paths.componentsDir, paths.root),
     discoverBlueprintFiles(paths.blueprintsDir, paths.root),
@@ -537,12 +594,36 @@ export async function loadCanonicalCatalog(rootDir) {
     });
   }
 
-  return { paths, taxonomy, manifestRecords, blueprintRecords };
+  return { paths, taxonomy, canonicalRevocations, manifestRecords, blueprintRecords };
+}
+
+export async function collectSnapshotTargetMap(
+  paths,
+  manifestRecords,
+  blueprintRecords,
+  projections,
+) {
+  const targets = new Map();
+
+  for (const [relPath, obj] of Object.entries(projections)) {
+    targets.set(relPath, `${JSON.stringify(obj, null, 2)}\n`);
+  }
+
+  targets.set('catalog/v1/taxonomy.json', await readText(paths.taxonomyFile));
+  for (const rec of manifestRecords) {
+    targets.set(rec.relativePath, await readText(rec.absolutePath));
+  }
+  for (const rec of blueprintRecords) {
+    targets.set(rec.relativePath, await readText(rec.absolutePath));
+  }
+
+  return targets;
 }
 
 export async function buildRegistryProjections(rootDir, options = {}) {
   const { write = true, metadata = REGISTRY_METADATA } = options;
-  const { paths, taxonomy, manifestRecords, blueprintRecords } = await loadCanonicalCatalog(rootDir);
+  const { paths, taxonomy, canonicalRevocations, manifestRecords, blueprintRecords } =
+    await loadCanonicalCatalog(rootDir);
 
   const index = generateIndexProjection(manifestRecords, taxonomy, metadata);
   const capabilities = generateCapabilitiesProjection(manifestRecords, taxonomy, metadata);
@@ -550,8 +631,22 @@ export async function buildRegistryProjections(rootDir, options = {}) {
   const searchIndex = generateSearchIndexProjection(manifestRecords, taxonomy, metadata);
   const compatibility = generateCompatibilityProjection(manifestRecords, metadata);
   const blueprints = generateBlueprintsProjection(blueprintRecords, metadata);
+  const graph = generateKnowledgeGraphProjection(manifestRecords, blueprintRecords, metadata);
+  const revocations = generateRevocationsProjection(canonicalRevocations, metadata);
   const discovery = generateDiscoveryDocument(metadata);
   const llmsTxt = generateLlmsTxt(index, blueprints, metadata);
+
+  const snapshotTargets = await collectSnapshotTargetMap(paths, manifestRecords, blueprintRecords, {
+    'registry/v1/index.json': index,
+    'registry/v1/capabilities.json': capabilities,
+    'registry/v1/categories.json': categories,
+    'registry/v1/search-index.json': searchIndex,
+    'registry/v1/compatibility.json': compatibility,
+    'registry/v1/blueprints.json': blueprints,
+    'registry/v1/graph.json': graph,
+    'registry/v1/revocations.json': revocations,
+  });
+  const snapshot = generateSnapshotProjection(snapshotTargets, metadata);
 
   if (write) {
     await Promise.all([
@@ -561,6 +656,9 @@ export async function buildRegistryProjections(rootDir, options = {}) {
       writeJson(paths.searchIndexFile, searchIndex),
       writeJson(paths.compatibilityFile, compatibility),
       writeJson(paths.blueprintsFile, blueprints),
+      writeJson(paths.graphFile, graph),
+      writeJson(paths.revocationsFile, revocations),
+      writeJson(paths.snapshotFile, snapshot),
       writeJson(paths.wellKnownFile, discovery),
       writeText(paths.llmsTxtFile, llmsTxt),
     ]);
@@ -574,6 +672,9 @@ export async function buildRegistryProjections(rootDir, options = {}) {
     searchIndex,
     compatibility,
     blueprints,
+    graph,
+    revocations,
+    snapshot,
     discovery,
     llmsTxt,
   };
