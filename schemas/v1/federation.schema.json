@@ -90,6 +90,32 @@
               { "const": "*" }
             ]
           }
+        },
+        "publicKeyPem": {
+          "type": "string",
+          "minLength": 32
+        },
+        "requireSnapshot": {
+          "type": "boolean"
+        },
+        "requireSignature": {
+          "type": "boolean"
+        },
+        "timeoutMs": {
+          "type": "integer",
+          "minimum": 500,
+          "maximum": 60000
+        },
+        "maxBytes": {
+          "type": "integer",
+          "minimum": 1024,
+          "maximum": 52428800
+        },
+        "checkFreshness": {
+          "type": "boolean"
+        },
+        "includeBlueprints": {
+          "type": "boolean"
         }
       }
     }

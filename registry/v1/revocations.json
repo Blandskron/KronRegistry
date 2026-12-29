@@ -1,0 +1,7 @@
+{
+  "$schema": "../../schemas/v1/revocations.schema.json",
+  "schemaVersion": "1.0.0",
+  "registryId": "cl.blandskron/kronregistry",
+  "revokedCount": 0,
+  "revocations": []
+}

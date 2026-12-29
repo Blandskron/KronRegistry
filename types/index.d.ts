@@ -349,8 +349,77 @@ export function validateRegistry(
 export function loadFederatedCatalog(
   rootDir: string,
   federationConfig: Record<string, unknown>,
-  options?: { baseDir?: string; fetch?: typeof fetch; registryPolicy?: RegistryPolicy },
+  options?: {
+    baseDir?: string;
+    fetch?: typeof fetch;
+    registryPolicy?: RegistryPolicy;
+    referenceDate?: Date;
+    timeoutMs?: number;
+    maxManifestBytes?: number;
+    maxIndexBytes?: number;
+    concurrency?: number;
+    cache?: Map<string, unknown>;
+  },
 ): Promise<Record<string, unknown>>;
+export function mirrorFederatedCatalog(
+  rootDir: string,
+  federationConfig: Record<string, unknown>,
+  outDir: string,
+  options?: Record<string, unknown>,
+): Promise<Record<string, unknown>>;
+export function auditCatalogOsv(
+  rootDir: string,
+  options?: { fetch?: typeof fetch; endpoint?: string; timeoutMs?: number },
+): Promise<Record<string, unknown>>;
+export function formatOsvAuditMarkdown(report: Record<string, unknown>): string;
+export function classifyTrustLevel(
+  manifest: Record<string, unknown>,
+  options?: { registryPolicy?: RegistryPolicy },
+): {
+  level: 'L0' | 'L1' | 'L2' | 'L3';
+  label: string;
+  criteria: Record<string, boolean>;
+  missingForNextLevel: string[];
+};
+export function scanIndirectPromptInjection(
+  document: unknown,
+  label: string,
+): { ok: boolean; errors: string[]; warnings: string[] };
+export function validateInstallCommandSafety(
+  manifest: Record<string, unknown>,
+  label: string,
+): { ok: boolean; errors: string[]; warnings: string[] };
+export function lintManifestSecurity(
+  manifest: Record<string, unknown>,
+  label: string,
+): { ok: boolean; errors: string[]; warnings: string[] };
+export function damerauLevenshtein(a: string, b: string): number;
+export function validateTyposquatting(
+  manifestRecords: Array<Record<string, unknown>>,
+  options?: { maxDistance?: number; longSlugDistance?: number },
+): { errors: string[]; warnings: string[] };
+export function generateRevocationsProjection(
+  canonicalRevocations: Record<string, unknown>,
+  metadata?: RegistryMetadata,
+): Record<string, unknown>;
+export function generateSnapshotProjection(
+  targetContentsMap: Map<string, string | Buffer>,
+  metadata?: RegistryMetadata,
+): Record<string, unknown>;
+export function signSnapshot(
+  snapshot: Record<string, unknown>,
+  privateKeyPem: string,
+  keyId?: string,
+): Record<string, unknown>;
+export function verifySnapshotSignature(
+  snapshot: Record<string, unknown>,
+  publicKeyPem: string,
+): { ok: boolean; keyId?: string; error: string | null };
+export function verifySnapshotTarget(
+  snapshot: Record<string, unknown>,
+  relPath: string,
+  rawContent: string | Buffer,
+): { ok: boolean; expectedSha256: string | null; actualSha256: string | null; reason: string | null };
 export function auditCatalogFreshness(
   rootDir: string,
   options?: { referenceDate?: Date; checkUrls?: boolean; fetch?: typeof fetch },

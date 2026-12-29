@@ -28,6 +28,7 @@ KronRegistry is a **declarative metadata registry**, not a package host or execu
    - Optional `GITHUB_TOKEN` in the advisory release monitor is scoped strictly to `https://api.github.com` and never transmitted to other registries.
    - External manifest URLs are restricted to `https://`.
 4. **Freshness enforcement:** Manifests carry `governance.validation.verifiedAt`. Validation emits a warning after 90 days and fails after 180 days without re-verification so stale security or version claims cannot silently linger.
+5. **Static security linting & Trust Ladder (`L0–L3`, [ADR-0013](docs/DECISIONS.md#adr-0013)):** Both local validation and multi-registry federation enforce Trojan Source / invisible & bidi Unicode blocking, indirect prompt-injection detection, OWASP `installCommand` safety (forbidding `curl|sh`, `irm|iex`, `base64 -d|sh`, `eval`, cleartext `http://`, and `:latest` tags on `stable` entries), cross-namespace typosquatting warnings, and TUF-lite SHA-256 `snapshot.json` (plus optional Ed25519 signatures) and `revocations.json` quarantine. Weekly read-only advisory vulnerability audits run via [`.github/workflows/osv-audit.yml`](.github/workflows/osv-audit.yml) (`autoMergeAllowed: false`).
 
 ## Known Limitations
 

@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://blandskron.github.io/KronRegistry/schemas/v1/revocations.schema.json",
+  "title": "KronRegistry Static Revocations List Schema v1",
+  "description": "Machine-readable revocation and quarantine list for compromised, malicious, or withdrawn components and version ranges.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "$schema",
+    "schemaVersion",
+    "registryId",
+    "revokedCount",
+    "revocations"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "minLength": 1
+    },
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "registryId": {
+      "type": "string",
+      "minLength": 3
+    },
+    "revokedCount": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "revocations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["componentId", "reason", "revokedAt", "severity"],
+        "properties": {
+          "componentId": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*(?:\\.[a-z0-9]+(?:-[a-z0-9]+)*)+/[a-z0-9]+(?:-[a-z0-9]+)*$"
+          },
+          "versionRange": {
+            "type": ["string", "null"]
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 10,
+            "maxLength": 500
+          },
+          "revokedAt": {
+            "type": "string",
+            "format": "date"
+          },
+          "severity": {
+            "enum": ["critical", "high", "medium", "low"]
+          },
+          "advisoryUrl": {
+            "type": ["string", "null"],
+            "pattern": "^https://[^\\s]+$"
+          }
+        }
+      }
+    }
+  }
+}

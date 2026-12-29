@@ -1036,6 +1036,24 @@
               "items": {
                 "$ref": "#/$defs/evidenceRecord"
               }
+            },
+            "ownershipProof": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["method", "verifiedTarget"],
+              "properties": {
+                "method": {
+                  "enum": ["github-oidc", "dns-txt", "well-known", "static-host"]
+                },
+                "verifiedTarget": {
+                  "type": "string",
+                  "minLength": 3,
+                  "maxLength": 300
+                },
+                "evidenceUrl": {
+                  "$ref": "#/$defs/httpsUrl"
+                }
+              }
             }
           }
         }

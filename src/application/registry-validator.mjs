@@ -22,11 +22,17 @@ import {
   readText,
 } from '../io/json-store.mjs';
 import { validateSkillDocument } from '../domain/skill-validator.mjs';
+import {
+  lintManifestSecurity,
+  scanIndirectPromptInjection,
+  validateTyposquatting,
+} from '../domain/security-linter.mjs';
 import { validateContributionSubmission } from '../domain/verification-rules.mjs';
 import { validateJsonSchema } from '../schema/validator.mjs';
 import { evaluateBlueprint } from './blueprint-resolver.mjs';
 import { generateKnowledgeGraphProjection } from './knowledge-graph.mjs';
 import {
+  collectSnapshotTargetMap,
   generateBlueprintsProjection,
   generateCapabilitiesProjection,
   generateCategoriesProjection,
@@ -36,6 +42,10 @@ import {
   generateLlmsTxt,
   generateSearchIndexProjection,
 } from './registry-builder.mjs';
+import {
+  generateRevocationsProjection,
+  generateSnapshotProjection,
+} from './trust-snapshot.mjs';
 
 function normalizeNewlines(text) {
   return text.replaceAll('\r\n', '\n');
@@ -71,6 +81,8 @@ export async function validateRegistry(rootDir, options = {}) {
   let capabilitiesSchema;
   let categoriesSchema;
   let graphSchema;
+  let snapshotSchema;
+  let revocationsSchema;
 
   try {
     [
@@ -87,6 +99,8 @@ export async function validateRegistry(rootDir, options = {}) {
       capabilitiesSchema,
       categoriesSchema,
       graphSchema,
+      snapshotSchema,
+      revocationsSchema,
     ] = await Promise.all([
       readJson(paths.componentSchema),
       readJson(paths.taxonomySchema),
@@ -101,6 +115,8 @@ export async function validateRegistry(rootDir, options = {}) {
       readJson(paths.capabilitiesSchema),
       readJson(paths.categoriesSchema),
       readJson(paths.graphSchema),
+      readJson(paths.snapshotSchema),
+      readJson(paths.revocationsSchema),
     ]);
   } catch (error) {
     return {
@@ -162,6 +178,7 @@ export async function validateRegistry(rootDir, options = {}) {
         validateVersioningAndDistribution(manifest, file.relativePath),
         validateInterfacesAndFreshness(manifest, file.relativePath, { referenceDate }),
         validateContributionSubmission(manifest, file.relativePath, policyOptions),
+        lintManifestSecurity(manifest, file.relativePath),
       ];
 
       for (const result of ruleResults) {
@@ -171,10 +188,14 @@ export async function validateRegistry(rootDir, options = {}) {
     }
   }
 
-  // 4. Cross-manifest dependency graph checks
+  // 4. Cross-manifest dependency graph and typosquatting checks
   const graphResult = validateDependencyGraph(manifestRecords);
   errors.push(...graphResult.errors);
   warnings.push(...graphResult.warnings);
+
+  const typoResult = validateTyposquatting(manifestRecords);
+  errors.push(...typoResult.errors);
+  warnings.push(...typoResult.warnings);
 
   // 5. Discover and validate blueprints (schema + semantic rules + Cycle 3 resolver check)
   const manifestById = new Map(manifestRecords.map((record) => [record.manifest.id, record]));
@@ -210,6 +231,7 @@ export async function validateRegistry(rootDir, options = {}) {
         validateBlueprintTaxonomyAndSlots(blueprint, file.relativePath, taxonomyIndex),
         validateBlueprintBindings(blueprint, file.relativePath, manifestById),
         validateBlueprintFreshness(blueprint, file.relativePath, { referenceDate }),
+        scanIndirectPromptInjection(blueprint, file.relativePath),
       ];
 
       let bpHadRuleErrors = false;
@@ -298,6 +320,19 @@ export async function validateRegistry(rootDir, options = {}) {
     }
   }
 
+  // 6e. Validate canonical revocations file when present
+  let canonicalRevocations = { revocations: [] };
+  if (await fileExists(paths.canonicalRevocationsFile)) {
+    try {
+      canonicalRevocations = await readJson(paths.canonicalRevocationsFile);
+      for (const err of validateJsonSchema(canonicalRevocations, revocationsSchema)) {
+        errors.push(`catalog/v1/revocations.json ${err}`);
+      }
+    } catch (error) {
+      errors.push(`catalog/v1/revocations.json: ${error.message}`);
+    }
+  }
+
   // 7. Generated projections schema & byte-parity checks
   if (checkParity && errors.length === 0) {
     const expectedIndex = generateIndexProjection(manifestRecords, taxonomy, metadata);
@@ -307,8 +342,20 @@ export async function validateRegistry(rootDir, options = {}) {
     const expectedCompatibility = generateCompatibilityProjection(manifestRecords, metadata);
     const expectedBlueprints = generateBlueprintsProjection(blueprintRecords, metadata);
     const expectedGraph = generateKnowledgeGraphProjection(manifestRecords, blueprintRecords, metadata);
+    const expectedRevocations = generateRevocationsProjection(canonicalRevocations, metadata);
     const expectedDiscovery = generateDiscoveryDocument(metadata);
     const expectedLlmsTxt = generateLlmsTxt(expectedIndex, expectedBlueprints, metadata);
+    const snapshotTargets = await collectSnapshotTargetMap(paths, manifestRecords, blueprintRecords, {
+      'registry/v1/index.json': expectedIndex,
+      'registry/v1/capabilities.json': expectedCapabilities,
+      'registry/v1/categories.json': expectedCategories,
+      'registry/v1/search-index.json': expectedSearchIndex,
+      'registry/v1/compatibility.json': expectedCompatibility,
+      'registry/v1/blueprints.json': expectedBlueprints,
+      'registry/v1/graph.json': expectedGraph,
+      'registry/v1/revocations.json': expectedRevocations,
+    });
+    const expectedSnapshot = generateSnapshotProjection(snapshotTargets, metadata);
 
     for (const err of validateJsonSchema(expectedIndex, indexSchema)) {
       errors.push(`registry/v1/index.json (generated) ${err}`);
@@ -330,6 +377,12 @@ export async function validateRegistry(rootDir, options = {}) {
     }
     for (const err of validateJsonSchema(expectedGraph, graphSchema)) {
       errors.push(`registry/v1/graph.json (generated) ${err}`);
+    }
+    for (const err of validateJsonSchema(expectedRevocations, revocationsSchema)) {
+      errors.push(`registry/v1/revocations.json (generated) ${err}`);
+    }
+    for (const err of validateJsonSchema(expectedSnapshot, snapshotSchema)) {
+      errors.push(`registry/v1/snapshot.json (generated) ${err}`);
     }
     for (const err of validateJsonSchema(expectedDiscovery, discoverySchema)) {
       errors.push(`.well-known/kronregistry.json (generated) ${err}`);
@@ -370,6 +423,16 @@ export async function validateRegistry(rootDir, options = {}) {
         label: 'registry/v1/graph.json',
         filePath: paths.graphFile,
         content: `${JSON.stringify(expectedGraph, null, 2)}\n`,
+      },
+      {
+        label: 'registry/v1/revocations.json',
+        filePath: paths.revocationsFile,
+        content: `${JSON.stringify(expectedRevocations, null, 2)}\n`,
+      },
+      {
+        label: 'registry/v1/snapshot.json',
+        filePath: paths.snapshotFile,
+        content: `${JSON.stringify(expectedSnapshot, null, 2)}\n`,
       },
       {
         label: '.well-known/kronregistry.json',

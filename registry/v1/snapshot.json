@@ -1,0 +1,166 @@
+{
+  "$schema": "../../schemas/v1/snapshot.schema.json",
+  "schemaVersion": "1.0.0",
+  "spec": "kronregistry-tuf-lite-v1",
+  "registryId": "cl.blandskron/kronregistry",
+  "catalogDigest": "sha256:8f714906aaa5a106c67bb9151e52b2b4c076512a7d99b0b8198df9a6b0cc846c",
+  "targetCount": 39,
+  "targets": {
+    "catalog/v1/blueprints/cl.blandskron/authenticated-rag-service/blueprint.json": {
+      "sha256": "84764ce0523cae683757e57336637f92a8568d0cf03856dbdf61fb971e4d61aa",
+      "bytes": 5398
+    },
+    "catalog/v1/blueprints/cl.blandskron/authenticated-web-application/blueprint.json": {
+      "sha256": "0ca0d453d4f83142f6de791e76d12ca630e241e61f36329443776c2058d14d02",
+      "bytes": 7594
+    },
+    "catalog/v1/blueprints/cl.blandskron/dual-surface-capability-service/blueprint.json": {
+      "sha256": "9df282a59914b04c5d6b4119ce41fc143efd408d88ee2e4d3eca85fb766f2330",
+      "bytes": 6416
+    },
+    "catalog/v1/blueprints/cl.blandskron/governed-mcp-agent-gateway/blueprint.json": {
+      "sha256": "b26bdf8e1013e432f5beac60825a260b76be291481d457b450683c3278bdc1fc",
+      "bytes": 7568
+    },
+    "catalog/v1/blueprints/cl.blandskron/governed-observable-service/blueprint.json": {
+      "sha256": "e8e3d7e2857721b3512f75087ed0edf6356a21a5e1a9fc69d940ccc59301416c",
+      "bytes": 9305
+    },
+    "catalog/v1/blueprints/cl.blandskron/local-ai-rag-stack/blueprint.json": {
+      "sha256": "b62cf6878f5450b63fb8fca32a553b8682730da81defe84a6a5f8ffe396a66ad",
+      "bytes": 6363
+    },
+    "catalog/v1/blueprints/cl.blandskron/open-observability-stack/blueprint.json": {
+      "sha256": "7eb21540d62987a2a56d5a4c8516ffabadf1ff7736f11fcf76091db4d8675769",
+      "bytes": 6054
+    },
+    "catalog/v1/blueprints/cl.blandskron/supply-chain-hardened-delivery/blueprint.json": {
+      "sha256": "c8930b6d640d7807bc4178ad3869854c26e6f95e14be64069860241ae3c19f01",
+      "bytes": 8446
+    },
+    "catalog/v1/components/ai.vllm/vllm/manifest.json": {
+      "sha256": "8510133a66049790fe6e060187e948606131a427c535707d6f1daa7210597fbe",
+      "bytes": 7287
+    },
+    "catalog/v1/components/cl.blandskron/agnara/manifest.json": {
+      "sha256": "9fe15c4842923b94f0c33b38f80f4d8bd01a59cad6bcd32ad46ba3c81eb57946",
+      "bytes": 14724
+    },
+    "catalog/v1/components/cl.blandskron/krondesignsystem/manifest.json": {
+      "sha256": "27acf9a2392c25f2cdf4db82344db6387623ef52d31ae4a511d05aecc375d212",
+      "bytes": 13037
+    },
+    "catalog/v1/components/cl.blandskron/kroniam/manifest.json": {
+      "sha256": "d344bbe35b19b409d41d26c92a43464a08ae40c10e00beb8dfdc929869e70114",
+      "bytes": 11253
+    },
+    "catalog/v1/components/cl.blandskron/kronllm/manifest.json": {
+      "sha256": "a83f77ca481450b230466f16ccc8027cdd64bb0f17ace27b73e65fd53e2c1fc4",
+      "bytes": 6040
+    },
+    "catalog/v1/components/cl.blandskron/kronmcp/manifest.json": {
+      "sha256": "ab028c9ab05564886552ef7cf875cfc7862f2d21d70fa0966873e9f47db2c56e",
+      "bytes": 7434
+    },
+    "catalog/v1/components/cl.blandskron/kronrag/manifest.json": {
+      "sha256": "f4bf491ffef71baca7d46143155076eea72c73bfb1764890ecf5d2a92bfa9747",
+      "bytes": 12790
+    },
+    "catalog/v1/components/com.ollama/ollama/manifest.json": {
+      "sha256": "aaf066c0eba6b1baa70a0388a0d82a58efc1c121184007ff56b418e9435055ef",
+      "bytes": 6820
+    },
+    "catalog/v1/components/dev.agentgateway/agentgateway/manifest.json": {
+      "sha256": "7b9e180f8f447992ce74b44c3df1a07d453fc161bb3e4a8efc83bb73f3fc3b64",
+      "bytes": 7163
+    },
+    "catalog/v1/components/io.github.aquasecurity/trivy/manifest.json": {
+      "sha256": "75e306bebe2e26e13b2cd4c96985e0d11b89ddead843c5b6f9bb39b018c91f99",
+      "bytes": 6458
+    },
+    "catalog/v1/components/io.github.sigstore/cosign/manifest.json": {
+      "sha256": "203eb3cb279cd543c4523d5c1b386d305d2d1f637c982e9d521d38e38bb92487",
+      "bytes": 7310
+    },
+    "catalog/v1/components/io.jaegertracing/jaeger/manifest.json": {
+      "sha256": "b6499a8dc4e9a1673d044d7f99eb0218846fbfc8cbf99b3f16d75605f0ea3d96",
+      "bytes": 6982
+    },
+    "catalog/v1/components/io.milvus/milvus/manifest.json": {
+      "sha256": "9b316c7997156d24f668088c43b4e1ff45aff1ead4bab77c7973983e890b8677",
+      "bytes": 7725
+    },
+    "catalog/v1/components/io.nats/nats-server/manifest.json": {
+      "sha256": "c46ff38eb14a4c3d85148e5a6491188cc3fcda6dd0de09636dfd14611ece6eec",
+      "bytes": 6848
+    },
+    "catalog/v1/components/io.opentelemetry/opentelemetry-collector/manifest.json": {
+      "sha256": "a952123df11a6024e194d6de19501d75e70d572e80d602177aac78663f4f521a",
+      "bytes": 7526
+    },
+    "catalog/v1/components/io.prometheus/prometheus/manifest.json": {
+      "sha256": "fc6379d7a96d08e86dfaa5616c494ff85e64b88eca2eddc4c7e905fe154acc35",
+      "bytes": 7578
+    },
+    "catalog/v1/components/io.valkey/valkey/manifest.json": {
+      "sha256": "f703fade27c85ad45fcd4cb36bd9840a6d790e96a1e20e7711a6a6156dcb3768",
+      "bytes": 7189
+    },
+    "catalog/v1/components/org.keycloak/keycloak/manifest.json": {
+      "sha256": "d105a386ae5432af339b6af41a19fae2ccd14fe19057a0df5832226b17d61a4a",
+      "bytes": 8908
+    },
+    "catalog/v1/components/org.openbao/openbao/manifest.json": {
+      "sha256": "98702d71701f132c4ba1b034f2da397a5dde9f5813020364ece69c4c2a78ffb9",
+      "bytes": 7992
+    },
+    "catalog/v1/components/org.openpolicyagent/opa/manifest.json": {
+      "sha256": "fef4894982fbcfcd5838175e479c00d5bd4945d32a699149104cef4a7467d7f7",
+      "bytes": 7311
+    },
+    "catalog/v1/components/org.opentofu/opentofu/manifest.json": {
+      "sha256": "7e48f3b7b6a475e0401d198e899141ecb7978d5f3f702b95767257c57ad160bf",
+      "bytes": 6621
+    },
+    "catalog/v1/components/tech.qdrant/qdrant/manifest.json": {
+      "sha256": "f46780e046a48c103d9c7633120b195f0561d0192045e89fcab83cd8e658a40d",
+      "bytes": 7326
+    },
+    "catalog/v1/taxonomy.json": {
+      "sha256": "ea1819fa68ea6df5b03c71c54d97310c2f99b8698ea843489eb0d0e92f0e7a0d",
+      "bytes": 14577
+    },
+    "registry/v1/blueprints.json": {
+      "sha256": "d79d2aa0ed7a7ae4b55abab51c6c5f2c11a55f9ea7581b83ec319b4f369d2b28",
+      "bytes": 19050
+    },
+    "registry/v1/capabilities.json": {
+      "sha256": "566816267c2270388d5ae61b2b6c40389b3f4e08dff54ececf9e9ab8ee231646",
+      "bytes": 37328
+    },
+    "registry/v1/categories.json": {
+      "sha256": "371e3e9903c0e9754b4982ca1cd6d4c4a1258efd37a140058b3fa55c2718813a",
+      "bytes": 14912
+    },
+    "registry/v1/compatibility.json": {
+      "sha256": "4a15a97f4fb8d7f16bf18fab215195959773e82dc967bc0e2774a84820fef391",
+      "bytes": 19493
+    },
+    "registry/v1/graph.json": {
+      "sha256": "16144cc2605a6a5fcb7675408e1330f998006e2f8517d0c274ebb30cbf912d5a",
+      "bytes": 84252
+    },
+    "registry/v1/index.json": {
+      "sha256": "383066442a1399c844c6aeb45fa665b6302b0ee0ec677b053220b090a01bbc34",
+      "bytes": 26862
+    },
+    "registry/v1/revocations.json": {
+      "sha256": "3f79dda802b67db6dd5df70edfab664ffe6b3b79b5271873ce736fe3d8369cd5",
+      "bytes": 176
+    },
+    "registry/v1/search-index.json": {
+      "sha256": "34af36d9187c671f8f5ee898307c38c3137001bd4ce1822421be9644f68d2aef",
+      "bytes": 107306
+    }
+  }
+}

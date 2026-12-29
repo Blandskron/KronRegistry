@@ -14,6 +14,8 @@ This file is generated deterministically from canonical component manifests and 
 - [Compatibility Matrix](https://blandskron.github.io/KronRegistry/registry/v1/compatibility.json): Precomputed dependency, integration, incompatibility, and platform matrix.
 - [Application Blueprints Index](https://blandskron.github.io/KronRegistry/registry/v1/blueprints.json): Reusable capability-slot application architectures (8 total).
 - [Static Knowledge Graph](https://blandskron.github.io/KronRegistry/registry/v1/graph.json): Typed relations across components, capabilities, standards, artifacts, and blueprints.
+- [TUF-Lite Integrity Snapshot](https://blandskron.github.io/KronRegistry/registry/v1/snapshot.json): Deterministic SHA-256 hashes covering all static projections and manifests.
+- [Revocations List](https://blandskron.github.io/KronRegistry/registry/v1/revocations.json): Quarantine and revocation feed for compromised or withdrawn entries.
 - [Capabilities Index](https://blandskron.github.io/KronRegistry/registry/v1/capabilities.json): Inverted capability-to-component lookup.
 - [Categories Index](https://blandskron.github.io/KronRegistry/registry/v1/categories.json): Category-grouped catalog view.
 - [Taxonomy](https://blandskron.github.io/KronRegistry/catalog/v1/taxonomy.json): Controlled categories and capability identifiers (v1.5.0).
@@ -30,6 +32,8 @@ This file is generated deterministically from canonical component manifests and 
 - [Federation Schema v1](https://blandskron.github.io/KronRegistry/schemas/v1/federation.schema.json)
 - [Knowledge Graph Schema v1](https://blandskron.github.io/KronRegistry/schemas/v1/graph.schema.json)
 - [Composition Lockfile Schema v1](https://blandskron.github.io/KronRegistry/schemas/v1/lockfile.schema.json)
+- [TUF-Lite Snapshot Schema v1](https://blandskron.github.io/KronRegistry/schemas/v1/snapshot.schema.json)
+- [Revocations Schema v1](https://blandskron.github.io/KronRegistry/schemas/v1/revocations.schema.json)
 - [Capabilities Index Schema v1](https://blandskron.github.io/KronRegistry/schemas/v1/capabilities.schema.json)
 - [Categories Index Schema v1](https://blandskron.github.io/KronRegistry/schemas/v1/categories.schema.json)
 - [Taxonomy Schema v1](https://blandskron.github.io/KronRegistry/schemas/v1/taxonomy.schema.json)

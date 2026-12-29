@@ -67,6 +67,8 @@
         "compatibility": { "type": "string", "pattern": "^https://[^\\s]+$" },
         "blueprints": { "type": "string", "pattern": "^https://[^\\s]+$" },
         "graph": { "type": "string", "pattern": "^https://[^\\s]+$" },
+        "snapshot": { "type": "string", "pattern": "^https://[^\\s]+$" },
+        "revocations": { "type": "string", "pattern": "^https://[^\\s]+$" },
         "taxonomy": { "type": "string", "pattern": "^https://[^\\s]+$" },
         "llmsTxt": { "type": "string", "pattern": "^https://[^\\s]+$" },
         "componentManifestTemplate": { "type": "string", "minLength": 1 },
@@ -102,7 +104,9 @@
         "capabilities": { "type": "string", "pattern": "^https://[^\\s]+$" },
         "categories": { "type": "string", "pattern": "^https://[^\\s]+$" },
         "graph": { "type": "string", "pattern": "^https://[^\\s]+$" },
-        "lockfile": { "type": "string", "pattern": "^https://[^\\s]+$" }
+        "lockfile": { "type": "string", "pattern": "^https://[^\\s]+$" },
+        "snapshot": { "type": "string", "pattern": "^https://[^\\s]+$" },
+        "revocations": { "type": "string", "pattern": "^https://[^\\s]+$" }
       }
     }
   }

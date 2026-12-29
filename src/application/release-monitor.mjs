@@ -60,7 +60,7 @@ function buildGitHubHeaders(url, githubToken) {
   return headers;
 }
 
-async function fetchJson(url, fetchImpl, headers = {}) {
+async function fetchJson(url, fetchImpl, headers = {}, timeoutMs = 10000) {
   const response = await fetchImpl(url, {
     method: 'GET',
     headers: {
@@ -68,6 +68,7 @@ async function fetchJson(url, fetchImpl, headers = {}) {
       'User-Agent': 'KronRegistry-ReleaseMonitor/1.2.0',
       ...headers,
     },
+    signal: AbortSignal.timeout(timeoutMs),
   });
   if (!response.ok) {
     throw new Error(`HTTP ${response.status} from ${url}`);
@@ -77,6 +78,7 @@ async function fetchJson(url, fetchImpl, headers = {}) {
 
 export async function probePrimaryUpstream(manifest, options = {}) {
   const fetchImpl = options.fetch ?? globalThis.fetch;
+  const timeoutMs = options.timeoutMs ?? 10000;
   const primaryType = manifest.distribution.primary;
   const primaryPkg =
     manifest.distribution.packages.find((p) => p.registryType === primaryType && p.role === 'primary') ??
@@ -86,7 +88,7 @@ export async function probePrimaryUpstream(manifest, options = {}) {
   if (primaryType === 'oci' && primaryPkg?.identifier?.startsWith('docker.io/')) {
     const repoPath = primaryPkg.identifier.slice('docker.io/'.length);
     const url = `https://hub.docker.com/v2/repositories/${repoPath}/tags?page_size=100`;
-    const data = await fetchJson(url, fetchImpl);
+    const data = await fetchJson(url, fetchImpl, {}, timeoutMs);
     const tags = (data.results ?? []).map((item) => item.name);
     const dockerLatest = pickHighestReleaseSemver(tags);
     if (dockerLatest && !dockerLatest.includes('-')) {
@@ -99,9 +101,43 @@ export async function probePrimaryUpstream(manifest, options = {}) {
     // Fall through to GitHub Releases when Docker Hub page 1 only has variant/OS-suffixed tags
   }
 
+  if (primaryType === 'oci' && primaryPkg?.identifier?.startsWith('quay.io/')) {
+    const repoPath = primaryPkg.identifier.slice('quay.io/'.length);
+    const url = `https://quay.io/api/v1/repository/${repoPath}/tag/?limit=100&onlyActiveTags=true`;
+    try {
+      const data = await fetchJson(url, fetchImpl, {}, timeoutMs);
+      const tags = (data.tags ?? []).map((item) => item.name);
+      const quayLatest = pickHighestReleaseSemver(tags);
+      if (quayLatest) {
+        return { source: 'quay-io', url, upstreamLatest: quayLatest };
+      }
+    } catch {
+      // Fall through cleanly to GitHub Releases when Quay.io is unreachable or rate-limited
+    }
+  }
+
+  if (primaryType === 'oci' && primaryPkg?.identifier?.startsWith('ghcr.io/')) {
+    const repoPath = primaryPkg.identifier.slice('ghcr.io/'.length);
+    const tokenUrl = `https://ghcr.io/token?scope=${encodeURIComponent(`repository:${repoPath}:pull`)}&service=ghcr.io`;
+    const tagsUrl = `https://ghcr.io/v2/${repoPath}/tags/list?n=100`;
+    try {
+      const tokenData = await fetchJson(tokenUrl, fetchImpl, {}, timeoutMs);
+      const bearer = tokenData?.token ?? tokenData?.access_token;
+      if (bearer) {
+        const data = await fetchJson(tagsUrl, fetchImpl, { Authorization: `Bearer ${bearer}` }, timeoutMs);
+        const ghcrLatest = pickHighestReleaseSemver(data.tags ?? []);
+        if (ghcrLatest) {
+          return { source: 'ghcr-io', url: tagsUrl, upstreamLatest: ghcrLatest };
+        }
+      }
+    } catch {
+      // Fall through cleanly to GitHub Releases when GHCR anonymous token/tags endpoint is unavailable
+    }
+  }
+
   if (primaryType === 'pypi' && primaryPkg?.identifier) {
     const url = `https://pypi.org/pypi/${encodeURIComponent(primaryPkg.identifier)}/json`;
-    const data = await fetchJson(url, fetchImpl);
+    const data = await fetchJson(url, fetchImpl, {}, timeoutMs);
     const version = data.info?.version ?? null;
     return {
       source: 'pypi',
@@ -112,7 +148,7 @@ export async function probePrimaryUpstream(manifest, options = {}) {
 
   if (primaryType === 'npm' && primaryPkg?.identifier) {
     const url = `https://registry.npmjs.org/${primaryPkg.identifier}`;
-    const data = await fetchJson(url, fetchImpl, { Accept: 'application/vnd.npm.install-v1+json' });
+    const data = await fetchJson(url, fetchImpl, { Accept: 'application/vnd.npm.install-v1+json' }, timeoutMs);
     const latestTag = data['dist-tags']?.latest ?? null;
     return {
       source: 'npm',
@@ -129,7 +165,7 @@ export async function probePrimaryUpstream(manifest, options = {}) {
   if (slug) {
     const url = `https://api.github.com/repos/${slug}/releases?per_page=10`;
     const githubToken = resolveGitHubToken(options);
-    const releases = await fetchJson(url, fetchImpl, buildGitHubHeaders(url, githubToken));
+    const releases = await fetchJson(url, fetchImpl, buildGitHubHeaders(url, githubToken), timeoutMs);
     const published = (Array.isArray(releases) ? releases : []).filter((rel) => !rel.draft);
     const nonPrerelease = published.filter((rel) => !rel.prerelease);
     const pool = nonPrerelease.length > 0 ? nonPrerelease : published;

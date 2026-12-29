@@ -13,6 +13,8 @@ const IN_PROCESS_COMMANDS = Object.freeze({
   resolve: async (args) => (await import('./resolve.mjs')).runResolveCli(args),
   blueprint: async (args) => (await import('./blueprint.mjs')).runBlueprintCli(args),
   compose: async (args) => (await import('./compose.mjs')).runComposeCli(args),
+  mirror: async (args) => (await import('./mirror.mjs')).runMirrorCli(args),
+  'osv-audit': async (args) => (await import('./osv-audit.mjs')).runOsvAuditCli(args),
 });
 
 const SUBCOMMANDS = Object.freeze({
@@ -46,6 +48,8 @@ Commands:
   mcp         Start the read-only Model Context Protocol (MCP) server over stdio
   api         Start the stateless read-only OpenAPI 3.1.0 HTTP API & Web Explorer
   federate    Load and verify a multi-registry federated catalog config
+  mirror      Mirror a verified federated catalog into an air-gapped static directory
+  osv-audit   Run read-only advisory OSV.dev vulnerability audit across catalog PURLs
   validate    Validate schemas, manifests, blueprints, skills, and projection parity
   freshness   Audit verification freshness across components and blueprints
   upstream    Run advisory read-only upstream release drift check

@@ -206,3 +206,22 @@ Single consolidated ledger of durable architectural decisions for **KronRegistry
 **Alternatives considered:** Hosting Neo4j/Memgraph/FalkorDB for component relations (rejected: benchmark proved static JSON is ~52 KB today and sharded static adjacency scales to 1M nodes in 0.004 ms p50 at $0 DB cost); bundling execution hooks inside KronRegistry (rejected: violates read-only discovery boundary).
 
 **Consequences:** Full relational discovery, wiring safety, and reproducible lockfiles operate 100% offline/statically with zero runtime dependencies and zero database infrastructure.
+
+---
+
+<a id="adr-0013"></a>
+## ADR-0013: Objective Trust Ladder (L0–L3), Static Security Linting, Advisory OSV Auditing, and TUF-Lite Signed Federation
+
+- **Status:** Accepted · **Date:** 2026-12-29 · **Owners:** KronRegistry Maintainers
+
+**Context:** Registering a component does not make it trustworthy. AI agents consuming third-party or federated registries face indirect prompt injection, Trojan Source invisible/bidirectional Unicode characters, unsafe pipe-to-shell install commands, typosquatting, tampered static mirrors, and stale or revoked packages.
+
+**Decision:**
+1. Define a four-level objective Trust Ladder (`L0 Declared` -> `L1 Verified Metadata` -> `L2 Cryptographically Pinned` -> `L3 Audited & Provenance-Attested`) in `src/domain/security-linter.mjs` alongside optional `ownershipProof` declarations (`github-oidc | dns-txt | well-known | static-host`).
+2. Enforce static security lint gates inside both `validateRegistry` and `loadFederatedCatalog`: Trojan Source / invisible Unicode detection, indirect prompt-injection phrase blocking, OWASP `installCommand` safety (forbidding `curl|sh`, `irm|iex`, `base64 -d|sh`, `eval`, cleartext `http://`, and mutable `:latest` tags on `stable` components), and cross-namespace Damerau-Levenshtein typosquatting warnings.
+3. Add a read-only advisory OSV.dev PURL vulnerability auditor (`src/application/osv-auditor.mjs`, `kronregistry osv-audit`, weekly GitHub Action `.github/workflows/osv-audit.yml`) with `autoMergeAllowed: false`, and extend `release-monitor.mjs` to natively probe `quay.io` and `ghcr.io` OCI repositories with bounded timeouts.
+4. Adopt a TUF-lite static integrity protocol (`registry/v1/snapshot.json`, `registry/v1/revocations.json`, optional Node.js native Ed25519 signatures) verified in `loadFederatedCatalog` alongside bounded concurrency, byte caps, `ETag`/`304` conditional caching, `summary.id === manifest.id` parity, remote freshness checks, federated blueprints, and an air-gapped `kronregistry mirror` bundler.
+
+**Alternatives considered:** Running a centralized certificate authority or third-party TUF daemon (rejected: adds operational complexity and server state; deterministic static SHA-256 snapshots with optional Ed25519 signatures work over plain HTTPS/GitHub Pages and air-gapped directories with zero dependencies).
+
+**Consequences:** Both local catalogs and decentralized third-party federations gain tamper-evident integrity, prompt-injection defense, revocation quarantine, and offline mirroring without sacrificing static-first zero-dependency simplicity.

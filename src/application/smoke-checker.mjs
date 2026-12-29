@@ -154,6 +154,8 @@ export async function runStaticSmokeCheck(rootDir, options = {}) {
       discovery.endpoints?.compatibility,
       discovery.endpoints?.blueprints,
       discovery.endpoints?.graph,
+      discovery.endpoints?.snapshot,
+      discovery.endpoints?.revocations,
       discovery.endpoints?.taxonomy,
       ...Object.values(discovery.schemas ?? {}),
     ];

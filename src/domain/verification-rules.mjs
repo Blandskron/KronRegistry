@@ -150,42 +150,63 @@ export function validateNamespaceOwnership(manifest, label, options = {}) {
         `${label}: official namespace "${ns}" requires repository under GitHub owner "${rule.allowedRepoOwners.join('|')}" (got "${repoUrl}")`,
       );
     }
-    return { errors, warnings };
-  }
-
-  if (level === 'official') {
-    errors.push(
-      `${label}: validation.level "official" is reserved for official registry namespaces, not "${ns}"`,
-    );
-  }
-
-  // GitHub OIDC-compatible namespace: io.github.<owner>
-  if (ns.startsWith('io.github.')) {
-    const expectedOwner = ns.slice('io.github.'.length).toLowerCase();
-    const ghOwner = parseGitHubOwner(repoUrl);
-    if (!ghOwner || ghOwner !== expectedOwner) {
+  } else {
+    if (level === 'official') {
       errors.push(
-        `${label}: namespace "${ns}" requires vendor.repository owned by GitHub account "${expectedOwner}" (got "${repoUrl}")`,
+        `${label}: validation.level "official" is reserved for official registry namespaces, not "${ns}"`,
       );
     }
-    return { errors, warnings };
+
+    if (ns.startsWith('io.github.')) {
+      // GitHub OIDC-compatible namespace: io.github.<owner>
+      const expectedOwner = ns.slice('io.github.'.length).toLowerCase();
+      const ghOwner = parseGitHubOwner(repoUrl);
+      if (!ghOwner || ghOwner !== expectedOwner) {
+        errors.push(
+          `${label}: namespace "${ns}" requires vendor.repository owned by GitHub account "${expectedOwner}" (got "${repoUrl}")`,
+        );
+      }
+    } else {
+      // Domain reverse-DNS namespace (e.g., org.example -> example.org)
+      const expectedDomain = ns.split('.').reverse().join('.').toLowerCase();
+      const vendorHost = parseUrlHost(vendorUrl);
+      const evidenceHosts = (manifest.governance?.validation?.evidence ?? [])
+        .map((item) => parseUrlHost(item.url))
+        .filter(Boolean);
+
+      const domainMatched =
+        hostMatchesDomain(vendorHost, expectedDomain) ||
+        evidenceHosts.some((host) => hostMatchesDomain(host, expectedDomain));
+
+      if (!domainMatched) {
+        errors.push(
+          `${label}: reverse-DNS namespace "${ns}" requires vendor.url or validation evidence matching domain "${expectedDomain}" (or use "io.github.<owner>" for GitHub-verified ownership)`,
+        );
+      }
+    }
   }
 
-  // Domain reverse-DNS namespace (e.g., org.example -> example.org)
-  const expectedDomain = ns.split('.').reverse().join('.').toLowerCase();
-  const vendorHost = parseUrlHost(vendorUrl);
-  const evidenceHosts = (manifest.governance?.validation?.evidence ?? [])
-    .map((item) => parseUrlHost(item.url))
-    .filter(Boolean);
-
-  const domainMatched =
-    hostMatchesDomain(vendorHost, expectedDomain) ||
-    evidenceHosts.some((host) => hostMatchesDomain(host, expectedDomain));
-
-  if (!domainMatched) {
-    errors.push(
-      `${label}: reverse-DNS namespace "${ns}" requires vendor.url or validation evidence matching domain "${expectedDomain}" (or use "io.github.<owner>" for GitHub-verified ownership)`,
-    );
+  // Optional explicit ownershipProof validation
+  const proof = manifest.governance?.validation?.ownershipProof;
+  if (proof) {
+    const targetLower = String(proof.verifiedTarget ?? '').toLowerCase();
+    if (proof.method === 'github-oidc') {
+      const ghOwner = parseGitHubOwner(repoUrl);
+      if (!ghOwner || !targetLower.includes(ghOwner)) {
+        errors.push(
+          `${label}: ownershipProof (github-oidc) verifiedTarget "${proof.verifiedTarget}" does not match repository owner "${ghOwner ?? 'unknown'}"`,
+        );
+      }
+    } else if (proof.method === 'dns-txt' || proof.method === 'well-known' || proof.method === 'static-host') {
+      const domainToMatch = ns.startsWith('io.github.')
+        ? 'github.com'
+        : ns.split('.').reverse().join('.').toLowerCase();
+      if (!targetLower.includes(domainToMatch)) {
+        errors.push(
+          `${label}: ownershipProof (${proof.method}) verifiedTarget "${proof.verifiedTarget}" does not match namespace domain "${domainToMatch}"`,
+        );
+      }
+    }
   }
 
   return { errors, warnings };

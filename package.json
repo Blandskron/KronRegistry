@@ -94,6 +94,8 @@
     "mcp": "node scripts/mcp-server.mjs",
     "api": "node scripts/api-server.mjs",
     "federate": "node scripts/federate.mjs",
+    "mirror": "node scripts/mirror.mjs",
+    "osv:audit": "node scripts/osv-audit.mjs",
     "freshness": "node scripts/freshness-report.mjs",
     "upstream": "node scripts/check-upstream.mjs",
     "verify:submission": "node scripts/verify-submission.mjs",

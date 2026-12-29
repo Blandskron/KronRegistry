@@ -24,6 +24,8 @@ async function main() {
       'registry/v1/compatibility.json',
       'registry/v1/blueprints.json',
       'registry/v1/graph.json',
+      'registry/v1/snapshot.json',
+      'registry/v1/revocations.json',
       '.well-known/kronregistry.json',
       'llms.txt',
     ],

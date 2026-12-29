@@ -11,6 +11,8 @@ import { loadFederatedCatalog } from './application/federation.mjs';
 import { auditCatalogFreshness } from './application/freshness-auditor.mjs';
 import { generateKnowledgeGraphProjection } from './application/knowledge-graph.mjs';
 import { generateLockfile } from './application/lockfile.mjs';
+import { mirrorFederatedCatalog } from './application/mirror.mjs';
+import { auditCatalogOsv, formatOsvAuditMarkdown } from './application/osv-auditor.mjs';
 import {
   computeDocumentEvidenceScore,
   querySearchIndex,
@@ -22,8 +24,23 @@ import { buildRegistryProjections, loadCanonicalCatalog } from './application/re
 import { validateRegistry } from './application/registry-validator.mjs';
 import { checkUpstreamReleases } from './application/release-monitor.mjs';
 import { parseComponentRequest, resolveComponentStack, resolveRegistryStack } from './application/resolver.mjs';
+import {
+  generateRevocationsProjection,
+  generateSnapshotProjection,
+  signSnapshot,
+  verifySnapshotSignature,
+  verifySnapshotTarget,
+} from './application/trust-snapshot.mjs';
 import { createRegistryPaths, DEFAULT_REGISTRY_POLICY, REGISTRY_METADATA } from './config/paths.mjs';
 import { buildPackageUrl } from './domain/purl.mjs';
+import {
+  classifyTrustLevel,
+  damerauLevenshtein,
+  lintManifestSecurity,
+  scanIndirectPromptInjection,
+  validateInstallCommandSafety,
+  validateTyposquatting,
+} from './domain/security-linter.mjs';
 import { readJson } from './io/json-store.mjs';
 import { createLocalDataSource, createRemoteDataSource } from './mcp/data-source.mjs';
 import { attachStdioTransport, createMcpServer } from './mcp/server.mjs';
@@ -117,20 +134,28 @@ export {
   REGISTRY_METADATA,
   attachStdioTransport,
   auditCatalogFreshness,
+  auditCatalogOsv,
   buildPackageUrl,
   buildRegistryProjections,
   checkUpstreamReleases,
+  classifyTrustLevel,
   computeDocumentEvidenceScore,
   createKronRegistryHttpServer,
   createLocalDataSource,
   createMcpServer,
   createRegistryPaths,
   createRemoteDataSource,
+  damerauLevenshtein,
   evaluateBlueprint,
+  formatOsvAuditMarkdown,
   generateKnowledgeGraphProjection,
   generateLockfile,
+  generateRevocationsProjection,
+  generateSnapshotProjection,
+  lintManifestSecurity,
   loadCanonicalCatalog,
   loadFederatedCatalog,
+  mirrorFederatedCatalog,
   parseComponentRequest,
   projectComponentView,
   querySearchIndex,
@@ -139,8 +164,14 @@ export {
   resolveRegistryBlueprint,
   resolveRegistryCapabilities,
   resolveRegistryStack,
+  scanIndirectPromptInjection,
   searchRegistry,
+  signSnapshot,
   stemToken,
   tokenizeText,
+  validateInstallCommandSafety,
   validateRegistry,
+  validateTyposquatting,
+  verifySnapshotSignature,
+  verifySnapshotTarget,
 };
