@@ -15,6 +15,7 @@ const IN_PROCESS_COMMANDS = Object.freeze({
   compose: async (args) => (await import('./compose.mjs')).runComposeCli(args),
   mirror: async (args) => (await import('./mirror.mjs')).runMirrorCli(args),
   'osv-audit': async (args) => (await import('./osv-audit.mjs')).runOsvAuditCli(args),
+  bench: async (args) => (await import('./bench.mjs')).runBenchCli(args),
 });
 
 const SUBCOMMANDS = Object.freeze({
@@ -50,6 +51,7 @@ Commands:
   federate    Load and verify a multi-registry federated catalog config
   mirror      Mirror a verified federated catalog into an air-gapped static directory
   osv-audit   Run read-only advisory OSV.dev vulnerability audit across catalog PURLs
+  bench       Run reproducible live + synthetic scale performance benchmarks
   validate    Validate schemas, manifests, blueprints, skills, and projection parity
   freshness   Audit verification freshness across components and blueprints
   upstream    Run advisory read-only upstream release drift check

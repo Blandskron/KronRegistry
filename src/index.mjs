@@ -25,6 +25,11 @@ import { validateRegistry } from './application/registry-validator.mjs';
 import { checkUpstreamReleases } from './application/release-monitor.mjs';
 import { parseComponentRequest, resolveComponentStack, resolveRegistryStack } from './application/resolver.mjs';
 import {
+  SHARDING_AUTO_THRESHOLD,
+  buildStaticShards,
+  queryStaticShards,
+} from './application/shard-builder.mjs';
+import {
   generateRevocationsProjection,
   generateSnapshotProjection,
   signSnapshot,
@@ -132,11 +137,13 @@ export async function resolveCapabilities(requiredCapabilities, options = {}) {
 export {
   DEFAULT_REGISTRY_POLICY,
   REGISTRY_METADATA,
+  SHARDING_AUTO_THRESHOLD,
   attachStdioTransport,
   auditCatalogFreshness,
   auditCatalogOsv,
   buildPackageUrl,
   buildRegistryProjections,
+  buildStaticShards,
   checkUpstreamReleases,
   classifyTrustLevel,
   computeDocumentEvidenceScore,
@@ -159,6 +166,7 @@ export {
   parseComponentRequest,
   projectComponentView,
   querySearchIndex,
+  queryStaticShards,
   resolveByCapabilities,
   resolveComponentStack,
   resolveRegistryBlueprint,

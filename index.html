@@ -84,6 +84,12 @@
           </select>
         </div>
         <div class="field">
+          <label for="filter-capability">Capability</label>
+          <select id="filter-capability" name="capability">
+            <option value="">All capabilities</option>
+          </select>
+        </div>
+        <div class="field">
           <label for="filter-lifecycle">Lifecycle</label>
           <select id="filter-lifecycle" name="lifecycle">
             <option value="">All lifecycles</option>
@@ -95,9 +101,31 @@
             <option value="">All licenses</option>
           </select>
         </div>
+        <div class="field">
+          <label for="filter-protocol">Protocol</label>
+          <select id="filter-protocol" name="protocol">
+            <option value="">All protocols</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="filter-runtime">Runtime</label>
+          <select id="filter-runtime" name="runtime">
+            <option value="">All runtimes</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="filter-platform">Platform</label>
+          <select id="filter-platform" name="platform">
+            <option value="">All platforms</option>
+          </select>
+        </div>
         <div class="field field-checkbox">
           <input id="filter-installable" name="installable" type="checkbox">
           <label for="filter-installable">Installable only</label>
+        </div>
+        <div class="field field-checkbox">
+          <input id="filter-digest" name="hasDigest" type="checkbox">
+          <label for="filter-digest">Verified digest only</label>
         </div>
         <div class="field field-actions">
           <button type="reset" class="btn btn-secondary">Reset</button>
@@ -157,6 +185,9 @@
           <li><a href="./registry/v1/search-index.json">/registry/v1/search-index.json</a></li>
           <li><a href="./registry/v1/compatibility.json">/registry/v1/compatibility.json</a></li>
           <li><a href="./registry/v1/blueprints.json">/registry/v1/blueprints.json</a></li>
+          <li><a href="./registry/v1/graph.json">/registry/v1/graph.json</a></li>
+          <li><a href="./registry/v1/snapshot.json">/registry/v1/snapshot.json</a></li>
+          <li><a href="./registry/v1/revocations.json">/registry/v1/revocations.json</a></li>
           <li><a href="./api/v1/openapi.json">/api/v1/openapi.json</a></li>
         </ul>
       </section>

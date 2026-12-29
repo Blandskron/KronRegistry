@@ -3,6 +3,20 @@
  * Designed for deterministic contract verification across KronRegistry schemas.
  */
 
+const REGEX_CACHE = new Map();
+const MAX_REGEX_CACHE_SIZE = 2048;
+
+function getCompiledRegex(pattern) {
+  let cached = REGEX_CACHE.get(pattern);
+  if (cached !== undefined) return cached;
+  cached = new RegExp(pattern, 'u');
+  if (REGEX_CACHE.size >= MAX_REGEX_CACHE_SIZE) {
+    REGEX_CACHE.clear();
+  }
+  REGEX_CACHE.set(pattern, cached);
+  return cached;
+}
+
 function canonicalStringify(value) {
   if (value === null || typeof value !== 'object') {
     return JSON.stringify(value);
@@ -216,7 +230,7 @@ export function validateJsonSchema(instance, schema, options = {}) {
     if (schema.pattern !== undefined) {
       let regex;
       try {
-        regex = new RegExp(schema.pattern, 'u');
+        regex = getCompiledRegex(schema.pattern);
       } catch {
         errors.push(`${path}: invalid regex pattern in schema "${schema.pattern}"`);
       }
@@ -318,7 +332,7 @@ export function validateJsonSchema(instance, schema, options = {}) {
     const definedProps = schema.properties ?? {};
     const patternEntries = schema.patternProperties
       ? Object.entries(schema.patternProperties).map(([pattern, subschema]) => [
-          new RegExp(pattern, 'u'),
+          getCompiledRegex(pattern),
           subschema,
         ])
       : [];

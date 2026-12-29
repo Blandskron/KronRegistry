@@ -248,6 +248,17 @@ export interface GetComponentOptions extends RootDirOption {
 export const PACKAGE_ROOT: string;
 export const REGISTRY_METADATA: RegistryMetadata;
 export const DEFAULT_REGISTRY_POLICY: RegistryPolicy;
+export const SHARDING_AUTO_THRESHOLD: number;
+
+export function buildStaticShards(
+  manifestRecords: Array<Record<string, unknown>>,
+  taxonomy: Record<string, unknown>,
+  options?: { outDir?: string; write?: boolean; pageSize?: number; metadata?: RegistryMetadata },
+): Promise<Record<string, unknown>>;
+export function queryStaticShards(
+  shardsDir: string,
+  query?: Record<string, unknown>,
+): Promise<{ shardsRead: number; total: number; results: Array<Record<string, unknown>> }>;
 
 export function createRegistryPaths(rootDir: string): Readonly<Record<string, string>>;
 export function projectComponentView(
