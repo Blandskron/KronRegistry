@@ -4,7 +4,7 @@
 
 ## Scope and Governance
 
-- **Current status:** Release `v1.2.0` live on GitHub Pages (`22` verified components across `17` namespaces, `20` installable covering all `10` categories, `8` multi-provider blueprints, `38` capabilities, zero-dependency ESM SDK + TypeScript types + unified CLI); active branches are `main` and `develop`.
+- **Current status:** Release `v1.2.0` live across GitHub Pages, npm (`@blandskron/kronregistry` via OIDC Trusted Publishing + Sigstore provenance), GHCR (`ghcr.io/blandskron/kronregistry:1.2.0`), and the Official MCP Registry (`io.github.Blandskron/kronregistry`) — `22` verified components across `17` namespaces (`20` installable covering all `10/10` categories), `8` multi-provider blueprints, `38` capabilities, zero-dependency ESM SDK + TypeScript types + unified CLI (`kronregistry`); active branches are `main` and `develop`.
 - **Maintenance rule:** Keep static JSON endpoints (`/.well-known/kronregistry.json`, `llms.txt`, `registry/v1/*`, `catalog/v1/*`) 100% functional as a zero-server fallback. Never introduce managed databases or paid cloud dependencies without crossing the adoption thresholds in [`ROADMAP.md`](ROADMAP.md) and adding a new ADR.
 - **Language:** English is the primary language for all code, schemas, manifests, tests, CI workflows, and public documentation.
 - **Independence:** KronRegistry must remain provider-neutral, independent of KronForge, and free of mandatory dependencies on the Kron ecosystem. Third-party namespaces (e.g., `org.example/component`) must always work identically to first-party entries.
@@ -71,6 +71,7 @@ npm run upstream -- --markdown       # Advisory upstream release drift check (ne
 npm run smoke                        # Verify static HTTP surface via local loopback server
 npm test                             # Run all unit and integration tests
 npm run quality                      # Run validate (--strict) + test + smoke
+node scripts/cli.mjs --help          # Unified kronregistry CLI (published as npx @blandskron/kronregistry)
 ```
 
 ## Definition of Done for Any Change
@@ -78,4 +79,4 @@ npm run quality                      # Run validate (--strict) + test + smoke
 1. All affected canonical files updated and `npm run build` executed.
 2. `npm run validate -- --strict` exits `0` with zero errors and zero warnings.
 3. `npm test` passes completely, including new negative/positive tests for added rules or schemas.
-4. Relevant documentation (`README.md`, `docs/`, `CHANGELOG.md`) updated in the same change.
+4. Relevant documentation (`README.md`, `docs/`, `CHANGELOG.md`, `ROADMAP.md`) updated in the same change.

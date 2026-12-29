@@ -4,9 +4,9 @@ Single unified roadmap for **KronRegistry** — an open-source, provider-neutral
 
 ---
 
-## Completed Stage 1 Baseline (`v1.2.0`, Live)
+## Completed Stage 1 Baseline (`v1.2.0`, Live & Closed)
 
-All foundational architecture cycles, 10/10 installable category coverage, zero-dependency ESM SDK + TypeScript types + unified CLI, and automated OIDC multi-channel publishing are **completed, verified, and live**.
+All foundational architecture cycles (Cycles 1–7), 10/10 installable category coverage, zero-dependency ESM SDK + TypeScript types + unified CLI, and automated OIDC multi-channel publishing are **completed, verified, and live**.
 
 | Channel / Surface | Live Status (`v1.2.0`) |
 |---|---|
@@ -14,9 +14,9 @@ All foundational architecture cycles, 10/10 installable category coverage, zero-
 | **npm Package (OIDC Trusted Publishing + Sigstore Provenance)** | Live at [`@blandskron/kronregistry`](https://www.npmjs.com/package/@blandskron/kronregistry) (`kronregistry`, `kronregistry-mcp`, `kronregistry-api`, ESM SDK + `types/index.d.ts`) |
 | **GHCR Multi-Arch Container (`linux/amd64`, `linux/arm64`)** | Live at `ghcr.io/blandskron/kronregistry:1.2.0` (`:latest`) |
 | **Official MCP Registry (OIDC + Cosign)** | Live as `io.github.Blandskron/kronregistry` (`1.0.0`, `1.1.0`, `1.2.0`) |
-| **GitHub Releases & CI Matrix** | Automated release creation on `v*` tags; `64/64` tests, `54/54` static smoke endpoints, `30/30` fresh entries (`0` broken URLs) across Ubuntu, Windows, and macOS |
+| **GitHub Releases & CI Matrix** | Automated release creation on `v*` tags; `64/64` tests (`19` suites), `54/54` static smoke endpoints, `30/30` fresh entries (`0` broken URLs) across Ubuntu, Windows, and macOS |
 
-**`v1.2.0` Catalog Baseline (`2026-12-28`):** `22` verified components across `17` namespaces (`20` installable covering all `10/10` taxonomy categories, `2` honestly marked `in-development`), `8` multi-provider capability-slot blueprints, `38` active capabilities (`taxonomyVersion: 1.4.0`), `3` Agent Skills, runnable `examples/federation.example.json`, and `$0/month` static hosting cost.
+**`v1.2.0` Stage 1 Closure Baseline (`2026-12-29`):** `22` verified components across `17` namespaces (`20` installable covering all `10/10` taxonomy categories, `2` honestly marked `in-development`), `8` multi-provider capability-slot blueprints, `38` active capabilities (`taxonomyVersion: 1.4.0`), `3` Agent Skills, runnable `examples/federation.example.json`, `15` single-purpose canonical Markdown documents, and `$0/month` static hosting cost.
 
 ---
 

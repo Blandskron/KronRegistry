@@ -58,6 +58,20 @@ npm run quality
 
 ---
 
+## Adding or Updating an Application Blueprint
+
+1. Place the blueprint at `catalog/v1/blueprints/<namespace>/<name>/blueprint.json` with `$schema: "../../../../../schemas/v1/blueprint.schema.json"` (see [Manifest & Blueprint Specification v1](docs/MANIFEST_SPEC.md#6-application-blueprint-contract-blueprintschemajson)).
+2. Model functional `slots[]` around `requiredCapabilities[]` rather than vendor lock-in, bind only installable catalog components (`stable` blueprints require `stable` required bindings), and set `wiring[].verified` honestly (`true` only when CI-tested).
+3. Rebuild and verify default + substituted slot resolution before opening a PR:
+
+```bash
+npm run build
+npm run blueprint -- <namespace>/<name> --include-optional --json
+npm run quality
+```
+
+---
+
 ## Schema and Tooling Contributions
 
 - Breaking changes to `schemas/v1/` are prohibited once published; breaking contract revisions must introduce `schemas/v2/` with an accompanying ADR in [`docs/DECISIONS.md`](docs/DECISIONS.md).

@@ -28,14 +28,15 @@ Use this skill when adding or updating a canonical component manifest under `cat
 
 ## Step-by-Step Procedure
 
-1. Read `docs/MANIFEST_SPEC.md`, `catalog/v1/taxonomy.json`, and `schemas/v1/component.schema.json` (or `schemas/v1/blueprint.schema.json`).
-2. Choose a collision-free reverse-DNS identifier `<namespace>/<name>` (for example `org.example/open-cache` or `io.github.myorg/my-tool`) and place the manifest at:
-   `catalog/v1/components/<namespace>/<name>/manifest.json`
-3. Set `$schema` to `"../../../../../schemas/v1/component.schema.json"` (or `blueprint.schema.json` for blueprints).
-4. Map `category` and `capabilities[].id` to existing IDs in `catalog/v1/taxonomy.json` (or propose a reusable capability addition in `taxonomy.json`; vendor-specific extensions use `x.<namespace>.*`).
-5. Ensure all external links use `https://`, license uses a valid SPDX expression, and `governance.security.externalAudit` accurately reflects whether an independent third-party audit exists.
+1. Read `docs/MANIFEST_SPEC.md`, `docs/GOVERNANCE.md`, `catalog/v1/taxonomy.json`, and `schemas/v1/component.schema.json` (or `schemas/v1/blueprint.schema.json`).
+2. Choose a collision-free reverse-DNS identifier `<namespace>/<name>` (for example `org.example/open-cache` or `io.github.myorg/my-tool`) and place the file at:
+   - Component: `catalog/v1/components/<namespace>/<name>/manifest.json`
+   - Blueprint: `catalog/v1/blueprints/<namespace>/<name>/blueprint.json`
+3. Set `$schema` to `"../../../../../schemas/v1/component.schema.json"` (or `"../../../../../schemas/v1/blueprint.schema.json"` for blueprints).
+4. Map `category` and `capabilities[].id` (or blueprint slot capabilities) to existing IDs in `catalog/v1/taxonomy.json` (or propose a reusable capability addition in `taxonomy.json`; vendor-specific extensions use `x.<namespace>.*`).
+5. Ensure all external links use `https://`, `governance.license` uses an approved OSI SPDX expression (`docs/GOVERNANCE.md`), namespace ownership matches repository/domain rules, and `governance.security.externalAudit` accurately reflects whether an independent third-party audit exists.
 6. Regenerate projections and execute the full local quality gate:
    - `npm run build`
-   - `npm run verify:submission -- <manifest-path> --json`
+   - `npm run verify:submission -- <manifest-path> --json` (for component manifests) or `npm run blueprint -- <namespace>/<name> --include-optional --json` (for blueprints)
    - `npm run quality` (runs `validate --strict`, `npm test`, and `npm run smoke`)
-7. Confirm zero errors, zero warnings, and zero unintended diffs outside the target manifest and generated projections.
+7. Confirm zero errors, zero warnings, and zero unintended diffs outside the target file and generated projections.
