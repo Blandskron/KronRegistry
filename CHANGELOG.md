@@ -8,6 +8,12 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) an
 
 ### Added
 
+- **Wave 4 Track A Catalog & Multi-Domain Blueprint Expansion (`taxonomyVersion: 1.6.0`, `41` active capabilities, `26` verified components across `21` namespaces, `24/24` installable with SHA-256 digests, `11` blueprints):**
+  - `org.apache/kafka` (`stable`, `4.4.0`, `Apache-2.0`, `docker.io/apache/kafka:4.4.0` with verified SHA-256 digest) — drop-in event-streaming substitute for `io.nats/nats-server`.
+  - `org.mlflow/mlflow` (`stable`, `3.19.0`, `Apache-2.0`, PyPI wheel with verified SHA-256 digest) — ML & scientific experiment tracking and model registry (`ml.experiment.tracking`).
+  - `com.caddyserver/caddy` (`stable`, `2.11.9`, `Apache-2.0`, `docker.io/library/caddy:2.11.9` with verified SHA-256 digest) — automatic TLS reverse proxy & HTTP/3 edge gateway (`gateway.reverse-proxy.tls`).
+  - `com.grafana/grafana` (`stable`, `13.4.1`, `AGPL-3.0-only`, `docker.io/grafana/grafana:13.4.1` with verified SHA-256 digest) — operational observability dashboards (`observability.dashboards.visualization`).
+  - **Three new provider-neutral blueprints:** `cl.blandskron/event-driven-streaming-platform`, `cl.blandskron/scientific-ml-experiment-platform`, and `cl.blandskron/secure-multi-agent-edge-platform` (defaulting to Keycloak & NATS with bidirectional swaps to KronIAM & Apache Kafka).
 - **Milestone M6 (`v1.8.0` prep) — Open Standard Specification, Conformance Test Kit, Manifest Scaffolder, Multi-Language Stdlib Clients & 12-Scenario Validation Lab:**
   - Published vendor-neutral RFC-2119 [`docs/SPECIFICATION.md`](docs/SPECIFICATION.md) defining Core, Security, and Composition conformance levels for independent KronRegistry-compatible static registries.
   - Added automated Conformance Test Kit (`src/application/conformance.mjs`, `scripts/conformance.mjs`, `kronregistry conformance --root <dir> | --url <https-url>`) verifying static discovery, JSON Schemas, ID parity, SPDX allowlist, security linting, TUF-lite `snapshot.json`/Ed25519 signatures, revocations, blueprints, and Knowledge Graph compliance.

@@ -280,3 +280,48 @@ test('S12: Open Specification conformance suite (local + remote HTTP), read-only
   assert.match(pySrc, /class KronRegistryClient/);
   assert.match(goSrc, /func VerifySnapshotTarget|func \(c \*Client\) VerifySnapshotTarget/);
 });
+
+test('Wave 4 blueprints: Event-Driven (Kafka <-> NATS), Scientific ML (MLflow), and Multi-Agent Edge (Keycloak -> KronIAM bidirectional swap)', async () => {
+  const eventDefault = await resolveBlueprint('cl.blandskron/event-driven-streaming-platform', {
+    rootDir: repoRoot,
+    includeOptional: true,
+    includeLockfile: true,
+  });
+  assert.equal(eventDefault.ok, true, JSON.stringify(eventDefault.conflicts));
+  assert.ok(eventDefault.lockfile.components.some((c) => c.id === 'org.apache/kafka'));
+  assert.ok(eventDefault.lockfile.components.every((c) => c.digestStatus === 'verified'));
+
+  const eventNatsSwap = await resolveBlueprint('cl.blandskron/event-driven-streaming-platform', {
+    rootDir: repoRoot,
+    includeOptional: true,
+    includeLockfile: true,
+    slotOverrides: { 'event-broker': 'io.nats/nats-server' },
+  });
+  assert.equal(eventNatsSwap.ok, true, JSON.stringify(eventNatsSwap.conflicts));
+  assert.ok(eventNatsSwap.lockfile.components.some((c) => c.id === 'io.nats/nats-server'));
+
+  const sciMl = await resolveBlueprint('cl.blandskron/scientific-ml-experiment-platform', {
+    rootDir: repoRoot,
+    includeOptional: true,
+    includeLockfile: true,
+    slotOverrides: { 'vector-store': 'io.milvus/milvus' },
+  });
+  assert.equal(sciMl.ok, true, JSON.stringify(sciMl.conflicts));
+  assert.ok(sciMl.lockfile.components.some((c) => c.id === 'org.mlflow/mlflow'));
+  assert.ok(sciMl.lockfile.components.some((c) => c.id === 'io.milvus/milvus'));
+
+  // Bidirectional External -> Kron swap: Keycloak default swapped to KronIAM, NATS swapped to Kafka
+  const edgeSwapped = await resolveBlueprint('cl.blandskron/secure-multi-agent-edge-platform', {
+    rootDir: repoRoot,
+    includeOptional: true,
+    includeLockfile: true,
+    slotOverrides: {
+      'identity-provider': 'cl.blandskron/kroniam',
+      'event-bus': 'org.apache/kafka',
+    },
+  });
+  assert.equal(edgeSwapped.ok, true, JSON.stringify(edgeSwapped.conflicts));
+  assert.ok(edgeSwapped.lockfile.components.some((c) => c.id === 'cl.blandskron/kroniam'));
+  assert.ok(edgeSwapped.lockfile.components.some((c) => c.id === 'org.apache/kafka'));
+  assert.ok(edgeSwapped.lockfile.components.every((c) => c.digestStatus === 'verified'));
+});

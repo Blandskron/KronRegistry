@@ -19,7 +19,7 @@ test('Cycle 1 live catalog passes strict validation with zero errors and zero wa
   });
   assert.equal(report.ok, true, JSON.stringify(report.errors, null, 2));
   assert.deepEqual(report.warnings, []);
-  assert.equal(report.stats.components, 22);
+  assert.equal(report.stats.components, 26);
 });
 
 test('catalog accurately represents all first-party and community components without fabricated releases', async () => {
@@ -36,6 +36,8 @@ test('catalog accurately represents all first-party and community components wit
       'cl.blandskron/kronllm',
       'cl.blandskron/kronmcp',
       'cl.blandskron/kronrag',
+      'com.caddyserver/caddy',
+      'com.grafana/grafana',
       'com.ollama/ollama',
       'dev.agentgateway/agentgateway',
       'io.github.aquasecurity/trivy',
@@ -46,7 +48,9 @@ test('catalog accurately represents all first-party and community components wit
       'io.opentelemetry/opentelemetry-collector',
       'io.prometheus/prometheus',
       'io.valkey/valkey',
+      'org.apache/kafka',
       'org.keycloak/keycloak',
+      'org.mlflow/mlflow',
       'org.openbao/openbao',
       'org.openpolicyagent/opa',
       'org.opentofu/opentofu',
@@ -196,7 +200,7 @@ test('CLI validate script succeeds in --json --strict mode', async () => {
   );
   const parsed = JSON.parse(stdout);
   assert.equal(parsed.ok, true);
-  assert.equal(parsed.stats.components, 22);
+  assert.equal(parsed.stats.components, 26);
   assert.deepEqual(parsed.errors, []);
   assert.deepEqual(parsed.warnings, []);
 });

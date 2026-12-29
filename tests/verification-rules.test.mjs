@@ -148,17 +148,17 @@ test('validateProvenanceDigests validates exact SHA-256 and SHA-512 lengths', ()
 
 test('auditCatalogFreshness and CLIs report accurate freshness and verify real submissions', async () => {
   const freshReport = await auditCatalogFreshness(repoRoot, {
-    referenceDate: new Date('2026-12-28T00:00:00Z'),
+    referenceDate: new Date('2026-12-29T00:00:00Z'),
   });
   assert.equal(freshReport.ok, true);
-  assert.equal(freshReport.summary.total, 30); // 22 components + 8 blueprints
-  assert.equal(freshReport.summary.fresh, 30);
+  assert.equal(freshReport.summary.total, 37); // 26 components + 11 blueprints
+  assert.equal(freshReport.summary.fresh, 37);
 
   const staleReport = await auditCatalogFreshness(repoRoot, {
     referenceDate: new Date('2027-07-15T00:00:00Z'),
   });
   assert.equal(staleReport.ok, false);
-  assert.equal(staleReport.summary.expired, 30);
+  assert.equal(staleReport.summary.expired, 37);
 
   const { stdout: freshCli } = await execFileAsync(
     process.execPath,
@@ -248,7 +248,7 @@ test('registryPolicy injection enables 100% provider-neutral third-party officia
   // All 20 installable components in canonical catalog must declare a valid primary SHA-256 or SHA-512 digest
   const { manifestRecords } = await loadCanonicalCatalog(repoRoot);
   const installable = manifestRecords.filter((r) => r.manifest.distribution.installable);
-  assert.equal(installable.length, 20);
+  assert.equal(installable.length, 24);
   for (const { manifest } of installable) {
     assert.ok(
       manifest.distribution.packages.some((p) => typeof p.digest === 'string' && p.digest.length >= 71),

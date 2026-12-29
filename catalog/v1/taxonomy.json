@@ -1,7 +1,7 @@
 {
   "$schema": "../../schemas/v1/taxonomy.schema.json",
   "schemaVersion": "1.0.0",
-  "taxonomyVersion": "1.5.0",
+  "taxonomyVersion": "1.6.0",
   "updatedAt": "2026-12-29",
   "categories": [
     {
@@ -240,6 +240,27 @@
       "title": "Distributed Tracing Storage & Querying",
       "description": "Ingests, indexes, stores, and visualizes distributed trace spans (e.g., OpenTelemetry OTLP) across microservices.",
       "aliases": ["tracing", "distributed-tracing", "spans", "observability", "otlp"]
+    },
+    {
+      "id": "observability.dashboards.visualization",
+      "domain": "observability",
+      "title": "Operational Dashboards & Telemetry Visualization",
+      "description": "Queries, visualizes, correlates, and alerts on metrics, logs, and distributed traces across heterogeneous observability backends.",
+      "aliases": ["dashboards", "visualization", "grafana", "alerting-ui", "observability", "charts"]
+    },
+    {
+      "id": "gateway.reverse-proxy.tls",
+      "domain": "security",
+      "title": "Automatic TLS Reverse Proxy & HTTP Edge Gateway",
+      "description": "Terminates HTTPS/TLS with automated ACME certificate management, reverse proxying, load balancing, and security headers.",
+      "aliases": ["reverse-proxy", "ingress", "tls", "https", "acme", "edge-proxy", "caddy"]
+    },
+    {
+      "id": "ml.experiment.tracking",
+      "domain": "developer-tools",
+      "title": "ML & Scientific Experiment Tracking & Model Registry",
+      "description": "Logs reproducible experiment parameters, metrics, artifacts, evaluation traces, and versioned model packages.",
+      "aliases": ["mlops", "experiment-tracking", "model-registry", "scientific", "mlflow", "reproducibility"]
     },
     {
       "id": "security.privacy.redaction",

@@ -3,8 +3,8 @@
   "schemaVersion": "1.0.0",
   "spec": "kronregistry-tuf-lite-v1",
   "registryId": "cl.blandskron/kronregistry",
-  "catalogDigest": "sha256:8f714906aaa5a106c67bb9151e52b2b4c076512a7d99b0b8198df9a6b0cc846c",
-  "targetCount": 39,
+  "catalogDigest": "sha256:8525db4a107bbdd3804d313943369f40362b6e163e32d41a8c69c22c354291b8",
+  "targetCount": 46,
   "targets": {
     "catalog/v1/blueprints/cl.blandskron/authenticated-rag-service/blueprint.json": {
       "sha256": "84764ce0523cae683757e57336637f92a8568d0cf03856dbdf61fb971e4d61aa",
@@ -17,6 +17,10 @@
     "catalog/v1/blueprints/cl.blandskron/dual-surface-capability-service/blueprint.json": {
       "sha256": "9df282a59914b04c5d6b4119ce41fc143efd408d88ee2e4d3eca85fb766f2330",
       "bytes": 6416
+    },
+    "catalog/v1/blueprints/cl.blandskron/event-driven-streaming-platform/blueprint.json": {
+      "sha256": "8f47c6973feaf1c691d9baf7aa470b80d3b059598c1be5167cebcea54474d9cc",
+      "bytes": 7048
     },
     "catalog/v1/blueprints/cl.blandskron/governed-mcp-agent-gateway/blueprint.json": {
       "sha256": "b26bdf8e1013e432f5beac60825a260b76be291481d457b450683c3278bdc1fc",
@@ -33,6 +37,14 @@
     "catalog/v1/blueprints/cl.blandskron/open-observability-stack/blueprint.json": {
       "sha256": "7eb21540d62987a2a56d5a4c8516ffabadf1ff7736f11fcf76091db4d8675769",
       "bytes": 6054
+    },
+    "catalog/v1/blueprints/cl.blandskron/scientific-ml-experiment-platform/blueprint.json": {
+      "sha256": "d81a258a9db7cc0f989cd286f2d7291d86fdd0b13b9530b16c9b321e6ef51d53",
+      "bytes": 7217
+    },
+    "catalog/v1/blueprints/cl.blandskron/secure-multi-agent-edge-platform/blueprint.json": {
+      "sha256": "ddaa7fa1273f80d86a20b9bf8d4f73c53c54c8fe8637513f9ff59e718959796b",
+      "bytes": 8868
     },
     "catalog/v1/blueprints/cl.blandskron/supply-chain-hardened-delivery/blueprint.json": {
       "sha256": "c8930b6d640d7807bc4178ad3869854c26e6f95e14be64069860241ae3c19f01",
@@ -65,6 +77,14 @@
     "catalog/v1/components/cl.blandskron/kronrag/manifest.json": {
       "sha256": "f4bf491ffef71baca7d46143155076eea72c73bfb1764890ecf5d2a92bfa9747",
       "bytes": 12790
+    },
+    "catalog/v1/components/com.caddyserver/caddy/manifest.json": {
+      "sha256": "b195dac663fc5cec71e198ae3879f722d5fc29dbd54e9a8ee3e68d3d35267f66",
+      "bytes": 6475
+    },
+    "catalog/v1/components/com.grafana/grafana/manifest.json": {
+      "sha256": "938914864a47c8047e7f345f0e8c5ba68bbb29446b8d03e19fd29bb2dbecc0ab",
+      "bytes": 7005
     },
     "catalog/v1/components/com.ollama/ollama/manifest.json": {
       "sha256": "aaf066c0eba6b1baa70a0388a0d82a58efc1c121184007ff56b418e9435055ef",
@@ -106,9 +126,17 @@
       "sha256": "f703fade27c85ad45fcd4cb36bd9840a6d790e96a1e20e7711a6a6156dcb3768",
       "bytes": 7189
     },
+    "catalog/v1/components/org.apache/kafka/manifest.json": {
+      "sha256": "1925b9fa987b0d17b321299697755f881ea9f984f83591ed7cbe719a55df175e",
+      "bytes": 6453
+    },
     "catalog/v1/components/org.keycloak/keycloak/manifest.json": {
       "sha256": "d105a386ae5432af339b6af41a19fae2ccd14fe19057a0df5832226b17d61a4a",
       "bytes": 8908
+    },
+    "catalog/v1/components/org.mlflow/mlflow/manifest.json": {
+      "sha256": "5a76aea8d5ab43cf880c80b9aae5911dbdb9a07225787d9a7f6e992014e52877",
+      "bytes": 6135
     },
     "catalog/v1/components/org.openbao/openbao/manifest.json": {
       "sha256": "98702d71701f132c4ba1b034f2da397a5dde9f5813020364ece69c4c2a78ffb9",
@@ -127,40 +155,40 @@
       "bytes": 7326
     },
     "catalog/v1/taxonomy.json": {
-      "sha256": "ea1819fa68ea6df5b03c71c54d97310c2f99b8698ea843489eb0d0e92f0e7a0d",
-      "bytes": 14577
+      "sha256": "d50e6047ba50a0619b2e293dee6579b2801f9e4fc5b4e7fce91a33e86b6457ea",
+      "bytes": 15788
     },
     "registry/v1/blueprints.json": {
-      "sha256": "d79d2aa0ed7a7ae4b55abab51c6c5f2c11a55f9ea7581b83ec319b4f369d2b28",
-      "bytes": 19050
+      "sha256": "869ec2d002d08c5950fb3c6fd8315f16194bf09541cc0757a42f319d4390e8c0",
+      "bytes": 27826
     },
     "registry/v1/capabilities.json": {
-      "sha256": "566816267c2270388d5ae61b2b6c40389b3f4e08dff54ececf9e9ab8ee231646",
-      "bytes": 37328
+      "sha256": "db5d726fd5f63c1c2d182766c3f579e911c9282ae6169e796caf71adc18da9ec",
+      "bytes": 39921
     },
     "registry/v1/categories.json": {
-      "sha256": "371e3e9903c0e9754b4982ca1cd6d4c4a1258efd37a140058b3fa55c2718813a",
-      "bytes": 14912
+      "sha256": "fcce02769d5282d295359cd19c9e4cc53dc6971b325078c89a6c64d7f931c6e6",
+      "bytes": 17124
     },
     "registry/v1/compatibility.json": {
-      "sha256": "4a15a97f4fb8d7f16bf18fab215195959773e82dc967bc0e2774a84820fef391",
-      "bytes": 19493
+      "sha256": "2106ab29b8d99ef2c6a9c18c175423f5929dbf286794c4c93ea2ea34ab4ebc2c",
+      "bytes": 23290
     },
     "registry/v1/graph.json": {
-      "sha256": "16144cc2605a6a5fcb7675408e1330f998006e2f8517d0c274ebb30cbf912d5a",
-      "bytes": 84252
+      "sha256": "87a912cfd58822cc9f8e6640f48d65014c9906652a99604e5b019a417457434c",
+      "bytes": 104149
     },
     "registry/v1/index.json": {
-      "sha256": "383066442a1399c844c6aeb45fa665b6302b0ee0ec677b053220b090a01bbc34",
-      "bytes": 26862
+      "sha256": "946c7045e9008455937137dd67f4170bdf495372a76f31db85a63506c4fa4479",
+      "bytes": 31270
     },
     "registry/v1/revocations.json": {
       "sha256": "3f79dda802b67db6dd5df70edfab664ffe6b3b79b5271873ce736fe3d8369cd5",
       "bytes": 176
     },
     "registry/v1/search-index.json": {
-      "sha256": "34af36d9187c671f8f5ee898307c38c3137001bd4ce1822421be9644f68d2aef",
-      "bytes": 107306
+      "sha256": "bb20fbe119bfd8ae7396ab703378115d5eabad4899ec8bb51b3d49ec82b2327d",
+      "bytes": 122591
     }
   }
 }

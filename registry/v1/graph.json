@@ -1,18 +1,18 @@
 {
   "$schema": "../../schemas/v1/graph.schema.json",
   "schemaVersion": "1.0.0",
-  "nodeCount": 135,
-  "edgeCount": 279,
+  "nodeCount": 155,
+  "edgeCount": 350,
   "relationCounts": {
-    "BELONGS_TO_BLUEPRINT": 29,
-    "CAN_SUBSTITUTE": 18,
-    "COMPATIBLE_WITH": 22,
+    "BELONGS_TO_BLUEPRINT": 46,
+    "CAN_SUBSTITUTE": 22,
+    "COMPATIBLE_WITH": 33,
     "DEPENDS_ON": 2,
-    "DISTRIBUTES_ARTIFACT": 34,
-    "IMPLEMENTS_STANDARD": 59,
-    "INTEGRATES_WITH": 4,
-    "PROVIDES_CAPABILITY": 63,
-    "REQUIRES_CAPABILITY": 48
+    "DISTRIBUTES_ARTIFACT": 38,
+    "IMPLEMENTS_STANDARD": 70,
+    "INTEGRATES_WITH": 6,
+    "PROVIDES_CAPABILITY": 67,
+    "REQUIRES_CAPABILITY": 66
   },
   "nodes": [
     {
@@ -112,11 +112,35 @@
       "hasDigest": true
     },
     {
+      "id": "pkg:oci/caddy@2.11.9?repository_url=docker.io%2Flibrary",
+      "type": "Artifact",
+      "registryType": "oci",
+      "identifier": "docker.io/library/caddy",
+      "version": "2.11.9",
+      "hasDigest": true
+    },
+    {
+      "id": "pkg:oci/grafana@13.4.1?repository_url=docker.io%2Fgrafana",
+      "type": "Artifact",
+      "registryType": "oci",
+      "identifier": "docker.io/grafana/grafana",
+      "version": "13.4.1",
+      "hasDigest": true
+    },
+    {
       "id": "pkg:oci/jaeger@2.23.0?repository_url=docker.io%2Fjaegertracing",
       "type": "Artifact",
       "registryType": "oci",
       "identifier": "docker.io/jaegertracing/jaeger",
       "version": "2.23.0",
+      "hasDigest": true
+    },
+    {
+      "id": "pkg:oci/kafka@4.4.0?repository_url=docker.io%2Fapache",
+      "type": "Artifact",
+      "registryType": "oci",
+      "identifier": "docker.io/apache/kafka",
+      "version": "4.4.0",
       "hasDigest": true
     },
     {
@@ -288,6 +312,14 @@
       "hasDigest": true
     },
     {
+      "id": "pkg:pypi/mlflow@3.19.0",
+      "type": "Artifact",
+      "registryType": "pypi",
+      "identifier": "mlflow",
+      "version": "3.19.0",
+      "hasDigest": true
+    },
+    {
       "id": "cl.blandskron/authenticated-rag-service",
       "type": "Blueprint",
       "displayName": "Authenticated RAG Service",
@@ -310,6 +342,14 @@
       "version": "1.0.0",
       "maturity": "stable",
       "architecturePattern": "dual-surface-capability-backend"
+    },
+    {
+      "id": "cl.blandskron/event-driven-streaming-platform",
+      "type": "Blueprint",
+      "displayName": "Event-Driven Streaming & Edge Observability Platform",
+      "version": "1.0.0",
+      "maturity": "stable",
+      "architecturePattern": "event-driven-streaming"
     },
     {
       "id": "cl.blandskron/governed-mcp-agent-gateway",
@@ -344,6 +384,22 @@
       "architecturePattern": "open-observability-stack"
     },
     {
+      "id": "cl.blandskron/scientific-ml-experiment-platform",
+      "type": "Blueprint",
+      "displayName": "Scientific & ML Experiment Reproducibility Platform",
+      "version": "1.0.0",
+      "maturity": "beta",
+      "architecturePattern": "scientific-ml-experimentation"
+    },
+    {
+      "id": "cl.blandskron/secure-multi-agent-edge-platform",
+      "type": "Blueprint",
+      "displayName": "Secure Multi-Agent Edge, Policy & Event Platform",
+      "version": "1.0.0",
+      "maturity": "stable",
+      "architecturePattern": "multi-agent-secure-edge"
+    },
+    {
       "id": "cl.blandskron/supply-chain-hardened-delivery",
       "type": "Blueprint",
       "displayName": "Supply-Chain Hardened Delivery & IaC Pipeline",
@@ -353,6 +409,10 @@
     },
     {
       "id": "devtools.iac.provisioning",
+      "type": "Capability"
+    },
+    {
+      "id": "gateway.reverse-proxy.tls",
       "type": "Capability"
     },
     {
@@ -392,7 +452,15 @@
       "type": "Capability"
     },
     {
+      "id": "ml.experiment.tracking",
+      "type": "Capability"
+    },
+    {
       "id": "observability.audit-log",
+      "type": "Capability"
+    },
+    {
+      "id": "observability.dashboards.visualization",
       "type": "Capability"
     },
     {
@@ -567,6 +635,24 @@
       "license": "Apache-2.0"
     },
     {
+      "id": "com.caddyserver/caddy",
+      "type": "Component",
+      "displayName": "Caddy",
+      "category": "security",
+      "lifecycle": "stable",
+      "installable": true,
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "com.grafana/grafana",
+      "type": "Component",
+      "displayName": "Grafana",
+      "category": "observability",
+      "lifecycle": "stable",
+      "installable": true,
+      "license": "AGPL-3.0-only"
+    },
+    {
       "id": "com.ollama/ollama",
       "type": "Component",
       "displayName": "Ollama",
@@ -657,10 +743,28 @@
       "license": "BSD-3-Clause"
     },
     {
+      "id": "org.apache/kafka",
+      "type": "Component",
+      "displayName": "Apache Kafka",
+      "category": "data-storage",
+      "lifecycle": "stable",
+      "installable": true,
+      "license": "Apache-2.0"
+    },
+    {
       "id": "org.keycloak/keycloak",
       "type": "Component",
       "displayName": "Keycloak",
       "category": "identity-access",
+      "lifecycle": "stable",
+      "installable": true,
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "org.mlflow/mlflow",
+      "type": "Component",
+      "displayName": "MLflow",
+      "category": "developer-tools",
       "lifecycle": "stable",
       "installable": true,
       "license": "Apache-2.0"
@@ -774,6 +878,10 @@
       "type": "Standard"
     },
     {
+      "id": "OpenTelemetry",
+      "type": "Standard"
+    },
+    {
       "id": "OpenTelemetry OTLP",
       "type": "Standard"
     },
@@ -783,6 +891,10 @@
     },
     {
       "id": "PEP 427/625 Wheels & SDists",
+      "type": "Standard"
+    },
+    {
+      "id": "PromQL",
       "type": "Standard"
     },
     {
@@ -810,6 +922,14 @@
       "type": "Standard"
     },
     {
+      "id": "RFC 8555 (ACME)",
+      "type": "Standard"
+    },
+    {
+      "id": "RFC 9114 (HTTP/3)",
+      "type": "Standard"
+    },
+    {
       "id": "RFC 9457 Problem Details",
       "type": "Standard"
     },
@@ -822,11 +942,19 @@
       "type": "Standard"
     },
     {
+      "id": "SASL/SCRAM",
+      "type": "Standard"
+    },
+    {
       "id": "Sigstore Bundle",
       "type": "Standard"
     },
     {
       "id": "SPDX",
+      "type": "Standard"
+    },
+    {
+      "id": "TLS 1.3",
       "type": "Standard"
     },
     {
@@ -924,8 +1052,56 @@
       "binding": "default"
     },
     {
+      "from": "com.caddyserver/caddy",
+      "to": "cl.blandskron/event-driven-streaming-platform",
+      "type": "BELONGS_TO_BLUEPRINT",
+      "provenance": "verified",
+      "slotId": "edge-gateway",
+      "binding": "default"
+    },
+    {
+      "from": "com.caddyserver/caddy",
+      "to": "cl.blandskron/secure-multi-agent-edge-platform",
+      "type": "BELONGS_TO_BLUEPRINT",
+      "provenance": "verified",
+      "slotId": "edge-tls-proxy",
+      "binding": "default"
+    },
+    {
+      "from": "com.grafana/grafana",
+      "to": "cl.blandskron/event-driven-streaming-platform",
+      "type": "BELONGS_TO_BLUEPRINT",
+      "provenance": "verified",
+      "slotId": "dashboards",
+      "binding": "default"
+    },
+    {
+      "from": "com.grafana/grafana",
+      "to": "cl.blandskron/scientific-ml-experiment-platform",
+      "type": "BELONGS_TO_BLUEPRINT",
+      "provenance": "verified",
+      "slotId": "dashboards",
+      "binding": "default"
+    },
+    {
+      "from": "com.grafana/grafana",
+      "to": "cl.blandskron/secure-multi-agent-edge-platform",
+      "type": "BELONGS_TO_BLUEPRINT",
+      "provenance": "verified",
+      "slotId": "dashboards",
+      "binding": "default"
+    },
+    {
       "from": "com.ollama/ollama",
       "to": "cl.blandskron/local-ai-rag-stack",
+      "type": "BELONGS_TO_BLUEPRINT",
+      "provenance": "verified",
+      "slotId": "local-inference",
+      "binding": "default"
+    },
+    {
+      "from": "com.ollama/ollama",
+      "to": "cl.blandskron/scientific-ml-experiment-platform",
       "type": "BELONGS_TO_BLUEPRINT",
       "provenance": "verified",
       "slotId": "local-inference",
@@ -937,6 +1113,14 @@
       "type": "BELONGS_TO_BLUEPRINT",
       "provenance": "verified",
       "slotId": "mcp-gateway",
+      "binding": "default"
+    },
+    {
+      "from": "dev.agentgateway/agentgateway",
+      "to": "cl.blandskron/secure-multi-agent-edge-platform",
+      "type": "BELONGS_TO_BLUEPRINT",
+      "provenance": "verified",
+      "slotId": "agent-gateway",
       "binding": "default"
     },
     {
@@ -964,11 +1148,35 @@
       "binding": "default"
     },
     {
+      "from": "io.jaegertracing/jaeger",
+      "to": "cl.blandskron/secure-multi-agent-edge-platform",
+      "type": "BELONGS_TO_BLUEPRINT",
+      "provenance": "verified",
+      "slotId": "trace-backend",
+      "binding": "default"
+    },
+    {
+      "from": "io.nats/nats-server",
+      "to": "cl.blandskron/secure-multi-agent-edge-platform",
+      "type": "BELONGS_TO_BLUEPRINT",
+      "provenance": "verified",
+      "slotId": "event-bus",
+      "binding": "default"
+    },
+    {
       "from": "io.opentelemetry/opentelemetry-collector",
       "to": "cl.blandskron/open-observability-stack",
       "type": "BELONGS_TO_BLUEPRINT",
       "provenance": "verified",
       "slotId": "telemetry-pipeline",
+      "binding": "default"
+    },
+    {
+      "from": "io.prometheus/prometheus",
+      "to": "cl.blandskron/event-driven-streaming-platform",
+      "type": "BELONGS_TO_BLUEPRINT",
+      "provenance": "verified",
+      "slotId": "metrics-store",
       "binding": "default"
     },
     {
@@ -996,6 +1204,14 @@
       "binding": "default"
     },
     {
+      "from": "io.prometheus/prometheus",
+      "to": "cl.blandskron/scientific-ml-experiment-platform",
+      "type": "BELONGS_TO_BLUEPRINT",
+      "provenance": "verified",
+      "slotId": "metrics-store",
+      "binding": "default"
+    },
+    {
       "from": "io.valkey/valkey",
       "to": "cl.blandskron/authenticated-web-application",
       "type": "BELONGS_TO_BLUEPRINT",
@@ -1005,10 +1221,42 @@
     },
     {
       "from": "io.valkey/valkey",
+      "to": "cl.blandskron/event-driven-streaming-platform",
+      "type": "BELONGS_TO_BLUEPRINT",
+      "provenance": "verified",
+      "slotId": "state-cache",
+      "binding": "default"
+    },
+    {
+      "from": "io.valkey/valkey",
       "to": "cl.blandskron/local-ai-rag-stack",
       "type": "BELONGS_TO_BLUEPRINT",
       "provenance": "verified",
       "slotId": "response-cache",
+      "binding": "default"
+    },
+    {
+      "from": "org.apache/kafka",
+      "to": "cl.blandskron/event-driven-streaming-platform",
+      "type": "BELONGS_TO_BLUEPRINT",
+      "provenance": "verified",
+      "slotId": "event-broker",
+      "binding": "default"
+    },
+    {
+      "from": "org.keycloak/keycloak",
+      "to": "cl.blandskron/secure-multi-agent-edge-platform",
+      "type": "BELONGS_TO_BLUEPRINT",
+      "provenance": "verified",
+      "slotId": "identity-provider",
+      "binding": "default"
+    },
+    {
+      "from": "org.mlflow/mlflow",
+      "to": "cl.blandskron/scientific-ml-experiment-platform",
+      "type": "BELONGS_TO_BLUEPRINT",
+      "provenance": "verified",
+      "slotId": "experiment-tracker",
       "binding": "default"
     },
     {
@@ -1045,6 +1293,14 @@
     },
     {
       "from": "org.openpolicyagent/opa",
+      "to": "cl.blandskron/secure-multi-agent-edge-platform",
+      "type": "BELONGS_TO_BLUEPRINT",
+      "provenance": "verified",
+      "slotId": "policy-engine",
+      "binding": "default"
+    },
+    {
+      "from": "org.openpolicyagent/opa",
       "to": "cl.blandskron/supply-chain-hardened-delivery",
       "type": "BELONGS_TO_BLUEPRINT",
       "provenance": "verified",
@@ -1062,6 +1318,14 @@
     {
       "from": "tech.qdrant/qdrant",
       "to": "cl.blandskron/local-ai-rag-stack",
+      "type": "BELONGS_TO_BLUEPRINT",
+      "provenance": "verified",
+      "slotId": "vector-store",
+      "binding": "default"
+    },
+    {
+      "from": "tech.qdrant/qdrant",
+      "to": "cl.blandskron/scientific-ml-experiment-platform",
       "type": "BELONGS_TO_BLUEPRINT",
       "provenance": "verified",
       "slotId": "vector-store",
@@ -1199,6 +1463,19 @@
       ]
     },
     {
+      "from": "io.nats/nats-server",
+      "to": "org.apache/kafka",
+      "type": "CAN_SUBSTITUTE",
+      "provenance": "inferred",
+      "capabilityOverlap": 1,
+      "sharedCapabilities": [
+        "storage.pubsub.streams"
+      ],
+      "sharedProtocols": [
+        "TLS"
+      ]
+    },
+    {
       "from": "io.opentelemetry/opentelemetry-collector",
       "to": "io.jaegertracing/jaeger",
       "type": "CAN_SUBSTITUTE",
@@ -1267,6 +1544,45 @@
       "capabilityOverlap": 1,
       "sharedCapabilities": [
         "storage.cache.key-value",
+        "storage.pubsub.streams"
+      ],
+      "sharedProtocols": [
+        "TLS"
+      ]
+    },
+    {
+      "from": "io.valkey/valkey",
+      "to": "org.apache/kafka",
+      "type": "CAN_SUBSTITUTE",
+      "provenance": "inferred",
+      "capabilityOverlap": 1,
+      "sharedCapabilities": [
+        "storage.pubsub.streams"
+      ],
+      "sharedProtocols": [
+        "TLS"
+      ]
+    },
+    {
+      "from": "org.apache/kafka",
+      "to": "io.nats/nats-server",
+      "type": "CAN_SUBSTITUTE",
+      "provenance": "inferred",
+      "capabilityOverlap": 0.5,
+      "sharedCapabilities": [
+        "storage.pubsub.streams"
+      ],
+      "sharedProtocols": [
+        "TLS"
+      ]
+    },
+    {
+      "from": "org.apache/kafka",
+      "to": "io.valkey/valkey",
+      "type": "CAN_SUBSTITUTE",
+      "provenance": "inferred",
+      "capabilityOverlap": 0.5,
+      "sharedCapabilities": [
         "storage.pubsub.streams"
       ],
       "sharedProtocols": [
@@ -1410,6 +1726,54 @@
       "viaBlueprint": "cl.blandskron/authenticated-rag-service"
     },
     {
+      "from": "com.caddyserver/caddy",
+      "to": "com.grafana/grafana",
+      "type": "COMPATIBLE_WITH",
+      "provenance": "inferred",
+      "protocol": "HTTPS / HTTP Reverse Proxy",
+      "viaBlueprint": "cl.blandskron/event-driven-streaming-platform"
+    },
+    {
+      "from": "com.caddyserver/caddy",
+      "to": "dev.agentgateway/agentgateway",
+      "type": "COMPATIBLE_WITH",
+      "provenance": "inferred",
+      "protocol": "HTTPS / HTTP",
+      "viaBlueprint": "cl.blandskron/secure-multi-agent-edge-platform"
+    },
+    {
+      "from": "com.caddyserver/caddy",
+      "to": "org.apache/kafka",
+      "type": "COMPATIBLE_WITH",
+      "provenance": "inferred",
+      "protocol": "TLS",
+      "viaBlueprint": "cl.blandskron/event-driven-streaming-platform"
+    },
+    {
+      "from": "com.grafana/grafana",
+      "to": "io.jaegertracing/jaeger",
+      "type": "COMPATIBLE_WITH",
+      "provenance": "inferred",
+      "protocol": "HTTP",
+      "viaBlueprint": "cl.blandskron/secure-multi-agent-edge-platform"
+    },
+    {
+      "from": "com.grafana/grafana",
+      "to": "io.prometheus/prometheus",
+      "type": "COMPATIBLE_WITH",
+      "provenance": "inferred",
+      "protocol": "PromQL / HTTP",
+      "viaBlueprint": "cl.blandskron/event-driven-streaming-platform"
+    },
+    {
+      "from": "com.grafana/grafana",
+      "to": "io.prometheus/prometheus",
+      "type": "COMPATIBLE_WITH",
+      "provenance": "inferred",
+      "protocol": "PromQL / HTTP",
+      "viaBlueprint": "cl.blandskron/scientific-ml-experiment-platform"
+    },
+    {
       "from": "com.ollama/ollama",
       "to": "io.valkey/valkey",
       "type": "COMPATIBLE_WITH",
@@ -1432,6 +1796,30 @@
       "provenance": "inferred",
       "protocol": "OpenID Connect 1.0 / JWKS",
       "viaBlueprint": "cl.blandskron/governed-mcp-agent-gateway"
+    },
+    {
+      "from": "dev.agentgateway/agentgateway",
+      "to": "io.nats/nats-server",
+      "type": "COMPATIBLE_WITH",
+      "provenance": "inferred",
+      "protocol": "TLS",
+      "viaBlueprint": "cl.blandskron/secure-multi-agent-edge-platform"
+    },
+    {
+      "from": "dev.agentgateway/agentgateway",
+      "to": "org.keycloak/keycloak",
+      "type": "COMPATIBLE_WITH",
+      "provenance": "inferred",
+      "protocol": "OpenID Connect / OAuth 2.0",
+      "viaBlueprint": "cl.blandskron/secure-multi-agent-edge-platform"
+    },
+    {
+      "from": "dev.agentgateway/agentgateway",
+      "to": "org.openpolicyagent/opa",
+      "type": "COMPATIBLE_WITH",
+      "provenance": "inferred",
+      "protocol": "HTTP",
+      "viaBlueprint": "cl.blandskron/secure-multi-agent-edge-platform"
     },
     {
       "from": "dev.agentgateway/agentgateway",
@@ -1496,6 +1884,22 @@
       "provenance": "inferred",
       "protocol": "Prometheus / OpenMetrics HTTP Scrape",
       "viaBlueprint": "cl.blandskron/governed-observable-service"
+    },
+    {
+      "from": "org.mlflow/mlflow",
+      "to": "com.ollama/ollama",
+      "type": "COMPATIBLE_WITH",
+      "provenance": "inferred",
+      "protocol": "HTTP/REST",
+      "viaBlueprint": "cl.blandskron/scientific-ml-experiment-platform"
+    },
+    {
+      "from": "org.mlflow/mlflow",
+      "to": "tech.qdrant/qdrant",
+      "type": "COMPATIBLE_WITH",
+      "provenance": "inferred",
+      "protocol": "HTTP/REST",
+      "viaBlueprint": "cl.blandskron/scientific-ml-experiment-platform"
     },
     {
       "from": "org.openpolicyagent/opa",
@@ -1682,6 +2086,22 @@
       "digest": "sha256:887c82cd32c5bdc921e412a4fa33acca0b5e502c3f4dc2521d4aff6bb923b858"
     },
     {
+      "from": "com.caddyserver/caddy",
+      "to": "pkg:oci/caddy@2.11.9?repository_url=docker.io%2Flibrary",
+      "type": "DISTRIBUTES_ARTIFACT",
+      "provenance": "verified",
+      "role": "primary",
+      "digest": "sha256:ba5419d52b77fc3e52d78418342ed27f009d9d36dbae790d12a5dfbbde1b4ab7"
+    },
+    {
+      "from": "com.grafana/grafana",
+      "to": "pkg:oci/grafana@13.4.1?repository_url=docker.io%2Fgrafana",
+      "type": "DISTRIBUTES_ARTIFACT",
+      "provenance": "verified",
+      "role": "primary",
+      "digest": "sha256:5733544633c2af3000acf7cb689848aaa9a87f8562d15e3f27b3f0f1341263a7"
+    },
+    {
       "from": "com.ollama/ollama",
       "to": "pkg:oci/ollama@0.40.26?repository_url=docker.io%2Follama",
       "type": "DISTRIBUTES_ARTIFACT",
@@ -1762,12 +2182,28 @@
       "digest": "sha256:4f4df4329a2987d49cc51196136f523cbba2f8bd331cca23a7d85ca058e2d28d"
     },
     {
+      "from": "org.apache/kafka",
+      "to": "pkg:oci/kafka@4.4.0?repository_url=docker.io%2Fapache",
+      "type": "DISTRIBUTES_ARTIFACT",
+      "provenance": "verified",
+      "role": "primary",
+      "digest": "sha256:833b867a9585a141da455dc2b57431c65cbccb27f11c91f694444cca9f777e0f"
+    },
+    {
       "from": "org.keycloak/keycloak",
       "to": "pkg:oci/keycloak@26.8.4?repository_url=quay.io%2Fkeycloak",
       "type": "DISTRIBUTES_ARTIFACT",
       "provenance": "verified",
       "role": "primary",
       "digest": "sha256:d6fa62cdbf02f731d58ecc23d26dc90d3696a7bd839d6452189ad19b454bb165"
+    },
+    {
+      "from": "org.mlflow/mlflow",
+      "to": "pkg:pypi/mlflow@3.19.0",
+      "type": "DISTRIBUTES_ARTIFACT",
+      "provenance": "verified",
+      "role": "primary",
+      "digest": "sha256:d2886a303ba9b3d6c1704fbe20c79b78f3fc0bf1653b4d87cdb0250f5a0a2f71"
     },
     {
       "from": "org.openbao/openbao",
@@ -1888,6 +2324,42 @@
     {
       "from": "cl.blandskron/kronrag",
       "to": "RFC 9457 Problem Details",
+      "type": "IMPLEMENTS_STANDARD",
+      "provenance": "declared"
+    },
+    {
+      "from": "com.caddyserver/caddy",
+      "to": "OCI Image",
+      "type": "IMPLEMENTS_STANDARD",
+      "provenance": "declared"
+    },
+    {
+      "from": "com.caddyserver/caddy",
+      "to": "RFC 8555 (ACME)",
+      "type": "IMPLEMENTS_STANDARD",
+      "provenance": "declared"
+    },
+    {
+      "from": "com.caddyserver/caddy",
+      "to": "RFC 9114 (HTTP/3)",
+      "type": "IMPLEMENTS_STANDARD",
+      "provenance": "declared"
+    },
+    {
+      "from": "com.grafana/grafana",
+      "to": "OCI Image",
+      "type": "IMPLEMENTS_STANDARD",
+      "provenance": "declared"
+    },
+    {
+      "from": "com.grafana/grafana",
+      "to": "OpenID Connect Core 1.0",
+      "type": "IMPLEMENTS_STANDARD",
+      "provenance": "declared"
+    },
+    {
+      "from": "com.grafana/grafana",
+      "to": "PromQL",
       "type": "IMPLEMENTS_STANDARD",
       "provenance": "declared"
     },
@@ -2072,6 +2544,24 @@
       "provenance": "declared"
     },
     {
+      "from": "org.apache/kafka",
+      "to": "OCI Image",
+      "type": "IMPLEMENTS_STANDARD",
+      "provenance": "declared"
+    },
+    {
+      "from": "org.apache/kafka",
+      "to": "SASL/SCRAM",
+      "type": "IMPLEMENTS_STANDARD",
+      "provenance": "declared"
+    },
+    {
+      "from": "org.apache/kafka",
+      "to": "TLS 1.3",
+      "type": "IMPLEMENTS_STANDARD",
+      "provenance": "declared"
+    },
+    {
       "from": "org.keycloak/keycloak",
       "to": "OCI Image",
       "type": "IMPLEMENTS_STANDARD",
@@ -2098,6 +2588,18 @@
     {
       "from": "org.keycloak/keycloak",
       "to": "SAML 2.0",
+      "type": "IMPLEMENTS_STANDARD",
+      "provenance": "declared"
+    },
+    {
+      "from": "org.mlflow/mlflow",
+      "to": "OpenTelemetry",
+      "type": "IMPLEMENTS_STANDARD",
+      "provenance": "declared"
+    },
+    {
+      "from": "org.mlflow/mlflow",
+      "to": "PEP 427/625 Wheels & SDists",
       "type": "IMPLEMENTS_STANDARD",
       "provenance": "declared"
     },
@@ -2186,6 +2688,22 @@
       "provenance": "verified",
       "relationship": "optional-identity-provider",
       "verified": true
+    },
+    {
+      "from": "com.grafana/grafana",
+      "to": "io.jaegertracing/jaeger",
+      "type": "INTEGRATES_WITH",
+      "provenance": "declared",
+      "relationship": "queries-traces-from",
+      "verified": false
+    },
+    {
+      "from": "com.grafana/grafana",
+      "to": "io.prometheus/prometheus",
+      "type": "INTEGRATES_WITH",
+      "provenance": "declared",
+      "relationship": "queries-metrics-from",
+      "verified": false
     },
     {
       "from": "ai.vllm/vllm",
@@ -2391,6 +2909,20 @@
       "maturity": "beta"
     },
     {
+      "from": "com.caddyserver/caddy",
+      "to": "gateway.reverse-proxy.tls",
+      "type": "PROVIDES_CAPABILITY",
+      "provenance": "verified",
+      "maturity": "stable"
+    },
+    {
+      "from": "com.grafana/grafana",
+      "to": "observability.dashboards.visualization",
+      "type": "PROVIDES_CAPABILITY",
+      "provenance": "verified",
+      "maturity": "stable"
+    },
+    {
       "from": "com.ollama/ollama",
       "to": "llm.inference.local",
       "type": "PROVIDES_CAPABILITY",
@@ -2524,6 +3056,13 @@
       "maturity": "stable"
     },
     {
+      "from": "org.apache/kafka",
+      "to": "storage.pubsub.streams",
+      "type": "PROVIDES_CAPABILITY",
+      "provenance": "verified",
+      "maturity": "stable"
+    },
+    {
       "from": "org.keycloak/keycloak",
       "to": "identity.authentication.methods",
       "type": "PROVIDES_CAPABILITY",
@@ -2554,6 +3093,13 @@
     {
       "from": "org.keycloak/keycloak",
       "to": "observability.audit-log",
+      "type": "PROVIDES_CAPABILITY",
+      "provenance": "verified",
+      "maturity": "stable"
+    },
+    {
+      "from": "org.mlflow/mlflow",
+      "to": "ml.experiment.tracking",
       "type": "PROVIDES_CAPABILITY",
       "provenance": "verified",
       "maturity": "stable"
@@ -2805,6 +3351,46 @@
       "required": false
     },
     {
+      "from": "cl.blandskron/event-driven-streaming-platform",
+      "to": "gateway.reverse-proxy.tls",
+      "type": "REQUIRES_CAPABILITY",
+      "provenance": "verified",
+      "slotId": "edge-gateway",
+      "required": true
+    },
+    {
+      "from": "cl.blandskron/event-driven-streaming-platform",
+      "to": "observability.dashboards.visualization",
+      "type": "REQUIRES_CAPABILITY",
+      "provenance": "verified",
+      "slotId": "dashboards",
+      "required": false
+    },
+    {
+      "from": "cl.blandskron/event-driven-streaming-platform",
+      "to": "observability.metrics.monitoring",
+      "type": "REQUIRES_CAPABILITY",
+      "provenance": "verified",
+      "slotId": "metrics-store",
+      "required": true
+    },
+    {
+      "from": "cl.blandskron/event-driven-streaming-platform",
+      "to": "storage.cache.key-value",
+      "type": "REQUIRES_CAPABILITY",
+      "provenance": "verified",
+      "slotId": "state-cache",
+      "required": false
+    },
+    {
+      "from": "cl.blandskron/event-driven-streaming-platform",
+      "to": "storage.pubsub.streams",
+      "type": "REQUIRES_CAPABILITY",
+      "provenance": "verified",
+      "slotId": "event-broker",
+      "required": true
+    },
+    {
       "from": "cl.blandskron/governed-mcp-agent-gateway",
       "to": "identity.oauth2.authorization",
       "type": "REQUIRES_CAPABILITY",
@@ -2970,6 +3556,110 @@
       "type": "REQUIRES_CAPABILITY",
       "provenance": "verified",
       "slotId": "trace-backend",
+      "required": true
+    },
+    {
+      "from": "cl.blandskron/scientific-ml-experiment-platform",
+      "to": "llm.inference.local",
+      "type": "REQUIRES_CAPABILITY",
+      "provenance": "verified",
+      "slotId": "local-inference",
+      "required": true
+    },
+    {
+      "from": "cl.blandskron/scientific-ml-experiment-platform",
+      "to": "ml.experiment.tracking",
+      "type": "REQUIRES_CAPABILITY",
+      "provenance": "verified",
+      "slotId": "experiment-tracker",
+      "required": true
+    },
+    {
+      "from": "cl.blandskron/scientific-ml-experiment-platform",
+      "to": "observability.dashboards.visualization",
+      "type": "REQUIRES_CAPABILITY",
+      "provenance": "verified",
+      "slotId": "dashboards",
+      "required": false
+    },
+    {
+      "from": "cl.blandskron/scientific-ml-experiment-platform",
+      "to": "observability.metrics.monitoring",
+      "type": "REQUIRES_CAPABILITY",
+      "provenance": "verified",
+      "slotId": "metrics-store",
+      "required": false
+    },
+    {
+      "from": "cl.blandskron/scientific-ml-experiment-platform",
+      "to": "storage.vector.search",
+      "type": "REQUIRES_CAPABILITY",
+      "provenance": "verified",
+      "slotId": "vector-store",
+      "required": true
+    },
+    {
+      "from": "cl.blandskron/secure-multi-agent-edge-platform",
+      "to": "gateway.reverse-proxy.tls",
+      "type": "REQUIRES_CAPABILITY",
+      "provenance": "verified",
+      "slotId": "edge-tls-proxy",
+      "required": true
+    },
+    {
+      "from": "cl.blandskron/secure-multi-agent-edge-platform",
+      "to": "identity.oauth2.authorization",
+      "type": "REQUIRES_CAPABILITY",
+      "provenance": "verified",
+      "slotId": "identity-provider",
+      "required": true
+    },
+    {
+      "from": "cl.blandskron/secure-multi-agent-edge-platform",
+      "to": "identity.oidc.provider",
+      "type": "REQUIRES_CAPABILITY",
+      "provenance": "verified",
+      "slotId": "identity-provider",
+      "required": true
+    },
+    {
+      "from": "cl.blandskron/secure-multi-agent-edge-platform",
+      "to": "mcp.gateway.proxy",
+      "type": "REQUIRES_CAPABILITY",
+      "provenance": "verified",
+      "slotId": "agent-gateway",
+      "required": true
+    },
+    {
+      "from": "cl.blandskron/secure-multi-agent-edge-platform",
+      "to": "observability.dashboards.visualization",
+      "type": "REQUIRES_CAPABILITY",
+      "provenance": "verified",
+      "slotId": "dashboards",
+      "required": false
+    },
+    {
+      "from": "cl.blandskron/secure-multi-agent-edge-platform",
+      "to": "observability.tracing.distributed",
+      "type": "REQUIRES_CAPABILITY",
+      "provenance": "verified",
+      "slotId": "trace-backend",
+      "required": false
+    },
+    {
+      "from": "cl.blandskron/secure-multi-agent-edge-platform",
+      "to": "security.policy.enforcement",
+      "type": "REQUIRES_CAPABILITY",
+      "provenance": "verified",
+      "slotId": "policy-engine",
+      "required": true
+    },
+    {
+      "from": "cl.blandskron/secure-multi-agent-edge-platform",
+      "to": "storage.pubsub.streams",
+      "type": "REQUIRES_CAPABILITY",
+      "provenance": "verified",
+      "slotId": "event-bus",
       "required": true
     },
     {

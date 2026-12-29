@@ -1,0 +1,210 @@
+{
+  "$schema": "../../../../../schemas/v1/component.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "com.grafana/grafana",
+  "namespace": "com.grafana",
+  "name": "grafana",
+  "displayName": "Grafana",
+  "summary": "Open-source operational analytics, observability dashboarding, and unified alerting platform supporting Prometheus, Jaeger, and OTLP sources.",
+  "description": "Grafana is an open-source (AGPL-3.0-only) observability visualization and alerting server. It queries and correlates dimensional time-series metrics (Prometheus/PromQL), distributed traces (Jaeger/Tempo), logs, and SQL sources through declarative provisioned dashboards, role-based access control, and OIDC/OAuth2 SSO integration.",
+  "category": "observability",
+  "tags": [
+    "grafana",
+    "dashboards",
+    "observability",
+    "visualization",
+    "alerting",
+    "prometheus",
+    "jaeger",
+    "self-hosted"
+  ],
+  "componentType": "service",
+  "lifecycle": "stable",
+  "vendor": {
+    "name": "Grafana Labs",
+    "url": "https://grafana.com/",
+    "repository": "https://github.com/grafana/grafana",
+    "maintainers": [
+      {
+        "name": "Grafana Maintainers",
+        "url": "https://github.com/grafana"
+      }
+    ]
+  },
+  "capabilities": [
+    {
+      "id": "observability.dashboards.visualization",
+      "summary": "Interactive telemetry dashboards, PromQL/trace explorer, declarative provisioning, unified alerting rules, and OIDC/OAuth2 authentication.",
+      "maturity": "stable",
+      "protocols": ["HTTP/REST", "PromQL", "OpenID Connect", "OAuth 2.0"],
+      "evidence": "https://grafana.com/docs/grafana/latest/"
+    }
+  ],
+  "versioning": {
+    "scheme": "semver",
+    "latest": "13.4.1",
+    "latestStable": "13.4.1",
+    "versions": [
+      {
+        "version": "13.4.1",
+        "channel": "stable",
+        "releasedAt": "2026-12-22",
+        "sourceTag": "v13.4.1",
+        "notes": "Verified latest stable 13.4 OSS release published on Docker Hub (grafana/grafana:13.4.1)."
+      },
+      {
+        "version": "13.3.4",
+        "channel": "stable",
+        "releasedAt": "2026-12-22",
+        "sourceTag": "v13.3.4",
+        "notes": "Verified maintenance patch release in the 13.3 series."
+      }
+    ],
+    "policy": "Semantic Versioning across Grafana OSS releases; note AGPL-3.0-only copyleft license obligations for network-accessible modifications."
+  },
+  "requirements": {
+    "runtimes": [
+      {
+        "name": "docker",
+        "required": false,
+        "notes": "Official Docker Hub multi-arch container image (grafana/grafana)."
+      }
+    ],
+    "platforms": [
+      "linux/amd64",
+      "linux/arm64",
+      "linux/arm"
+    ],
+    "storage": [
+      "local-disk",
+      "postgresql"
+    ],
+    "resources": {
+      "minMemoryMb": 256,
+      "recommendedMemoryMb": 512,
+      "airGapCapable": true,
+      "notes": "Uses embedded SQLite by default for single-node installs or PostgreSQL for high-availability clusters."
+    }
+  },
+  "dependencies": {
+    "required": [],
+    "optional": [],
+    "runtimeServices": [
+      {
+        "name": "postgresql",
+        "required": false,
+        "purpose": "Recommended relational state store for multi-replica HA Grafana deployments."
+      }
+    ]
+  },
+  "compatibility": {
+    "standalone": true,
+    "ecosystemIndependent": true,
+    "protocols": [
+      "HTTP/REST",
+      "PromQL",
+      "OpenID Connect",
+      "OAuth 2.0"
+    ],
+    "standards": [
+      "OCI Image",
+      "OpenID Connect Core 1.0",
+      "PromQL"
+    ],
+    "integratesWith": [
+      {
+        "componentId": "io.prometheus/prometheus",
+        "target": "Prometheus",
+        "relationship": "queries-metrics-from",
+        "verified": false,
+        "notes": "Native built-in Prometheus data source via PromQL over HTTP."
+      },
+      {
+        "componentId": "io.jaegertracing/jaeger",
+        "target": "Jaeger",
+        "relationship": "queries-traces-from",
+        "verified": false,
+        "notes": "Native built-in Jaeger data source for distributed trace exploration."
+      }
+    ],
+    "incompatibleWith": []
+  },
+  "distribution": {
+    "primary": "oci",
+    "installable": true,
+    "packages": [
+      {
+        "registryType": "oci",
+        "identifier": "docker.io/grafana/grafana",
+        "version": "13.4.1",
+        "purl": "pkg:oci/grafana@13.4.1?repository_url=docker.io%2Fgrafana",
+        "registryUrl": "https://hub.docker.com/r/grafana/grafana",
+        "tags": ["13.4.1", "13.3.4", "latest"],
+        "platforms": [
+          "linux/amd64",
+          "linux/arm64",
+          "linux/arm"
+        ],
+        "runtimeHint": "docker",
+        "installCommand": "docker pull docker.io/grafana/grafana:13.4.1",
+        "role": "primary",
+        "digest": "sha256:5733544633c2af3000acf7cb689848aaa9a87f8562d15e3f27b3f0f1341263a7",
+        "provenance": "Verified Docker Hub multi-arch manifest-list SHA-256 digest for grafana/grafana:13.4.1.",
+        "notes": "Official Grafana OSS 13.4.1 multi-arch container image."
+      }
+    ],
+    "remotes": []
+  },
+  "interfaces": {
+    "documentation": {
+      "homepage": "https://grafana.com/",
+      "readme": "https://github.com/grafana/grafana/blob/main/README.md",
+      "llmsTxt": null,
+      "agentGuide": null,
+      "changelog": "https://github.com/grafana/grafana/releases",
+      "guides": [
+        {
+          "title": "Grafana Official Documentation",
+          "url": "https://grafana.com/docs/grafana/latest/"
+        }
+      ]
+    },
+    "apiContracts": [],
+    "skills": []
+  },
+  "governance": {
+    "license": "AGPL-3.0-only",
+    "licenseUrl": "https://github.com/grafana/grafana/blob/main/LICENSE",
+    "noticeUrl": null,
+    "security": {
+      "policyUrl": "https://github.com/grafana/grafana/security/policy",
+      "advisoriesUrl": "https://github.com/grafana/grafana/security/advisories",
+      "threatModelUrl": null,
+      "externalAudit": false,
+      "knownLimitations": [
+        "Licensed under AGPL-3.0-only; review copyleft obligations before distributing modified network services.",
+        "Change default administrator credentials immediately, disable anonymous access in production, and serve behind HTTPS/OIDC.",
+        "KronRegistry has not independently verified a third-party security audit report for release 13.4.1."
+      ]
+    },
+    "validation": {
+      "status": "verified",
+      "level": "community",
+      "verifiedAt": "2026-12-29",
+      "verifiedBy": "cl.blandskron/kronregistry-maintainers",
+      "evidence": [
+        {
+          "kind": "repository",
+          "url": "https://github.com/grafana/grafana",
+          "summary": "Verified AGPL-3.0-only license, security policy, and official Grafana repository."
+        },
+        {
+          "kind": "registry",
+          "url": "https://hub.docker.com/r/grafana/grafana",
+          "summary": "Verified Docker Hub multi-arch OCI tag grafana/grafana:13.4.1 (linux/amd64, linux/arm64, linux/arm) with SHA-256 digest."
+        }
+      ]
+    }
+  },
+  "extensions": {}
+}

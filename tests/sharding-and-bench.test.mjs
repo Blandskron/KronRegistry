@@ -56,7 +56,7 @@ test('reproducible benchmark CLI runs live catalog and clearly labeled synthetic
   const report = JSON.parse(stdout);
   assert.equal(report.syntheticArchitecturalStressTest, true);
   assert.equal(report.liveCatalog.validationOk, true);
-  assert.equal(report.liveCatalog.components, 22);
+  assert.equal(report.liveCatalog.components, 26);
   assert.equal(report.syntheticScales.length, 1);
   assert.equal(report.syntheticScales[0].componentCount, 50);
   assert.ok(report.syntheticScales[0].monolithicIndexBytes > 0);

@@ -27,13 +27,13 @@ test('ESM SDK exports query, inspect, and resolve the bundled catalog with zero 
   assert.equal(PACKAGE_ROOT, repoRoot);
 
   const index = await listComponents();
-  assert.equal(index.componentCount, 22);
+  assert.equal(index.componentCount, 26);
 
   const caps = await listCapabilities();
-  assert.equal(caps.capabilityCount, 38);
+  assert.equal(caps.capabilityCount, 41);
 
   const bps = await listBlueprints();
-  assert.equal(bps.blueprintCount, 8);
+  assert.equal(bps.blueprintCount, 11);
 
   const oidc = await searchCatalog({ capability: 'identity.oidc.provider', installable: true });
   assert.equal(oidc.schemaVersion, '1.0.0');

@@ -115,9 +115,9 @@ Exposes six strictly read-only, idempotent MCP tools (`search_components`, `get_
 
 ---
 
-## Registered Catalog (22 Verified Components across All 10 Categories)
+## Registered Catalog (26 Verified Components across All 10 Categories)
 
-All registered entries were verified directly against their official GitHub repositories and upstream package registries (Docker Hub, Quay.io, PyPI, npm, GitHub Releases) with OSI-approved SPDX licenses and SHA-256 provenance digests (latest verification `2026-12-28`).
+All registered entries were verified directly against their official GitHub repositories and upstream package registries (Docker Hub, Quay.io, PyPI, npm, GitHub Releases) with OSI-approved SPDX licenses and SHA-256 provenance digests (latest verification `2026-12-29`).
 
 | Component | ID | Tier | Category | Lifecycle | Latest | Installable | Primary Distribution | License | Validation |
 |---|---|---|---|---|---|---|---|---|---|
@@ -129,24 +129,28 @@ All registered entries were verified directly against their official GitHub repo
 | **Milvus** | [`io.milvus/milvus`](https://github.com/Blandskron/KronRegistry/blob/main/catalog/v1/components/io.milvus/milvus/manifest.json) | `community` | `data-storage` | `stable` | `3.0.8` | Yes | OCI (`docker.io/milvusdb/milvus`) | Apache-2.0 | `verified` |
 | **Valkey** | [`io.valkey/valkey`](https://github.com/Blandskron/KronRegistry/blob/main/catalog/v1/components/io.valkey/valkey/manifest.json) | `community` | `data-storage` | `stable` | `9.2.2` | Yes | OCI (`docker.io/valkey/valkey`) | BSD-3-Clause | `verified` |
 | **NATS Server** | [`io.nats/nats-server`](https://github.com/Blandskron/KronRegistry/blob/main/catalog/v1/components/io.nats/nats-server/manifest.json) | `community` | `data-storage` | `stable` | `2.15.4` | Yes | OCI (`docker.io/library/nats`) | Apache-2.0 | `verified` |
+| **Apache Kafka** | [`org.apache/kafka`](https://github.com/Blandskron/KronRegistry/blob/main/catalog/v1/components/org.apache/kafka/manifest.json) | `community` | `data-storage` | `stable` | `4.4.0` | Yes | OCI (`docker.io/apache/kafka`) | Apache-2.0 | `verified` |
 | **Ollama** | [`com.ollama/ollama`](https://github.com/Blandskron/KronRegistry/blob/main/catalog/v1/components/com.ollama/ollama/manifest.json) | `community` | `llm-gateway` | `beta` | `0.40.26` | Yes | OCI (`docker.io/ollama/ollama`) | MIT | `verified` |
 | **vLLM** | [`ai.vllm/vllm`](https://github.com/Blandskron/KronRegistry/blob/main/catalog/v1/components/ai.vllm/vllm/manifest.json) | `community` | `llm-gateway` | `beta` | `0.36.0` | Yes | OCI (`docker.io/vllm/vllm-openai`) | Apache-2.0 | `verified` |
 | **Agentgateway** | [`dev.agentgateway/agentgateway`](https://github.com/Blandskron/KronRegistry/blob/main/catalog/v1/components/dev.agentgateway/agentgateway/manifest.json) | `community` | `mcp-gateway` | `stable` | `1.8.1` | Yes | GitHub Releases (`agentgateway/agentgateway`) | Apache-2.0 | `verified` |
 | **Prometheus** | [`io.prometheus/prometheus`](https://github.com/Blandskron/KronRegistry/blob/main/catalog/v1/components/io.prometheus/prometheus/manifest.json) | `community` | `observability` | `stable` | `3.17.0` | Yes | OCI (`docker.io/prom/prometheus`) | Apache-2.0 | `verified` |
 | **OpenTelemetry Collector** | [`io.opentelemetry/opentelemetry-collector`](https://github.com/Blandskron/KronRegistry/blob/main/catalog/v1/components/io.opentelemetry/opentelemetry-collector/manifest.json) | `community` | `observability` | `beta` | `0.167.0` | Yes | OCI (`docker.io/otel/opentelemetry-collector-contrib`) | Apache-2.0 | `verified` |
 | **Jaeger** | [`io.jaegertracing/jaeger`](https://github.com/Blandskron/KronRegistry/blob/main/catalog/v1/components/io.jaegertracing/jaeger/manifest.json) | `community` | `observability` | `stable` | `2.23.0` | Yes | OCI (`docker.io/jaegertracing/jaeger`) | Apache-2.0 | `verified` |
+| **Grafana** | [`com.grafana/grafana`](https://github.com/Blandskron/KronRegistry/blob/main/catalog/v1/components/com.grafana/grafana/manifest.json) | `community` | `observability` | `stable` | `13.4.1` | Yes | OCI (`docker.io/grafana/grafana`) | AGPL-3.0-only | `verified` |
 | **Open Policy Agent (OPA)** | [`org.openpolicyagent/opa`](https://github.com/Blandskron/KronRegistry/blob/main/catalog/v1/components/org.openpolicyagent/opa/manifest.json) | `community` | `security` | `stable` | `1.23.3` | Yes | OCI (`docker.io/openpolicyagent/opa`) | Apache-2.0 | `verified` |
 | **OpenBao** | [`org.openbao/openbao`](https://github.com/Blandskron/KronRegistry/blob/main/catalog/v1/components/org.openbao/openbao/manifest.json) | `community` | `security` | `stable` | `2.7.4` | Yes | OCI (`docker.io/openbao/openbao`) | MPL-2.0 | `verified` |
 | **Trivy** | [`io.github.aquasecurity/trivy`](https://github.com/Blandskron/KronRegistry/blob/main/catalog/v1/components/io.github.aquasecurity/trivy/manifest.json) | `community` | `security` | `beta` | `0.77.0` | Yes | OCI (`docker.io/aquasec/trivy`) | Apache-2.0 | `verified` |
+| **Caddy** | [`com.caddyserver/caddy`](https://github.com/Blandskron/KronRegistry/blob/main/catalog/v1/components/com.caddyserver/caddy/manifest.json) | `community` | `security` | `stable` | `2.11.9` | Yes | OCI (`docker.io/library/caddy`) | Apache-2.0 | `verified` |
 | **Sigstore Cosign** | [`io.github.sigstore/cosign`](https://github.com/Blandskron/KronRegistry/blob/main/catalog/v1/components/io.github.sigstore/cosign/manifest.json) | `community` | `developer-tools` | `stable` | `3.1.7` | Yes | GitHub Releases (`sigstore/cosign`) | Apache-2.0 | `verified` |
 | **OpenTofu** | [`org.opentofu/opentofu`](https://github.com/Blandskron/KronRegistry/blob/main/catalog/v1/components/org.opentofu/opentofu/manifest.json) | `community` | `developer-tools` | `stable` | `1.13.13` | Yes | GitHub Releases (`opentofu/opentofu`) | MPL-2.0 | `verified` |
+| **MLflow** | [`org.mlflow/mlflow`](https://github.com/Blandskron/KronRegistry/blob/main/catalog/v1/components/org.mlflow/mlflow/manifest.json) | `community` | `developer-tools` | `stable` | `3.19.0` | Yes | PyPI (`mlflow`) | Apache-2.0 | `verified` |
 | **KronDesignSystem** | [`cl.blandskron/krondesignsystem`](https://github.com/Blandskron/KronRegistry/blob/main/catalog/v1/components/cl.blandskron/krondesignsystem/manifest.json) | `official` | `design-system` | `alpha` | `0.1.0-alpha.1` | Yes | npm (`@blandskron/design-system`) | MIT | `verified` |
 | **KronLLM** | [`cl.blandskron/kronllm`](https://github.com/Blandskron/KronRegistry/blob/main/catalog/v1/components/cl.blandskron/kronllm/manifest.json) | `official` | `llm-gateway` | `in-development` | _unreleased_ | No | Git source (E0 foundation) | Apache-2.0 | `provisional` |
 | **KronMCP** | [`cl.blandskron/kronmcp`](https://github.com/Blandskron/KronRegistry/blob/main/catalog/v1/components/cl.blandskron/kronmcp/manifest.json) | `official` | `mcp-gateway` | `in-development` | _unreleased_ | No | Git source (E1 in progress; requires `agnara>=1.0.4,<1.1`) | Apache-2.0 | `provisional` |
 
 ---
 
-## Reusable Multi-Provider Blueprints (8 Verified Architectures)
+## Reusable Multi-Provider Blueprints (11 Verified Architectures)
 
 Every blueprint declares functional capability slots rather than hardcoded vendor lock-in. Any conforming component can substitute any slot via `--bind slot=componentId` or `slotOverrides`.
 
@@ -160,6 +164,9 @@ Every blueprint declares functional capability slots rather than hardcoded vendo
 | [`cl.blandskron/governed-mcp-agent-gateway`](https://github.com/Blandskron/KronRegistry/blob/main/catalog/v1/blueprints/cl.blandskron/governed-mcp-agent-gateway/blueprint.json) | `stable` | Agentgateway + KronIAM (↔ Keycloak) + OPA + optional Prometheus |
 | [`cl.blandskron/open-observability-stack`](https://github.com/Blandskron/KronRegistry/blob/main/catalog/v1/blueprints/cl.blandskron/open-observability-stack/blueprint.json) | `beta` | OpenTelemetry Collector + Prometheus + Jaeger (100% CNCF) |
 | [`cl.blandskron/supply-chain-hardened-delivery`](https://github.com/Blandskron/KronRegistry/blob/main/catalog/v1/blueprints/cl.blandskron/supply-chain-hardened-delivery/blueprint.json) | `beta` | OpenTofu + Trivy + OPA + Cosign + optional OpenBao |
+| [`cl.blandskron/event-driven-streaming-platform`](https://github.com/Blandskron/KronRegistry/blob/main/catalog/v1/blueprints/cl.blandskron/event-driven-streaming-platform/blueprint.json) | `stable` | Apache Kafka (↔ NATS) + Caddy + Prometheus + optional Grafana & Valkey |
+| [`cl.blandskron/scientific-ml-experiment-platform`](https://github.com/Blandskron/KronRegistry/blob/main/catalog/v1/blueprints/cl.blandskron/scientific-ml-experiment-platform/blueprint.json) | `beta` | MLflow + Ollama (↔ vLLM) + Qdrant (↔ Milvus) + optional Prometheus & Grafana |
+| [`cl.blandskron/secure-multi-agent-edge-platform`](https://github.com/Blandskron/KronRegistry/blob/main/catalog/v1/blueprints/cl.blandskron/secure-multi-agent-edge-platform/blueprint.json) | `stable` | Caddy + Agentgateway + Keycloak (↔ KronIAM) + OPA + NATS (↔ Kafka) + optional Jaeger & Grafana |
 
 ---
 

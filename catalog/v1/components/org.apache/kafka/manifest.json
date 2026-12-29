@@ -1,0 +1,196 @@
+{
+  "$schema": "../../../../../schemas/v1/component.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "org.apache/kafka",
+  "namespace": "org.apache",
+  "name": "kafka",
+  "displayName": "Apache Kafka",
+  "summary": "Open-source distributed event streaming platform for high-throughput pub/sub, durable partitioned logs, and stream processing.",
+  "description": "Apache Kafka is an Apache Software Foundation open-source distributed event streaming platform written in Java and Scala. Operating natively in KRaft mode (without ZooKeeper in the 4.x series), Kafka provides durable replicated partitioned topics, consumer groups, transactional delivery, Connect integrations, and Kafka Streams for high-throughput event-driven architectures.",
+  "category": "data-storage",
+  "tags": [
+    "kafka",
+    "event-streaming",
+    "pubsub",
+    "messaging",
+    "event-driven",
+    "kraft",
+    "apache",
+    "self-hosted"
+  ],
+  "componentType": "service",
+  "lifecycle": "stable",
+  "vendor": {
+    "name": "Apache Software Foundation",
+    "url": "https://kafka.apache.org/",
+    "repository": "https://github.com/apache/kafka",
+    "maintainers": [
+      {
+        "name": "Apache Kafka PMC",
+        "url": "https://kafka.apache.org/"
+      }
+    ]
+  },
+  "capabilities": [
+    {
+      "id": "storage.pubsub.streams",
+      "summary": "Durable, partitioned, replicated event streaming log with consumer groups, KRaft consensus, TLS/SASL authentication, and exactly-once semantics.",
+      "maturity": "stable",
+      "protocols": ["Kafka Binary Protocol", "TLS", "SASL"],
+      "evidence": "https://kafka.apache.org/"
+    }
+  ],
+  "versioning": {
+    "scheme": "semver",
+    "latest": "4.4.0",
+    "latestStable": "4.4.0",
+    "versions": [
+      {
+        "version": "4.4.0",
+        "channel": "stable",
+        "releasedAt": "2026-10-22",
+        "sourceTag": "4.4.0",
+        "notes": "Verified latest stable 4.x KRaft-native release published on Docker Hub (apache/kafka:4.4.0)."
+      },
+      {
+        "version": "4.3.2",
+        "channel": "stable",
+        "releasedAt": "2026-10-20",
+        "sourceTag": "4.3.2",
+        "notes": "Verified maintenance patch release in the 4.3 series."
+      }
+    ],
+    "policy": "Apache Kafka Semantic Versioning across 4.x KRaft-native releases; pin exact container tags or SHA-256 digests."
+  },
+  "requirements": {
+    "runtimes": [
+      {
+        "name": "docker",
+        "required": false,
+        "notes": "Official Docker Hub multi-arch container image (apache/kafka); JVM >= 17 runtime when running bare-metal."
+      },
+      {
+        "name": "java",
+        "version": ">=17",
+        "required": false,
+        "notes": "Required only for non-containerized deployments."
+      }
+    ],
+    "platforms": [
+      "linux/amd64",
+      "linux/arm64"
+    ],
+    "storage": [
+      "local-disk"
+    ],
+    "resources": {
+      "minMemoryMb": 512,
+      "recommendedMemoryMb": 2048,
+      "airGapCapable": true,
+      "notes": "Size JVM heap, OS page cache, and durable disk volumes according to partition count and retention windows."
+    }
+  },
+  "dependencies": {
+    "required": [],
+    "optional": [],
+    "runtimeServices": []
+  },
+  "compatibility": {
+    "standalone": true,
+    "ecosystemIndependent": true,
+    "protocols": [
+      "Kafka Binary Protocol",
+      "TLS",
+      "SASL",
+      "JMX"
+    ],
+    "standards": [
+      "OCI Image",
+      "SASL/SCRAM",
+      "TLS 1.3"
+    ],
+    "integratesWith": [],
+    "incompatibleWith": []
+  },
+  "distribution": {
+    "primary": "oci",
+    "installable": true,
+    "packages": [
+      {
+        "registryType": "oci",
+        "identifier": "docker.io/apache/kafka",
+        "version": "4.4.0",
+        "purl": "pkg:oci/kafka@4.4.0?repository_url=docker.io%2Fapache",
+        "registryUrl": "https://hub.docker.com/r/apache/kafka",
+        "tags": ["4.4.0", "4.3.2", "latest"],
+        "platforms": [
+          "linux/amd64",
+          "linux/arm64"
+        ],
+        "runtimeHint": "docker",
+        "installCommand": "docker pull docker.io/apache/kafka:4.4.0",
+        "role": "primary",
+        "digest": "sha256:833b867a9585a141da455dc2b57431c65cbccb27f11c91f694444cca9f777e0f",
+        "provenance": "Verified Docker Hub multi-arch manifest-list SHA-256 digest for apache/kafka:4.4.0.",
+        "notes": "Official Apache Kafka 4.4.0 KRaft-mode container image."
+      }
+    ],
+    "remotes": []
+  },
+  "interfaces": {
+    "documentation": {
+      "homepage": "https://kafka.apache.org/",
+      "readme": "https://github.com/apache/kafka/blob/trunk/README.md",
+      "llmsTxt": null,
+      "agentGuide": null,
+      "changelog": "https://kafka.apache.org/downloads",
+      "guides": [
+        {
+          "title": "Apache Kafka Official Documentation",
+          "url": "https://kafka.apache.org/documentation/"
+        }
+      ]
+    },
+    "apiContracts": [],
+    "skills": []
+  },
+  "governance": {
+    "license": "Apache-2.0",
+    "licenseUrl": "https://github.com/apache/kafka/blob/trunk/LICENSE",
+    "noticeUrl": null,
+    "security": {
+      "policyUrl": "https://apache.org/security/",
+      "advisoriesUrl": "https://kafka.apache.org/cve-list",
+      "threatModelUrl": null,
+      "externalAudit": false,
+      "knownLimitations": [
+        "Configure TLS encryption, SASL/mTLS client authentication, and topic ACLs before exposing Kafka listeners beyond private networks.",
+        "KronRegistry has not independently verified a third-party security audit report for release 4.4.0; review the official Apache Kafka CVE list before production deployment."
+      ]
+    },
+    "validation": {
+      "status": "verified",
+      "level": "community",
+      "verifiedAt": "2026-12-29",
+      "verifiedBy": "cl.blandskron/kronregistry-maintainers",
+      "evidence": [
+        {
+          "kind": "repository",
+          "url": "https://github.com/apache/kafka",
+          "summary": "Verified Apache-2.0 license and official Apache Kafka repository."
+        },
+        {
+          "kind": "registry",
+          "url": "https://hub.docker.com/r/apache/kafka",
+          "summary": "Verified Docker Hub multi-arch OCI tag apache/kafka:4.4.0 (linux/amd64, linux/arm64) with SHA-256 digest."
+        },
+        {
+          "kind": "specification",
+          "url": "https://kafka.apache.org/cve-list",
+          "summary": "Verified official Apache Kafka security advisory & CVE list."
+        }
+      ]
+    }
+  },
+  "extensions": {}
+}

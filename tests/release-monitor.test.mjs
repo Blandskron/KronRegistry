@@ -91,14 +91,26 @@ test('checkUpstreamReleases detects updates, up-to-date entries, first releases,
     if (url.includes('hub.docker.com/v2/repositories/library/nats')) {
       return jsonResponse({ results: [{ name: 'latest' }, { name: '2.15.4' }] });
     }
+    if (url.includes('hub.docker.com/v2/repositories/apache/kafka')) {
+      return jsonResponse({ results: [{ name: 'latest' }, { name: '4.4.0' }] });
+    }
+    if (url.includes('pypi.org/pypi/mlflow/json')) {
+      return jsonResponse({ info: { version: '3.19.0' } });
+    }
+    if (url.includes('hub.docker.com/v2/repositories/library/caddy')) {
+      return jsonResponse({ results: [{ name: 'latest' }, { name: '2.11.9' }] });
+    }
+    if (url.includes('hub.docker.com/v2/repositories/grafana/grafana')) {
+      return jsonResponse({ results: [{ name: 'latest' }, { name: '13.4.1' }] });
+    }
     return jsonResponse({}, 404);
   };
 
   const report = await checkUpstreamReleases(repoRoot, { fetch: mockFetch });
   assert.equal(report.autoMergeAllowed, false);
-  assert.equal(report.summary.total, 22);
+  assert.equal(report.summary.total, 26);
   assert.equal(report.summary.updatesAvailable, 2); // KronIAM 1.2.0 + KronDesignSystem 0.1.0-alpha.2
-  assert.equal(report.summary.upToDate, 18);
+  assert.equal(report.summary.upToDate, 22);
   assert.equal(report.summary.unreleased, 1); // KronLLM []
   assert.equal(report.summary.failed, 1); // KronMCP 403 isolated cleanly
 
@@ -212,6 +224,18 @@ test('checkUpstreamReleases scopes optional GITHUB_TOKEN strictly to api.github.
     }
     if (url.includes('hub.docker.com/v2/repositories/library/nats')) {
       return jsonResponse({ results: [{ name: '2.15.4' }] });
+    }
+    if (url.includes('hub.docker.com/v2/repositories/apache/kafka')) {
+      return jsonResponse({ results: [{ name: '4.4.0' }] });
+    }
+    if (url.includes('pypi.org/pypi/mlflow/json')) {
+      return jsonResponse({ info: { version: '3.19.0' } });
+    }
+    if (url.includes('hub.docker.com/v2/repositories/library/caddy')) {
+      return jsonResponse({ results: [{ name: '2.11.9' }] });
+    }
+    if (url.includes('hub.docker.com/v2/repositories/grafana/grafana')) {
+      return jsonResponse({ results: [{ name: '13.4.1' }] });
     }
     return jsonResponse({}, 404);
   };

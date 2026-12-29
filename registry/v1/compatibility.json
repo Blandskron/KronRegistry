@@ -1,7 +1,7 @@
 {
   "$schema": "../../schemas/v1/compatibility.schema.json",
   "schemaVersion": "1.0.0",
-  "componentCount": 22,
+  "componentCount": 26,
   "components": [
     {
       "id": "ai.vllm/vllm",
@@ -268,6 +268,95 @@
           "relationship": "optional-identity-provider",
           "verified": true,
           "notes": "Verified in CI (tests/test_kroniam.py) against blandskron/kroniam:1.0.1."
+        }
+      ],
+      "incompatibleWith": []
+    },
+    {
+      "id": "com.caddyserver/caddy",
+      "displayName": "Caddy",
+      "lifecycle": "stable",
+      "installable": true,
+      "standalone": true,
+      "ecosystemIndependent": true,
+      "latest": "2.11.9",
+      "latestStable": "2.11.9",
+      "availableVersions": [
+        "2.11.9"
+      ],
+      "platforms": [
+        "linux/amd64",
+        "linux/arm",
+        "linux/arm64",
+        "linux/ppc64le",
+        "linux/riscv64",
+        "linux/s390x",
+        "windows/amd64"
+      ],
+      "protocols": [
+        "ACME",
+        "HTTP/2",
+        "HTTP/3",
+        "HTTPS",
+        "TLS 1.3",
+        "WebSocket",
+        "gRPC"
+      ],
+      "requiredComponents": [],
+      "optionalComponents": [],
+      "requiredBy": [],
+      "runtimeServices": [],
+      "integratesWith": [],
+      "incompatibleWith": []
+    },
+    {
+      "id": "com.grafana/grafana",
+      "displayName": "Grafana",
+      "lifecycle": "stable",
+      "installable": true,
+      "standalone": true,
+      "ecosystemIndependent": true,
+      "latest": "13.4.1",
+      "latestStable": "13.4.1",
+      "availableVersions": [
+        "13.4.1",
+        "13.3.4"
+      ],
+      "platforms": [
+        "linux/amd64",
+        "linux/arm",
+        "linux/arm64"
+      ],
+      "protocols": [
+        "HTTP/REST",
+        "OAuth 2.0",
+        "OpenID Connect",
+        "PromQL"
+      ],
+      "requiredComponents": [],
+      "optionalComponents": [],
+      "requiredBy": [],
+      "runtimeServices": [
+        {
+          "name": "postgresql",
+          "required": false,
+          "purpose": "Recommended relational state store for multi-replica HA Grafana deployments."
+        }
+      ],
+      "integratesWith": [
+        {
+          "componentId": "io.jaegertracing/jaeger",
+          "target": "Jaeger",
+          "relationship": "queries-traces-from",
+          "verified": false,
+          "notes": "Native built-in Jaeger data source for distributed trace exploration."
+        },
+        {
+          "componentId": "io.prometheus/prometheus",
+          "target": "Prometheus",
+          "relationship": "queries-metrics-from",
+          "verified": false,
+          "notes": "Native built-in Prometheus data source via PromQL over HTTP."
         }
       ],
       "incompatibleWith": []
@@ -608,6 +697,36 @@
       "incompatibleWith": []
     },
     {
+      "id": "org.apache/kafka",
+      "displayName": "Apache Kafka",
+      "lifecycle": "stable",
+      "installable": true,
+      "standalone": true,
+      "ecosystemIndependent": true,
+      "latest": "4.4.0",
+      "latestStable": "4.4.0",
+      "availableVersions": [
+        "4.4.0",
+        "4.3.2"
+      ],
+      "platforms": [
+        "linux/amd64",
+        "linux/arm64"
+      ],
+      "protocols": [
+        "JMX",
+        "Kafka Binary Protocol",
+        "SASL",
+        "TLS"
+      ],
+      "requiredComponents": [],
+      "optionalComponents": [],
+      "requiredBy": [],
+      "runtimeServices": [],
+      "integratesWith": [],
+      "incompatibleWith": []
+    },
+    {
       "id": "org.keycloak/keycloak",
       "displayName": "Keycloak",
       "lifecycle": "stable",
@@ -641,6 +760,38 @@
           "name": "postgresql",
           "required": false,
           "purpose": "Recommended persistent relational database for production deployments (dev mode uses embedded H2)."
+        }
+      ],
+      "integratesWith": [],
+      "incompatibleWith": []
+    },
+    {
+      "id": "org.mlflow/mlflow",
+      "displayName": "MLflow",
+      "lifecycle": "stable",
+      "installable": true,
+      "standalone": true,
+      "ecosystemIndependent": true,
+      "latest": "3.19.0",
+      "latestStable": "3.19.0",
+      "availableVersions": [
+        "3.19.0"
+      ],
+      "platforms": [
+        "os-independent (py3-none-any)"
+      ],
+      "protocols": [
+        "HTTP/REST",
+        "OpenTelemetry OTLP"
+      ],
+      "requiredComponents": [],
+      "optionalComponents": [],
+      "requiredBy": [],
+      "runtimeServices": [
+        {
+          "name": "postgresql",
+          "required": false,
+          "purpose": "Recommended relational backend store for multi-user MLflow Tracking Server deployments."
         }
       ],
       "integratesWith": [],

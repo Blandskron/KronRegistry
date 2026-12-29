@@ -361,7 +361,7 @@ test('blueprint CLI lists blueprints, evaluates JSON output, and exits non-zero 
     { cwd: repoRoot },
   );
   const listDoc = JSON.parse(listOut);
-  assert.equal(listDoc.blueprintCount, 8);
+  assert.equal(listDoc.blueprintCount, 11);
 
   const { stdout: evalOut } = await execFileAsync(
     process.execPath,

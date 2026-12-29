@@ -27,8 +27,8 @@ test('read-only HTTP API conforms to OpenAPI 3.1.0, caching (ETag/304), security
     assert.ok(healthRes.headers.get('content-security-policy').includes("default-src 'self'"));
     const health = await healthRes.json();
     assert.equal(health.status, 'ok');
-    assert.equal(health.components, 22);
-    assert.equal(health.blueprints, 8);
+    assert.equal(health.components, 26);
+    assert.equal(health.blueprints, 11);
 
     const openApiRes = await fetch(`${origin}/api/v1/openapi.json`);
     assert.equal(openApiRes.status, 200);
@@ -113,7 +113,7 @@ test('read-only HTTP API conforms to OpenAPI 3.1.0, caching (ETag/304), security
 
     const staticIndexRes = await fetch(`${origin}/registry/v1/index.json`);
     assert.equal(staticIndexRes.status, 200);
-    assert.equal((await staticIndexRes.json()).componentCount, 22);
+    assert.equal((await staticIndexRes.json()).componentCount, 26);
 
     // 9. Concurrent read burst (50 parallel requests)
     const burst = await Promise.all(
@@ -140,7 +140,7 @@ test('read-only HTTP API conforms to OpenAPI 3.1.0, caching (ETag/304), security
 
     const valStatusRes = await fetch(`${origin}/api/v1/components?validationStatus=verified`);
     assert.equal(valStatusRes.status, 200);
-    assert.equal((await valStatusRes.json()).total, 20);
+    assert.equal((await valStatusRes.json()).total, 24);
 
     // 11. Malformed percent-encoding returns 400 RFC 9457 Problem Details instead of crashing
     const badUriRes = await fetch(`${origin}/%E0%A4%A`);
@@ -159,7 +159,7 @@ test('createKronRegistryHttpServer defaults rootDir to bundled PACKAGE_ROOT when
   try {
     const res = await fetch(`http://127.0.0.1:${defaultServer.address().port}/api/v1/health`);
     assert.equal(res.status, 200);
-    assert.equal((await res.json()).components, 22);
+    assert.equal((await res.json()).components, 26);
   } finally {
     await new Promise((resolve) => defaultServer.close(resolve));
   }

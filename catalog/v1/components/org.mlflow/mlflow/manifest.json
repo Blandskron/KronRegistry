@@ -1,0 +1,179 @@
+{
+  "$schema": "../../../../../schemas/v1/component.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "org.mlflow/mlflow",
+  "namespace": "org.mlflow",
+  "name": "mlflow",
+  "displayName": "MLflow",
+  "summary": "Open-source platform for reproducible machine learning and scientific experiment tracking, LLM tracing, evaluation, and model registry.",
+  "description": "MLflow is a Linux Foundation open-source platform for managing the end-to-end machine learning, generative AI, and scientific experimentation lifecycle. It provides parameter/metric/artifact experiment tracking, OpenTelemetry-compatible GenAI/agent tracing, dataset evaluation, versioned model packaging, and a REST/UI tracking server.",
+  "category": "developer-tools",
+  "tags": [
+    "mlflow",
+    "mlops",
+    "scientific",
+    "experiment-tracking",
+    "model-registry",
+    "reproducibility",
+    "python",
+    "self-hosted"
+  ],
+  "componentType": "service",
+  "lifecycle": "stable",
+  "vendor": {
+    "name": "MLflow (Linux Foundation AI & Data)",
+    "url": "https://mlflow.org/",
+    "repository": "https://github.com/mlflow/mlflow",
+    "maintainers": [
+      {
+        "name": "MLflow Maintainers",
+        "url": "https://github.com/mlflow/mlflow"
+      }
+    ]
+  },
+  "capabilities": [
+    {
+      "id": "ml.experiment.tracking",
+      "summary": "Reproducible experiment parameter, metric, artifact, and LLM/agent trace logging with versioned model registry and HTTP REST tracking API.",
+      "maturity": "stable",
+      "protocols": ["HTTP/REST", "OpenTelemetry OTLP"],
+      "evidence": "https://mlflow.org/docs/latest"
+    }
+  ],
+  "versioning": {
+    "scheme": "semver",
+    "latest": "3.19.0",
+    "latestStable": "3.19.0",
+    "versions": [
+      {
+        "version": "3.19.0",
+        "channel": "stable",
+        "releasedAt": "2026-12-21",
+        "sourceTag": "v3.19.0",
+        "notes": "Verified latest stable PyPI wheel release mlflow==3.19.0 (requires Python >=3.11)."
+      }
+    ],
+    "policy": "Semantic Versioning across the MLflow 3.x release line on PyPI; pin exact versions for reproducible experiments."
+  },
+  "requirements": {
+    "runtimes": [
+      {
+        "name": "python",
+        "version": ">=3.11",
+        "required": true,
+        "notes": "Published as a pure-Python universal wheel (mlflow-3.19.0-py3-none-any.whl)."
+      }
+    ],
+    "platforms": [
+      "os-independent (py3-none-any)"
+    ],
+    "storage": [
+      "local-disk",
+      "postgresql",
+      "s3-compatible"
+    ],
+    "resources": {
+      "minMemoryMb": 256,
+      "recommendedMemoryMb": 1024,
+      "airGapCapable": true,
+      "notes": "Supports local SQLite/filesystem tracking for single-node research and PostgreSQL + S3/object storage for shared deployments."
+    }
+  },
+  "dependencies": {
+    "required": [],
+    "optional": [],
+    "runtimeServices": [
+      {
+        "name": "postgresql",
+        "required": false,
+        "purpose": "Recommended relational backend store for multi-user MLflow Tracking Server deployments."
+      }
+    ]
+  },
+  "compatibility": {
+    "standalone": true,
+    "ecosystemIndependent": true,
+    "protocols": [
+      "HTTP/REST",
+      "OpenTelemetry OTLP"
+    ],
+    "standards": [
+      "PEP 427/625 Wheels & SDists",
+      "OpenTelemetry"
+    ],
+    "integratesWith": [],
+    "incompatibleWith": []
+  },
+  "distribution": {
+    "primary": "pypi",
+    "installable": true,
+    "packages": [
+      {
+        "registryType": "pypi",
+        "identifier": "mlflow",
+        "version": "3.19.0",
+        "purl": "pkg:pypi/mlflow@3.19.0",
+        "registryUrl": "https://pypi.org/project/mlflow/",
+        "runtimeHint": "pip",
+        "installCommand": "pip install mlflow==3.19.0",
+        "role": "primary",
+        "digest": "sha256:d2886a303ba9b3d6c1704fbe20c79b78f3fc0bf1653b4d87cdb0250f5a0a2f71",
+        "provenance": "Verified SHA-256 digest of mlflow-3.19.0-py3-none-any.whl via PyPI JSON API.",
+        "notes": "Official MLflow 3.19.0 PyPI distribution including tracking CLI, REST server, and Python SDK."
+      }
+    ],
+    "remotes": []
+  },
+  "interfaces": {
+    "documentation": {
+      "homepage": "https://mlflow.org/",
+      "readme": "https://github.com/mlflow/mlflow/blob/master/README.md",
+      "llmsTxt": null,
+      "agentGuide": null,
+      "changelog": "https://github.com/mlflow/mlflow/releases",
+      "guides": [
+        {
+          "title": "MLflow Official Documentation",
+          "url": "https://mlflow.org/docs/latest"
+        }
+      ]
+    },
+    "apiContracts": [],
+    "skills": []
+  },
+  "governance": {
+    "license": "Apache-2.0",
+    "licenseUrl": "https://github.com/mlflow/mlflow/blob/master/LICENSE.txt",
+    "noticeUrl": null,
+    "security": {
+      "policyUrl": "https://github.com/mlflow/mlflow/security/policy",
+      "advisoriesUrl": "https://github.com/mlflow/mlflow/security/advisories",
+      "threatModelUrl": null,
+      "externalAudit": false,
+      "knownLimitations": [
+        "Place the MLflow Tracking Server behind an authenticated TLS reverse proxy (e.g., Caddy + OIDC) and restrict artifact paths; never expose unauthenticated tracking servers to public networks.",
+        "Loading untrusted serialized ML model formats (e.g., Python pickle) executes arbitrary code; verify model provenance and use safe formats (safetensors/ONNX) where possible.",
+        "KronRegistry has not independently verified a third-party security audit report for release 3.19.0."
+      ]
+    },
+    "validation": {
+      "status": "verified",
+      "level": "community",
+      "verifiedAt": "2026-12-29",
+      "verifiedBy": "cl.blandskron/kronregistry-maintainers",
+      "evidence": [
+        {
+          "kind": "repository",
+          "url": "https://github.com/mlflow/mlflow",
+          "summary": "Verified Apache-2.0 license, security policy, and official MLflow repository."
+        },
+        {
+          "kind": "registry",
+          "url": "https://pypi.org/project/mlflow/3.19.0/",
+          "summary": "Verified PyPI release mlflow 3.19.0 published 2026-12-21 with exact wheel SHA-256 digest."
+        }
+      ]
+    }
+  },
+  "extensions": {}
+}

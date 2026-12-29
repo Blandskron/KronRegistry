@@ -171,7 +171,7 @@ test('MCP server enforces protocol lifecycle, read-only annotations, and all 5 t
     method: 'tools/call',
     params: { name: 'list_capabilities', arguments: { view: 'compact' } },
   });
-  assert.equal(capCompactRes.result.structuredContent.count, 38);
+  assert.equal(capCompactRes.result.structuredContent.count, 41);
   assert.ok(Array.isArray(capCompactRes.result.structuredContent.capabilities[0].components));
   assert.equal(typeof capCompactRes.result.structuredContent.capabilities[0].components[0], 'string');
 
@@ -195,7 +195,7 @@ test('MCP server enforces protocol lifecycle, read-only annotations, and all 5 t
     method: 'tools/call',
     params: { name: 'list_blueprints', arguments: {} },
   });
-  assert.equal(bpListRes.result.structuredContent.blueprintCount, 8);
+  assert.equal(bpListRes.result.structuredContent.blueprintCount, 11);
 
   const bpEvalRes = await server.handleMessage({
     jsonrpc: '2.0',
